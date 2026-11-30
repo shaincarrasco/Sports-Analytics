@@ -64108,7 +64108,7 @@
    "away": "Arkansas-Monticello",
    "reason": "no-line",
    "espnEventId": "401925665",
-   "tries": 1
+   "tries": 2
   },
   "378037": {
    "day": "2026-11-16",
@@ -64436,7 +64436,7 @@
    "away": "Mitchell College",
    "reason": "no-line",
    "espnEventId": "401929036",
-   "tries": 2
+   "tries": 3
   },
   "378154": {
    "day": "2026-11-29",
@@ -64444,7 +64444,7 @@
    "away": "Georgia Southern-East Georgia",
    "reason": "no-line",
    "espnEventId": "401929389",
-   "tries": 2
+   "tries": 3
   },
   "378156": {
    "day": "2026-11-29",
@@ -64452,7 +64452,7 @@
    "away": "Malone",
    "reason": "no-line",
    "espnEventId": "401928842",
-   "tries": 2
+   "tries": 3
   },
   "378158": {
    "day": "2026-11-29",
@@ -64460,7 +64460,7 @@
    "away": "Point University",
    "reason": "no-line",
    "espnEventId": "401926754",
-   "tries": 1
+   "tries": 2
   },
   "378679": {
    "day": "2026-11-23",
@@ -64497,7 +64497,7 @@
  },
  "since": "2026-11-16",
  "stats": {
-  "gamesInWindow": 787,
+  "gamesInWindow": 853,
   "finals": 771,
   "entries": 673,
   "liveCaptured": 664,
@@ -64509,7 +64509,7 @@
   "noLine": 115,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 5,
+  "awaitingLine": 70,
   "awaitingResult": 1
  },
  "summary": {
@@ -66030,5 +66030,5 @@
    }
   }
  },
- "updatedAt": "2026-11-30T04:14:24.830Z"
+ "updatedAt": "2026-11-30T15:25:47.000Z"
 }
