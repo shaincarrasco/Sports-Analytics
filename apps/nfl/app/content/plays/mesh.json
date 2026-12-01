@@ -1,0 +1,979 @@
+{
+ "id": "mesh",
+ "name": "Mesh",
+ "formation": "gun-doubles-tight",
+ "jobs": {
+  "X": {
+   "k": "route",
+   "read": 2,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      -10.6,
+      3.4
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      -7,
+      4.7
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      15.5,
+      4.7
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "k": "route",
+   "read": 4,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      4.8,
+      3.6
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      2.2,
+      5.9
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      -15,
+      5.9
+     ]
+    }
+   ]
+  },
+  "H": {
+   "k": "route",
+   "read": 3,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      -6,
+      4.5
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      -0.6,
+      9.2
+     ]
+    },
+    {
+     "k": "settle"
+    }
+   ]
+  },
+  "Z": {
+   "k": "route",
+   "alert": true,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      14.9,
+      9.5
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      18.8,
+      14.6
+     ]
+    }
+   ]
+  },
+  "R": {
+   "k": "route",
+   "read": 1,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      -11,
+      -3.4
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      -16,
+      -0.6
+     ]
+    },
+    {
+     "k": "line",
+     "to": [
+      -17.2,
+      14.6
+     ]
+    }
+   ]
+  },
+  "Q": {
+   "k": "drop",
+   "v": 3.4,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      0,
+      -6.7
+     ]
+    }
+   ]
+  },
+  "LT": {
+   "k": "block",
+   "v": 1.6,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      -3.7,
+      -2.2
+     ]
+    }
+   ]
+  },
+  "LG": {
+   "k": "block",
+   "v": 1.4,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      -1.7,
+      -1.9
+     ]
+    }
+   ]
+  },
+  "C": {
+   "k": "block",
+   "v": 1.4,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      0,
+      -1.8
+     ]
+    }
+   ]
+  },
+  "RG": {
+   "k": "block",
+   "v": 1.4,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      1.7,
+      -1.9
+     ]
+    }
+   ]
+  },
+  "RT": {
+   "k": "block",
+   "v": 1.6,
+   "segs": [
+    {
+     "k": "line",
+     "to": [
+      3.7,
+      -2.2
+     ]
+    }
+   ]
+  }
+ },
+ "looks": [
+  {
+   "id": "c1-blitz",
+   "name": "Cover 1, five rush",
+   "verdict": "wins",
+   "summary": "Man across with nobody in the middle. The corner chasing X runs into traffic at the mesh.",
+   "duration": 4,
+   "defenders": {
+    "C1": {
+     "p": [
+      -12.6,
+      6
+     ],
+     "label": "C",
+     "duty": {
+      "k": "man",
+      "target": "X",
+      "lag": 0.22,
+      "off": [
+       -0.8,
+       0.9
+      ],
+      "slow": {
+       "at": 1.8,
+       "by": 0.22
+      }
+     }
+    },
+    "N": {
+     "p": [
+      -8,
+      5.2
+     ],
+     "label": "N",
+     "duty": {
+      "k": "man",
+      "target": "H",
+      "lag": 0.12,
+      "off": [
+       -0.6,
+       1.3
+      ]
+     }
+    },
+    "S": {
+     "p": [
+      6.4,
+      6.6
+     ],
+     "label": "S",
+     "duty": {
+      "k": "man",
+      "target": "Y",
+      "lag": 0.25,
+      "off": [
+       1.3,
+       0.7
+      ]
+     }
+    },
+    "C2": {
+     "p": [
+      16.2,
+      6.6
+     ],
+     "label": "C",
+     "duty": {
+      "k": "man",
+      "target": "Z",
+      "lag": 0.12,
+      "off": [
+       -1.3,
+       0.8
+      ]
+     }
+    },
+    "W": {
+     "p": [
+      -4,
+      4.6
+     ],
+     "label": "W",
+     "duty": {
+      "k": "man",
+      "target": "R",
+      "lag": 0.15,
+      "off": [
+       2.0,
+       1.4
+      ],
+      "floor": 3.6
+     }
+    },
+    "F": {
+     "p": [
+      0.5,
+      13
+     ],
+     "label": "F",
+     "duty": {
+      "k": "keys",
+      "keys": [
+       [
+        2.2,
+        0.5,
+        14.5
+       ],
+       [
+        4,
+        1.5,
+        14.2
+       ]
+      ]
+     }
+    },
+    "M": {
+     "p": [
+      1.4,
+      4.4
+     ],
+     "label": "M",
+     "duty": {
+      "k": "rush",
+      "to": [
+       0.4,
+       -0.3
+      ],
+      "by": 1.9
+     }
+    },
+    "E1": {
+     "p": [
+      -4.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -5.4,
+       -3.2
+      ],
+      "by": 3
+     }
+    },
+    "T1": {
+     "p": [
+      -1.2,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -1.6,
+       -0.4
+      ],
+      "by": 2.2
+     }
+    },
+    "T2": {
+     "p": [
+      2.0,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       2.3,
+       -0.4
+      ],
+      "by": 2.2
+     }
+    },
+    "E2": {
+     "p": [
+      3.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       5.4,
+       -3.2
+      ],
+      "by": 3
+     }
+    }
+   },
+   "ball": [
+    {
+     "t": 0,
+     "ev": "snap",
+     "to": "Q"
+    },
+    {
+     "t": 2.55,
+     "ev": "throw",
+     "to": "X"
+    },
+    {
+     "t": 3.1,
+     "ev": "catch",
+     "to": "X"
+    }
+   ],
+   "moments": [
+    {
+     "t": 0,
+     "label": "Snap",
+     "note": "Five rush, five cover, one safety deep. Nobody is free underneath."
+    },
+    {
+     "t": 2.15,
+     "label": "Mesh",
+     "note": "X slips under Y. The corner on X has to go around two bodies."
+    },
+    {
+     "t": 2.55,
+     "label": "Throw",
+     "note": "The rail is covered by the Will, so the ball goes to X on the move."
+    },
+    {
+     "t": 3.1,
+     "label": "Catch",
+     "note": "X is on the move with his defender trailing by three yards."
+    }
+   ],
+   "alt": "Mesh against Cover 1 with five rushers. X and Y cross over the middle at five and six yards. The corner covering X is slowed by Y and the safety trailing him. The quarterback throws to X running right."
+  },
+  {
+   "id": "c3",
+   "name": "Cover 3",
+   "verdict": "even",
+   "summary": "Zone defenders do not chase, so there is no traffic to run them into. Crossers stop in the gaps and the sit route is the answer.",
+   "duration": 4,
+   "defenders": {
+    "C1": {
+     "p": [
+      -13.2,
+      7
+     ],
+     "label": "C",
+     "duty": {
+      "k": "zone",
+      "to": [
+       -12.6,
+       13.4
+      ],
+      "by": 2.6,
+      "r": [
+       4.6,
+       2.0
+      ]
+     }
+    },
+    "C2": {
+     "p": [
+      16,
+      7
+     ],
+     "label": "C",
+     "duty": {
+      "k": "zone",
+      "to": [
+       12.6,
+       13.4
+      ],
+      "by": 2.6,
+      "r": [
+       4.6,
+       2.0
+      ]
+     }
+    },
+    "F": {
+     "p": [
+      0,
+      12.6
+     ],
+     "label": "F",
+     "duty": {
+      "k": "zone",
+      "to": [
+       0,
+       14.8
+      ],
+      "by": 2.4,
+      "r": [
+       5,
+       1.9
+      ]
+     }
+    },
+    "N": {
+     "p": [
+      -8.4,
+      5
+     ],
+     "label": "N",
+     "duty": {
+      "k": "zone",
+      "to": [
+       -11.6,
+       6.6
+      ],
+      "by": 1.9,
+      "r": [
+       2.9,
+       1.9
+      ]
+     }
+    },
+    "W": {
+     "p": [
+      -3.2,
+      4.8
+     ],
+     "label": "W",
+     "duty": {
+      "k": "zone",
+      "to": [
+       -4.6,
+       7.4
+      ],
+      "by": 1.8,
+      "r": [
+       2.2,
+       1.7
+      ]
+     }
+    },
+    "M": {
+     "p": [
+      2,
+      4.8
+     ],
+     "label": "M",
+     "duty": {
+      "k": "zone",
+      "to": [
+       3.4,
+       7.4
+      ],
+      "by": 1.8,
+      "r": [
+       2.2,
+       1.7
+      ]
+     }
+    },
+    "S": {
+     "p": [
+      7.2,
+      6
+     ],
+     "label": "S",
+     "duty": {
+      "k": "zone",
+      "to": [
+       10.4,
+       6.6
+      ],
+      "by": 1.9,
+      "r": [
+       2.9,
+       1.9
+      ]
+     }
+    },
+    "E1": {
+     "p": [
+      -4.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -5.4,
+       -3.2
+      ],
+      "by": 3
+     }
+    },
+    "T1": {
+     "p": [
+      -1.2,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -1.6,
+       -0.4
+      ],
+      "by": 2.4
+     }
+    },
+    "T2": {
+     "p": [
+      2.0,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       2.3,
+       -0.4
+      ],
+      "by": 2.4
+     }
+    },
+    "E2": {
+     "p": [
+      3.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       5.4,
+       -3.2
+      ],
+      "by": 3
+     }
+    }
+   },
+   "jobs": {
+    "X": {
+     "k": "route",
+     "read": 2,
+     "segs": [
+      {
+       "k": "line",
+       "to": [
+        -10.6,
+        3.4
+       ]
+      },
+      {
+       "k": "line",
+       "to": [
+        -7,
+        4.7
+       ]
+      },
+      {
+       "k": "line",
+       "to": [
+        7,
+        4.7
+       ]
+      },
+      {
+       "k": "settle"
+      }
+     ]
+    },
+    "Y": {
+     "k": "route",
+     "read": 4,
+     "segs": [
+      {
+       "k": "line",
+       "to": [
+        4.8,
+        3.6
+       ]
+      },
+      {
+       "k": "line",
+       "to": [
+        2.2,
+        5.9
+       ]
+      },
+      {
+       "k": "line",
+       "to": [
+        -8,
+        5.9
+       ]
+      },
+      {
+       "k": "settle"
+      }
+     ]
+    }
+   },
+   "ball": [
+    {
+     "t": 0,
+     "ev": "snap",
+     "to": "Q"
+    },
+    {
+     "t": 2.55,
+     "ev": "throw",
+     "to": "H"
+    },
+    {
+     "t": 3.15,
+     "ev": "catch",
+     "to": "H"
+    }
+   ],
+   "moments": [
+    {
+     "t": 0,
+     "label": "Snap",
+     "note": "One safety in the middle and corners playing off. The linebackers drop instead of following."
+    },
+    {
+     "t": 2.15,
+     "label": "Mesh",
+     "note": "Nobody chases, so nobody gets rubbed."
+    },
+    {
+     "t": 2.55,
+     "label": "Throw",
+     "note": "Will and Mike widen with the crossers. H is sitting between them."
+    },
+    {
+     "t": 3.15,
+     "label": "Catch",
+     "note": "A stationary target over the ball."
+    }
+   ],
+   "alt": "Mesh against Cover 3. Crossers X and Y stop between zone defenders. H sits nine yards over the ball between the Will and Mike linebackers and catches the pass."
+  },
+  {
+   "id": "c1-rat",
+   "name": "Cover 1 rat",
+   "verdict": "struggles",
+   "summary": "Same man coverage, but the Mike stays home, reads the quarterback and sits where the crossers are going.",
+   "duration": 3.2,
+   "defenders": {
+    "C1": {
+     "p": [
+      -12.6,
+      6
+     ],
+     "label": "C",
+     "duty": {
+      "k": "man",
+      "target": "X",
+      "lag": 0.22,
+      "off": [
+       -0.8,
+       0.9
+      ],
+      "slow": {
+       "at": 1.8,
+       "by": 0.15
+      }
+     }
+    },
+    "N": {
+     "p": [
+      -8,
+      5.2
+     ],
+     "label": "N",
+     "duty": {
+      "k": "man",
+      "target": "H",
+      "lag": 0.1,
+      "off": [
+       -0.2,
+       1.2
+      ]
+     }
+    },
+    "S": {
+     "p": [
+      6.4,
+      6.6
+     ],
+     "label": "S",
+     "duty": {
+      "k": "man",
+      "target": "Y",
+      "lag": 0.2,
+      "off": [
+       1.1,
+       0.5
+      ]
+     }
+    },
+    "C2": {
+     "p": [
+      16.2,
+      6.6
+     ],
+     "label": "C",
+     "duty": {
+      "k": "man",
+      "target": "Z",
+      "lag": 0.12,
+      "off": [
+       -1.3,
+       0.8
+      ]
+     }
+    },
+    "W": {
+     "p": [
+      -4,
+      4.6
+     ],
+     "label": "W",
+     "duty": {
+      "k": "man",
+      "target": "R",
+      "lag": 0.15,
+      "off": [
+       2.0,
+       1.4
+      ],
+      "floor": 3.6
+     }
+    },
+    "F": {
+     "p": [
+      0.5,
+      13
+     ],
+     "label": "F",
+     "duty": {
+      "k": "keys",
+      "keys": [
+       [
+        2.2,
+        0.5,
+        14.5
+       ],
+       [
+        3.2,
+        1.2,
+        14.4
+       ]
+      ]
+     }
+    },
+    "M": {
+     "p": [
+      1.4,
+      4.4
+     ],
+     "label": "M",
+     "duty": {
+      "k": "keys",
+      "keys": [
+       [
+        1.1,
+        1.5,
+        5.7
+       ],
+       [
+        2.1,
+        1.3,
+        5.4
+       ],
+       [
+        2.6,
+        1.7,
+        5.1
+       ],
+       [
+        3.2,
+        4.8,
+        5.2
+       ]
+      ]
+     }
+    },
+    "E1": {
+     "p": [
+      -4.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -5.4,
+       -3.2
+      ],
+      "by": 2.9
+     }
+    },
+    "T1": {
+     "p": [
+      -1.2,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       -1.6,
+       -0.4
+      ],
+      "by": 2.2
+     }
+    },
+    "T2": {
+     "p": [
+      2.0,
+      1.2
+     ],
+     "label": "T",
+     "duty": {
+      "k": "rush",
+      "to": [
+       2.3,
+       -0.4
+      ],
+      "by": 2.2
+     }
+    },
+    "E2": {
+     "p": [
+      3.9,
+      1.2
+     ],
+     "label": "E",
+     "duty": {
+      "k": "rush",
+      "to": [
+       5.4,
+       -3.2
+      ],
+      "by": 2.9
+     }
+    }
+   },
+   "ball": [
+    {
+     "t": 0,
+     "ev": "snap",
+     "to": "Q"
+    }
+   ],
+   "moments": [
+    {
+     "t": 0,
+     "label": "Snap",
+     "note": "Looks like the first picture. Four rush this time, and the Mike does not."
+    },
+    {
+     "t": 2.15,
+     "label": "Mesh",
+     "note": "The rub still happens, but the Mike is waiting on the other side."
+    },
+    {
+     "t": 2.6,
+     "label": "Trap",
+     "note": "Throwing to X here throws it to the Mike. Hold it, or look outside."
+    }
+   ],
+   "alt": "Mesh against Cover 1 rat. The Mike linebacker does not rush. He waits in the middle and takes X after the mesh, so the quarterback has no throw to the crosser."
+  }
+ ]
+}

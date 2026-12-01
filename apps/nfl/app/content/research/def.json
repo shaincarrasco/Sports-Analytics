@@ -1,0 +1,4216 @@
+[
+ {
+  "id": "c0",
+  "kind": "coverage",
+  "title": "Cover 0",
+  "aka": [
+   "Cover Zero"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Every cover defender takes one player man to man, and no safety stays deep to help.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "Cover 0 refers to pure man coverage with no deep defender"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "there are 0 safeties over the top of the coverage helping the underneath defenders"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "The defense usually rushes six and leaves five defenders to match the five eligible receivers.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "when the defense blitzes six defenders and leaves a mix of 5 defensive backs and linebackers"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "Normally in cover 0 you’d rush 6 defenders."
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "The extra rushers put pressure on the quarterback and cut his time to throw.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "cover 0 allows you to bring 6, reducing the time the quarterback has to throw immensely"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "Cover 0 is a great way to pressure the offense"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "If one defender gets beaten, nobody is behind him, so a catch can go for a touchdown.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "If one of the defensive players loses in man-to-man coverage, it will often result in a big play"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "there is no one left in the secondary who can make up the coverage on the receiver"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Draws and quarterback scrambles hurt it because cover defenders watch their own man, not the ball.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "any type of quarterback scramble can be harmful vs. a Cover 0 defense"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Nobody stands deep in the middle, though a good disguise can make it look like Cover 4 before the snap.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "There is no defender sitting deep in the secondary to take away the post."
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "cover 0 can very easily look like cover 4 pre snap"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c1",
+  "kind": "coverage",
+  "title": "Cover 1",
+  "aka": [
+   "Man-free"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Defenders cover receivers man to man while one safety guards the deep middle.",
+    "sources": [
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "it's Cover 1 because there is one safety in the middle of the field"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "Cover One is a man-to-man coverage"
+     },
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "man to man coverage with a player covering the deep middle of the field"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Corners take the outside receivers, teammates match the rest, and a spare defender helps in the short middle.",
+    "sources": [
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "The No. 1 receiver on each side is going to get taken by the corners in man-to-man defense."
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "That leaves the \"Mike\" linebacker to drop as the underneath hole defender."
+     },
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "there remains one defensive player without an assignment"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It lets a safety move near the line, which adds a defender against the run.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "Cover 1 allows teams to create eight-man fronts (strong safety drops into the box)"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "you have one more player than the offense can block if they want to run the football"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "Tight man coverage shrinks the windows the quarterback throws into.",
+    "sources": [
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "tightens the open windows that zone coverage can present"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "you're going to take away the short throws and that will result in tight-window throws"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Two deep routes strain the lone safety, who can only help on one of them.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "The deep defender must decide which receiver to help out on, leaving the other in man coverage"
+     },
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "the free safety can either get depth to protect the post or drive on the crossing route"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "One safety stays in the deep middle, and defenders follow receivers who shift or go in motion.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "In Cover 1, defenders have to “travel” with their coverage."
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "it's Cover 1 because there is one safety in the middle of the field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c1rat",
+  "kind": "coverage",
+  "title": "Cover 1 Robber, Rat or Hole",
+  "aka": [
+   "1 Robber",
+   "1 Hole",
+   "1 Rat",
+   "Man-robber"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Man coverage with one deep safety, plus a free defender who waits in the middle to jump short throws.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "In “Robber” coverage, think of Cover 1 assignments with the strong safety dropping down into the hole."
+     },
+     {
+      "who": "Sports Illustrated / Horseshoe Huddle (Zach Hicks)",
+      "title": "Gus Glossary: Cover One Robber",
+      "url": "https://www.si.com/nfl/colts/film/gus-glossary-cover-one-robber",
+      "date": "2022-08-17",
+      "quote": "the strong safety comes down as the hole defender over the middle"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "The free safety goes to the deep middle, the strong safety drops into the hole, and the rest play man.",
+    "sources": [
+     {
+      "who": "Sports Illustrated / Horseshoe Huddle (Zach Hicks)",
+      "title": "Gus Glossary: Cover One Robber",
+      "url": "https://www.si.com/nfl/colts/film/gus-glossary-cover-one-robber",
+      "date": "2022-08-17",
+      "quote": "The free safety drifts back into the deep middle of the field"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "the linebacker bumps out to cover the tight end and Chancellor drops into the hole"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Names conflict: sources use rat for a middle linebacker, a deep safety who jumps routes, or a two-player call.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "the Will linebacker is sitting in the middle, playing a \"Rat\" technique"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "It involves the safety who plays the deep middle of baiting a crossing or out-breaking route"
+     },
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "At the college level, 1 Rat generally involves two players"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It takes away crossing routes over the middle.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "eliminate inside crossing concepts"
+     },
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "1 Robber allows the defense to play deeper crossing routes with sound leverage"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "It is still man coverage, so rub routes and crossing traffic can leave a defender trailing his receiver.",
+    "sources": [
+     {
+      "who": "SumerSports (Shawn Syed)",
+      "title": "The Many Variations of Cover 1",
+      "url": "https://sumersports.com/the-zone/the-many-variations-of-cover-1/",
+      "date": "2023-08-03",
+      "quote": "(such as picks and rubs) while the quarterback scramble is also in play"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "Maxwell has to bubble over the inside traffic and is stuck in a trail position"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Two safeties look deep before the snap, then one drops into the middle and the other stays deep.",
+    "sources": [
+     {
+      "who": "Sports Illustrated / Horseshoe Huddle (Zach Hicks)",
+      "title": "Gus Glossary: Cover One Robber",
+      "url": "https://www.si.com/nfl/colts/film/gus-glossary-cover-one-robber",
+      "date": "2022-08-17",
+      "quote": "Offenses will get a pre-snap read of two-high safeties and then be caught off guard"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "This allows defenses to disguise their looks (usually done from a Cover 2 shell)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "kind": "coverage",
+  "title": "Cover 2",
+  "aka": [
+   "Cover 2 Zone"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two safeties split the deep field in half while five defenders cover the shorter zones.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "Cover 2 is a two-deep, five-under zone defense"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "you have two deep defenders, each responsible for a half of the field"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Corners jam the outside receivers, push them inside, then defend the short area near the sideline.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "The cornerbacks align in press and jam the No. 1 receivers at the snap to force an inside release"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "corners in cover 2 want to force the opponent’s outside receivers inside"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "The corners on the outside have to jam the wide receivers."
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It limits long gains and forces the offense to throw short.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "the defense can take away vertical concepts while forcing the ball underneath"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "preferring to keep offensive players in front of them for short gains while limiting long passes"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "The deep middle opens between the two safeties, so a receiver can run through it.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "The main weakness of the Cover 2 shell occurs in the middle of the field between the safeties."
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "The problem with Cover 2 is that it leaves the middle of the field exposed to big plays."
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "With both safeties back, fewer defenders stand near the line to stop the run.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "it leaves only seven men in the \"box\""
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "this defense is actually not great against a running team"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Both safeties stay deep, about 15 yards back, and corners stand close to the outside receivers.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "They align at a depth of 15 yards and work to 18 yards at the snap"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "There are two safeties high, which is why we call it Cover 2."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tampa2",
+  "kind": "coverage",
+  "title": "Tampa 2",
+  "aka": [
+   "Cover 2 Buc"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Cover 2 with one change: the middle linebacker runs to the deep middle between the safeties.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "the Mike 'backer running the inside vertical seam to give the defense a three-deep look"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "it relies on the middle linebacker to cover the middle of the field on passing plays"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "a middle linebacker drops deep into the middle if they read pass"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Safeties take deep halves, corners jam then sink, and the middle linebacker carries deep middle routes.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "relies on the middle linebacker (also called the Mike backer) to carry any deep routes through the middle"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "both cornerbacks sink hard at a 45-degree angle to protect/cushion the safeties"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It guards the deep middle, the spot plain Cover 2 leaves open.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the sidelines and middle of the field are better protected against deep threats"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "This took away any middle-breaking routes from the offense."
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "The linebacker's deep run opens the short middle, though vIQtory says throws there are rarely completed.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "a larger open area in the short middle of the field underneath the middle linebacker"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "leave an opening in the underneath zone, but the ball is rarely thrown and completed in this area"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "It needs a fast middle linebacker, and offenses attack a team that lacks one.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "don’t have an athletic Mike linebacker will often get exposed"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "The Tampa 2 generally requires a quick and agile middle linebacker"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Two safeties stay deep, then the middle linebacker opens his hips and runs back down the middle.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "the Mike ‘backer runs the inside vertical seam. He will open his hips to the passing strength"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "the middle linebacker will only sprint through the middle of the field if a receiver is threatening him"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c2man",
+  "kind": "coverage",
+  "title": "Cover 2 Man",
+  "aka": [
+   "2-Man",
+   "Cover 5",
+   "Two deep, man under"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Five defenders play man coverage underneath while two safeties each guard half the deep field.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "there are five underneath defenders playing man coverage and two deep defenders"
+     },
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "Everyone is in Man-to-Man Coverage underneath, and there are two Deep Zone defenders over top."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "Cover 2 Man means 2 safeties have deep responsibility"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Cover men can press and trail their receivers because help waits deep.",
+    "sources": [
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "knowing that it’s ok for them to end up in a Trail Position"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Prevent Defenses",
+      "url": "https://bleacherreport.com/articles/2499421-nfl-101-introducing-the-basics-of-prevent-defenses",
+      "date": "2015-06-20",
+      "quote": "the trail-man technique in 2-Man"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It guards against long passes and suits downs when the offense must throw.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "Cover 5 is great coverage for preventing big plays."
+     },
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "This can be a solid Coverage on passing downs."
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "The deep middle opens when the offense pulls the two safeties wide.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Prevent Defenses",
+      "url": "https://bleacherreport.com/articles/2499421-nfl-101-introducing-the-basics-of-prevent-defenses",
+      "date": "2015-06-20",
+      "quote": "widen the two deep safeties over the top"
+     },
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "Weaknesses include the light Box, the Deep Middle Zone, and Crossing Routes underneath."
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Few defenders near the line leave it open to the run, above all a quarterback draw.",
+    "sources": [
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "vulnerable to the Run here, especially when it comes to a Quarterback Draw"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Two safeties stay deep, fewer defenders stand near the line, and cover men chase receivers from behind.",
+    "sources": [
+     {
+      "who": "Canadian Football Chalk Talk (Jon Svec)",
+      "title": "An Intro to Two-Man",
+      "url": "https://jonsvec.substack.com/p/an-intro-to-two-man",
+      "date": "2023-09-29",
+      "quote": "we’ve had to lighten the Box to play this Coverage"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Prevent Defenses",
+      "url": "https://bleacherreport.com/articles/2499421-nfl-101-introducing-the-basics-of-prevent-defenses",
+      "date": "2015-06-20",
+      "quote": "the trail-man technique in 2-Man"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "kind": "coverage",
+  "title": "Cover 3",
+  "aka": [
+   "Three-deep zone"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three defenders split the deep field into thirds while four cover the shorter zones.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "Cover 3 is a three-deep, four-under zone defense"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "three deep defenders, each covering a third of the deep area, and four players underneath"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Two corners and the free safety take the deep thirds, and the strong safety plays up near the linebackers.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the two corners and free safety each have responsibility for a deep third of the field"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "both cornerbacks drop to the outside third with the free safety playing the deep middle of the field"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It puts an extra defender near the line against the run while three stay deep.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "in early down-and-distance situations to create an eight-man front"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "This is a way to be in really strong run defense without having to play man coverage."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the ability to walk the strong safety up into the box with minimal to no changes"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Quick throws to the flats near the sideline find space because the corners drop deep.",
+    "sources": [
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "The weakness of Cover 3 is in the flats, the outside portion of the field."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "susceptible to short, timed passes to the outside due to the hard drop of both cornerbacks"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "Quick passes in the flats can leave this coverage susceptible"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Four deep routes strain three deep defenders along the seams, though 360Player still rates it well against deep routes overall.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "It also leaves the seams open and forces the safety to choose a man to cover on four verticals"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "it can sometimes be difficult if a team sends four players on vertical passing routes"
+     },
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "cover 3 offers a lot of protection against vertical routes"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "One safety sits in the deep middle while corners play off or back away; some teams fake two deep first.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "cornerbacks can align off at a depth of seven to eight yards or use a \"press-bail\" technique"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "You have one middle safety in the middle of the field"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "NFL defenses will often roll from a two-deep look to disguise Cover 3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c4",
+  "kind": "coverage",
+  "title": "Cover 4",
+  "aka": [
+   "Quarters"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Four defenders split the deep field into quarters, with three more underneath.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "refers to 4 deep defenders each guarding one-fourth of the deep zone"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "a four-deep, three-under zone defense that uses man-to-man principles"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Corners match the outside receivers deep, and safeties read the inside receivers before they help elsewhere.",
+    "sources": [
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "The corners are basically in man coverage against the No. 1 wide receiver to their side."
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "They are responsible for playing the vertical release of No. 2 (pattern match) past a depth of 12 yards"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It makes deep completions hard. Sources split on the run: Fox calls it strong, Wikipedia says prevent versions concede it.",
+    "sources": [
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "The safest coverage against deep passes is without a doubt cover 4."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "it is extremely difficult for even the best quarterbacks to complete long passes against it"
+     },
+     {
+      "who": "FOX Sports (Joel Klatt)",
+      "title": "Understanding Football with Joel Klatt: Breaking down defensive coverages",
+      "url": "https://www.foxsports.com/stories/college-football/understanding-football-joel-klatt-breaking-down-defensive-coverages",
+      "date": "2025-01-28",
+      "quote": "this is one of the strongest run defenses you can possibly call"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the defense sacrifices the run and short pass to avoid giving up the big play"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Only three defenders cover the short zones, so quick passes find room.",
+    "sources": [
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "you’re left with only three players in the underneath zones"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "spread looks that target the three underneath defenders in the short-to-intermediate route tree"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Run fakes pull the safeties up and leave corners without help.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "With play action to set the bait for safeties (leaving the cornerbacks exposed)"
+     },
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "so they can be taken advantage of with the play-action pass"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Corners sit seven or eight yards off and safeties line up shallower than in Cover 2, about 10 to 12 yards.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "(cornerbacks align at seven to eight yards off the ball, safeties at 10-12 yards)"
+     },
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "In quarters, the safeties usually play closer to the line of scrimmage"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c6",
+  "kind": "coverage",
+  "title": "Cover 6",
+  "aka": [
+   "Quarter-quarter-half"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One side of the field plays Cover 4 and the other side plays Cover 2.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "a split-field coverage in which one side plays cover 4 and the other plays cover 2"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the field side of the coverage is quarters, and the boundary side is cover 2"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 4",
+      "url": "https://bleacherreport.com/articles/2094989-nfl-101-introducing-the-basics-of-cover-4",
+      "date": "2014-06-13",
+      "quote": "Cover 6 (quarter-quarter-half)"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "One corner and safety each take a deep quarter; on the other side, a safety takes half and the corner stays short.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "the corner stays home in the flats, and the safety covers the deep half"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "The coverage will steal techniques from both cover 2 and cover 4."
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It keeps two safeties deep and spreads defenders evenly when three receivers line up on one side.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "often play cover 6 against any offense that features 3×1"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "This allows teams to have even spacing across the field"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "The Cover 2 corner sits close enough to attack short passes and wide runs.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "is in excellent position to attack flat passes and wide runs"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "It carries both weaknesses: soft short coverage on the quarters side and a gap behind the short corner.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "Cover 6 has the disadvantages of both Cover 2 and Cover 4."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "The field side is generally soft on flat coverage."
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Two safeties start deep, then one corner squats at 5 to 7 yards while the other drops.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "The boundary corner sits at 5–7 yards"
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "The Complete Defensive Coverage Guide",
+      "url": "https://www.viqtorysports.com/defensive-coverages-in-football-complete-guide/",
+      "date": "2026-11-11",
+      "quote": "Teams that want to stay in their two-high safety often play cover 6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "firezone",
+  "kind": "coverage",
+  "title": "Fire zone",
+  "aka": [
+   "Fire zone blitz",
+   "Base zone blitz"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Five defenders rush, three cover deep and three cover the short zones.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "in which the defense rushes 5 with a 3–3 coverage behind it"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "a five-man pressure with six players dropping into coverage (three-deep, three-under)"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "In the common version, an end away from the blitz drops into coverage while two linebackers rush.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "the backside defensive end will drop off to the curl and then the flat"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "both the Sam and Mike ‘backers (Smash = Sam and Mike) will blitz to the closed side"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It confuses blockers about who rushes while zone help guards against a long pass.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "can be dressed up through pre-snap disguise in order to cause confusion in an offensive protection count"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "the relatively safer zone coverage system reduces the risk of conceding a long touchdown pass"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "A slower lineman may have to cover a fast receiver.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "Asking them to cover a speedy slot receiver or an athletic, pass-catching tight end is often a losing proposition"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Sources differ on the run: Bowen calls one version solid on early downs, Wikipedia says dropped linemen weaken it.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "This is a solid early down-and-distance zone blitz scheme out of base personnel versus offenses that want"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "a zone blitz is less likely to be effective against the running game than a traditional blitz"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Watch for a lineman backing off at the snap as a linebacker rushes from the other side.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Zone blitz",
+      "url": "https://en.wikipedia.org/wiki/Zone_blitz",
+      "date": "2026-09-12",
+      "quote": "a fourth lineman unexpectedly moves into pass coverage"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "open-side defensive end Julius Peppers dropping to the seam-flat technique"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hitch",
+  "kind": "route",
+  "title": "Hitch",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs about five yards, stops and turns to the quarterback for a quick throw.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The hitch route is usually run to about a 5-6 yard depth"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "will quickly stop and turn around, looking for a pass"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It works when the defender plays well off because he fears a deep ball.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "especially effective if the defense is concerned about the threat of the deep ball"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "This generally works best when the defending corner or safety commits himself to guarding the fly"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Sources differ: Wikipedia calls hitch and curl one route, while Throw Deep runs the curl deeper, at 10-12 yards.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "A curl route, also called a hitch or hook"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The curl route is an intermediate route where the receiver will run vertically to around a 10-12 yard depth"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flat",
+  "kind": "route",
+  "title": "Flat",
+  "aka": [
+   "1 route"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The player runs a short route toward the sideline, only a few yards deep.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The flat route is a short, horizontal route that is not designed to get any deeper than 2-3 yards"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "The eligible receiver runs parallel to the line of scrimmage till near the sidelines"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "A three-step, outside breaking route usually run from inside of the numbers"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "Paired with a deeper route, it stretches the defense and can give a back an open catch.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "instead being added to other concepts to create vertical or horizontal stretches in the defense"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "The route is used with long post, long corner or fly routes"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "On its own it gains little, and a late throw limits the run after the catch.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "the route by itself does not go very far down the field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "slant",
+  "kind": "route",
+  "title": "Slant",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver takes a few steps upfield, then cuts inside at about 45 degrees.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "turns and runs at a 45° angle towards the center of the field"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The slant is a short route that breaks in at roughly a 45 degree angle"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "a quick, vertical stem before breaking at a 45-degree angle"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It gives the quarterback a fast answer when he sees a blitz.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "(sight adjust to off-coverage/blitz hot read)"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "change at the line of scrimmage when he sees the blitz coming before the snap"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "The throw goes over the middle, so it risks more interceptions than a corner route.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "The corner route is less likely to be intercepted when compared to the slant route"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "comeback",
+  "kind": "route",
+  "title": "Comeback",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs upfield as if going deep, then breaks back toward the sideline.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "the comeback breaks at a depth of 12 to 15 yards"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "the receiver breaks back at an angle toward the sideline"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "It is a hard throw that needs exact timing.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "One of the toughest throws for an NFL quarterback to make"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "Completing this pass takes an incredible amount of timing and discipline"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "curl",
+  "kind": "route",
+  "title": "Curl",
+  "aka": [
+   "Hook"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs upfield, then turns back to the quarterback; sources put the turn at 10-12 or 12-15 yards.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "pushing up the field between a depth of 12 and 15 yards"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "around a 10-12 yard depth, then break back toward the quarterback"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "Paired with a short route on the same side, it stretches zone defenders.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "is often paired with a flat route (curl-flat combo)"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "to stretch a zone defense and create an opening for the QB to throw the ball"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "out",
+  "kind": "route",
+  "title": "Out",
+  "aka": [
+   "Square out",
+   "Down and out"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs upfield, then cuts hard toward the sideline.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "cut hard 90 degrees \"to the outside\", or toward the sideline"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "the receiver will make a hard break toward the sideline"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It helps late in a half because the receiver can step out of bounds and stop the clock.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "he should be able to get out of bounds, stopping the clock"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "A late throw is risky because a defender can jump it and run it back.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "the quick out route can be easily defended if the ball is not thrown on time"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "if the defender intercepts the pass, he will often have a clear path to the end zone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dig",
+  "kind": "route",
+  "title": "Dig",
+  "aka": [
+   "Square-in",
+   "In route"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs 10 to 15 yards upfield, then cuts across the middle.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "breaking back to the middle of the field between a depth of 12 and 15 yards"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "breaks sharply to the middle of the field at a depth of anywhere from 10-15 yards"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It attacks the middle of the field against zone and man coverage.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "A top concept in the intermediate passing game versus both zone and man coverage"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The dig route is often used to get the ball to a receiver in the middle of the field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "corner",
+  "kind": "route",
+  "title": "Corner",
+  "aka": [
+   "Flag",
+   "7 route"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs upfield, then angles about 45 degrees toward the deep sideline.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "turns at approximately a 45-degree angle, heading away from the quarterback towards the sideline"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "a deep, outside breaking cut run up the field at a 45-degree angle toward the sideline"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "breaking at an angle of about 45 degrees toward the sideline"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "With a short route underneath, it forces a Cover 2 corner to choose between two receivers.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "the corner route is one of the top Cover 2 beaters in the NFL"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "is often run with at least one other route that breaks underneath"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "post",
+  "kind": "route",
+  "title": "Post",
+  "aka": [
+   "8 route"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs deep, then angles inside toward the goalposts.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "The post is a deep, inside breaking route"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "then cuts toward the middle of the field"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "then breaking in at an angle toward the goal posts at around 10-12 yards"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It attacks the open deep middle between two safeties.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "it attacks the open space between them in the deep middle of the field"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "attacking the void in the middle of the field"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "A safety in the deep middle, as in Cover 3, guards against it.",
+    "sources": [
+     {
+      "who": "360Player",
+      "title": "How To Play Zone Defense - The Strengths & Weaknesses of Cover 2, Cover 3, & Cover 4",
+      "url": "https://www.360player.com/en-us/blog-posts/how-to-play-zone-defense-the-strengths-weaknesses-of-cover-2-cover-3-cover-4",
+      "date": "2020-09-24",
+      "quote": "especially routes that attack the deep middle of the field such as deep posts"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "create clean angles to take away the seam/post"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "go",
+  "kind": "route",
+  "title": "Go",
+  "aka": [
+   "Fly",
+   "Streak",
+   "Fade",
+   "9 route"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs straight downfield and tries to get behind the defense.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "is a pattern run where the receiver runs straight upfield towards the endzone"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "a deep pass route designed to get the ball to the outside receiver deep down the field"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It can also clear space for teammates by drawing defenders deep.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "Fly patterns can also be used to clear out space for other receivers."
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Zone Blitz",
+      "url": "https://bleacherreport.com/articles/2102559-nfl-101-breaking-down-the-basics-of-the-zone-blitz",
+      "date": "2014-06-20",
+      "quote": "With No. 1 on the clear-out 9 route, the tight end (No. 2) releases on the 7 (corner) route"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "The throw is completed less often than shorter ones.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The route is a low-percentage pass that can create big plays"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wheel",
+  "kind": "route",
+  "title": "Wheel",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A back or receiver heads toward the sideline, then turns straight upfield.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "they will immediately run a quick out pattern, then proceed to turn upfield in a curved pattern"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "It often comes from an inside receiver spot.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "Typically this route is run by an inside receiver"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "This is where the flat route shows up (plus a higher probability for the wheel)"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It fools a defender who jumps the first cut toward the sideline.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "the defensive back will expect the ball to be thrown as the receiver makes his first turn"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "drag",
+  "kind": "route",
+  "title": "Drag",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver stays short and runs across the field.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "runs parallel to the line of scrimmage"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "a horizontal route that starts off very short and sees the receiver drifting deeper as he crosses the field"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "The receiver catches on the move and can gain yards after the catch.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "create opportunities for yards after the catch"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "is thrown to an agile receiver who can make a play after the catch"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Sources differ: Wikipedia treats drag, in and dig as one route, while Throw Deep lists the dig as a deeper cut.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "A drag route (also known as an in route or a dig route)"
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The dig route is any route that starts off vertical and breaks sharply to the middle of the field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seam",
+  "kind": "route",
+  "title": "Seam",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver runs upfield through the gap between two zone defenders.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "designed to exploit the space between the linebackers and safeties"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "the receiver runs at the edges of a defender's coverage"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "It works against zone because defenders may be unsure who has him.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "where the defense is less certain about which man is responsible for this area of the field"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "the defenders may be confused about which one of them is responsible for defending the player"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Sources differ: Throw Deep lists it as a route, while Wikipedia calls it the place where another route runs.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "The Complete Guide to Football Routes (HUGE List)",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/football-pass-routes-complete-guide",
+      "date": "2022-09-24",
+      "quote": "The seam route is a vertical route that runs up the middle of the field"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "It is not a route on its own, but the location of another route"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "angle",
+  "kind": "route",
+  "title": "Angle",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The player runs out at an angle for a few steps, then cuts back inside.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "the player will run out at a 45-degree angle for a few steps, then cut 90 degrees back inside"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "A running back, fullback or tight end usually runs it.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Route (gridiron football)",
+      "url": "https://en.wikipedia.org/wiki/Route_(gridiron_football)",
+      "date": "2026-09-30",
+      "quote": "Typically run by a running back, fullback, or tight end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "over",
+  "kind": "route",
+  "title": "Over",
+  "aka": [
+   "Deep over",
+   "Deep cross"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The receiver crosses the field deep, behind the linebackers, from the far side of the play.",
+    "sources": [
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "a deep cross route coming from the backside"
+     },
+     {
+      "who": "Football Nation USA",
+      "title": "What Is the Yankee Passing Concept?",
+      "url": "https://www.footballnationusa.com/post/what-is-the-yankee-concept-in-football-post-over-route-explained",
+      "date": "2026-10-10",
+      "quote": "The over receiver crosses behind the underneath defenders"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "A run fake pulls linebackers forward and opens space behind them.",
+    "sources": [
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "force the inside hook defenders to step up, creating space for the deep crossing route"
+     },
+     {
+      "who": "Football Nation USA",
+      "title": "What Is the Yankee Passing Concept?",
+      "url": "https://www.footballnationusa.com/post/what-is-the-yankee-concept-in-football-post-over-route-explained",
+      "date": "2026-10-10",
+      "quote": "A convincing run fake can bring underneath defenders toward the line"
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "Quarters coverage or a robber in the middle can crowd it.",
+    "sources": [
+     {
+      "who": "USA Football (Taylor Kolste)",
+      "title": "How to create explosive passing plays with the Yankee concept",
+      "url": "https://blogs.usafootball.com/blog/6266/how-to-create-explosive-passing-plays-with-the-yankee-concept",
+      "date": "2018-06-11",
+      "quote": "there usually isn't much space to throw the deep cross route versus quarters"
+     },
+     {
+      "who": "Football Nation USA",
+      "title": "What Is the Yankee Passing Concept?",
+      "url": "https://www.footballnationusa.com/post/what-is-the-yankee-concept-in-football-post-over-route-explained",
+      "date": "2026-10-10",
+      "quote": "Robber coverage: Identify a defender waiting in the crossing window."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "screen",
+  "kind": "route",
+  "title": "Screen",
+  "aka": [
+   "Bubble screen",
+   "Tunnel screen",
+   "Jailbreak screen"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The quarterback throws a short pass to a player who has blockers in front of him.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Screen pass",
+      "url": "https://en.wikipedia.org/wiki/Screen_pass",
+      "date": "2026-10-25",
+      "quote": "consisting of a short pass to a receiver who is protected by a screen of blockers"
+     }
+    ]
+   },
+   {
+    "slot": "strong",
+    "text": "Teams use it against a hard rush; Throw Deep says Cover 0 can still be helpful against it.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Screen pass",
+      "url": "https://en.wikipedia.org/wiki/Screen_pass",
+      "date": "2026-10-25",
+      "quote": "Screens are usually deployed against aggressive defenses that rush the passer."
+     },
+     {
+      "who": "Throw Deep Publishing (Michael Campbell)",
+      "title": "Coverage School: What is Cover 0 in Football?",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+      "date": "2022-05-12",
+      "quote": "Cover 0 can also be helpful against a heavy screen team"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Linemen block for a second or two, then let rushers go and move out in front.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Screen pass",
+      "url": "https://en.wikipedia.org/wiki/Screen_pass",
+      "date": "2026-10-25",
+      "quote": "The offensive line sets up in pass protection for usually one to two seconds, then releases"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qb",
+  "kind": "position",
+  "title": "Quarterback",
+  "aka": [
+   "QB"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He takes the snap, leads the offense, and throws or hands off the ball.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "The quarterback is the player who receives the ball from the center to start the play."
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Leads the offense, calls plays, throws passes or hands off the ball."
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He can change the play at the line after he sees the defense; this is called an audible.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "make late changes to the intended play at the line of scrimmage, known as an audible"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rb",
+  "kind": "position",
+  "title": "Running back",
+  "aka": [
+   "Tailback",
+   "Halfback"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He lines up behind the line, takes handoffs and can also catch passes.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Takes handoffs to run the ball and can also catch passes."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "is often a team's primary ball carrier on rushing plays"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He is often the short, safe throw when other receivers are covered.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "often acting as a check-down or safety valve when all other receivers on a pass play are covered"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fb",
+  "kind": "position",
+  "title": "Fullback",
+  "aka": [
+   "FB"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A bigger back whose main job is to block.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "is often larger and stronger than the tailback and acts primarily as a blocker"
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "A powerful back used mainly for blocking and short-yardage plays"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "He often lines up closer to the line than the running back.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Fullbacks often line up closer to the line of scrimmage than tailbacks do"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wr-x",
+  "kind": "position",
+  "title": "X receiver",
+  "aka": [
+   "Split end"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A wide receiver who lines up on the line of scrimmage.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "The X receiver, also known as the split end, lines up on the line of scrimmage."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "A wide receiver who is directly on the line of scrimmage is called a split end"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He is often the team's best receiver and runs go, dig and slant routes.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "This player is often the offense’s most talented receiver."
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "Common routes this wide receiver will run are fly routes, dig routes, and slant routes."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wr-z",
+  "kind": "position",
+  "title": "Z receiver",
+  "aka": [
+   "Flanker"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A wide receiver who lines up behind the line of scrimmage.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "The Z receiver, also known as the flanker, lines up off the line of scrimmage."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "lines up behind the line and counts as one of the four backs is called the flanker"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "He often goes in motion before the snap.",
+    "sources": [
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "This player often motions in and out of the formation before the snap."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "slot",
+  "kind": "position",
+  "title": "Slot receiver",
+  "aka": [
+   "Slot"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A receiver who lines up between the outside receiver and the offensive line.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "lines up between the outermost wide receiver and the offensive line"
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "A type of wide receiver who lines up between the wideout and the line."
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He can release inside or outside and often catches short passes over the middle.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Specializes in short, quick routes and often catches passes over the middle."
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Breaking Down the Basics of the Route Tree",
+      "url": "https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree",
+      "date": "2014-04-04",
+      "quote": "the receiver has a “two-way-go” to release inside or outside"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "te",
+  "kind": "position",
+  "title": "Tight end",
+  "aka": [
+   "TE",
+   "Y receiver"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He blocks like a lineman and catches like a receiver.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Combines blocking like a lineman with catching like a receiver."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "they are a cross between a wide receiver and an offensive lineman"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "He usually lines up right next to an offensive tackle.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Tight ends play on either side of the offensive line and directly next to the tackles."
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "X Y Z Receivers Explained In Football Offenses",
+      "url": "https://www.viqtorysports.com/x-y-z-receivers-explained/",
+      "date": "2026-11-09",
+      "quote": "We often see this position lined up next to the offensive tackle or slightly flexed away from the tackle"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ot",
+  "kind": "position",
+  "title": "Offensive tackle",
+  "aka": [
+   "Tackle"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two tackles line up outside the guards at the ends of the offensive line.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Two tackles play outside of the guards."
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up on the ends of the offensive line"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He blocks edge rushers; the left tackle guards a right-handed quarterback's blind side.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "protects the quarterback from edge rushers and blocks for runs"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "the left tackle is charged with protecting the quarterback from being hit from behind"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "og",
+  "kind": "position",
+  "title": "Guard",
+  "aka": [
+   "Offensive guard"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two guards line up beside the center and block on runs and passes.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Two guards line up directly on opposite sides of the center."
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up on either side of the center. Blocks for both running and passing plays."
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "A guard may pull, which means he leaves his spot to lead the runner.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "a guard will pull, during which the guard comes out of their position in line to lead block"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c",
+  "kind": "position",
+  "title": "Center",
+  "aka": [
+   "C"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He snaps the ball to the quarterback, then blocks.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "begins the play from scrimmage by snapping the ball to the quarterback"
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Snaps the ball to the quarterback and blocks defenders."
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He often calls out who blocks whom.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "The center often also has the responsibility to call out blocking assignments"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edge",
+  "kind": "position",
+  "title": "Edge rusher",
+  "aka": [
+   "Defensive end",
+   "Outside linebacker"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The end lines up at the edge of the line, rushes the quarterback and keeps runs from getting outside.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up on the edge of the line and rushes the quarterback and contains outside runs."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Their function is to attack the passer or stop offensive runs to the outer edges"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "Outside linebackers share the edge: they stop outside runs, blitz, or drop to cover receivers.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Their first job is to \"set the edge,\" acting like a wall"
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up outside the defensive ends and can blitz, cover receivers, or stop outside runs."
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The faster end usually lines up on the quarterback's left, a right-handed passer's blind side.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "placed on the right side of the defensive line (quarterback's left) because that is the right-handed quarterback's blind side"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dt",
+  "kind": "position",
+  "title": "Defensive tackle",
+  "aka": [
+   "DT",
+   "Nose tackle"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He lines up in the middle of the line, stops inside runs and pressures the quarterback.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up in the middle of the line and stops inside runs and pressures the quarterback."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "defensive tackles play at the center of the defensive line"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "A nose tackle lines up over the center and takes on more than one blocker.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Plays directly over the center and occupies multiple blockers to free up linebackers."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "They line up directly in front of the offense's center, almost nose-to-nose"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mike",
+  "kind": "position",
+  "title": "Mike linebacker",
+  "aka": [
+   "Middle linebacker"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The middle linebacker stops runs and covers short passes in the middle.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Reads plays, stops runs, covers short passes"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Middle linebackers must be capable of stopping running backs who make it past the defensive line"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He usually calls the defense's plays and lines teammates up.",
+    "sources": [
+     {
+      "who": "Tampa Bay Buccaneers (buccaneers.com)",
+      "title": "RED Chalk Talk: MIKE vs. WILL vs. SAM",
+      "url": "https://www.buccaneers.com/news/red-chalk-talk-mike-vs-will-vs-sam-15693595",
+      "date": "2015-08-19",
+      "quote": "The MIKE is also responsible for calling out the plays to the defense"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "they are frequently the primary defensive play callers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "will",
+  "kind": "position",
+  "title": "Will linebacker",
+  "aka": [
+   "Weak-side linebacker",
+   "WIL"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The outside linebacker on the weak side.",
+    "sources": [
+     {
+      "who": "Tampa Bay Buccaneers (buccaneers.com)",
+      "title": "RED Chalk Talk: MIKE vs. WILL vs. SAM",
+      "url": "https://www.buccaneers.com/news/red-chalk-talk-mike-vs-will-vs-sam-15693595",
+      "date": "2015-08-19",
+      "quote": "The WIL linebacker is the weak side outside linebacker."
+     },
+     {
+      "who": "vIQtory Sports (Chris Haddad)",
+      "title": "Tampa 2 Defense Install Guide",
+      "url": "https://www.viqtorysports.com/tampa-2-coverage-in-football-explained-with-images/",
+      "date": "2026-04-09",
+      "quote": "The Sam and Will (Strong and weak side linebackers)"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He is usually the fastest of the three linebackers and covers a lot of ground against the pass.",
+    "sources": [
+     {
+      "who": "Tampa Bay Buccaneers (buccaneers.com)",
+      "title": "RED Chalk Talk: MIKE vs. WILL vs. SAM",
+      "url": "https://www.buccaneers.com/news/red-chalk-talk-mike-vs-will-vs-sam-15693595",
+      "date": "2015-08-19",
+      "quote": "The WIL is usually the fastest of the three linebackers and can cover a lot of ground."
+     },
+     {
+      "who": "Tampa Bay Buccaneers (buccaneers.com)",
+      "title": "RED Chalk Talk: MIKE vs. WILL vs. SAM",
+      "url": "https://www.buccaneers.com/news/red-chalk-talk-mike-vs-will-vs-sam-15693595",
+      "date": "2015-08-19",
+      "quote": "Coverage is also a primary responsibility of the WIL."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nickel",
+  "kind": "position",
+  "title": "Nickelback",
+  "aka": [
+   "Nickel corner",
+   "Slot corner"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The fifth defensive back, who often covers the slot receiver.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "the fifth (extra) defensive back is called a nickelback"
+     },
+     {
+      "who": "Sports Illustrated (Tim Rohan)",
+      "title": "Slot Corner: The New Position for the New Game",
+      "url": "https://www.si.com/nfl/2016/09/29/slot-cornerbacks-tyrann-mathieu-chris-harris-jalen-ramsey",
+      "date": "2016-09-29",
+      "quote": "playing inside on nickel packages, often over the slot receiver"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He may rush the passer, play like a linebacker or cover a receiver alone.",
+    "sources": [
+     {
+      "who": "Sports Illustrated (Tim Rohan)",
+      "title": "Slot Corner: The New Position for the New Game",
+      "url": "https://www.si.com/nfl/2016/09/29/slot-cornerbacks-tyrann-mathieu-chris-harris-jalen-ramsey",
+      "date": "2016-09-29",
+      "quote": "On any given play, he may have to act as a pass-rusher, a linebacker or a shutdown corner."
+     }
+    ]
+   },
+   {
+    "slot": "weak",
+    "text": "He lacks the sideline as help, so the slot receiver can use the whole field.",
+    "sources": [
+     {
+      "who": "Sports Illustrated (Tim Rohan)",
+      "title": "Slot Corner: The New Position for the New Game",
+      "url": "https://www.si.com/nfl/2016/09/29/slot-cornerbacks-tyrann-mathieu-chris-harris-jalen-ramsey",
+      "date": "2016-09-29",
+      "quote": "Unlike an outside corner, the slot doesn’t have the sideline as a boundary."
+     },
+     {
+      "who": "Sports Illustrated (Tim Rohan)",
+      "title": "Slot Corner: The New Position for the New Game",
+      "url": "https://www.si.com/nfl/2016/09/29/slot-cornerbacks-tyrann-mathieu-chris-harris-jalen-ramsey",
+      "date": "2016-09-29",
+      "quote": "The slot receiver can use the whole field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cb",
+  "kind": "position",
+  "title": "Cornerback",
+  "aka": [
+   "CB",
+   "Corner"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "He covers wide receivers and tries to break up or intercept passes.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Covers wide receivers and defends against passes."
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "Cornerbacks attempt to prevent successful passes"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "On runs he turns the ball carrier back inside or out of bounds.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "their job is to contain the runner, either by directing them back to the middle of the field"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 2",
+      "url": "https://bleacherreport.com/articles/2039934-nfl-101-introducing-the-basics-of-cover-2",
+      "date": "2014-04-25",
+      "quote": "they have to take on the fullback or pulling guard and set/restrict the edge of the defense"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ss",
+  "kind": "position",
+  "title": "Strong safety",
+  "aka": [
+   "SS"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The safety who plays nearer the line and helps stop the run.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Plays closer to the line than the free safety and helps stop the run"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "providing extra protection against run plays by standing closer to the line of scrimmage"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "He often plays on the tight end's side and covers tight ends or backs.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "usually on the strong (tight end) side of the field"
+     },
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "covers tight ends or running backs"
+     },
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 1",
+      "url": "https://bleacherreport.com/articles/2032934-nfl-101-introducing-the-basics-of-cover-1",
+      "date": "2014-04-18",
+      "quote": "The strong safety plays No. 2 (Y/tight end) to the closed side."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fs",
+  "kind": "position",
+  "title": "Free safety",
+  "aka": [
+   "FS"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The deepest defender, who helps against long passes.",
+    "sources": [
+     {
+      "who": "Red Bull (Riley Hunter)",
+      "title": "Football positions explained: Offense, defense and special teams",
+      "url": "https://www.redbull.com/us-en/football-positions-explained",
+      "date": "2025-08-26",
+      "quote": "Lines up deep in the secondary and helps stop long passes"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "American football positions",
+      "url": "https://en.wikipedia.org/wiki/American_football_positions",
+      "date": "2026-11-15",
+      "quote": "is typically the deepest player on the defense"
+     }
+    ]
+   },
+   {
+    "slot": "how",
+    "text": "In Cover 1 and Cover 3 he guards the deep middle.",
+    "sources": [
+     {
+      "who": "Bleacher Report (Matt Bowen)",
+      "title": "NFL 101: Introducing the Basics of Cover 3",
+      "url": "https://bleacherreport.com/articles/2047445-nfl-101-introducing-the-basics-of-cover-3",
+      "date": "2014-05-02",
+      "quote": "with the free safety playing the deep middle of the field"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone defense in gridiron football",
+      "url": "https://en.wikipedia.org/wiki/Zone_defense_in_American_football",
+      "date": "2026-10-02",
+      "quote": "In a traditional Cover 1, the free safety plays deep"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "downs",
+  "kind": "rule",
+  "title": "Downs",
+  "aka": [
+   "Line to gain",
+   "First down"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, the offense gets four downs to gain 10 yards and keep the ball.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 3-8-2 and 3-8-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "A series of downs is the four consecutive charged scrimmage downs allotted to the offensive team"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 3-8-2 and 3-8-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "The line to gain is the spot 10 yards in advance of the spot of the snap"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "If the offense comes up short after four downs, the other team gets a new series.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-3-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Team A fails to advance the ball to the line to gain during a series of downs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scoring",
+  "kind": "rule",
+  "title": "Scoring",
+  "aka": [
+   "Touchdown",
+   "Field goal",
+   "Safety",
+   "Try"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a touchdown is worth six points, a field goal three and a safety two.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 11-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "(a) Touchdown: 6 points (b) Field goal: 3 points (c) Safety: 2 points"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "After a touchdown, a kick from the 15 adds one point; a run or pass from the 2 adds two.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 11-1-2 and 11-3-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Try after touchdown: 1 point (field goal or safety) or 2 points (touchdown)"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 11-1-2 and 11-3-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "15 yards from the defensive team’s goal line for a Try kick"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 11-1-2 and 11-3-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "two yards from the defensive team’s goal line for a Try by pass or run"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A runner scores once the ball he holds reaches the plane of the goal line.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 11-2-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "The ball is on, above, or behind the plane of the opponent’s goal line (extended)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "false-start",
+  "kind": "rule",
+  "title": "False start",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a set offensive player may not move before the snap in a way that fakes the start of the play.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "moves in such a way as to simulate the start of a play"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For a false start: Loss of five yards from the line of scrimmage."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Officials blow the whistle at once, so the play never starts.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "the official shall blow the whistle immediately"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "offside",
+  "kind": "rule",
+  "title": "Offside",
+  "aka": [
+   "Encroachment",
+   "Neutral zone infraction"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a player is offside if any part of him is in or past the neutral zone at the snap.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-5",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "A player is offside when any part of his body is in or beyond the neutral zone"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Encroachment is when a defender crosses early and touches an offensive player or the ball; play stops.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "a defensive player enters the neutral zone and contacts an offensive player or the ball prior to the snap"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A neutral zone infraction is when a defender crosses early and makes a nearby offensive player react.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-4",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "A defender enters the neutral zone prior to the snap, causing the offensive player(s) in close proximity"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "holding-off",
+  "kind": "rule",
+  "title": "Offensive holding",
+  "aka": [
+   "Holding"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a blocker may not grab, hook, twist or pull down a defender to change his path.",
+    "yards": 10,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Uses his hands or arms to materially restrict or alter the defender’s path or angle of pursuit"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For holding by the offense: Loss of 10 yards."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Officials do not call it when the hold happens away from the point of attack and close-line play.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-1-3, Blocking Notes",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "if the action occurs away from the point of attack and not within close-line play"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "holding-def",
+  "kind": "rule",
+  "title": "Defensive holding",
+  "aka": [
+   "Holding"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a defender may not grab or encircle an eligible receiver; the offense also gets an automatic first down.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-4-6",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "It is defensive holding if a player grasps an eligible offensive player (or his jersey) with his hands"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-4-6",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For holding by the defense: Loss of five yards and automatic first down."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "With listed exceptions, a defender may not tackle or hold anyone but the runner.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-1-6",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "a defensive player tackles or holds any opponent other than a runner"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dpi",
+  "kind": "rule",
+  "title": "Defensive pass interference",
+  "aka": [
+   "DPI"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a defender may not hinder a receiver's chance to catch a thrown ball more than a yard past the line.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "significantly hinders an eligible player’s opportunity to catch the ball"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "The offense gets a first down at the spot of the foul; a foul in the end zone usually puts it at the 1.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5, Penalty",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "First down for the offensive team at the spot of the foul."
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5, Penalty",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "on the defense’s one-yard line at the inbounds spot corresponding to the spot of the interference"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Contact is not interference if the pass is clearly uncatchable for the players involved.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "the pass is clearly uncatchable by the involved players"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "opi",
+  "kind": "rule",
+  "title": "Offensive pass interference",
+  "aka": [
+   "OPI",
+   "Pick play"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a receiver may not push off to get open while the ball is in the air.",
+    "yards": 10,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Initiating contact with an opponent by shoving or pushing off, thus creating separation"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For pass interference by the offense: Loss of 10 yards from the previous spot."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Pick plays: an offensive player may not block a defender more than a yard downfield before the pass.",
+    "yards": 10,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-4",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Blocking more than one yard beyond the line of scrimmage by an offensive player clearly prior to a pass"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Nor may he block a defender near the target while the pass is in the air.",
+    "yards": 10,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-5-4",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "if the block occurs in the vicinity of the player to whom the pass is thrown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "intentional-grounding",
+  "kind": "rule",
+  "title": "Intentional grounding",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a passer under pressure may not throw where no eligible receiver is near; it costs the down and 10 yards or more.",
+    "yards": 10,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-2-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "throws a forward pass that is not in the direction and vicinity of an originally eligible offensive receiver"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-2-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Loss of down and 10 yards from the previous spot"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "It is legal once he leaves the pocket, if the pass reaches the line of scrimmage.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-2-1, Item 1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "throws a forward pass that lands at or beyond the line of scrimmage extended"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A foul from the passer's own end zone is a safety.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-2-1, Penalty",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "A safety if the passer’s entire body and the ball are in his end zone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "roughing-passer",
+  "kind": "rule",
+  "title": "Roughing the passer",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, a rusher may hit the passer only through his first step after the throw; it costs an automatic first down.",
+    "yards": 15,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-2-11",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "only up through the rusher’s first step after such release"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-2-11",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For roughing the passer: Loss of 15 yards and an automatic first down; disqualification, if flagrant."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A rusher may not land on the passer with most of his weight or hit his head or neck hard.",
+    "yards": 15,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-2-11(b) and (c)",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "land on top of him with all or most of the defender’s weight"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-2-11(b) and (c)",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "to hit the passer forcibly in the head or neck area"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A rusher may not forcibly hit a planted passer at the knee or below.",
+    "yards": 15,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 12-2-11(d)",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "prohibited from forcibly hitting in the knee area or below a passer who has one or both feet on"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "illegal-formation",
+  "kind": "rule",
+  "title": "Illegal formation",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, the offense needs at least seven players on the line at the snap.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-5-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "It must have seven or more players on the line"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-5-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For illegal formation by the offense: Loss of five yards."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Eligible receivers must be at both ends of the line, with only ineligible players between them.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-5-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Eligible receivers must be on both ends of the line"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "illegal-motion",
+  "kind": "rule",
+  "title": "Illegal motion",
+  "aka": [
+   "Illegal shift"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, one backfield player may move at the snap, but only sideways or backward.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-8",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "provided that he is moving parallel to or away from the line of scrimmage"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-8",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For a player illegally in motion at the snap: Loss of five yards."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Illegal shift: after players shift, all of them must be set for one full second before the snap.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-7",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "stop and be in a set position simultaneously for at least one full second"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 7-4-7",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For an illegal shift: Loss of five yards."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "illegal-man-downfield",
+  "kind": "rule",
+  "title": "Ineligible player downfield",
+  "aka": [
+   "Illegal man downfield"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, an ineligible player's whole body may not be more than a yard past the line before the pass.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-3-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "entire body of an ineligible offensive player, including a T-Formation Quarterback, is more than one yard beyond the line"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-3-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For ineligible offensive player downfield: Loss of five yards from the previous spot."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "He may go farther while he legally blocks an opponent he met within a yard of the line.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 8-3-1, Item 1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "he moves more than one yard beyond the line while legally blocking or being blocked by an opponent"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "delay",
+  "kind": "rule",
+  "title": "Delay of game",
+  "aka": [
+   "Play clock"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, the offense must snap the ball within 40 seconds of the last play's end.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 4-6-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "if the ball is not put in play by a snap within 40 seconds"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 4-6-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "For delay of the game: Loss of five yards"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "After stops such as a timeout or change of possession, the offense gets 25 seconds from the whistle.",
+    "yards": 5,
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 4-6-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "a team will have 25 seconds, beginning with the Referee’s whistle"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kickoff-2026",
+  "kind": "rule",
+  "title": "Kickoff, 2026 rules",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, the kicker kicks from his 35 while 10 teammates wait at the receiving team's 40 until the ball lands.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-2 and 6-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "the restraining line for the remaining 10 players of the kicking team shall be the receiving team’s 40-yard line"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-2 and 6-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "until the ball touches the ground or a player in the landing zone or the end zone"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A touchback goes to the 35 on the fly, or the 20 off a landing-zone bounce; kickoffs from midfield always give the 20.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-5",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "the 35-yard line if, without first touching the ground or a player in the landing zone"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-5",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "touches the ground or a player in the landing zone and is downed in the end zone"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-5",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "if the kickoff is from the 50-yard line and the play results in a touchback"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "New for 2026, a team may declare an onside kick at any point in the game.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 6-1-6",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "At any time during the game, the kicking team may declare an onside kick by notifying the Referee"
+     },
+     {
+      "who": "NFL Football Operations",
+      "title": "2026 NFL Rulebook: 2026 Rule Changes",
+      "url": "https://operations.nfl.com/the-rules/nfl-rulebook/",
+      "date": "2026",
+      "quote": "Permits the kicking team to declare an onside kick at any time during the game."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "overtime",
+  "kind": "rule",
+  "title": "Overtime",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, both teams get a possession, unless a safety ends the first one; if still tied, the next score wins.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 16-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "Both teams must have the opportunity to possess the ball once during the extra period"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 16-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "the team next scoring by any method shall be the winner"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A regular season game gets one 10-minute period and can end in a tie.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 16-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "There shall be a maximum of one 10-minute period"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 16-1-3",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "If the score is tied at the end of the period, the game shall result in a tie."
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "A playoff game uses 15-minute periods until one team wins.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 16-1-4",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "play will continue, regardless of how many 15-minute periods are necessary"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "two-minute-warning",
+  "kind": "rule",
+  "title": "Two-minute warning",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, play stops after the last down that starts before two minutes remain in each half.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 3-41",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "The two-minute warning is an automatic timeout that occurs at the conclusion of the last down"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 3-41",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "prior to two minutes remaining on the game clock in the second and fourth periods"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "After it, the offense may lose 10 seconds for certain fouls that save time.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 4-7-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "A team is not permitted to conserve time after the two-minute warning of either half"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 4-7-1",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "officials will run off 10 seconds from the game clock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jersey-numbers",
+  "kind": "rule",
+  "title": "Jersey numbers",
+  "aka": [
+   "Eligible numbers"
+  ],
+  "claims": [
+   {
+    "slot": "rule",
+    "text": "In 2026, quarterbacks wear 0-19; backs, tight ends and receivers wear 0-49 or 80-89.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "quarterbacks: 0-19"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "running backs, fullbacks, tight ends, H-backs, and wide receivers: 0-49 and 80-89"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Offensive linemen wear 50-79, defensive linemen 50-79 or 90-99, linebackers 0-59 or 90-99, and defensive backs 0-49.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "defensive backs: 0-49"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "offensive linemen: 50-79"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "defensive linemen: 50-79 and 90-99"
+     },
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "linebackers: 0-59 and 90-99"
+     }
+    ]
+   },
+   {
+    "slot": "rule",
+    "text": "Players with other numbers are ineligible to catch passes unless they report a position change.",
+    "sources": [
+     {
+      "who": "NFL Official Playing Rules",
+      "title": "2026 Official Playing Rules of the NFL, Rule 5-1-2",
+      "url": "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf",
+      "date": "2026",
+      "quote": "worn by ineligible players unless they report a change in their position"
+     }
+    ]
+   }
+  ]
+ }
+]
