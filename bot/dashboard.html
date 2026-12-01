@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoops paper bot</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1c1a;--mute:#6a675f;--line:#dedbd3;--accent:#2a5d9f;--good:#1f7a43;--bad:#a8322a}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--card:#1f1e1c;--ink:#ecebe6;--mute:#a09c92;--line:#35332f;--accent:#7aa7dc;--good:#63b884;--bad:#e08076}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:32px 0 8px}
+.mute{color:var(--mute)}.small{font-size:13px}.good{color:var(--good)}.bad{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}th:first-child,td:first-child{text-align:left}
+.note{border-left:3px solid var(--line);padding-left:12px;color:var(--mute);margin:12px 0}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 7px;border-radius:5px;display:none}
+.wrap{position:relative}svg{display:block;width:100%;height:200px}
+</style></head><body><main>
+<h1>Hoops paper bot</h1><p class="mute small" id="status" role="status">Loading</p>
+<div class="tiles" id="tiles"></div>
+<p class="note small">Paper money on real Polymarket prices. No orders are placed. No rule here has a proven edge (docs/parlay-advisor.md), so sizes stay small until a strategy earns "edge shown".</p>
+<h2>Equity</h2><div class="card wrap"><svg id="eq" role="img" aria-label="Equity over time"></svg><div id="tip"></div></div>
+<h2>By strategy</h2><div class="card scroll"><table id="board"></table></div>
+<p class="mute small">Range and verdict use one result per game. Coin-flip twin: same dollars, same moment, random side (taker fills only). Verdict needs a betting score of 20, which stays honest however often you look.</p>
+<h2>Games</h2><div class="card scroll"><table id="games"></table></div>
+<h2>Shouts: DraftKings above Polymarket</h2><p class="mute small" id="srec"></p><div class="card scroll"><table id="shouts"></table></div>
+<h2>Parlay of the day</h2><div class="card scroll"><table id="parlays"></table></div>
+</main><script>
+const $=id=>document.getElementById(id),usd=v=>v==null?"-":(v<0?"-$":"$")+Math.abs(v).toFixed(2),sg=v=>v==null?"-":(v>=0?"+$":"-$")+Math.abs(v).toFixed(2),pct=(v,d=1)=>v==null?"-":(v>=0?"+":"")+(100*v).toFixed(d)+"%",am=a=>a>0?"+"+a:""+a;
+const when=t=>new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+// Everything from the network goes in as text, never as HTML.
+function table(el,head,rows){el.replaceChildren();const tr=(cells,tag)=>{const r=document.createElement("tr");for(const c of cells){const d=document.createElement(tag);if(c&&typeof c==="object"){d.textContent=c.t;if(c.c)d.className=c.c}else d.textContent=c;r.append(d)}el.append(r)};tr(head,"th");if(!rows.length){tr(["Nothing yet",...head.slice(1).map(()=>"")],"td")}rows.forEach(r=>tr(r,"td"))}
+const tone=v=>v==null?"":v>0?"good":v<0?"bad":"";
+let pts=[];
+function chart(curve,start){const s=$("eq"),W=s.clientWidth||800,H=200,P={l:52,r:12,t:10,b:22};s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.replaceChildren();const add=(n,a,t)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;s.append(e);return e};
+ if(curve.length<2){add("text",{x:W/2,y:H/2,"text-anchor":"middle",fill:"var(--mute)","font-size":13},"The line starts after the first few checks");pts=[];return}
+ const xs=curve.map(c=>c[0]),ys=curve.map(c=>c[1]);let lo=Math.min(start,...ys),hi=Math.max(start,...ys);const pad=Math.max(1,(hi-lo)*.12);lo-=pad;hi+=pad;
+ const X=t=>P.l+(t-xs[0])/(xs.at(-1)-xs[0]||1)*(W-P.l-P.r),Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+ for(const v of [lo+pad/2,start,hi-pad/2]){add("line",{x1:P.l,x2:W-P.r,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":1,...(v===start?{"stroke-dasharray":"4 4"}:{})});add("text",{x:P.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)","font-size":11},"$"+v.toFixed(0))}
+ add("path",{d:curve.map((c,i)=>(i?"L":"M")+X(c[0]).toFixed(1)+" "+Y(c[1]).toFixed(1)).join(""),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round"});
+ add("text",{x:P.l,y:H-6,fill:"var(--mute)","font-size":11},when(xs[0]));add("text",{x:W-P.r,y:H-6,"text-anchor":"end",fill:"var(--mute)","font-size":11},when(xs.at(-1)));
+ pts=curve.map(c=>[X(c[0]),Y(c[1]),c]);const dot=add("circle",{r:4,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"}),vl=add("line",{y1:P.t,y2:H-P.b,stroke:"var(--mute)","stroke-width":1,visibility:"hidden"});
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,p=pts.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a);dot.setAttribute("cx",p[0]);dot.setAttribute("cy",p[1]);vl.setAttribute("x1",p[0]);vl.setAttribute("x2",p[0]);for(const n of [dot,vl])n.setAttribute("visibility","visible");const t=$("tip");t.style.display="block";t.textContent=`${usd(p[2][1])} at ${when(p[2][0])}`;t.style.left=Math.min(r.width-150,p[0]*r.width/W+10)+"px";t.style.top=Math.max(0,p[1]-30)+"px"};
+ s.onpointerleave=()=>{$("tip").style.display="none";for(const n of [dot,vl])n.setAttribute("visibility","hidden")}}
+async function tick(){try{const d=await(await fetch("/api",{cache:"no-store"})).json(),age=d.at?Math.round((Date.now()-d.at)/1000):null;
+ $("status").textContent=(d.error?`Last check failed: ${d.error}. `:"")+(age==null?"First check running":`Checked ${age<90?age+" s":Math.round(age/60)+" min"} ago`)+`, running since ${when(d.startedAt)}`;$("status").className="small "+(d.error||age>900?"bad":"mute");
+ const all=d.board[0],open=d.games.filter(g=>g.status==="watch"),traded=open.filter(g=>g.spent>0);
+ $("tiles").replaceChildren(...[["Equity",usd(d.equity),sg(d.equity-d.start),tone(d.equity-d.start)],["Cash",usd(d.cash),`${usd(traded.reduce((s,g)=>s+g.spent,0))} in open games`],["Games settled",all.games,`${all.fills} fills`],["Realised",sg(all.pnl),`${pct(all.roi)} on ${usd(all.cost)}`,tone(all.pnl)],["Live now",open.filter(g=>g.state==="in").length,`${open.length} games watched`]].map(([l,v,s,c])=>{const t=document.createElement("div");t.className="tile";const a=document.createElement("span"),b=document.createElement("b"),k=document.createElement("span");a.className="mute small";a.textContent=l;b.textContent=v;k.className="small "+(c||"mute");k.textContent=s;t.append(a,b,k);return t}));
+ chart(d.curve,d.start);
+ table($("board"),["Strategy","Games","Fills","Won","Staked","P&L","ROI","95% range","Fees","Coin-flip twin","Verdict"],d.board.map(r=>[r.name,r.games,r.fills,r.wins,usd(r.cost),{t:sg(r.pnl),c:tone(r.pnl)},pct(r.roi),r.range?`${pct(r.range[0],0)} to ${pct(r.range[1],0)}`:"-",usd(r.fees),sg(r.twinPnl),r.verdict]));
+ const rank=g=>g.state==="in"?0:g.status==="watch"?1:2;
+ table($("games"),["Game","State","Market","Our live","In","Trades","Waiting","P&L"],d.games.sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).slice(0,150).map(g=>[`${g.away} at ${g.home}`,g.state==="in"?`${g.as}-${g.hs}, ${g.period>2?"OT":g.period===2?"2nd":"1st"} ${Math.floor(g.clock/60)}:${String(Math.floor(g.clock%60)).padStart(2,"0")}`:g.status==="watch"?(g.state==="post"?"final, waiting for payout":when(g.start)):g.status,g.fair==null?"-":`${g.home} ${(100*g.fair).toFixed(0)}%`,g.liveFair==null?"-":(100*g.liveFair).toFixed(0)+"%",usd(g.spent),g.fills.map(f=>`${f.strat} ${g[f.side]} $${f.cost.toFixed(2)} @ ${(100*f.price).toFixed(0)}c`).join("; ")||"-",g.resting?`bid ${g[g.resting.side]} ${(100*g.resting.price).toFixed(0)}c`:g.pending??g.skip??"-",g.pnl==null?"-":{t:sg(g.pnl),c:tone(g.pnl)}]));
+ const r=d.shoutRecord;$("srec").textContent=`${r.graded} graded, ${r.units>=0?"+":""}${r.units.toFixed(2)} units at 1 unit each. Value at Polymarket's closing price: ${r.clv==null?"none yet":pct(r.clv)+" on "+r.closed}. Closing value is the early sign of a real edge.`;
+ table($("shouts"),["Pick","Game","Price","Fair","Claimed","Expect","Called","Closing value","Result"],d.shouts.map(s=>[s.text,`${s.away} at ${s.home}`,am(s.american),(100*s.fair).toFixed(1)+"%",pct(s.ev),pct(s.keep),when(s.t),s.closeFair==null?"-":pct(s.closeFair*s.dec-1),s.result??"open"]));
+ table($("parlays"),["Day","Legs","Pays","Chance","Claimed","Result"],d.parlays.map(p=>[p.day,p.legs.map(l=>`${l.text} ${am(l.american)}`).join(" + "),p.dec.toFixed(2)+"x",(100*p.prob).toFixed(0)+"%",pct(p.ev),p.result??"open"]));
+}catch(e){$("status").textContent="The bot is not answering.";$("status").className="small bad"}}
+tick();setInterval(tick,10000);
+</script></body></html>
