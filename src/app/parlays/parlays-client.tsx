@@ -7,7 +7,7 @@ import ProjectionToggle from "@/components/projection-toggle";
 import { useShowProjections } from "@/lib/show-projections";
 import { ErrorState, Loading } from "@sports/ui/states";
 import { fmt, pctFmt, relativeTime, timeLabel } from "@sports/ui/format";
-import { EDGE_HAIRCUT, buildParlays, judgeSlip, type SlipLeg } from "../../../scripts/lib/edge.mjs";
+import { EDGE_HAIRCUT, buildParlays, judgeSlip, liveBlend, secondsLeft, type SlipLeg } from "../../../scripts/lib/edge.mjs";
 import { legText, liveAlerts, priceText, type Leg } from "../../../scripts/lib/legs.mjs";
 import { useEdges, type EdgeRow } from "./use-edges";
 
@@ -49,7 +49,7 @@ function Board() {
     { id: "picks", label: "Picks", badge: picks.length || null, content: <Picks picks={picks} rest={legs.filter(l => l.ev < PICK_EV).slice(0, NEAR)} checked={legs.length} slip={slip} toggle={toggle} /> },
     { id: "parlays", label: "Parlays", badge: parlays.length || null, content: <Parlays parlays={parlays} picks={picks.length} use={ids => setSlip(ids)} /> },
     { id: "slip", label: "Check a slip", badge: chosen.length || null, content: <Slip legs={legs} chosen={chosen} toggle={toggle} clear={() => setSlip([])} /> },
-    { id: "live", label: "Live", badge: live.length || null, content: <LiveGames rows={live} alerts={alerts} /> },
+    { id: "live", label: "Live", badge: live.length || null, content: <LiveGames rows={live} alerts={alerts} tips={alerts.tips} /> },
   ];
   return (
     <>
@@ -170,21 +170,28 @@ function Slip({ legs, chosen, toggle, clear }: { legs: PricedLeg[]; chosen: Pric
   );
 }
 
-function LiveGames({ rows, alerts }: { rows: EdgeRow[]; alerts: Alerts }) {
+function LiveGames({ rows, alerts, tips }: { rows: EdgeRow[]; alerts: Alerts; tips: Map<string, number> }) {
   return (
     <div className="space-y-8">
       <section aria-labelledby="lv-h">
         <h2 id="lv-h" className="h-section mb-3">Live games</h2>
         {rows.length ? (
           <ul className="deck overflow-hidden">
-            {rows.map(({ game, ev, liveFair }) => ev && (
+            {rows.map(({ game, ev, liveFair }) => {
+              if (!ev) return null;
+              const tip = tips.get(game.espnId);
+              // The combined model needs the tip-off price, which this page only knows if it was open before the tip.
+              const both = liveFair != null && tip != null && ev.period >= 1 ? liveBlend({ price: liveFair, tipPrice: tip, margin: ev.home.score - ev.away.score, remaining: secondsLeft(ev.period, ev.clock), period: ev.period }) : null;
+              return (
               <li key={game.espnId} className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-0">
                 <Link href={`/games/?d=${game.day}`} className="min-w-0 flex-1 truncate text-[15px] font-semibold">{game.away.name} {ev.away.score}, {game.home.name} {ev.home.score}</Link>
-                <span className="shrink-0 text-right text-[13px] text-mute tnum">{liveFair == null ? "no market" : `${game.home.name} ${pctFmt(liveFair)}`}</span>
+                <span className="shrink-0 text-right text-[13px] text-mute tnum">{liveFair == null ? "no market" : both == null ? `${game.home.name} ${pctFmt(liveFair)}` : `${game.home.name} ${pctFmt(both)}, market ${pctFmt(liveFair)}`}</span>
               </li>
-            ))}
+              );
+            })}
           </ul>
         ) : <p className="deck p-5 text-sm text-mute">No games with a Polymarket market are live.</p>}
+        {rows.length > 0 && <p className="mt-2 text-[13px] text-mute">The first number combines the market price, its tip-off price, the score and the clock. It beat the price alone on this season&apos;s first month; the gap is small and not a bet.</p>}
       </section>
       <section aria-labelledby="sh-h">
         <h2 id="sh-h" className="h-section mb-1">Shouts</h2>
@@ -196,7 +203,7 @@ function LiveGames({ rows, alerts }: { rows: EdgeRow[]; alerts: Alerts }) {
 }
 
 type Alert = { key: string; title: string; body: string };
-type Alerts = { on: boolean; toggle: () => void; note: string | null; feed: Alert[] };
+type Alerts = { on: boolean; toggle: () => void; note: string | null; feed: Alert[]; tips: Map<string, number> };
 /** Shouts feed plus browser notifications (opt-in, this tab only). Each is raised once. */
 function useAlerts(rows: EdgeRow[], legs: PricedLeg[]): Alerts {
   const [on, setOn] = useState(false), [note, setNote] = useState<string | null>(null), [feed, setFeed] = useState<Alert[]>([]);
@@ -224,5 +231,5 @@ function useAlerts(rows: EdgeRow[], legs: PricedLeg[]): Alerts {
     if ((await Notification.requestPermission()) !== "granted") { setNote("Notifications are blocked for this site. Allow them in your browser settings, then try again."); return; }
     setOn(true); setNote("You'll be alerted while this page stays open.");
   };
-  return { on, toggle, note, feed };
+  return { on, toggle, note, feed, tips: tip.current };
 }

@@ -13,10 +13,14 @@ npx vitest run bot           # tests
 ## What it does
 | Strategy | When | Size | Backtest (docs/parlay-advisor.md) |
 | --- | --- | --- | --- |
-| `maker_join` | Pregame, joins the best bid on the cheaper side, pulled 5 min before the tip | 5 shares, $0.25 to $4.75 | not testable on history, forward test |
-| `book_gap` | Pregame, DraftKings plus Polymarket blend beats the ask by 1.5 cents after fees | $2, twice at most | untested in this exact form |
-| `live_swing` | Live, win probability anchored on the tip-off price beats the ask by 5 cents on two looks | $1, three times at most | failed: -2.0% holdout, -9.1% train |
+| `maker_join` | Pregame, joins the best bid on a coin-flip side, pulled 5 min before the tip | 5 shares, $0.25 to $4.75 | not testable on history, forward test |
+| `live_blend` | Live, the combined model (price, tip-off price, score, clock) beats the ask by 5 cents on two looks | $1, three times at most | predicts better than the price (T8), bets not proven (T9) |
 | `every_game` | Nothing else traded the game: second half, or just before the tip for a heavy favourite | $1 | expected to lose the costs |
+
+Two earlier strategies were dropped before any fill: `live_swing` (lost money in every backtest) and `book_gap` (DraftKings got zero weight
+when the fit saw 5,584 games).
+
+The dashboard also grades every predictor on the same games as they finish: Polymarket, DraftKings, DHR, and the combined live model.
 
 A game with no two-sided Polymarket market, or a spread over 6 cents, can't be traded; the dashboard says why.
 

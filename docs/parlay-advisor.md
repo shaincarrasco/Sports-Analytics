@@ -71,7 +71,8 @@ Round 1 fitted on 795 games. Round 2 learns on the whole 2025-26 season and is j
   sample is every game from 2026-12-01 on, which the bot records.
 - **Costs** as in round 1. Ranges are bootstrap by day, since one night's games share a market mood.
 
-Signals: Polymarket 10 minutes before the tip; its drift over the last 50 minutes; its trading volume (how far to trust it);
+Signals: Polymarket 10 minutes before the tip; its drift over the last 50 minutes; how many times it changed in the last 50 minutes (how far to trust it; total volume was
+the first idea and was dropped before any result because it includes in-game trading, which leaks the outcome);
 DraftKings closing no-vig moneyline; DraftKings spread; DraftKings open-to-close move; the walk-forward DHR margin (2025-26 rebuilt
 with the same code and the 2025 prior); a margin-capped DHR; rest days; neutral floor; hot or cold 3-point shooting so far (luck that
 should fade). Injuries are left out of the fit: the ledger starts this season.
@@ -87,3 +88,37 @@ should fade). Injuries are left out of the fit: the ledger starts this season.
 | T9a-b | Live bets from T8 at 3 / 5 cents, filled a minute later | Test ROI range above 0 |
 
 Ten more trials, twenty in all. A pass at this size means the range clears 0, not just the middle.
+
+### Registered after T5-T9 ran, before these did
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T10 | Forward only: the bot's `live_blend` ($1, 5 cents, two looks in a row) replaces `live_swing` and `book_gap` before any of them had a fill | Betting test of 20, one result per game |
+| T11 | DHR settings (season prior weight and carry-over, margin noise, home edge) tuned by coordinate search on 2025-26 only | 2026-27 log loss below published DHR, range by day above 0 |
+
+## Round 2 results (2026-12-01)
+Train 5,584 games of 2025-26, test 1,280 games of 2026-27. Reproduce: `fetch-season.mjs` and `build-features.mjs` for both seasons, then
+`round2.py`, `t8_check.py` and `tune-dhr.mjs` in `bot/research/`.
+
+| Trial | Result | Verdict |
+| --- | --- | --- |
+| T5a all signals | Cross-validation wanted none of them (0.5423, the same as Polymarket alone; every looser setting was worse). Test gain 0.0000 | Fail |
+| T5b boosting | Test gain +0.0002 (-0.0004 to +0.0008) | Fail |
+| T5c Polymarket + DraftKings | Weight on DraftKings 0. Test gain 0.0000 | Fail |
+| T6a DHR capped at 20 | Train -0.0050 (-0.0084 to -0.0018), test -0.0078 (-0.0145 to -0.0009): worse | Fail |
+| T6b DHR capped at 30 | Train +0.0002 (-0.0016 to +0.0022), test -0.0003 (-0.0046 to +0.0045): no difference | Fail |
+| T7a-b pregame bets | No bet qualifies, because the best model is Polymarket itself | Fail |
+| T8 live combined model | Test gain +0.0036 (+0.0019 to +0.0050) over Polymarket's live price; same direction in 2025-26 cross-validation (0.4114 against 0.4152) | Pass |
+| T9a live bets, 3c | 486 bets, ROI -0.6% (-7.6% to +6.0%) | Fail |
+| T9b live bets, 5c | 274 bets, ROI +6.2% (-0.4% to +11.6%) | Fail, close |
+| T11 tuned DHR | 2025-26 0.5345 to 0.5333, but 2026-27 0.4713 to 0.4757, gain -0.0044 (-0.0090 to +0.0002) | Fail; settings unchanged |
+
+Checks on the result (`t8_check.py`, after the fact, so they can only weaken T8): the gain survives a price no older than 20 s
+(+0.0024, +0.0006 to +0.0040) and a score 90 s old (+0.0023, +0.0006 to +0.0038). The price one minute later beats the model in every
+variant (by 0.0044 to 0.0058), and with a score 45 to 90 s old the 5c bets return -4.8% to -0.1%. So the combined number is the better
+forecast of the moment, and the market catches up before a slow bettor can use it.
+
+Sanity: starting from DHR and offered Polymarket, the stack gives it weight 1.01 and drops test log loss from 0.4705 to 0.4343, so the
+machinery finds signal when there is some. DraftKings data was checked on identical games (spread 0.5414 against Polymarket 0.5407).
+
+What is wired in: the live combined model (bot `live_blend`, page Live tab), a pregame fallback chain (Polymarket, then DraftKings spread,
+then DHR) and a forward scoreboard of every predictor. What is not: anything that failed.

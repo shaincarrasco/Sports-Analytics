@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { books as fetchBooks, compactScoreboard, getJson, openGames, pairGames, settlement } from "../scripts/lib/polymarket.mjs";
 import { gameMarkets, legText, legsFor, liveAlerts, parseEspnLine, priceText, tokensFor } from "../scripts/lib/legs.mjs";
 import { pmFair } from "../scripts/lib/edge.mjs";
-import { equity, newState, scoreboard, settle, step, watchGame } from "./engine.mjs";
+import { equity, newState, predictorBoard, scoreboard, settle, step, watchGame } from "./engine.mjs";
 import { grade, shout, voidGame } from "./picks.mjs";
 import { makeNotifier } from "./notify.mjs";
 
@@ -36,6 +36,14 @@ let dirty = true, savedAt = 0;
 const saveIfNeeded = async () => { if (!dirty && Date.now() - savedAt < 2 * 60e3) return; dirty = false; savedAt = Date.now(); await save(); };
 const ledger = row => { dirty = true; return appendFile(join(DIR, "ledger.jsonl"), JSON.stringify({ t: new Date().toISOString(), ...row }) + "\n"); };
 
+// DHR's pregame number comes from the published site (two games files a day); a missing file just leaves DHR out.
+const SITE = config.site ?? "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops";
+let dhr = new Map(), dhrAt = 0;
+async function loadDhr(days) {
+  const next = new Map();
+  for (const d of days) try { for (const g of (await getJson(`${SITE}/data/app/games/${d}.json`, { tries: 1 })).games ?? []) if (g.espnId && g.pred?.wp != null) next.set(String(g.espnId), g.pred.wp); } catch { /* no games file that day, or the site is down */ }
+  if (next.size) dhr = next;
+}
 let pm = [], pmAt = 0, last = { pairs: [], books: new Map(), legs: [], at: 0, error: null };
 const bookFor = (pair, side) => last.books.get(pair.pm.tokens[side === "home" ? pair.homeIdx : 1 - pair.homeIdx]);
 
@@ -43,6 +51,7 @@ async function pass() {
   const now = Date.now();
   if (now - pmAt > REFRESH_PM_MS) { pm = await openGames(now + WINDOW_MS); pmAt = now; }
   const days = [...new Set([etDay(now - 6 * 3600e3), etDay(now), etDay(now + 12 * 3600e3)])];
+  if (now - dhrAt > 60 * 60e3) { dhrAt = now; await loadDhr(days); }
   const events = new Map();
   for (const d of days) for (const ev of compactScoreboard(await getJson(`${ESPN}?dates=${d.replaceAll("-", "")}&groups=50&limit=400`))) events.set(ev.id, ev);
   // Games the bot already holds stay paired even after Polymarket drops them from the open list.
@@ -58,7 +67,7 @@ async function pass() {
     if (/POSTPONED|CANCELED/.test(espn.name)) continue;
     const phase = espn.state === "in" ? "live" : Date.parse(espn.date) > Date.now() ? "pre" : "wait"; // past the listed tip but not live yet: no trades
     if (phase === "wait" || espn.name === "STATUS_DELAYED") { if (g.resting) g.resting = null; continue; }
-    const ctx = { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), books: { home: bookFor(p, "home"), away: bookFor(p, "away") } };
+    const ctx = { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), dhr: dhr.get(espn.id) ?? null, books: { home: bookFor(p, "home"), away: bookFor(p, "away") } };
     for (const e of step(state, g, ctx)) {
       await ledger(e);
       if (e.type === "fill") log(`fill ${g.away} at ${g.home}: ${e.fill.strat} ${g[e.fill.side]} $${e.fill.cost} @ ${e.fill.price}`);
@@ -118,7 +127,7 @@ function view() {
       fills: g.fills.map(f => ({ t: f.t, strat: f.strat, side: f.side, price: f.price, shares: f.shares, cost: f.cost, pnl: f.pnl ?? null, left: f.left ?? null })) };
   });
   const sh = state.shouts, gr = sh.filter(s => s.result === "win" || s.result === "loss");
-  return { at: last.at, error: last.error, startedAt: state.startedAt, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), games,
+  return { at: last.at, error: last.error, startedAt: state.startedAt, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
     shouts: sh.slice(-60).reverse().map(s => ({ ...s, text: legText(s) })), shoutRecord: { graded: gr.length, units: gr.reduce((a, s) => a + s.profit, 0), closed: sh.filter(s => s.closeFair != null).length, clv: (() => { const c = sh.filter(s => s.closeFair != null); return c.length ? c.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / c.length : null; })() },
     parlays: state.parlays.slice(-20).reverse().map(p => ({ ...p, legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })) };
 }

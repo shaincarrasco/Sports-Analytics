@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allIn, bookEdge, buildParlays, impliedMargin, judgeSlip, liveWinProb, pmFair, secondsLeft, stakeShare } from "./edge.mjs";
+import { allIn, bestPregame, bookEdge, buildParlays, impliedMargin, liveBlend, judgeSlip, liveWinProb, pmFair, secondsLeft, stakeShare } from "./edge.mjs";
 import { compactBook, compactEvent, pairGames, walkAsks } from "./polymarket.mjs";
 import { remainingAt, elapsedFrom, winProb } from "../../src/lib/win-prob.ts";
 
@@ -65,5 +65,21 @@ describe("Polymarket parsing", () => {
     const [p] = pairGames([pm], [ev("1", "Duke Blue Devils", "San Jose State Spartans"), ev("2", "X", "Y")]);
     expect(p).toMatchObject({ homeIdx: 1, espn: { id: "1" } });
     expect(pairGames([{ ...pm, teams: ["Nobody", "Duke Blue Devils"] }], [ev("1", "Duke Blue Devils", "Q"), ev("3", "Duke Blue Devils", "Z")])).toEqual([]);
+  });
+});
+
+describe("signals together", () => {
+  it("gives the numbers the Python fit gave (bot/research/round2.py)", () => {
+    for (const [tipPrice, price, margin, remaining, period, want] of [[0.6, 0.7, 5, 1500, 1, 0.725033], [0.3, 0.55, 4, 300, 2, 0.61121], [0.8, 0.5, -6, 600, 2, 0.459351], [0.5, 0.4, -2, 120, 3, 0.349696], [0.9, 0.97, 20, 900, 2, 0.983451]])
+      expect(liveBlend({ tipPrice, price, margin, remaining, period })).toBeCloseTo(want, 4);
+  });
+  it("is the same game seen from either bench", () => {
+    const h = liveBlend({ price: 0.62, tipPrice: 0.55, margin: 3, remaining: 700, period: 2 }), a = liveBlend({ price: 0.38, tipPrice: 0.45, margin: -3, remaining: 700, period: 2 });
+    expect(h + a).toBeCloseTo(1, 6);
+  });
+  it("falls back in the order the data ranked them", () => {
+    expect(bestPregame({ pm: 0.6, spread: -3, dhr: 0.7 })).toEqual({ p: 0.6, from: "Polymarket" });
+    expect(bestPregame({ spread: -5.5, dhr: 0.7 }).from).toBe("DraftKings spread"); expect(bestPregame({ spread: -5.5 }).p).toBeGreaterThan(0.65);
+    expect(bestPregame({ dhr: 0.7 })).toEqual({ p: 0.7, from: "DHR" }); expect(bestPregame({})).toBeNull();
   });
 });

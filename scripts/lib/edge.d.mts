@@ -21,3 +21,6 @@ export function buildParlays<L extends SlipLeg>(legs: L[], opts?: { maxLegs?: nu
 export function liveWinProb(margin: number, remaining: number, pregameMargin?: number): number;
 export function impliedMargin(p: number): number;
 export function secondsLeft(period: number, clock: number): number;
+export const LIVE_WEIGHTS: number[];
+export function liveBlend(x: { price: number; tipPrice: number; margin: number; remaining: number; period: number }): number;
+export function bestPregame(x: { pm?: number | null; spread?: number | null; dhr?: number | null }): { p: number; from: "Polymarket" | "DraftKings spread" | "DHR" } | null;

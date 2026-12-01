@@ -3,24 +3,26 @@
 // and simulates fills pessimistically; there is no code path to a real order.
 //
 // Strategies (why each is the size it is: docs/parlay-advisor.md):
-//   maker_join  pregame, rest 5 shares (the exchange minimum) at the best bid; no fee. Filled only when the market trades through us.
-//   book_gap    pregame, buy $2 when DraftKings' no-vig price plus Polymarket's mid says the ask is at least 1.5 cents cheap.
-//   live_swing  live, buy $1 when win probability anchored on Polymarket's own tip-off price beats the ask by 5+ cents twice in a row.
+//   maker_join  pregame, rest 5 shares (the exchange minimum) at the best bid of a coin-flip side; no fee. Filled only when
+//               the market trades through us. Tests whether not paying the spread is an edge by itself.
+//   live_blend  live, buy $1 when the combined live model (price, tip-off price, score, clock) beats the ask by 5+ cents
+//               twice in a row. Replaced live_swing (lost money in every backtest) before either had a fill.
 //   every_game  $1 on any game nothing else has touched, so every game is traded. Expected to lose the costs.
-import { allIn, devig, impliedMargin, liveWinProb, pmFair, secondsLeft, takerFee } from "../scripts/lib/edge.mjs";
+// book_gap (DraftKings against Polymarket) was dropped before any fill: given 5,584 games, the fit gave DraftKings no weight.
+import { allIn, bestPregame, liveBlend, pmFair, secondsLeft, takerFee } from "../scripts/lib/edge.mjs";
 import { walkAsks } from "../scripts/lib/polymarket.mjs";
 
 export const LIMITS = {
-  start: 1000, perGame: 10, taker: { book_gap: 2, live_swing: 1, every_game: 1 }, makerShares: 5,
+  start: 1000, perGame: 10, taker: { live_blend: 1, every_game: 1 }, makerShares: 5,
   gapMs: 6 * 60e3, maxSpread: 0.06, minPrice: 0.03, maxPrice: 0.97, slip: 0.01, pendingMs: 3 * 60e3,
-  maxFills: { book_gap: 2, live_swing: 3, every_game: 1, maker_join: 1 },
+  maxFills: { live_blend: 3, every_game: 1, maker_join: 1 }, sampleMs: 3 * 60e3,
 };
-export const STRATEGIES = ["maker_join", "book_gap", "live_swing", "every_game"];
+export const STRATEGIES = ["maker_join", "live_blend", "every_game"];
 const r4 = v => Math.round(v * 1e4) / 1e4;
 const other = s => (s === "home" ? "away" : "home");
 
 export function newState(now) {
-  return { version: 1, startedAt: now, start: LIMITS.start, cash: LIMITS.start, twinCash: 0, games: {}, shouts: [], parlays: [], sent: {}, notes: [], equity: [] };
+  return { version: 1, startedAt: now, start: LIMITS.start, cash: LIMITS.start, twinCash: 0, games: {}, shouts: [], parlays: [], sent: {}, notes: [], equity: [], predictors: {} };
 }
 
 export function watchGame(state, p) {
@@ -29,13 +31,8 @@ export function watchGame(state, p) {
   return (state.games[p.slug] = { ...p, status: "watch", spent: 0, fills: [], resting: null, pending: null, tipFair: null, seen: {}, skip: null, result: null, pnl: null, settledAt: null });
 }
 
-/** DraftKings no-vig and Polymarket's mid, 30/70: the holdout-neutral two-input blend (T1 sub-blend, normalised). */
-export function fairHome(books, line) {
-  const pm = pmFair(books.home, { maxSpread: LIMITS.maxSpread, minDepth: 25 }).fair;
-  if (pm == null) return null;
-  const dk = line ? devig(line.homeML, line.awayML)?.a ?? null : null;
-  return { pm, dk, blend: dk == null ? pm : 0.7 * pm + 0.3 * dk };
-}
+/** Polymarket's mid for the home side, or null when its market is too wide or thin to be a price. */
+export const fairHome = books => pmFair(books.home, { maxSpread: LIMITS.maxSpread, minDepth: 25 }).fair;
 
 const committed = g => g.spent + (g.resting ? g.resting.shares * g.resting.price : 0) + (g.pending ? g.pending.usd : 0);
 export const reserved = state => Object.values(state.games).reduce((s, g) => s + (g.status === "watch" ? committed(g) - g.spent : 0), 0);
@@ -58,10 +55,11 @@ export function step(state, g, ctx) {
   if (g.status !== "watch" || g.accepting === false) return ev;
   const { now, books, rnd = Math.random } = ctx;
   const toTip = Date.parse(g.start) - now;
-  const fair = books.home && books.away ? fairHome(books, ctx.line) : null;
-  if (ctx.phase === "pre" && fair) g.preFair = fair.pm;
+  const fair = books.home && books.away ? fairHome(books) : null;
+  if (ctx.phase === "pre" && fair != null) g.preFair = fair;
   if (ctx.phase === "live" && g.tipFair == null && g.preFair != null) g.tipFair = g.preFair;
   const left = ctx.phase === "live" ? secondsLeft(ctx.period, ctx.clock) : null;
+  if (ctx.phase === "pre" && toTip <= 10 * 60e3) g.forecast = { pm: fair, spread: ctx.line?.spread ?? null, dhr: ctx.dhr ?? null }; // last look before the tip stands
   const meta = { phase: ctx.phase, left, score: ctx.phase === "live" ? ctx.margin : null };
 
   // 1. A resting bid fills only when the best ask has come down to it. Pulled 5 minutes before the tip, or if the game is live.
@@ -69,7 +67,7 @@ export function step(state, g, ctx) {
     const b = books[g.resting.side];
     if (b?.ask != null && b.ask <= g.resting.price + 1e-9 && now > g.resting.t) {
       const { side, price, shares } = g.resting; g.resting = null;
-      ev.push(recordFill(state, g, { t: now, strat: "maker_join", role: "maker", side, price, shares, fee: 0, cost: r4(price * shares), fair: fair ? r4(side === "home" ? fair.blend : 1 - fair.blend) : null, ...meta }));
+      ev.push(recordFill(state, g, { t: now, strat: "maker_join", role: "maker", side, price, shares, fee: 0, cost: r4(price * shares), fair: fair != null ? r4(side === "home" ? fair : 1 - fair) : null, ...meta }));
     } else if (ctx.phase !== "pre" || toTip < 5 * 60e3) g.resting = null;
     else if (b?.bid != null && b.bid > g.resting.price + 1e-9) g.resting = null; // outbid: rejoin below. A bid that drops under ours leaves us exposed, as it would for real.
   }
@@ -92,7 +90,7 @@ export function step(state, g, ctx) {
     }
   }
 
-  if (!fair) { g.skip = "no two-sided market"; return ev; }
+  if (fair == null) { g.skip = "no two-sided market"; return ev; }
   const spread = books.home.ask - books.home.bid;
   if (spread > LIMITS.maxSpread + 1e-9) { g.skip = `spread ${Math.round(spread * 100)}c`; return ev; }
   g.skip = null;
@@ -107,28 +105,30 @@ export function step(state, g, ctx) {
   const best = fh => ["home", "away"].map(s => edgeOf(s, fh)).sort((a, b) => b.edge - a.edge)[0];
 
   if (ctx.phase === "pre") {
-    const x = best(fair.blend);
-    if (fair.dk != null && inRange(x) && x.edge >= 0.015 && spread <= 0.03 + 1e-9) order("book_gap", x);
     if (!g.resting && !count(g, "maker_join") && toTip < 2 * 3600e3 && toTip > 5 * 60e3) {
-      const s = ["home", "away"].map(side => ({ side, bid: books[side].bid, e: (side === "home" ? fair.blend : 1 - fair.blend) - books[side].bid })).filter(v => v.bid >= 0.05 && v.bid <= 0.95).sort((a, b) => b.e - a.e)[0];
-      if (s && s.e > 0 && room(state, g, s.bid * LIMITS.makerShares)) g.resting = { side: s.side, price: s.bid, shares: LIMITS.makerShares, t: now };
+      g.makerSide ??= rnd() < 0.5 ? "home" : "away";
+      const bid = books[g.makerSide].bid;
+      if (bid >= 0.05 && bid <= 0.95 && room(state, g, bid * LIMITS.makerShares)) g.resting = { side: g.makerSide, price: bid, shares: LIMITS.makerShares, t: now };
     }
     // A heavy favourite may be decided before the second half, so its one trade goes in before the tip.
-    if (!g.spent && toTip < 2 * 60e3 && Math.max(fair.pm, 1 - fair.pm) >= 0.85) { const y = ["home", "away"].map(s => edgeOf(s, fair.blend)).filter(inRange).sort((a, b) => b.edge - a.edge)[0]; if (y) order("every_game", y); }
+    if (!g.spent && toTip < 2 * 60e3 && Math.max(fair, 1 - fair) >= 0.85) { const y = ["home", "away"].map(s => edgeOf(s, fair)).filter(inRange).sort((a, b) => b.edge - a.edge)[0]; if (y) order("every_game", y); }
   }
 
   if (ctx.phase === "live") {
     if (g.tipFair != null && ctx.period >= 1) {
-      const fh = liveWinProb(ctx.margin, left, ctx.period <= 2 ? impliedMargin(g.tipFair) : 0);
+      const fh = liveBlend({ price: fair, tipPrice: g.tipFair, margin: ctx.margin, remaining: left, period: ctx.period });
       const x = best(fh);
       const hit = inRange(x) && x.edge >= 0.05 && spread <= 0.04 + 1e-9 && left >= 120;
-      const prev = g.seen.swing;
-      g.seen.swing = hit ? { side: x.side, t: now } : null;
-      if (hit && prev?.side === x.side && now > prev.t) order("live_swing", x);
+      const prev = g.seen.blend;
+      g.seen.blend = hit ? { side: x.side, t: now } : null;
+      if (hit && prev?.side === x.side && now > prev.t) order("live_blend", x);
       g.liveFair = r4(fh);
+      // Every three minutes: what the price said and what the combined model said, graded when the game ends.
+      if (now - (g.sampledAt ?? 0) >= LIMITS.sampleMs && fair > 0.01 && fair < 0.99) { g.sampledAt = now; (g.samples ??= []).push([r4(fair), r4(fh)]); }
     }
-    if (!g.spent && !g.pending && (ctx.period > 2 || (ctx.period === 2 && left <= 1200)) && left > 30) {
-      const y = ["home", "away"].map(s => edgeOf(s, fair.pm)).filter(inRange).sort((a, b) => b.edge - a.edge)[0];
+    // A combined-model signal waiting for its second look goes first.
+    if (!g.spent && !g.pending && !g.seen.blend && (ctx.period > 2 || (ctx.period === 2 && left <= 1200)) && left > 30) {
+      const y = ["home", "away"].map(s => edgeOf(s, fair)).filter(inRange).sort((a, b) => b.edge - a.edge)[0];
       if (y) order("every_game", y);
     }
   }
@@ -145,6 +145,7 @@ export function settle(state, g, payoff, now) {
     if (f.twin) { f.twin.pnl = r4(f.twin.shares * pay[f.twin.side] - f.cost); state.twinCash = r4(state.twinCash + f.twin.pnl); }
     state.cash = r4(state.cash + f.shares * pay[f.side]);
   }
+  if (payoff[0] !== 0.5) gradeForecasts(state, g, payoff[0] > 0.5 ? 1 : 0);
   Object.assign(g, { status: "settled", resting: null, pending: null, result: payoff[0] === 0.5 ? "void" : payoff[0] ? "home" : "away", pnl: r4(pnl), settledAt: now });
   return g.fills.length ? { type: "settled", slug: g.slug, pnl: g.pnl, spent: g.spent, result: g.result } : null;
 }
@@ -154,6 +155,29 @@ export function equity(state, bookOf = () => null) {
   let open = 0;
   for (const g of Object.values(state.games)) if (g.status === "watch") for (const f of g.fills) { const b = bookOf(g, f.side); open += b?.bid != null ? f.shares * b.bid : f.cost; }
   return r4(state.cash + open);
+}
+
+// ---------- which predictor is best? ----------
+const nll = (p, y) => -Math.log(Math.min(0.995, Math.max(0.005, y ? p : 1 - p)));
+/** Log loss per game for every predictor on the same games: pregame numbers as a group, live pair as a group. */
+export function gradeForecasts(state, g, homeWon) {
+  const P = (state.predictors ??= {}), add = (k, v) => { const r = (P[k] ??= { n: 0, sum: 0, d: 0, d2: 0 }); r.n++; r.sum = r4(r.sum + v); return r; };
+  const f = g.forecast;
+  if (f && f.pm != null && f.spread != null && f.dhr != null) {
+    const sp = bestPregame({ spread: f.spread }).p;
+    add("pregame Polymarket", nll(f.pm, homeWon)); add("pregame DraftKings spread", nll(sp, homeWon)); add("pregame DHR", nll(f.dhr, homeWon));
+  } else if (f) { const b = bestPregame(f); if (b) add(`fallback ${b.from}`, nll(b.p, homeWon)); }
+  if (g.samples?.length) {
+    const mean = i => g.samples.reduce((s, v) => s + nll(v[i], homeWon), 0) / g.samples.length, a = mean(0), b = mean(1);
+    add("live Polymarket price", a); const r = add("live combined model", b); r.d = r4(r.d + (a - b)); r.d2 += (a - b) ** 2; // gain over the price, per game
+  }
+  delete g.samples;
+}
+export function predictorBoard(state) {
+  return Object.entries(state.predictors ?? {}).map(([name, r]) => {
+    const m = r.d / r.n, sd = r.n > 1 ? Math.sqrt(Math.max(0, r.d2 / r.n - m * m)) : 0;
+    return { name, games: r.n, logLoss: r4(r.sum / r.n), gain: name === "live combined model" ? r4(m) : null, range: name === "live combined model" && r.n > 1 ? [r4(m - (1.96 * sd) / Math.sqrt(r.n)), r4(m + (1.96 * sd) / Math.sqrt(r.n))] : null };
+  });
 }
 
 // ---------- is any of it working? ----------

@@ -115,3 +115,31 @@ export function impliedMargin(p) {
 }
 /** Seconds left from ESPN's period and clock; overtime counts only its own 5 minutes. */
 export const secondsLeft = (period, clock) => (period <= 2 ? (2 - Math.max(1, period)) * 1200 + clock : clock);
+
+// ---------- several signals together ----------
+const clamp = p => Math.min(0.995, Math.max(0.005, p));
+const logit = p => Math.log(clamp(p) / (1 - clamp(p)));
+const expit = z => 1 / (1 + Math.exp(-z));
+// T8 (docs/parlay-advisor.md): ridge logistic on top of Polymarket's live price, learned on 199,944 moments of 5,538 games
+// of 2025-26. On 2026-27 it beat the price alone by 0.0036 log loss (0.0019 to 0.0050). Frozen: a refit is a new trial.
+export const LIVE_WEIGHTS = [0.23474, 0.0836, 0.03762, 0.05264, 0.03166, 0.06476, -0.01014];
+/**
+ * Home win probability from four things at once: Polymarket's live price, its tip-off price, the score and the clock.
+ * All probabilities are the home side's. `remaining` is secondsLeft().
+ */
+export function liveBlend({ price, tipPrice, margin, remaining, period }) {
+  const wp = liveWinProb(margin, remaining, period <= 2 ? impliedMargin(tipPrice) : 0);
+  const b = logit(price), d = logit(wp) - b, t = logit(tipPrice) - b, late = period >= 2 && remaining < 600 ? 1 : 0;
+  const x = [d, d * late, margin / Math.sqrt(remaining + 60), t, t * late, b, b * late];
+  return expit(b + x.reduce((s, v, i) => s + v * LIVE_WEIGHTS[i], 0));
+}
+/**
+ * Best pregame number available, in the order the data ranked them (2026-27 log loss: Polymarket 0.4344, DraftKings spread
+ * 0.4374, DHR 0.4705). Twelve more signals and three ways of mixing them added nothing to Polymarket (T5), so this is a
+ * fallback chain and not an average.
+ */
+export function bestPregame({ pm = null, spread = null, dhr = null }) {
+  if (finite(pm)) return { p: pm, from: "Polymarket" };
+  if (finite(spread)) return { p: clamp(normalCdf(-spread / WP_SIGMA)), from: "DraftKings spread" };
+  return finite(dhr) ? { p: clamp(dhr), from: "DHR" } : null;
+}
