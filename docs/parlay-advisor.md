@@ -61,3 +61,29 @@ What follows from it:
 
 Limits: historical prices are midpoints, so costs are assumed (1 cent plus fee). DraftKings lines come through ESPN and can be stale.
 The seven-week sample is all non-conference play.
+
+## Round 2: many signals together (registered 2026-12-01, before any 2025-26 price or result was looked at)
+Round 1 fitted on 795 games. Round 2 learns on the whole 2025-26 season and is judged on 2026-27.
+- **Train**: 2025-26 finals (Nov 2025 to Apr 2026) with a Polymarket moneyline. Model choice and every setting come from
+  time-ordered cross-validation inside that season only (later months predicted from earlier ones).
+- **Test**: 2026-27 finals through 2026-11-30, scored once per trial with weights frozen from train. Round 1 already looked at
+  these games' outcomes through other models, so this is a clean test of the new weights but not a virgin sample. The virgin
+  sample is every game from 2026-12-01 on, which the bot records.
+- **Costs** as in round 1. Ranges are bootstrap by day, since one night's games share a market mood.
+
+Signals: Polymarket 10 minutes before the tip; its drift over the last 50 minutes; its trading volume (how far to trust it);
+DraftKings closing no-vig moneyline; DraftKings spread; DraftKings open-to-close move; the walk-forward DHR margin (2025-26 rebuilt
+with the same code and the 2025 prior); a margin-capped DHR; rest days; neutral floor; hot or cold 3-point shooting so far (luck that
+should fade). Injuries are left out of the fit: the ledger starts this season.
+
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T5a | Ridge logistic stack of all signals, pulled toward "Polymarket alone" | Test log loss below Polymarket alone, range above 0 |
+| T5b | Same signals, gradient boosting on top of the Polymarket logit | same |
+| T5c | Polymarket and DraftKings only (2 signals) | same |
+| T6a-b | DHR with margins capped at 20 / 30 (chosen against uncapped on 2025-26) | Test log loss below published DHR |
+| T7a-b | Pregame bets from the best of T5 at 2 / 3 cents after costs | Test ROI range above 0 |
+| T8 | Live: logistic on the live state, tip-off price and Polymarket's live price, learned on 2025-26 | Test log loss below Polymarket's live price, range above 0 |
+| T9a-b | Live bets from T8 at 3 / 5 cents, filled a minute later | Test ROI range above 0 |
+
+Ten more trials, twenty in all. A pass at this size means the range clears 0, not just the middle.
