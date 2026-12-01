@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sports Analytics</title>
-<meta name="description" content="D1 Hoops (college basketball), Baseline (pro tennis) and Gridiron (college football): rankings, charts and live scores.">
+<meta name="description" content="D1 Hoops (college basketball), The Install (NFL), Gridiron (college football) and Baseline (pro tennis): rankings, stats, charts and scores.">
 <meta name="theme-color" content="#0E0F12">
 <style>
   :root { color-scheme: dark; }
@@ -12,7 +12,7 @@
   main { width: min(920px, 100% - 40px); padding: 48px 0; }
   h1 { font: 900 clamp(40px, 8vw, 72px)/0.95 "Arial Narrow", system-ui, sans-serif; letter-spacing: -0.01em; text-transform: uppercase; margin: 0 0 8px; }
   p.lede { color: #9AA0AA; margin: 0 0 32px; }
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
   a.card { display: block; text-decoration: none; color: inherit; background: #191B20; border: 1px solid #2A2D35; border-radius: 20px; padding: 24px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
   a.card:hover, a.card:focus-visible { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 12px 40px -12px var(--c); outline: none; }
   .ball { width: 56px; height: 56px; border-radius: 50%; background: var(--c); box-shadow: 0 0 28px -4px var(--c); margin-bottom: 18px; }
@@ -28,6 +28,7 @@
   <p class="lede">Rankings, charts and live scores, one site per sport.</p>
   <div class="grid">
     <a class="card" href="d1-hoops/" style="--c:#FF8C28"><div class="ball"></div><h2>D1 Hoops</h2><p>College basketball: power ratings, predictions, player rankings and charts for every D-I team.</p><div class="go">Open D1 Hoops →</div></a>
+    <a class="card" href="nfl/" style="--c:#6FA0E8"><div class="ball oval"></div><h2>The Install</h2><p>NFL: every game of the season replayed from above, with player and team stats, formations and a playbook for all 32 teams.</p><div class="go">Open The Install →</div></a>
     <a class="card" href="tennis/" style="--c:#D4FF3A"><div class="ball"></div><h2>Baseline</h2><p>Pro tennis: live scores, world rankings, serve and return stats for both tours.</p><div class="go">Open Baseline →</div></a>
     <a class="card" href="football/" style="--c:#FF5A36"><div class="ball oval"></div><h2>Gridiron</h2><p>College football: live scores, polls, every FBS player's stats and animated maps of their targets, throws and carries.</p><div class="go">Open Gridiron →</div></a>
   </div>

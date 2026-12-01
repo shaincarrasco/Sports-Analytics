@@ -1,0 +1,3465 @@
+[
+ {
+  "id": "inside-zone",
+  "kind": "run",
+  "title": "Inside zone",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The whole line steps the same way and the back runs downhill between the tackles.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "it will generally look for the running back to hit a hole in between the tackles"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "The line is moving the same direction as the running back."
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He starts at the playside guard, then hits the hole, bounces outside, or cuts back.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "his first read is the play side A Gap, which is the bang read"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone run",
+      "url": "https://en.wikipedia.org/wiki/Zone_run",
+      "date": "2024-08-22",
+      "quote": "the inside zone has its first landmark around the guards original position"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "Sources differ on his read: PFF says the defensive tackles; a former college coach says the end or the nose.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "the running backs read the defensive tackles, rather than starting with the defensive end"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "either read the five technique or nose guard on the front side"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "Linemen double-team a defensive lineman, then one climbs to block a linebacker.",
+    "player": "offensive line",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "they’ll look to double team, if possible, before finding their predetermined second-level assignment"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "they're going to work the double team to the backside and then climb to the second level"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It can hit several gaps, so the back runs to the best opening.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "there are multiple gaps in which the play can hit"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone run",
+      "url": "https://en.wikipedia.org/wiki/Zone_run",
+      "date": "2024-08-22",
+      "quote": "requires the running back to read the blocks in front of him and choose the best crease to enter"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Bear fronts hurt it: three big men inside take away double teams and keep blockers off linebackers.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down the Bear front and its effectiveness in the NFL",
+      "url": "https://www.pff.com/news/nfl-bear-front-effectiveness-zone-runs-2021",
+      "date": "2021-11-05",
+      "quote": "this prevents the offensive line from getting double teams"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "46 defense",
+      "url": "https://en.wikipedia.org/wiki/46_defense",
+      "date": "2026-12-01",
+      "quote": "this makes it difficult for the offensive linemen to reach any of the linebackers"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Line and back go the same way. On duo, the line blocks the opposite way from the back.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "these guys are all working the same direction of the running back"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "you're gonna see double teams washing out the D line to the left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "outside-zone",
+  "kind": "run",
+  "title": "Outside zone",
+  "aka": [
+   "stretch",
+   "wide zone"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The line moves sideways to stretch the defense while the back aims near the edge.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "you're putting lateral stress on the defense to flow with the run and protect the perimeter"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone run",
+      "url": "https://en.wikipedia.org/wiki/Zone_run",
+      "date": "2024-08-22",
+      "quote": "the outside zone aims at the off-tackle area"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "They step sideways together and block the first defender who crosses them.",
+    "player": "offensive line",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "tackle, guard and center to work in unison while blocking the first defender who shows in their gap"
+     },
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "block the first man who crosses your face while continuing upfield"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He presses the edge, reads the outside defender, and makes one cut.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "it’s crucial that the running back read his keys decisively while relying on only one quick cut"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "It's really important here for the running back to press the outside"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It can hit anywhere, because linebackers who chase too hard open a cutback lane.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "Outside zone can and will hit anywhere, playside and backside"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "which can open up cutback lanes if the linebackers over pursue"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It is hard to coach, and blockers must often cut off a defender with the better angle.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "Reach blocks are difficult because usually you're trying to cut off a defender that has a leverage advantage"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "outside zone is one of the hardest plays to coach and takes the most investment"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams run it from shotgun, pistol or under center, with many player groups.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "Teams will run the outside zone from a shotgun alignment, pistol or with the back in the “dot”"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The name is disputed: PFF also calls it stretch, while Wikipedia says stretch is a different play.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "Also known as a “stretch” play"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Zone run",
+      "url": "https://en.wikipedia.org/wiki/Zone_run",
+      "date": "2024-08-22",
+      "quote": "wrongly labeled as the stretch (which is in fact a different play)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "split-zone",
+  "kind": "run",
+  "title": "Split zone",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A zone run where a tight end or H-back crosses the formation to block the backside edge.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the tight end come across the formation and block the defensive end on the backside"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "The split zone is a variation of the base zone-running game with the F/H-Back pulling opposite the blocking scheme"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He kicks out the last backside defender so that man cannot make the tackle.",
+    "player": "H-back or tight end",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the sift block kicks out the end man and prevents them from impacting the play"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "to kick out the cutback defender"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He can press the play side or cut back behind the crossing block.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "press the ball to the play-side of the formation or cut back to attack the running lane created"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Sources differ: one says the crossing block makes linebackers hesitate; the other shows them flowing hard, opening the cutback.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "cause the linebackers to hesitate and not flow as aggressively to the play side"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "This forces the second-level linebackers to flow hard to the play-side"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It helps against five-man fronts because the line can ignore the backside end.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "It's also good against 5 man fronts because it lets the offensive line basically ignore the backside end"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Watch for a tight end or H-back cutting across against the direction the line steps.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "with the F/H-Back pulling opposite the blocking scheme up front"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "they have the tight end come across the formation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "duo",
+  "kind": "run",
+  "title": "Duo",
+  "aka": [
+   "power without a puller"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "An inside run built on double teams, with no pulling lineman.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "the offensive line is looking to create movement through multiple double teams"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "duo, which is often referred to as power without the puller"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "They stay on the double teams instead of rushing up to linebackers.",
+    "player": "offensive line",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the blockers aren't trying to quickly climb to the second level, the priority is to sustain the double teams"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He reads a linebacker: if that man steps inside, bounce out; if he stays outside, go up the middle.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "If the middle linebacker stays outside, the running back can jam the ball up the middle"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "If he fits inside, the running back, bounces out to the C Gap"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "When the back bounces out, he often meets a cornerback one-on-one, which favors the offense.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the unblocked defender is going to be a cornerback or a nickel, which is a favorable matchup"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "If the running back bounces the ball out, it should be a one-on-one between him and the corner"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "A fullback blocking the edge linebacker often stalemates, which stops a clean bounce outside.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "This is a tough block that a lot of times is going to be a stalemate"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams run it toward the tight end side.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "It's always run to the strong side, so the side of the formation with the tight end"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Nobody pulls, and the line blocks down the opposite way from the back.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "they're all down blocking the opposite direction of the flow of the running back"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "you're gonna see double teams washing out the D line to the left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "power",
+  "kind": "run",
+  "title": "Power",
+  "aka": [
+   "Power O"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The front side blocks down while one backside lineman pulls around to lead.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "a single pulling offensive lineman from the backside of the play to the front side of the play"
+     },
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "a backside guard pulls down the line and through the hole as a lead blocker"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He pulls through the hole and blocks a linebacker.",
+    "player": "backside guard",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "with the backside guard pulling up through the hole to fit on the linebacker"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "The backside guard is gonna pull for Mike"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He usually kicks out the edge defender, though he can trade jobs with the pulling guard.",
+    "player": "fullback",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "leads the fullback to kick out the primary support"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "You can either have the guard kick out the defensive end and the fullback lead"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He waits for his blocks and stays on the front side; cutting back is usually a mistake.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "cutting back on power is generally not advised"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "The back is hitting it frontside and reading A to B to C to D to bounce."
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It sends lead blockers to one spot the offense picks in advance.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "power plays have a predetermined point of attack"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "the power game is designed to create specific running lanes with lead blockers at the point of attack"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It needs several clean blocks to give the back room.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "it’s more dependent on multiple clean blocks in order to give the running back room to operate"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "The one-back version goes after the lighter fronts in nickel and dime defenses.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "it targets six- and seven-man fronts in defensive sub-packages (Nickel, Dime)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "counter",
+  "kind": "run",
+  "title": "Counter",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two blockers come from the backside while the front side blocks down.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "there is a second blocker coming from the backside to the playside"
+     },
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "instead of just a guard pulling, the tackle gets mobile, too"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "The pulling guard kicks out the end; the second puller turns up inside that block.",
+    "player": "pullers",
+    "sources": [
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "The guard's job is simply to kick out the end, creating an outside seal"
+     },
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "The tackle then wraps through the hole, inside the new seal"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "Who pulls varies: A to Z says guard and tight end is most common in the NFL; NFL.com describes guard and tackle.",
+    "player": "pullers",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the most common version of counter is with the guard and tight end as pullers"
+     },
+     {
+      "who": "NFL.com",
+      "title": "Inside look at the NFL's most popular run blocking concepts",
+      "url": "https://www.nfl.com/news/inside-look-at-the-nfl-s-most-popular-run-blocking-concepts-0ap3000000794734",
+      "date": "2017-03-23",
+      "quote": "instead of just a guard pulling, the tackle gets mobile, too"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He steps away from the run first, which buys time for the blockers.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the running back takes a counter step away from the run to create misdirection for the linebackers"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "using the counterstep (buys time for fullback to clear to the open side of the formation)"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The false start pulls linebackers the wrong way and gives blockers better angles.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "create misdirection for the linebackers and set up easier blocking angles"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "This will force the second-level linebackers to flow (creating blocking angles for the offense)"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "A defensive tackle can shoot through the gap the pulling guard leaves.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the defensive tackle rushes into the backfield through the vacated gap"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Definitions differ: PFF looks for a second backside blocker; A to Z looks for the back’s first step away.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "there is a second blocker coming from the backside to the playside"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "The main difference is the running backs footwork with counter"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trap",
+  "kind": "run",
+  "title": "Trap",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The offense leaves a defensive lineman unblocked, then a pulling guard blocks him by surprise.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "allowing him to come free, often to his surprise, while using a pulling guard to wash him out"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the offense is leaving one or two linemen unblocked and baiting them to run into the backfield"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He pulls and blocks the lineman who was left alone.",
+    "player": "pulling guard",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "using a pulling guard to wash him out of the play"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "a trap block is from an offensive lineman, usually a guard"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He goes up the middle through the gap the trap opens.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "So the running back can hit the A gap and the blockers can easily seal them off"
+     },
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "giving the running back a clear path into the secondary"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Leaving one man alone lets linemen reach the linebackers right away.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "offenses are able to get two offensive linemen to the second level cleanly"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "Leaving someone unblocked frees up an interior player to climb to the second level immediately"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It stops working when defenders expect it.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "it loses effectiveness if defenders have an idea that it could be coming"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Use it as a change of pace against linemen who charge upfield.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "take advantage of aggressive defensive linemen getting upfield"
+     },
+     {
+      "who": "PFF",
+      "title": "Breaking down PFF's run concepts",
+      "url": "https://www.pff.com/news/breaking-down-pffs-run-concepts",
+      "date": "2018-06-27",
+      "quote": "most often a down lineman who is looking to penetrate upfield"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "If a tight end makes the trap block instead of a guard, it is called wham.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "A wham block is from the tight end, most often on a three technique"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "The Wham is an inside power scheme (lead concept) with a trap block"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "iso",
+  "kind": "run",
+  "title": "Iso",
+  "aka": [
+   "isolation",
+   "halfback lead",
+   "Lead Open"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A straight-ahead run where the fullback leads and blocks one linebacker.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "Iso is a downhill running scheme that utilizes a Fullback as a lead blocker on a linebacker"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "Iso (American football)",
+      "url": "https://en.wikipedia.org/wiki/Iso_(American_football)",
+      "date": "2026-10-22",
+      "quote": "designed to isolate the fullback on a lead block with a linebacker"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He takes on the linebacker one-on-one in the hole.",
+    "player": "fullback",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "That leaves the fullback in a one-on-one situation versus the Will ‘backer"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "\"isolated\" in one-on-one with the linebacker as a lead blocker"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He follows the fullback and cuts off his block.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "follow the Fullback and burst toward the leverage he has at the second level"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "Peterson can make one cut off the fullback and get through the second level"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It gets downhill fast and needs no disguise.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "it gets the ball downhill FAST"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "it doesn’t require window dressing or disguise to execute"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Smaller, weaker lines struggle, because linemen must win one-on-one blocks.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "Teams with smaller, weaker Offensive Linemen are going to have less success with this scheme"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams run it mostly from the I formation with a fullback on the field.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "Iso (American football)",
+      "url": "https://en.wikipedia.org/wiki/Iso_(American_football)",
+      "date": "2026-10-22",
+      "quote": "almost always run out of I-formations"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "the Lead Open is run out of an “I” alignment"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Sources differ on direction: Throw Deep says usually the strong side; Bleacher Report describes it to the weak side.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Iso Play: Everything You Need to Know",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-iso-play-everything-you-need-to-know",
+      "date": "2023-07-02",
+      "quote": "Iso is generally ran to the strong side of the formation"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "one of the most common power schemes run to the weak side of the formation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toss-sweep",
+  "kind": "run",
+  "title": "Toss sweep",
+  "aka": [
+   "toss"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The quarterback pitches the ball back to a runner heading for the edge.",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Toss Sweep? The Pitch, Blocks and Outside Read",
+      "url": "https://www.footballnationusa.com/post/what-is-toss-sweep-football",
+      "date": "2026-10-10",
+      "quote": "A toss sweep is an outside run that begins with a backward pitch from the quarterback to a runner."
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Toss Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-toss-play",
+      "date": "2023-05-25",
+      "quote": "toss it to the running back who is trying to get to the edge of the defense"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He stays with his lead blocker and turns upfield when the block opens space.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Toss Sweep? The Pitch, Blocks and Outside Read",
+      "url": "https://www.footballnationusa.com/post/what-is-toss-sweep-football",
+      "date": "2026-10-10",
+      "quote": "He stays connected to his lead blocks and turns upfield when leverage appears."
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Toss Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-toss-play",
+      "date": "2023-05-25",
+      "quote": "follow the Fullback and read his block to determine where to take the ball"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "On the crack toss version, he pulls outside to lead, often at the cornerback.",
+    "player": "playside tackle",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "with the play-side tackle pulling to block the cornerback in run support"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the front side tackle is almost always one of the pullers"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It gets the ball to the edge fast.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Toss Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-toss-play",
+      "date": "2023-05-25",
+      "quote": "Toss is one of the quickest and most efficient methods of getting the ball to the perimeter."
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the quarterback tosses it to the running back to help 'em get to the edge more quickly"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Early pressure off the edge can end it before it starts.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Toss Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-toss-play",
+      "date": "2023-05-25",
+      "quote": "Toss is susceptible to immediate edge pressure"
+     },
+     {
+      "who": "Football Nation",
+      "title": "What Is a Toss Sweep? The Pitch, Blocks and Outside Read",
+      "url": "https://www.footballnationusa.com/post/what-is-toss-sweep-football",
+      "date": "2026-10-10",
+      "quote": "Penetration before the pitch or a clean tackle outside can stop the play before it gains yardage."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It needs a fast back who can reach the edge.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Toss Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-toss-play",
+      "date": "2023-05-25",
+      "quote": "without a fast player at running back who can get to the edge quickly"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams turn to crack toss when they are losing the blocks inside.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "are a good way to take the fight somewhere else if a team's struggling to block on the interior"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "draw",
+  "kind": "run",
+  "title": "Draw",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A run that looks like a pass first, then becomes a late handoff.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "a run play where the offense tries to make it look like a pass play briefly"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "an inside run where the quarterback gets into his drop and influences the linebackers to spread out"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "They show pass block and let the edge rushers run upfield.",
+    "player": "tackles",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "Take a pass set and invite the Defensive End upfield."
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "they'll under set and try to force the edge rushers upfield"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "They show pass, then climb to block linebackers.",
+    "player": "guards",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "Take a pass set, then climb for the left Inside Linebacker"
+     },
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "the guards set and then climb to the linebackers"
+     }
+    ]
+   },
+   {
+    "slot": "job",
+    "text": "He waits as if to pass block, then takes the ball.",
+    "player": "running back",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "take a shuffle step towards the QB while looking straight ahead (as if scanning in pass protection)"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It punishes defenders who drop back expecting a pass.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "meant to take advantage of linebackers over committing to pass coverage"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "take advantage of a defense’s commitment to defending the pass"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams call it on downs when everyone expects a pass.",
+    "sources": [
+     {
+      "who": "A to Z Sports",
+      "title": "Explaining how an NFL run game works: Film Breakdown",
+      "url": "https://atozsports.com/film-room/explaining-how-nfl-run-game-works-film-breakdown/",
+      "date": "2023-09-28",
+      "quote": "Teams run this most often on obvious pass situations"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "in seemingly obvious passing situations"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "An inside blitz can catch the back behind the line.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to the Draw Play",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-the-draw-play",
+      "date": "2023-07-25",
+      "quote": "the Tailback is most likely going to be caught in the backfield"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "doubles",
+  "kind": "formation",
+  "title": "Doubles",
+  "aka": [
+   "2x2"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two eligible receivers line up on each side of a shotgun quarterback.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "A four-receiver spread with two eligible receivers to each side and a shotgun backfield."
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "formation with two eligible receivers on either side"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It spreads the defense and leaves fewer men inside to stop the run.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "Stretches the defense horizontally and opens run lanes inside."
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "leave fewer defenders between the tackles to stop the run game"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Threats on both sides push the defense to show its coverage.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "Forces coverage declarations because both sides have receiver threats."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Near the goal line there is less space to use.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "Short-yardage and red-zone space is reduced near the goal line."
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It suits quick throws, run-pass options and read-option runs.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "Ideal for RPOs, quick game, and read-option football."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trips",
+  "kind": "formation",
+  "title": "Trips",
+  "aka": [
+   "3x1"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three receivers line up on one side and a single receiver on the other.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "three eligible receivers to one side, and a single receiver to the backside"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "Trips left (3 wide receivers on the same side)"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The defense must choose: shift toward the three receivers or stay balanced.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "Do they rotate the coverage toward the side with the most receivers?"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "If the lone receiver is a star, single coverage on him is what the offense wants.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "they probably don't want to leave him in single coverage, since that's what the offense wants"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Almost every team runs some version of it.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "another example of a formation that almost everyone runs in football in one way or another"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bunch",
+  "kind": "formation",
+  "title": "Bunch",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three receivers line up close together, often in a triangle.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "usually three close together in a triangle or stacked vertical release"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "any formation that features a 3-man alignment of wide receivers"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Receivers cross right after the snap, which can free one from man coverage.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "the ability for the receivers to cross paths just after the snap"
+     },
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Creates free releases against press-man coverage."
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Defenders must talk and sort out who takes whom.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Forces defensive communication on switches, rubs, and route exchanges."
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "you need special calls and combination coverages"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Bad timing risks a penalty for an illegal pick.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Illegal pick/rub penalties become a risk if timing is poor."
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams run from it too, including crack toss and duo.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "Run from a bunch alignment, the Crack Toss allows the offense to block down"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "That's a very common way people are blocking Duo nowadays out of a bunch"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "empty",
+  "kind": "formation",
+  "title": "Empty",
+  "aka": [
+   "five-wide"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "All five eligible receivers spread out, so the quarterback is alone in the backfield.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "the quarterback lines up in the backfield as the sole man in the backfield"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "all of the backs play near the line of scrimmage to act as extra wide receivers or tight ends"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It spreads the defense as wide as it will go.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "it literally spreads defenses out as much as possible"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "used to spread the field, often to open up short inside routes or screen routes"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Only five men block, so rushers reach the quarterback more easily.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "pass rushing defensive linemen have an easier time getting to the quarterback"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams use it most on clear passing downs.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "This formation is most often used on obvious passing downs in the NFL and college football"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Sources differ: Wikipedia calls it almost only a passing look; Throw Deep says teams also run from it.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "This is almost exclusively a passing formation"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "call creative running plays that take advantage of the holes that are naturally created in a defense"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ace",
+  "kind": "formation",
+  "title": "Ace (singleback, 12 personnel)",
+  "aka": [
+   "singleback",
+   "single set back"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One back lines up behind the quarterback, with no fullback.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "one running back lined up about five yards behind the quarterback"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "You've got one back in the backfield behind the quarterback"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Names vary: Bleacher Report uses Ace for two tight ends; Throw Deep uses it for any balanced two-by-two look.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Power-Running Game",
+      "url": "https://bleacherreport.com/articles/2064621-nfl-101-introducing-the-power-running-game",
+      "date": "2014-05-16",
+      "quote": "Ace/12 (2WR-2TE-1RB)"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "formation with two eligible receivers on either side"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "With two tight ends, teams can run or pass and choose their matchups.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "It's a more balanced formation that allows offenses to dictate matchups"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "teams can find balance out of the 12 personnel"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Sources split: Wikipedia says singleback is normally for passing; GoRout says coaches use 12 personnel to run.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "This formation is normally used for a pass play, but can also be good for running"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "At its core, coaches lean on 12 personnel to run the ball"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Most coaches say singleback only when the quarterback is under center.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "most coaches only call it a Single Back formation when the quarterback lines up directly under center"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "i-form",
+  "kind": "formation",
+  "title": "I formation",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A fullback and a tailback line up in a row behind the quarterback.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "lined up behind the quarterback to look like the letter \"I\""
+     },
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "consists of two backs lined up behind the quarterback"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The fullback reaches the linebacker fast and opens space between the tackles.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "The offense can get the fullback to block on the middle linebacker in a hurry"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "with the fullback positioned forward with a tailback behind, providing mass at the point of attack"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Defenses see it so rarely now that it is hard to prepare for.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "It's really hard to defend I-Backs."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "A fullback blocking a linebacker at the line does not always win.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "a fullback just running and blocking a Sam on the line of scrimmage is not always a win"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It has lost ground to shotgun formations.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "superseded over the past decade or so by formations that put the quarterback in the shotgun formation"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "we might see two snaps of I-Backs the entire season"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pistol",
+  "kind": "formation",
+  "title": "Pistol",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A shorter shotgun with the back directly behind the quarterback.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "It is essentially a shotgun variation, with the quarterback lined up closer than in standard shotgun"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "the running back is lined up directly behind the quarterback, unlike the typical shotgun formation"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The back runs straight downhill while the quarterback still has time to throw.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "The running back would be able to come straight downhill, take the handoff and build up momentum"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Smaller backs can hide behind the offensive line.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "This also allows the smaller halfbacks to hide behind the offensive line"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "The back starts deep behind the quarterback, so he sees rushers late when he pass blocks.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "it is sometimes tougher for him to see the defense when he's supposed to be pass blocking"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams use it for zone runs and run-pass options.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "a favored formation of teams running the run-pass option (RPO) offense"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: Introducing the Zone-Running Game",
+      "url": "https://bleacherreport.com/articles/2072415-nfl-101-introducing-the-zone-running-game",
+      "date": "2014-05-23",
+      "quote": "the inside zone scheme from the shotgun and pistol alignments"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wing",
+  "kind": "formation",
+  "title": "Wing",
+  "aka": [
+   "wingback"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A blocker lines up just behind the line, right beside the tight end.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "a blocker just off the line of scrimmage and lined up extremely close to the tight end"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "lines up one step behind and to the side of the tight end"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "In the single wing, it gives the offense leverage to block and run.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "it's used to try to create leverage for the offense to block defenders and run the ball"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams now run duo with the fullback moved out to wing.",
+    "sources": [
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "what they've done is taken the fullback and just made him a wing"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "In the wing-T, the wing goes in motion to help sell fakes.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "The other (the wing back) almost always goes in motion towards the QB at the snap"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "The formation uses a lot of quick motion by one of the backs lined up close to the line"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "goal-line",
+  "kind": "formation",
+  "title": "Goal line (heavy)",
+  "aka": [
+   "jumbo",
+   "heavy"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A packed short-yardage set with extra tight ends and backs, usually without wide receivers.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "This formation typically has no wide receivers, and often employs 3 tight ends and 2 running backs"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "it gets as many big bodies on the field as possible to drive those last few inches"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Sources name different groups: Bleacher Report calls 23 jumbo, ESPN calls 22 the old goal-line set, GoRout ties 13 to short yardage.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "The 23, however, is aptly named the \"jumbo package\""
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "This is an old school goal-line and short-yardage set"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "common in short yardage situations"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Three tight ends win the edges and add gaps the defense must fill.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "uses three tight ends to win edges and create extra gaps for the defense to account for"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "In Statsbomb’s college data, pulling everyone in tight works best at the goal line.",
+    "sources": [
+     {
+      "who": "Statsbomb",
+      "title": "The Goal Line",
+      "url": "https://blogarchive.statsbomb.com/articles/football/the-goal-line/",
+      "date": "2022-10-24",
+      "quote": "Bringing everybody in for tight formations is the most successful use of formation on the goal line."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It tells the defense a run is likely.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "This is as close as a team can get to giving away its plans to run the ball"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "List of formations in American football",
+      "url": "https://en.wikipedia.org/wiki/List_of_formations_in_American_football",
+      "date": "2026-11-22",
+      "quote": "In most cases, it is exclusively a running formation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tight",
+  "kind": "formation",
+  "title": "Tight (condensed splits)",
+  "aka": [
+   "condensed",
+   "reduced splits"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Receivers line up closer to the offensive line than usual.",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Condensed Formation in Football?",
+      "url": "https://www.footballnationusa.com/post/what-is-a-condensed-formation-in-football-why-tight-splits-work",
+      "date": "undated",
+      "quote": "A condensed formation brings one or more eligible receivers closer to the offensive line than their normal wide alignment."
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Receivers get a shorter path to block for the run.",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Condensed Formation in Football?",
+      "url": "https://www.footballnationusa.com/post/what-is-a-condensed-formation-in-football-why-tight-splits-work",
+      "date": "undated",
+      "quote": "A receiver closer to the formation can reach a run defender on a shorter path."
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "just align him in there with a cut split to allow him to block right there"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "offenses can reduce alignments on the perimeter by inserting wide receivers off motion to gain more blockers"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Receivers have more open space between them and the sideline.",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Condensed Formation in Football?",
+      "url": "https://www.footballnationusa.com/post/what-is-a-condensed-formation-in-football-why-tight-splits-work",
+      "date": "undated",
+      "quote": "A receiver near the core has more space between himself and the sideline."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Tight spacing can pull defenders in, and corners can shift to guard the outside.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Compressed spacing can also compress defenders near the ball."
+     },
+     {
+      "who": "Football Nation",
+      "title": "What Is a Condensed Formation in Football?",
+      "url": "https://www.footballnationusa.com/post/what-is-a-condensed-formation-in-football-why-tight-splits-work",
+      "date": "undated",
+      "quote": "A cornerback may change leverage to account for the outside space"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Check how far the receivers stand from the tackles.",
+    "sources": [
+     {
+      "who": "Football Nation",
+      "title": "What Is a Condensed Formation in Football?",
+      "url": "https://www.footballnationusa.com/post/what-is-a-condensed-formation-in-football-why-tight-splits-work",
+      "date": "undated",
+      "quote": "On television, notice the receivers’ distance from the tackles"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stack",
+  "kind": "formation",
+  "title": "Stack",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One receiver lines up behind another.",
+    "sources": [
+     {
+      "who": "Coaches Insider",
+      "title": "Stacking Wide Receivers and Pass Concepts",
+      "url": "https://coachesinsider.com/football/stacking-wide-receivers-and-pass-concepts",
+      "date": "2021-08-18",
+      "quote": "They are behind the slot receiver."
+     },
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "stacked vertical release"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "A defender who jams the front man gives the back man a free release.",
+    "sources": [
+     {
+      "who": "Coaches Insider",
+      "title": "Stacking Wide Receivers and Pass Concepts",
+      "url": "https://coachesinsider.com/football/stacking-wide-receivers-and-pass-concepts",
+      "date": "2021-08-18",
+      "quote": "which gives our back receiver a free release"
+     },
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Creates free releases against press-man coverage."
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Defenders must sort out traffic after the snap.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "force defenders to sort traffic after the snap"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It helps in the red zone.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Useful in the red zone where receivers need leverage more than open field."
+     },
+     {
+      "who": "Coaches Insider",
+      "title": "Stacking Wide Receivers and Pass Concepts",
+      "url": "https://coachesinsider.com/football/stacking-wide-receivers-and-pass-concepts",
+      "date": "2021-08-18",
+      "quote": "When you get inside the red zone, the stack receivers is a good look for us."
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It needs exact spacing, and one high school coach had little success throwing deep from it.",
+    "sources": [
+     {
+      "who": "CFBTrack",
+      "title": "Bunch / Stack Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/bunch-stack-formation",
+      "date": "2026-04-29",
+      "quote": "Requires precise receiver spacing and route discipline."
+     },
+     {
+      "who": "Coaches Insider",
+      "title": "Stacking Wide Receivers and Pass Concepts",
+      "url": "https://coachesinsider.com/football/stacking-wide-receivers-and-pass-concepts",
+      "date": "2021-08-18",
+      "quote": "We were not too successful with the deep pass game"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t-form",
+  "kind": "formation",
+  "title": "T formation (Bears)",
+  "aka": [
+   "full house"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three backs line up in a row behind the quarterback, making a T shape.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "three running backs line up in a row about five yards behind the quarterback"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "Having three backs in the backfield"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Fakes to several backs make the play hard to guess.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "the quarterback under center makes offenses very unpredictable"
+     },
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "allows for all kinds of misdirection, play action fakes, and quick handoffs"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It is rare now and shows up mostly near the goal line.",
+    "sources": [
+     {
+      "who": "Throw Deep Publishing",
+      "title": "The Complete Guide to Offensive Football Formations",
+      "url": "https://throwdeeppublishing.com/blogs/football-glossary/the-complete-guide-to-offensive-football-formations",
+      "date": "2022-08-10",
+      "quote": "it is mostly used as a way to beat a goal line defense"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "It is also still used on some levels as a goal line formation"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The old Bears sent one of the three backs in motion as a receiver.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "effectively making one of the three running backs into a receiver as he left the backfield"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "The original version faded when the forward pass became legal.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "T formation",
+      "url": "https://en.wikipedia.org/wiki/T_formation",
+      "date": "2026-01-11",
+      "quote": "as the forward pass was legalized, the original T became obsolete"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p11",
+  "kind": "personnel",
+  "title": "11 personnel",
+  "aka": [
+   "posse"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One running back, one tight end and three receivers.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "The 11 personnel is one running back, one tight end and three wide receivers"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "one running back, one tight end, and three wide receivers"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It spreads the defense and gives the passer more targets.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "it gives an offense more threats in the passing game, stretching defenses vertically and horizontally"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "Use 11 personnel to spread out the offense and create space"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Defenses answer with a fifth defensive back and fewer big men up front.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "teams employ a fifth defensive back to account for the third receiver on the field"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "This personnel grouping forces defenses to use lighter sub-package fronts (six in the box)"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It is one of the most common groups in football.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "one of the most common offensive packages in football"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "11 is the most common offensive personnel grouping for 29 of the 32 teams"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p12",
+  "kind": "personnel",
+  "title": "12 personnel",
+  "aka": [
+   "ace"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One running back, two tight ends and two receivers.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "12 personnel means one running back (the 1), two tight ends (the 2) and two wide receivers"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "if a team sends out one running back and two tight ends, it's called 12 personnel"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Big defenders struggle to cover it and small ones struggle to stop its runs.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "a base defensive alignment will be vulnerable to the pass"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "allows offenses to dictate matchups based on defensive personnel"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The second tight end widens the edge for runs.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "In the run game, they can create a wider porch to set edges."
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams use it to run and to fake the run before throwing.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "play action can be incredibly effective out of 12 personnel"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "offenses can flex to three-wide sets or use the play-action passing game"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "One tight end is usually the receiver and the other the better blocker.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "one tight end is more of a pass-catcher and the other has a bit better blocking ability"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p13",
+  "kind": "personnel",
+  "title": "13 personnel",
+  "aka": [
+   "heavy"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One running back, three tight ends and one receiver.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "lined up with one back (circled in green), three tight ends (yellow) and one wide receiver (red)"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "one running back, three tight ends, and one wide receiver"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Three tight ends win the edges and add gaps the defense must fill.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "uses three tight ends to win edges and create extra gaps for the defense to account for"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It can trick a defense that loads up against the run.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "the 13 personnel can be used as a decoy as well"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "offenses can get creative in the pass game by releasing all three tight ends into routes"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "It signals run more than most groups.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "This is as close as a team can get to giving away its plans to run the ball"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "is a run-heavy package that loads the offense with bigger bodied skill players"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "GoRout says it is not used often; ESPN says three-tight-end plays hit a record in 2025.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "It’s not used often"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "That was the most in a single season since ESPN has that data going back to 2007."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p21",
+  "kind": "personnel",
+  "title": "21 personnel",
+  "aka": [
+   "regular"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Two running backs, one tight end and two receivers.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "21 personnel features two running backs, one tight end, and two wide receivers"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "If a team sends out two running backs and one tight end, it's called 21 personnel"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "The fullback adds a blocker and better angles on runs.",
+    "sources": [
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "offenses can gain numbers and blocking angles by tagging the fullback to lead"
+     },
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "Two running backs and one tight end provide ample run-block support"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It threatens the run while keeping the pass, so play fakes work.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "the offense can maintain a strong threat of the run without ceding the threat of the pass"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "This also creates heavy opportunities for play-action, mirroring the backfield action"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Usage varies: GoRout says many teams base from it; ESPN counts zero 2025 snaps for three NFL teams.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "Many teams use 21 personnel as their base formation"
+     },
+     {
+      "who": "ESPN",
+      "title": "Best NFL offenses in 11, 12, 13, 21, 22 personnel groupings",
+      "url": "https://africa.espn.com/nfl/story/_/id/48881830/nfl-best-offenses-personnel-groupings-cowboys-rams-dolphins",
+      "date": "2026-06-10",
+      "quote": "Least snaps in 2025: Bears, Rams, Arizona Cardinals (zero snaps)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p10",
+  "kind": "personnel",
+  "title": "10 personnel",
+  "aka": [],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "One running back, no tight ends and four receivers.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "The 10 personnel package includes one running back, no tight ends, and four wide receivers"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "the 10 personnel (one back, four receivers) is a spread set that looks like a passing play"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It spreads the defense and suits fast receivers.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "10 personnel is ideal for a roster of speedy receivers."
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "spread them out to create space in the passing game"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "There is no tight end to help, and the box is light if receivers cannot block.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "They have to pick up for the lack of a tight end in this package."
+     },
+     {
+      "who": "CFBTrack",
+      "title": "Spread 2x2 Formation: Formation Diagram & Guide",
+      "url": "https://cfbtrack.com/football-formations/offense/spread-2x2-formation",
+      "date": "2026-04-29",
+      "quote": "Can be lighter in the box if receivers are not good blockers."
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams use it in passing situations such as third and long.",
+    "sources": [
+     {
+      "who": "GoRout",
+      "title": "Football Personnel Groupings: A Guide for Coaches & Players",
+      "url": "https://gorout.com/football-personnel-groupings/",
+      "date": "2026-04-02",
+      "quote": "Pick up a first down on 3rd or 4th-and-long"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "In passing situations, the 10 personnel can be great to keep an extra blocker in the backfield"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "It looks like a pass, so a run can surprise the defense.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Breaking Down NFL Offensive Personnel Groupings",
+      "url": "https://bleacherreport.com/articles/1698299-breaking-down-nfl-offensive-personnel-groupings",
+      "date": "2018-06-03",
+      "quote": "a personnel grouping can be used as a sort of decoy to catch the defense off guard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "over",
+  "kind": "front",
+  "title": "Over",
+  "aka": [
+   "4-3 over"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The 3-technique tackle lines up on the tight end side, with the nose shaded away.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 4-3 Defensive Front",
+      "url": "https://bleacherreport.com/articles/1999358-nfl-101-the-basics-of-the-4-3-defensive-front",
+      "date": "2014-03-21",
+      "quote": "the “3-technique” defensive tackle is aligned to the closed side of the formation (tight end side)"
+     },
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "the 3-technique will be set to the tight end side"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "Three linemen lean toward the tight end; the 3-technique’s side separates over from under.",
+    "sources": [
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "three of the four defensive linemen shift toward the strong side of the offensive formation"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 4-3 Defensive Front",
+      "url": "https://bleacherreport.com/articles/1999358-nfl-101-the-basics-of-the-4-3-defensive-front",
+      "date": "2014-03-21",
+      "quote": "the alignment of the “3-technique” defensive tackle and the Nose"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It puts more linemen where the offense seems likely to run.",
+    "sources": [
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "shift more defensive linemen to the offense’s suspected point of attack, which is called the over"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "Teams use it as a safe base defense.",
+    "sources": [
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "Teams will use the over front as their base defense, as it’s a safe defensive scheme"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It has problems against spread teams.",
+    "sources": [
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "It does, however, have its faults against spread teams."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "under",
+  "kind": "front",
+  "title": "Under",
+  "aka": [
+   "4-3 under"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "The 3-technique tackle lines up away from the tight end.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 4-3 Defensive Front",
+      "url": "https://bleacherreport.com/articles/1999358-nfl-101-the-basics-of-the-4-3-defensive-front",
+      "date": "2014-03-21",
+      "quote": "the “3-technique” defensive tackle aligned to the “open” side"
+     },
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "the 3 technique is now set to the opposite side of the tight end"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The strong-side linebacker walks up to the line near the tight end.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 4-3 Defensive Front",
+      "url": "https://bleacherreport.com/articles/1999358-nfl-101-the-basics-of-the-4-3-defensive-front",
+      "date": "2014-03-21",
+      "quote": "the Sam ‘backer (S) now walked up over the tight end"
+     },
+     {
+      "who": "CanesInSight",
+      "title": "Football School: Inside Zone or Duo? Understanding the running game",
+      "url": "https://www.canesinsight.com/articles/football-school-inside-zone-or-duo-understanding-the-running-game.8229",
+      "date": "2024-05-15",
+      "quote": "you've got this Sam (strongside backer) on the ball over here"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It balances the weak side of the formation.",
+    "sources": [
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "The under front helps to balance out the weak side of the formation"
+     },
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "to shift the linemen to the weak side of the offensive formation, which is called the under"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It depends on a strong-side linebacker who can hold the edge.",
+    "sources": [
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "needs to be an outstanding player to hold the edge and play the run game"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "3-4 teams can play it too, as Houston did in 2013.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 3-4 Defensive Front",
+      "url": "https://bleacherreport.com/articles/2007958-nfl-101-the-basics-of-the-3-4-defensive-front",
+      "date": "2014-03-28",
+      "quote": "The 3-4 Under was a common front run by the Texans"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bear46",
+  "kind": "front",
+  "title": "Bear / 46",
+  "aka": [
+   "Bear",
+   "46",
+   "3-0-3"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three big linemen cover the center and both guards.",
+    "sources": [
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "three defensive linemen line up across from the offense’s center and two guards"
+     },
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "requires 3 defensive tackles to occupy the 3 interior offensive linemen"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "It stops double teams, so linebackers can run free.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down the Bear front and its effectiveness in the NFL",
+      "url": "https://www.pff.com/news/nfl-bear-front-effectiveness-zone-runs-2021",
+      "date": "2021-11-05",
+      "quote": "this prevents the offensive line from getting double teams"
+     },
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "making it impossible for those offensive players to double-team the defender opposite the center"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It is weaker against the pass.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down the Bear front and its effectiveness in the NFL",
+      "url": "https://www.pff.com/news/nfl-bear-front-effectiveness-zone-runs-2021",
+      "date": "2021-11-05",
+      "quote": "Bear fronts likely perform worse against the pass than other fronts"
+     },
+     {
+      "who": "Wikipedia",
+      "title": "46 defense",
+      "url": "https://en.wikipedia.org/wiki/46_defense",
+      "date": "2026-12-01",
+      "quote": "it leaves areas open for receivers to catch passes"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "Power and counter are expected to beat it, but PFF’s numbers are inconclusive.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Breaking down the Bear front and its effectiveness in the NFL",
+      "url": "https://www.pff.com/news/nfl-bear-front-effectiveness-zone-runs-2021",
+      "date": "2021-11-05",
+      "quote": "this is at best inconclusive evidence of a causal relationship"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "The full 46 is rare today, but PFF (2021) sees Bear fronts return to stop zone runs.",
+    "sources": [
+     {
+      "who": "Wikipedia",
+      "title": "46 defense",
+      "url": "https://en.wikipedia.org/wiki/46_defense",
+      "date": "2026-12-01",
+      "quote": "the 46 is rarely used in professional and college football"
+     },
+     {
+      "who": "PFF",
+      "title": "Breaking down the Bear front and its effectiveness in the NFL",
+      "url": "https://www.pff.com/news/nfl-bear-front-effectiveness-zone-runs-2021",
+      "date": "2021-11-05",
+      "quote": "Bear fronts have made a resurgence"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "odd34",
+  "kind": "front",
+  "title": "Odd / 3-4",
+  "aka": [
+   "3-4",
+   "Okie"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "Three defensive linemen, with a nose tackle in the middle, and four linebackers.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 3-4 Defensive Front",
+      "url": "https://bleacherreport.com/articles/2007958-nfl-101-the-basics-of-the-3-4-defensive-front",
+      "date": "2014-03-28",
+      "quote": "three defensive linemen (two defensive ends, one nose tackle) and four linebackers"
+     },
+     {
+      "who": "Dummies.com",
+      "title": "Types of Football Defenses",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/sports-recreation/fantasy-sports/fantasy-football/types-of-football-defenses-205786/",
+      "date": "2016-03-27",
+      "quote": "uses only three defensive linemen, with the one in the middle called the nose tackle (N)"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The nose lines up over the center and guards the gap on each side.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 3-4 Defensive Front",
+      "url": "https://bleacherreport.com/articles/2007958-nfl-101-the-basics-of-the-3-4-defensive-front",
+      "date": "2014-03-28",
+      "quote": "is aligned head-up versus the center (0-technique) and must play both A-gaps"
+     },
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "this defense typically requires an excellent nose tackle to play 2 A gaps"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "Big linemen take up blockers, so inside linebackers can chase the ball.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 3-4 Defensive Front",
+      "url": "https://bleacherreport.com/articles/2007958-nfl-101-the-basics-of-the-3-4-defensive-front",
+      "date": "2014-03-28",
+      "quote": "That frees up the inside linebackers and allows them to run to the football"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "No lineman covers the guards, so they can get to the inside linebackers.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "NFL 101: The Basics of the 3-4 Defensive Front",
+      "url": "https://bleacherreport.com/articles/2007958-nfl-101-the-basics-of-the-3-4-defensive-front",
+      "date": "2014-03-28",
+      "quote": "the two inside linebackers who are uncovered (and unprotected) from both guards"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "It suits teams with many fast linebackers and defensive backs.",
+    "sources": [
+     {
+      "who": "vIQtory Sports",
+      "title": "Defensive Front Install Guide For Defensive Coordinators",
+      "url": "https://www.viqtorysports.com/understanding-defensive-fronts/",
+      "date": "2026-06-01",
+      "quote": "If the team has many speedy linebackers and defensive backs, it may make sense to play a 3-4."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wide9",
+  "kind": "front",
+  "title": "Wide 9",
+  "aka": [
+   "9-technique",
+   "wide nine"
+  ],
+  "claims": [
+   {
+    "slot": "what",
+    "text": "A defensive end lines up far outside the tackle, even beyond a tight end.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Defensive Prototypes: 9-Technique",
+      "url": "https://www.pff.com/news/defensive-prototypes-9-technique",
+      "date": "2015-06-09",
+      "quote": "lines up well wide of the offensive tackle, and outside even the tight end if there is one"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Philadelphia Eagles Wide-Nine Defense: Breaking Down the Scheme",
+      "url": "https://bleacherreport.com/articles/863056-philadelphia-eagles-wide-nine-defense-what-is-this",
+      "date": "2018-06-04",
+      "quote": "when a defensive end (DE) lines up way outside, the technique is called the wide nine"
+     }
+    ]
+   },
+   {
+    "slot": "why",
+    "text": "He gets a running start and a straight path to the quarterback.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Defensive Prototypes: 9-Technique",
+      "url": "https://www.pff.com/news/defensive-prototypes-9-technique",
+      "date": "2015-06-09",
+      "quote": "giving a pass-rusher the straightest line to the quarterback at the top of his drop"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Philadelphia Eagles Wide-Nine Defense: Breaking Down the Scheme",
+      "url": "https://bleacherreport.com/articles/863056-philadelphia-eagles-wide-nine-defense-what-is-this",
+      "date": "2018-06-04",
+      "quote": "they could get a two- or three-step running start to build up speed"
+     }
+    ]
+   },
+   {
+    "slot": "loses",
+    "text": "It opens space inside him for the run.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Defensive Prototypes: 9-Technique",
+      "url": "https://www.pff.com/news/defensive-prototypes-9-technique",
+      "date": "2015-06-09",
+      "quote": "it comes at the expense of opening up space inside that can be exploited in the run game"
+     },
+     {
+      "who": "Bleacher Report",
+      "title": "Philadelphia Eagles Wide-Nine Defense: Breaking Down the Scheme",
+      "url": "https://bleacherreport.com/articles/863056-philadelphia-eagles-wide-nine-defense-what-is-this",
+      "date": "2018-06-04",
+      "quote": "this leaves the defense vulnerable to off-tackle runs"
+     }
+    ]
+   },
+   {
+    "slot": "when",
+    "text": "As of 2015, 4-3 teams mostly save it for sub-packages; 3-4 outside linebackers line up there by default.",
+    "sources": [
+     {
+      "who": "PFF",
+      "title": "Defensive Prototypes: 9-Technique",
+      "url": "https://www.pff.com/news/defensive-prototypes-9-technique",
+      "date": "2015-06-09",
+      "quote": "The Wide-9 as we know it is very much a sub-package alignment"
+     }
+    ]
+   },
+   {
+    "slot": "tell",
+    "text": "The ends crouch like sprinters, well wide of the tackles.",
+    "sources": [
+     {
+      "who": "Bleacher Report",
+      "title": "Philadelphia Eagles Wide-Nine Defense: Breaking Down the Scheme",
+      "url": "https://bleacherreport.com/articles/863056-philadelphia-eagles-wide-nine-defense-what-is-this",
+      "date": "2018-06-04",
+      "quote": "The two DEs get into a sprinter's crouch, ready to explode towards the quarterback"
+     }
+    ]
+   }
+  ]
+ }
+]

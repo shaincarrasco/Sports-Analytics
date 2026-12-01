@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+tests/out/
+pipeline/cache/
+__pycache__/

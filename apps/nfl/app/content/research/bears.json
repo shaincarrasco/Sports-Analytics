@@ -1,0 +1,2428 @@
+{
+ "retired": [
+  {
+   "num": 3,
+   "name": "Bronko Nagurski",
+   "pos": "FB/LB/T",
+   "years": "1930-1937, 1943",
+   "note": "Came back in 1943 and scored in that year's title game win over Washington.",
+   "url": "https://en.wikipedia.org/wiki/Bronko_Nagurski"
+  },
+  {
+   "num": 5,
+   "name": "George McAfee",
+   "pos": "RB/DB/PR",
+   "years": "1940-1941, 1945-1950",
+   "note": "Retired in 1955; he played on the 1940, 1941 and 1946 champions.",
+   "url": "https://en.wikipedia.org/wiki/George_McAfee"
+  },
+  {
+   "num": 7,
+   "name": "George Halas",
+   "pos": "End/HC, owner, founder",
+   "years": "1920-1983",
+   "note": "Number he wore as a playing end; he founded, owned and coached the club.",
+   "url": "https://en.wikipedia.org/wiki/George_Halas"
+  },
+  {
+   "num": 28,
+   "name": "Willie Galimore",
+   "pos": "RB",
+   "years": "1957-1963",
+   "note": "Died at 29 in a July 1964 car crash, months after the 1963 title.",
+   "url": "https://en.wikipedia.org/wiki/Willie_Galimore"
+  },
+  {
+   "num": 34,
+   "name": "Walter Payton",
+   "pos": "RB",
+   "years": "1975-1987",
+   "note": "Left the game as the NFL's career rushing leader with 16,726 yards.",
+   "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+   "num": 40,
+   "name": "Gale Sayers",
+   "pos": "RB/KR",
+   "years": "1965-1971",
+   "note": "Retired at halftime on October 31, 1994, alongside Butkus's 51.",
+   "url": "https://en.wikipedia.org/wiki/Gale_Sayers"
+  },
+  {
+   "num": 41,
+   "name": "Brian Piccolo",
+   "pos": "RB/FB",
+   "years": "1965-1969",
+   "note": "Honors the halfback who died of cancer at 26; Brian's Song told his story.",
+   "url": "https://en.wikipedia.org/wiki/Brian_Piccolo"
+  },
+  {
+   "num": 42,
+   "name": "Sid Luckman",
+   "pos": "QB/DB/P",
+   "years": "1939-1950",
+   "note": "T-formation quarterback who won four titles and once threw seven touchdown passes in a game.",
+   "url": "https://en.wikipedia.org/wiki/Sid_Luckman"
+  },
+  {
+   "num": 51,
+   "name": "Dick Butkus",
+   "pos": "MLB",
+   "years": "1965-1973",
+   "note": "Retired at halftime on October 31, 1994, alongside Sayers's 40.",
+   "url": "https://en.wikipedia.org/wiki/Dick_Butkus"
+  },
+  {
+   "num": 56,
+   "name": "Bill Hewitt",
+   "pos": "End",
+   "years": "1932-1936",
+   "note": "One of the last NFL players to go without a helmet.",
+   "url": "https://en.wikipedia.org/wiki/Bill_Hewitt_(American_football)"
+  },
+  {
+   "num": 61,
+   "name": "Bill George",
+   "pos": "MG/MLB",
+   "years": "1952-1965",
+   "note": "Middle guard who became a Hall of Fame middle linebacker.",
+   "url": "https://en.wikipedia.org/wiki/Bill_George_(linebacker)"
+  },
+  {
+   "num": 66,
+   "name": "Clyde \"Bulldog\" Turner",
+   "pos": "C/LB",
+   "years": "1940-1952",
+   "note": "Retired by the club when his playing career ended.",
+   "url": "https://en.wikipedia.org/wiki/Bulldog_Turner"
+  },
+  {
+   "num": 77,
+   "name": "Red Grange",
+   "pos": "RB/DB",
+   "years": "1925, 1929-1934",
+   "note": "Illinois star whose 1925 signing and tour drew new crowds to pro football.",
+   "url": "https://en.wikipedia.org/wiki/Red_Grange"
+  },
+  {
+   "num": 89,
+   "name": "Mike Ditka",
+   "pos": "TE",
+   "years": "1961-1966",
+   "note": "Retired December 9, 2013, at halftime against Dallas; the most recent number retired.",
+   "url": "https://en.wikipedia.org/wiki/Mike_Ditka"
+  }
+ ],
+ "hof": [
+  {
+   "name": "George Halas",
+   "pos": "Club founder/Club Owner, Head coach, TE/DE",
+   "years": "1920-1983 (owner); coach 40 seasons; player 1920-1928",
+   "inducted": 1963,
+   "url": "https://en.wikipedia.org/wiki/George_Halas"
+  },
+  {
+   "name": "Bronko Nagurski",
+   "pos": "HB/OT/LB",
+   "years": "1930-1937, 1943",
+   "inducted": 1963,
+   "url": "https://en.wikipedia.org/wiki/Bronko_Nagurski"
+  },
+  {
+   "name": "Red Grange",
+   "pos": "HB/CB",
+   "years": "1925, 1929-1934",
+   "inducted": 1963,
+   "url": "https://en.wikipedia.org/wiki/Red_Grange"
+  },
+  {
+   "name": "Ed Healey",
+   "pos": "OT/DT",
+   "years": "1922-1927",
+   "inducted": 1964,
+   "url": "https://en.wikipedia.org/wiki/Ed_Healey"
+  },
+  {
+   "name": "Link Lyman",
+   "pos": "OT/DT",
+   "years": "1926-1928, 1930-1931, 1933-1934",
+   "inducted": 1964,
+   "url": "https://en.wikipedia.org/wiki/Link_Lyman"
+  },
+  {
+   "name": "George Trafton",
+   "pos": "C/DT",
+   "years": "1920-1921, 1923-1932",
+   "inducted": 1964,
+   "url": "https://en.wikipedia.org/wiki/George_Trafton"
+  },
+  {
+   "name": "Paddy Driscoll",
+   "pos": "QB/DB/K, Head Coach",
+   "years": "1926-1929",
+   "inducted": 1965,
+   "url": "https://en.wikipedia.org/wiki/Paddy_Driscoll"
+  },
+  {
+   "name": "Dan Fortmann",
+   "pos": "OG/DT",
+   "years": "1936-1943",
+   "inducted": 1965,
+   "url": "https://en.wikipedia.org/wiki/Dan_Fortmann"
+  },
+  {
+   "name": "Sid Luckman",
+   "pos": "QB/CB/P",
+   "years": "1939-1950",
+   "inducted": 1965,
+   "url": "https://en.wikipedia.org/wiki/Sid_Luckman"
+  },
+  {
+   "name": "George McAfee",
+   "pos": "HB/DB",
+   "years": "1940-1941, 1945-1950",
+   "inducted": 1966,
+   "url": "https://en.wikipedia.org/wiki/George_McAfee"
+  },
+  {
+   "name": "Bulldog Turner",
+   "pos": "C/DT",
+   "years": "1940-1952",
+   "inducted": 1966,
+   "url": "https://en.wikipedia.org/wiki/Bulldog_Turner"
+  },
+  {
+   "name": "Joe Stydahar",
+   "pos": "OT/DT",
+   "years": "1936-1942, 1945-1946",
+   "inducted": 1967,
+   "url": "https://en.wikipedia.org/wiki/Joe_Stydahar"
+  },
+  {
+   "name": "Bill Hewitt",
+   "pos": "TE/DE",
+   "years": "1932-1936",
+   "inducted": 1971,
+   "url": "https://en.wikipedia.org/wiki/Bill_Hewitt_(American_football)"
+  },
+  {
+   "name": "Bill George",
+   "pos": "LB",
+   "years": "1952-1965",
+   "inducted": 1974,
+   "url": "https://en.wikipedia.org/wiki/Bill_George_(linebacker)"
+  },
+  {
+   "name": "George Connor",
+   "pos": "OT/LB",
+   "years": "1948-1955",
+   "inducted": 1975,
+   "url": "https://en.wikipedia.org/wiki/George_Connor_(American_football)"
+  },
+  {
+   "name": "Gale Sayers",
+   "pos": "HB",
+   "years": "1965-1971",
+   "inducted": 1977,
+   "url": "https://en.wikipedia.org/wiki/Gale_Sayers"
+  },
+  {
+   "name": "Dick Butkus",
+   "pos": "LB",
+   "years": "1965-1973",
+   "inducted": 1979,
+   "url": "https://en.wikipedia.org/wiki/Dick_Butkus"
+  },
+  {
+   "name": "George Blanda",
+   "pos": "QB/K",
+   "years": "1949-1958",
+   "inducted": 1981,
+   "url": "https://en.wikipedia.org/wiki/George_Blanda"
+  },
+  {
+   "name": "Doug Atkins",
+   "pos": "DE",
+   "years": "1955-1966",
+   "inducted": 1982,
+   "url": "https://en.wikipedia.org/wiki/Doug_Atkins"
+  },
+  {
+   "name": "George Musso",
+   "pos": "OT/G",
+   "years": "1933-1944",
+   "inducted": 1982,
+   "url": "https://en.wikipedia.org/wiki/George_Musso"
+  },
+  {
+   "name": "Mike Ditka",
+   "pos": "TE",
+   "years": "1961-1966",
+   "inducted": 1988,
+   "url": "https://en.wikipedia.org/wiki/Mike_Ditka"
+  },
+  {
+   "name": "Stan Jones",
+   "pos": "OT",
+   "years": "1954-1965",
+   "inducted": 1991,
+   "url": "https://en.wikipedia.org/wiki/Stan_Jones_(American_football)"
+  },
+  {
+   "name": "Walter Payton",
+   "pos": "HB",
+   "years": "1975-1987",
+   "inducted": 1993,
+   "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+   "name": "Jim Finks",
+   "pos": "General manager",
+   "years": "1974-1982",
+   "inducted": 1995,
+   "url": "https://en.wikipedia.org/wiki/Jim_Finks"
+  },
+  {
+   "name": "Mike Singletary",
+   "pos": "LB",
+   "years": "1981-1992",
+   "inducted": 1998,
+   "url": "https://en.wikipedia.org/wiki/Mike_Singletary"
+  },
+  {
+   "name": "Dan Hampton",
+   "pos": "DE/DT",
+   "years": "1979-1990",
+   "inducted": 2002,
+   "url": "https://en.wikipedia.org/wiki/Dan_Hampton"
+  },
+  {
+   "name": "Richard Dent",
+   "pos": "DE",
+   "years": "1983-1993, 1995",
+   "inducted": 2011,
+   "url": "https://en.wikipedia.org/wiki/Richard_Dent"
+  },
+  {
+   "name": "Brian Urlacher",
+   "pos": "LB",
+   "years": "2000-2012",
+   "inducted": 2018,
+   "url": "https://en.wikipedia.org/wiki/Brian_Urlacher"
+  },
+  {
+   "name": "Jim Covert",
+   "pos": "OT",
+   "years": "1983-1990",
+   "inducted": 2020,
+   "url": "https://en.wikipedia.org/wiki/Jim_Covert"
+  },
+  {
+   "name": "Ed Sprinkle",
+   "pos": "TE/DE",
+   "years": "1944-1955",
+   "inducted": 2020,
+   "url": "https://en.wikipedia.org/wiki/Ed_Sprinkle"
+  },
+  {
+   "name": "Devin Hester",
+   "pos": "KR/WR",
+   "years": "2006-2013",
+   "inducted": 2024,
+   "url": "https://en.wikipedia.org/wiki/Devin_Hester"
+  },
+  {
+   "name": "Steve McMichael",
+   "pos": "DT",
+   "years": "1981-1993",
+   "inducted": 2024,
+   "url": "https://en.wikipedia.org/wiki/Steve_McMichael"
+  }
+ ],
+ "legends": [
+  {
+   "num": 3,
+   "name": "Bronko Nagurski",
+   "pos": "Fullback, tackle",
+   "years": "1930-1937, 1943",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 4,
+   "name": "Keith Molesworth",
+   "pos": "Halfback, quarterback",
+   "years": "1931-1937",
+   "url": "https://en.wikipedia.org/wiki/Keith_Molesworth"
+  },
+  {
+   "num": 4,
+   "name": "Steve Fuller",
+   "pos": "Quarterback",
+   "years": "1984-1987",
+   "url": "https://en.wikipedia.org/wiki/Steve_Fuller_(American_football)"
+  },
+  {
+   "num": 4,
+   "name": "Jim Harbaugh",
+   "pos": "Quarterback",
+   "years": "1987-1993",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 4,
+   "name": "Brad Maynard",
+   "pos": "Punter",
+   "years": "2001-2010",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 5,
+   "name": "George McAfee",
+   "pos": "Halfback, defensive back, return specialist",
+   "years": "1940-1941, 1945-1950",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 6,
+   "name": "Gene Ronzani",
+   "pos": "Halfback, quarterback",
+   "years": "1933-1938, 1944-1945",
+   "url": "https://en.wikipedia.org/wiki/Gene_Ronzani"
+  },
+  {
+   "num": 6,
+   "name": "Kevin Butler",
+   "pos": "Placekicker",
+   "years": "1985-1995",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 7,
+   "name": "George Halas",
+   "pos": "End",
+   "years": "1920-1929",
+   "url": "https://en.wikipedia.org/wiki/George_Halas"
+  },
+  {
+   "num": 7,
+   "name": "Ed Sprinkle",
+   "pos": "Defensive end, end",
+   "years": "1944-1955",
+   "url": "https://en.wikipedia.org/wiki/Ed_Sprinkle"
+  },
+  {
+   "num": 7,
+   "name": "Bob Avellini",
+   "pos": "Quarterback",
+   "years": "1975-1984",
+   "url": "https://en.wikipedia.org/wiki/Bob_Avellini"
+  },
+  {
+   "num": 8,
+   "name": "Hugh Gallarneau",
+   "pos": "Halfback",
+   "years": "1941-1942, 1945-1947",
+   "url": "https://en.wikipedia.org/wiki/Hugh_Gallarneau"
+  },
+  {
+   "num": 8,
+   "name": "Maury Buford",
+   "pos": "Punter",
+   "years": "1985-1986, 1989-1991",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 9,
+   "name": "Bill Osmanski",
+   "pos": "Fullback",
+   "years": "1939-1943, 1946-1947",
+   "url": "https://en.wikipedia.org/wiki/Bill_Osmanski"
+  },
+  {
+   "num": 9,
+   "name": "Bill Wade",
+   "pos": "Quarterback",
+   "years": "1961-1966",
+   "url": "https://en.wikipedia.org/wiki/Bill_Wade"
+  },
+  {
+   "num": 9,
+   "name": "Jim McMahon",
+   "pos": "Quarterback",
+   "years": "1982-1988",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 10,
+   "name": "Jack Manders",
+   "pos": "Halfback, Fullback, Kicker",
+   "years": "1933-1940",
+   "url": "https://en.wikipedia.org/wiki/Jack_Manders"
+  },
+  {
+   "num": 10,
+   "name": "Bobby Douglass",
+   "pos": "Quarterback",
+   "years": "1969-1975",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 11,
+   "name": "Jack Concannon",
+   "pos": "Quarterback",
+   "years": "1967-1971",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 12,
+   "name": "Erik Kramer",
+   "pos": "Quarterback",
+   "years": "1994-1998",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 13,
+   "name": "George Trafton",
+   "pos": "Center, linebacker",
+   "years": "1920-1921, 1923-1932",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 13,
+   "name": "Joe Stydahar",
+   "pos": "Tackle",
+   "years": "1936-1942, 1945-1946",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 14,
+   "name": "Willie Thrower",
+   "pos": "Quarterback",
+   "years": "1953",
+   "url": "https://en.wikipedia.org/wiki/Willie_Thrower"
+  },
+  {
+   "num": 15,
+   "name": "Ed Brown",
+   "pos": "Quarterback, punter",
+   "years": "1954-1961",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 15,
+   "name": "Jim Miller",
+   "pos": "Quarterback",
+   "years": "1998-2002",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 16,
+   "name": "Ed Healey",
+   "pos": "Tackle, guard, end",
+   "years": "1922-1927",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 16,
+   "name": "George Musso",
+   "pos": "Guard, offensive tackle",
+   "years": "1933-1944",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 16,
+   "name": "George Blanda",
+   "pos": "Quarterback, placekicker",
+   "years": "1949-1958",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 17,
+   "name": "Richie Petitbon",
+   "pos": "Safety",
+   "years": "1959-1968",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 18,
+   "name": "Mike Tomczak",
+   "pos": "Quarterback",
+   "years": "1985-1990",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 20,
+   "name": "Mark Carrier",
+   "pos": "Safety",
+   "years": "1990-1996",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 20,
+   "name": "James Allen",
+   "pos": "Running back",
+   "years": "1997-2001",
+   "url": "https://en.wikipedia.org/wiki/James_Allen_(running_back)"
+  },
+  {
+   "num": 21,
+   "name": "Dan Fortmann",
+   "pos": "Guard, linebacker, tackle",
+   "years": "1936-1943",
+   "url": "https://en.wikipedia.org/wiki/Dan_Fortmann"
+  },
+  {
+   "num": 21,
+   "name": "Leslie Frazier",
+   "pos": "Cornerback",
+   "years": "1981-1985",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 21,
+   "name": "Donnell Woolford",
+   "pos": "Cornerback",
+   "years": "1989-1996",
+   "url": "https://en.wikipedia.org/wiki/Donnell_Woolford"
+  },
+  {
+   "num": 21,
+   "name": "R. W. McQuarters",
+   "pos": "Cornerback",
+   "years": "2000-2004",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 22,
+   "name": "Norm Standlee",
+   "pos": "Fullback, linebacker",
+   "years": "1941",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 22,
+   "name": "Dave Duerson",
+   "pos": "Safety",
+   "years": "1983-1989",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 22,
+   "name": "Robert Green",
+   "pos": "Running back",
+   "years": "1993-1996",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 23,
+   "name": "Dave Whitsell",
+   "pos": "Cornerback",
+   "years": "1961-1966",
+   "url": "https://en.wikipedia.org/wiki/Dave_Whitsell"
+  },
+  {
+   "num": 23,
+   "name": "Shaun Gayle",
+   "pos": "Safety",
+   "years": "1984-1994",
+   "url": "https://en.wikipedia.org/wiki/Shaun_Gayle"
+  },
+  {
+   "num": 23,
+   "name": "Jerry Azumah",
+   "pos": "Cornerback, kick returner",
+   "years": "1999-2005",
+   "url": "https://en.wikipedia.org/wiki/Jerry_Azumah"
+  },
+  {
+   "num": 24,
+   "name": "Luke Johnsos",
+   "pos": "End",
+   "years": "1929-1936",
+   "url": "https://en.wikipedia.org/wiki/Luke_Johnsos"
+  },
+  {
+   "num": 24,
+   "name": "Erich Barnes",
+   "pos": "Defensive back",
+   "years": "1958-1960",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 24,
+   "name": "Roosevelt Taylor",
+   "pos": "Safety",
+   "years": "1961-1969",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 24,
+   "name": "Virgil Livers",
+   "pos": "Cornerback",
+   "years": "1975-1979",
+   "url": "https://en.wikipedia.org/wiki/Virgil_Livers"
+  },
+  {
+   "num": 24,
+   "name": "Jeff Fisher",
+   "pos": "Cornerback, return specialist",
+   "years": "1981-1985",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 24,
+   "name": "Vestee Jackson",
+   "pos": "Cornerback",
+   "years": "1986-1990",
+   "url": "https://en.wikipedia.org/wiki/Vestee_Jackson"
+  },
+  {
+   "num": 24,
+   "name": "Glyn Milburn",
+   "pos": "Running back, wide receiver, return specialist",
+   "years": "1998-2001",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 25,
+   "name": "J. C. Caroline",
+   "pos": "Cornerback, halfback",
+   "years": "1956-1965",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 25,
+   "name": "Todd Bell",
+   "pos": "Safety, linebacker",
+   "years": "1981-1984, 1986-1987",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 25,
+   "name": "Brad Muster",
+   "pos": "Fullback",
+   "years": "1988-1992",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 26,
+   "name": "Bennie McRae",
+   "pos": "Cornerback",
+   "years": "1962-1970",
+   "url": "https://en.wikipedia.org/wiki/Bennie_McRae"
+  },
+  {
+   "num": 26,
+   "name": "Matt Suhey",
+   "pos": "Fullback",
+   "years": "1980-1989",
+   "url": "https://en.wikipedia.org/wiki/Matt_Suhey"
+  },
+  {
+   "num": 27,
+   "name": "Walt Harris",
+   "pos": "Cornerback",
+   "years": "1996-2001",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 28,
+   "name": "Willie Galimore",
+   "pos": "Halfback",
+   "years": "1957-1963",
+   "url": "https://en.wikipedia.org/wiki/Willie_Galimore"
+  },
+  {
+   "num": 29,
+   "name": "Ronnie Bull",
+   "pos": "Running back",
+   "years": "1962-1970",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 29,
+   "name": "Dennis Gentry",
+   "pos": "Running back, return specialist, wide receiver",
+   "years": "1982-1992",
+   "url": "https://en.wikipedia.org/wiki/Dennis_Gentry"
+  },
+  {
+   "num": 29,
+   "name": "Raymont Harris",
+   "pos": "Running back",
+   "years": "1994-1997",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 30,
+   "name": "George Wilson",
+   "pos": "End",
+   "years": "1937-1946",
+   "url": "https://en.wikipedia.org/wiki/George_Wilson_(American_football_coach)"
+  },
+  {
+   "num": 30,
+   "name": "Mike Brown",
+   "pos": "Safety",
+   "years": "2000-2008",
+   "url": "https://en.wikipedia.org/wiki/Mike_Brown_(safety)"
+  },
+  {
+   "num": 31,
+   "name": "Joe Fortunato",
+   "pos": "Linebacker",
+   "years": "1955-1966",
+   "url": "https://en.wikipedia.org/wiki/Joe_Fortunato_(linebacker)"
+  },
+  {
+   "num": 31,
+   "name": "Rashaan Salaam",
+   "pos": "Running back",
+   "years": "1995-1997",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 32,
+   "name": "Johnny Lujack",
+   "pos": "Quarterback, safety",
+   "years": "1948-1951",
+   "url": "https://en.wikipedia.org/wiki/Johnny_Lujack"
+  },
+  {
+   "num": 33,
+   "name": "Larry Morris",
+   "pos": "Linebacker, fullback, halfback",
+   "years": "1959-1965",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 34,
+   "name": "Walter Payton",
+   "pos": "Running back",
+   "years": "1975-1987",
+   "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+   "num": 35,
+   "name": "Rick Casares",
+   "pos": "Fullback",
+   "years": "1955-1964",
+   "url": "https://en.wikipedia.org/wiki/Rick_Casares"
+  },
+  {
+   "num": 35,
+   "name": "Roland Harper",
+   "pos": "Fullback",
+   "years": "1975-1982",
+   "url": "https://en.wikipedia.org/wiki/Roland_Harper"
+  },
+  {
+   "num": 35,
+   "name": "Neal Anderson",
+   "pos": "Running back",
+   "years": "1986-1993",
+   "url": "https://en.wikipedia.org/wiki/Neal_Anderson"
+  },
+  {
+   "num": 35,
+   "name": "Anthony Thomas",
+   "pos": "Running back",
+   "years": "2001-2004",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 37,
+   "name": "Tony Parrish",
+   "pos": "Safety",
+   "years": "1998-2001",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 40,
+   "name": "Gale Sayers",
+   "pos": "Halfback, Return specialist",
+   "years": "1965-1971",
+   "url": "https://en.wikipedia.org/wiki/Gale_Sayers"
+  },
+  {
+   "num": 41,
+   "name": "Brian Piccolo",
+   "pos": "Halfback",
+   "years": "1965-1969",
+   "url": "https://en.wikipedia.org/wiki/Brian_Piccolo"
+  },
+  {
+   "num": 42,
+   "name": "Sid Luckman",
+   "pos": "Quarterback, safety",
+   "years": "1939-1950",
+   "url": "https://en.wikipedia.org/wiki/Sid_Luckman"
+  },
+  {
+   "num": 43,
+   "name": "Jim Dooley",
+   "pos": "End, flanker",
+   "years": "1952-1961",
+   "url": "https://en.wikipedia.org/wiki/Jim_Dooley"
+  },
+  {
+   "num": 44,
+   "name": "Terry Schmidt",
+   "pos": "Cornerback",
+   "years": "1976-1984",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 45,
+   "name": "Dick Gordon",
+   "pos": "Wide receiver",
+   "years": "1965-1971",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 45,
+   "name": "Gary Fencik",
+   "pos": "Safety",
+   "years": "1976-1987",
+   "url": "https://en.wikipedia.org/wiki/Gary_Fencik"
+  },
+  {
+   "num": 46,
+   "name": "Angelo Coia",
+   "pos": "Wide receiver",
+   "years": "1960-1963",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 46,
+   "name": "Doug Plank",
+   "pos": "Safety",
+   "years": "1975-1982",
+   "url": "https://en.wikipedia.org/wiki/Doug_Plank"
+  },
+  {
+   "num": 47,
+   "name": "Johnny Morris",
+   "pos": "Flanker, halfback",
+   "years": "1958-1967",
+   "url": "https://en.wikipedia.org/wiki/Johnny_Morris_(American_football)"
+  },
+  {
+   "num": 48,
+   "name": "Beattie Feathers",
+   "pos": "Halfback",
+   "years": "1934-1937",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 48,
+   "name": "Allan Ellis",
+   "pos": "Cornerback",
+   "years": "1973-1980",
+   "url": "https://en.wikipedia.org/wiki/Allan_Ellis_(American_football)"
+  },
+  {
+   "num": 50,
+   "name": "Mike Pyle",
+   "pos": "Center",
+   "years": "1961-1969",
+   "url": "https://en.wikipedia.org/wiki/Mike_Pyle_(American_football)"
+  },
+  {
+   "num": 50,
+   "name": "Waymond Bryant",
+   "pos": "Linebacker",
+   "years": "1974-1978",
+   "url": "https://en.wikipedia.org/wiki/Waymond_Bryant"
+  },
+  {
+   "num": 50,
+   "name": "Mike Singletary",
+   "pos": "Linebacker",
+   "years": "1981-1992",
+   "url": "https://en.wikipedia.org/wiki/Mike_Singletary"
+  },
+  {
+   "num": 51,
+   "name": "Ken Kavanaugh",
+   "pos": "End",
+   "years": "1940-1941, 1945-1950",
+   "url": "https://en.wikipedia.org/wiki/Ken_Kavanaugh"
+  },
+  {
+   "num": 51,
+   "name": "Dick Butkus",
+   "pos": "Linebacker",
+   "years": "1965-1973",
+   "url": "https://en.wikipedia.org/wiki/Dick_Butkus"
+  },
+  {
+   "num": 51,
+   "name": "Jim Morrissey",
+   "pos": "Linebacker",
+   "years": "1985-1993",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 52,
+   "name": "Dan Neal",
+   "pos": "Center",
+   "years": "1975-1983",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 53,
+   "name": "Warrick Holdman",
+   "pos": "Linebacker",
+   "years": "1999-2003",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 54,
+   "name": "Brian Urlacher",
+   "pos": "Linebacker",
+   "years": "2000-2012",
+   "url": "https://en.wikipedia.org/wiki/Brian_Urlacher"
+  },
+  {
+   "num": 55,
+   "name": "Larry Strickland",
+   "pos": "Center",
+   "years": "1954-1959",
+   "url": "https://en.wikipedia.org/wiki/Larry_Strickland"
+  },
+  {
+   "num": 55,
+   "name": "Doug Buffone",
+   "pos": "Linebacker",
+   "years": "1966-1979",
+   "url": "https://en.wikipedia.org/wiki/Doug_Buffone"
+  },
+  {
+   "num": 55,
+   "name": "Otis Wilson",
+   "pos": "Linebacker",
+   "years": "1980-1988",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 56,
+   "name": "Bill Hewitt",
+   "pos": "End",
+   "years": "1932-1936",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 57,
+   "name": "Ray McLean",
+   "pos": "Halfback",
+   "years": "1940-1947",
+   "url": "https://en.wikipedia.org/wiki/Ray_McLean"
+  },
+  {
+   "num": 57,
+   "name": "Tom Thayer",
+   "pos": "Guard, center",
+   "years": "1985-1992",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 57,
+   "name": "Olin Kreutz",
+   "pos": "Center",
+   "years": "1998-2010",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 58,
+   "name": "Wilber Marshall",
+   "pos": "Linebacker",
+   "years": "1984-1987",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 58,
+   "name": "Chris Villarrial",
+   "pos": "Guard",
+   "years": "1996-2003",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 59,
+   "name": "Ron Rivera",
+   "pos": "Linebacker",
+   "years": "1984-1992",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 59,
+   "name": "Rosevelt Colvin",
+   "pos": "Linebacker",
+   "years": "1999-2002",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 60,
+   "name": "Wally Chambers",
+   "pos": "Defensive tackle, defensive end",
+   "years": "1973-1977",
+   "url": "https://en.wikipedia.org/wiki/Wally_Chambers"
+  },
+  {
+   "num": 61,
+   "name": "Bill George",
+   "pos": "Linebacker, guard, defensive tackle",
+   "years": "1952-1965",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 62,
+   "name": "Mark Bortz",
+   "pos": "Guard",
+   "years": "1983-1994",
+   "url": "https://en.wikipedia.org/wiki/Mark_Bortz"
+  },
+  {
+   "num": 63,
+   "name": "Bob Wetoska",
+   "pos": "Tackle, guard, center",
+   "years": "1960-1969",
+   "url": "https://en.wikipedia.org/wiki/Bob_Wetoska"
+  },
+  {
+   "num": 63,
+   "name": "Jay Hilgenberg",
+   "pos": "Center",
+   "years": "1981-1991",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 64,
+   "name": "Ted Albrecht",
+   "pos": "Offensive tackle",
+   "years": "1977-1981",
+   "url": "https://en.wikipedia.org/wiki/Ted_Albrecht"
+  },
+  {
+   "num": 65,
+   "name": "Noah Jackson",
+   "pos": "Guard",
+   "years": "1975-1983",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 65,
+   "name": "Patrick Mannelly",
+   "pos": "Long snapper",
+   "years": "1998-2013",
+   "url": "https://en.wikipedia.org/wiki/Patrick_Mannelly"
+  },
+  {
+   "num": 66,
+   "name": "Clyde \"Bulldog\" Turner",
+   "pos": "Center, linebacker",
+   "years": "1940-1952",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 67,
+   "name": "Ted Karras",
+   "pos": "Guard, tackle, linebacker",
+   "years": "1960-1964",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 67,
+   "name": "George Seals",
+   "pos": "Guard",
+   "years": "1965-1971",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 67,
+   "name": "Jerry Fontenot",
+   "pos": "Center",
+   "years": "1989-1996",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 68,
+   "name": "Jim Osborne",
+   "pos": "Defensive tackle",
+   "years": "1972-1984",
+   "url": "https://en.wikipedia.org/wiki/Jim_Osborne_(defensive_tackle)"
+  },
+  {
+   "num": 69,
+   "name": "Revie Sorey",
+   "pos": "Guard",
+   "years": "1975-1983",
+   "url": "https://en.wikipedia.org/wiki/Revie_Sorey"
+  },
+  {
+   "num": 70,
+   "name": "Herman Lee",
+   "pos": "Tackle, guard",
+   "years": "1958-1966",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 70,
+   "name": "Dennis Lick",
+   "pos": "Offensive tackle",
+   "years": "1976-1982",
+   "url": "https://en.wikipedia.org/wiki/Dennis_Lick"
+  },
+  {
+   "num": 71,
+   "name": "George Connor",
+   "pos": "Tackle, guard, linebacker",
+   "years": "1948-1955",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 71,
+   "name": "Earl Leggett",
+   "pos": "Defensive tackle, defensive end",
+   "years": "1957-1965",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 71,
+   "name": "James \"Big Cat\" Williams",
+   "pos": "Offensive tackle",
+   "years": "1991-2002",
+   "url": "https://en.wikipedia.org/wiki/James_O._Williams"
+  },
+  {
+   "num": 72,
+   "name": "Jim Cadile",
+   "pos": "Guard, tackle",
+   "years": "1962-1972",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 72,
+   "name": "William Perry",
+   "pos": "Defensive tackle",
+   "years": "1985-1993",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 73,
+   "name": "Bill Bishop",
+   "pos": "Defensive tackle, offensive tackle",
+   "years": "1952-1960",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 73,
+   "name": "Mike Hartenstine",
+   "pos": "Defensive end",
+   "years": "1975-1986",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 74,
+   "name": "Jim Covert",
+   "pos": "Offensive tackle",
+   "years": "1983-1990",
+   "url": "https://en.wikipedia.org/wiki/Jim_Covert"
+  },
+  {
+   "num": 75,
+   "name": "Fred Williams",
+   "pos": "Defensive tackle, guard",
+   "years": "1952-1963",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 76,
+   "name": "Steve McMichael",
+   "pos": "Defensive tackle",
+   "years": "1981-1993",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 77,
+   "name": "Red Grange",
+   "pos": "Halfback",
+   "years": "1925, 1929-1934",
+   "url": "https://en.wikipedia.org/wiki/Red_Grange"
+  },
+  {
+   "num": 78,
+   "name": "Stan Jones",
+   "pos": "Guard, defensive tackle",
+   "years": "1954-1965",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 78,
+   "name": "Keith Van Horne",
+   "pos": "Offensive tackle",
+   "years": "1981-1993",
+   "url": "https://en.wikipedia.org/wiki/Keith_Van_Horne"
+  },
+  {
+   "num": 79,
+   "name": "Dick Evey",
+   "pos": "Defensive tackle",
+   "years": "1964-1969",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 80,
+   "name": "James Thornton",
+   "pos": "Tight end",
+   "years": "1988-1992",
+   "url": "https://en.wikipedia.org/wiki/James_Thornton_(tight_end)"
+  },
+  {
+   "num": 80,
+   "name": "Curtis Conway",
+   "pos": "Wide receiver",
+   "years": "1993-1999",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 81,
+   "name": "Doug Atkins",
+   "pos": "Defensive end",
+   "years": "1955-1966",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 81,
+   "name": "Bobby Engram",
+   "pos": "Wide receiver",
+   "years": "1996-2000",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 82,
+   "name": "Ray Bray",
+   "pos": "Guard, defensive end",
+   "years": "1939-1942, 1946-1951",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 82,
+   "name": "Alan Page",
+   "pos": "Defensive tackle",
+   "years": "1978-1981",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 82,
+   "name": "Wendell Davis",
+   "pos": "Wide receiver",
+   "years": "1988-1993",
+   "url": "https://en.wikipedia.org/wiki/Wendell_Davis_(wide_receiver)"
+  },
+  {
+   "num": 83,
+   "name": "Bill McColl",
+   "pos": "End",
+   "years": "1952-1959",
+   "url": "https://en.wikipedia.org/wiki/Bill_McColl"
+  },
+  {
+   "num": 83,
+   "name": "Mac Percival",
+   "pos": "Placekicker",
+   "years": "1967-1973",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 83,
+   "name": "Willie Gault",
+   "pos": "Wide receiver",
+   "years": "1983-1987",
+   "url": "https://en.wikipedia.org/wiki/Willie_Gault"
+  },
+  {
+   "num": 84,
+   "name": "Bo Farrington",
+   "pos": "Tight end",
+   "years": "1960-1963",
+   "url": "https://en.wikipedia.org/wiki/Bo_Farrington"
+  },
+  {
+   "num": 84,
+   "name": "Brian Baschnagel",
+   "pos": "Wide receiver",
+   "years": "1976-1985",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 84,
+   "name": "Chris Gedney",
+   "pos": "Tight end",
+   "years": "1993-1996",
+   "url": "https://en.wikipedia.org/wiki/Chris_Gedney"
+  },
+  {
+   "num": 85,
+   "name": "Dennis McKinnon",
+   "pos": "Wide receiver",
+   "years": "1983-1989",
+   "url": "https://en.wikipedia.org/wiki/Dennis_McKinnon"
+  },
+  {
+   "num": 86,
+   "name": "Bob Parsons",
+   "pos": "Punter, tight end",
+   "years": "1972-1983",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 86,
+   "name": "Marty Booker",
+   "pos": "Wide receiver",
+   "years": "1999-2003, 2008",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 87,
+   "name": "Harlon Hill",
+   "pos": "End, defensive back",
+   "years": "1954-1961",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 87,
+   "name": "Ed O'Bradovich",
+   "pos": "Defensive end",
+   "years": "1962-1971",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 87,
+   "name": "Emery Moorehead",
+   "pos": "Tight end, Wide receiver",
+   "years": "1981-1988",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 87,
+   "name": "Tom Waddle",
+   "pos": "Wide receiver",
+   "years": "1989-1994",
+   "url": "https://en.wikipedia.org/wiki/Tom_Waddle"
+  },
+  {
+   "num": 88,
+   "name": "Bobby Joe Green",
+   "pos": "Punter",
+   "years": "1962-1973",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 88,
+   "name": "Marcus Robinson",
+   "pos": "Wide receiver",
+   "years": "1997-2002",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 89,
+   "name": "Mike Ditka",
+   "pos": "Tight end",
+   "years": "1961-1966",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears#Retired_numbers"
+  },
+  {
+   "num": 89,
+   "name": "James Scott",
+   "pos": "Wide receiver",
+   "years": "1976-1980, 1982-1983",
+   "url": "https://en.wikipedia.org/wiki/James_Scott_(gridiron_football)"
+  },
+  {
+   "num": 89,
+   "name": "Ryan Wetnight",
+   "pos": "Tight end",
+   "years": "1993-1999",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 90,
+   "name": "Al Harris",
+   "pos": "Defensive end, linebacker",
+   "years": "1979-1984, 1986-1988",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 92,
+   "name": "Barry Minter",
+   "pos": "Linebacker",
+   "years": "1993-2000",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 93,
+   "name": "Trace Armstrong",
+   "pos": "Defensive end",
+   "years": "1989-1994",
+   "url": "https://en.wikipedia.org/wiki/Trace_Armstrong"
+  },
+  {
+   "num": 95,
+   "name": "Richard Dent",
+   "pos": "Defensive end",
+   "years": "1983-1993, 1995",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_in_the_Pro_Football_Hall_of_Fame"
+  },
+  {
+   "num": 97,
+   "name": "Chris Zorich",
+   "pos": "Defensive tackle",
+   "years": "1991-1997",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  },
+  {
+   "num": 99,
+   "name": "Dan Hampton",
+   "pos": "Defensive tackle",
+   "years": "1979-1990",
+   "url": "https://en.wikipedia.org/wiki/Dan_Hampton"
+  },
+  {
+   "num": 99,
+   "name": "Jim Flanigan",
+   "pos": "Defensive tackle",
+   "years": "1994-2000",
+   "url": "https://web.archive.org/web/20100331052354/http://assets.chicagobears.com/assets/tradition/AllTimeJerseyNumbers2006.pdf"
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1919,
+   "title": "A starch company's team",
+   "text": "The A.E. Staley Company of Decatur, Illinois forms a company football club that wins the Central Illinois Championship.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1920,
+   "title": "Halas and the new league",
+   "text": "Halas runs the Staleys and helps form the APFA in Canton. Decatur opens league play October 3 and finishes 10-1-2 overall.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1921,
+   "title": "Move to Chicago, first title",
+   "text": "Staley hands over the team with $5,000 to keep its name one season. The Chicago Staleys win the league at Cubs Park.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1922,
+   "title": "Renamed the Bears",
+   "text": "With the Staley name agreement over, Halas picks Bears as a bigger cousin of the baseball Cubs, his landlords.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1925,
+   "title": "Red Grange signs",
+   "text": "Grange joins straight from Illinois. A long cross-country tour takes pro football to huge new crowds.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1930,
+   "title": "Nagurski arrives",
+   "text": "Minnesota All-American Bronko Nagurski joins the Bears and plays both fullback and tackle.",
+   "url": "https://en.wikipedia.org/wiki/Bronko_Nagurski"
+  },
+  {
+   "year": 1932,
+   "title": "Indoor title game",
+   "text": "Snow and cold push the tiebreaker with Portsmouth into Chicago Stadium on a shortened field. The Bears win 9-0.",
+   "url": "https://en.wikipedia.org/wiki/1932_NFL_Playoff_Game"
+  },
+  {
+   "year": 1933,
+   "title": "First scheduled championship game",
+   "text": "Chicago edges the Giants 23-21 at Wrigley Field with a late touchdown in the NFL's first planned title game.",
+   "url": "https://en.wikipedia.org/wiki/1933_NFL_Championship_Game"
+  },
+  {
+   "year": 1934,
+   "title": "The Sneakers Game",
+   "text": "A 13-0 Bears team loses the title 30-13 when the Giants change footwear on an icy Polo Grounds field.",
+   "url": "https://en.wikipedia.org/wiki/1934_NFL_Championship_Game"
+  },
+  {
+   "year": 1939,
+   "title": "Luckman learns the T",
+   "text": "Columbia's Sid Luckman becomes the quarterback for the T formation built by Halas and Clark Shaughnessy.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1940,
+   "title": "73-0",
+   "text": "Eleven touchdowns bury Washington in the title game on December 8, still the most lopsided result in NFL history.",
+   "url": "https://en.wikipedia.org/wiki/1940_NFL_Championship_Game"
+  },
+  {
+   "year": 1941,
+   "title": "Back-to-back champions",
+   "text": "The Bears beat Green Bay 33-14 in a division playoff, then the Giants 37-9 for another title.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1942,
+   "title": "Perfect until the end",
+   "text": "Chicago goes 11-0 even as Halas leaves for wartime service, then loses the championship to Washington, 14-6.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1943,
+   "title": "Luckman's biggest year",
+   "text": "Luckman throws seven touchdown passes in one game and five more in a 41-21 title win over Washington.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1946,
+   "title": "Halas returns, seventh title",
+   "text": "With players back from war, the Bears beat the Giants 24-14 before 58,346 at the Polo Grounds.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1953,
+   "title": "Willie Thrower plays quarterback",
+   "text": "Thrower becomes the NFL's first African American quarterback of the modern era.",
+   "url": "https://en.wikipedia.org/wiki/Willie_Thrower"
+  },
+  {
+   "year": 1956,
+   "title": "Routed in New York",
+   "text": "Paddy Driscoll's first Bears team goes 9-2-1 and wins the West, then loses the title game to the Giants 47-7.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1961,
+   "title": "Ditka's rookie year",
+   "text": "Tight end Mike Ditka catches 56 passes for 1,076 yards and 12 touchdowns and is named top rookie.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1963,
+   "title": "Eighth championship",
+   "text": "Five interceptions of Y.A. Tittle and two Bill Wade scoring runs beat the Giants 14-10 in frigid Wrigley Field.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1965,
+   "title": "Butkus and Sayers",
+   "text": "One first round brings Dick Butkus and Gale Sayers. Sayers scores 22 touchdowns, including six against San Francisco on December 12.",
+   "url": "https://en.wikipedia.org/wiki/1965_Chicago_Bears_season"
+  },
+  {
+   "year": 1967,
+   "title": "Halas coaches his last game",
+   "text": "At 72, his hip failing, Halas leaves the sideline with 324 wins, a record until Don Shula passed it in 1993.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1969,
+   "title": "1-13",
+   "text": "The worst record in club history is darkened further by Brian Piccolo's November cancer diagnosis. He dies in June 1970.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1971,
+   "title": "Soldier Field becomes home",
+   "text": "Wrigley is too small for the merged NFL. The first game at Soldier Field is a 17-15 win over Pittsburgh.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1975,
+   "title": "Walter Payton drafted",
+   "text": "General manager Jim Finks spends a first-round pick on the Jackson State back in Jack Pardee's first season as coach.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1977,
+   "title": "275 yards with the flu",
+   "text": "Feverish, Payton runs for a record 275 yards against Minnesota on November 20. He wins MVP and Chicago reaches the playoffs.",
+   "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+   "year": 1980,
+   "title": "61-7 over Green Bay",
+   "text": "Chicago scores its most points in the series as Buddy Ryan's defense keeps blitzing into the fourth quarter.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Packers_rivalry"
+  },
+  {
+   "year": 1982,
+   "title": "Ditka hired, McMahon drafted",
+   "text": "Halas calls his old tight end home from Dallas to coach. Quarterback Jim McMahon arrives in that year's draft.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1983,
+   "title": "Halas dies; a draft for the ages",
+   "text": "Halas dies October 31 at 88 and daughter Virginia McCaskey takes over. The draft supplies the core of a champion.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1984,
+   "title": "Payton passes Jim Brown",
+   "text": "Payton becomes the career rushing leader during a Week 6 home win over New Orleans. Chicago reaches the NFC title game.",
+   "url": "https://en.wikipedia.org/wiki/1984_Chicago_Bears_season"
+  },
+  {
+   "year": 1985,
+   "title": "15-1 and the 46 defense",
+   "text": "Twelve straight wins, one Monday loss in Miami and only 198 points allowed.",
+   "url": "https://en.wikipedia.org/wiki/1985_Chicago_Bears_season"
+  },
+  {
+   "year": 1986,
+   "title": "Super Bowl XX",
+   "text": "On January 26 the Bears crush New England 46-10, with seven sacks. Richard Dent is MVP.",
+   "url": "https://en.wikipedia.org/wiki/Super_Bowl_XX"
+  },
+  {
+   "year": 1987,
+   "title": "Sweetness signs off",
+   "text": "Payton retires with 16,726 rushing yards after a playoff loss to Washington ends one yard short.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1988,
+   "title": "The Fog Bowl",
+   "text": "Lake fog swallows Soldier Field on December 31. Randall Cunningham throws for 407 yards, but Chicago wins 20-12.",
+   "url": "https://en.wikipedia.org/wiki/Fog_Bowl_(American_football)"
+  },
+  {
+   "year": 1989,
+   "title": "The Instant Replay Game",
+   "text": "A reviewed fourth-down touchdown gives Green Bay a 14-13 win, its first over Chicago since 1984.",
+   "url": "https://en.wikipedia.org/wiki/Instant_Replay_Game"
+  },
+  {
+   "year": 1993,
+   "title": "Wannstedt replaces Ditka",
+   "text": "Ditka is fired after a 5-11 season in 1992. Dave Wannstedt takes over and goes 7-9 in his first year.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 1995,
+   "title": "Playoff win in Minnesota",
+   "text": "On January 1 the Bears upset the division champion Vikings 35-18, the only playoff meeting between the rivals.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Vikings_rivalry"
+  },
+  {
+   "year": 1999,
+   "title": "Payton dies; Jauron's first year",
+   "text": "Payton dies November 1 of bile duct cancer. Days later a blocked field goal saves a 14-13 win at Green Bay.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Packers_rivalry"
+  },
+  {
+   "year": 2000,
+   "title": "Urlacher drafted",
+   "text": "Brian Urlacher is Defensive Rookie of the Year in a 5-11 season.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2001,
+   "title": "13-3 surprise",
+   "text": "Mike Brown ends two overtime comebacks with interception returns. The Bears take the division but lose to Philadelphia in the playoffs.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2002,
+   "title": "A season in Champaign",
+   "text": "With Soldier Field being rebuilt, home games move to the University of Illinois. Chicago joins the new NFC North and goes 4-12.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2003,
+   "title": "Rebuilt Soldier Field opens",
+   "text": "The team returns to a stadium that kept only its historic outer walls. Jauron is fired after the season.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2004,
+   "title": "Lovie Smith hired",
+   "text": "The former Rams coordinator brings the Tampa 2 and a three-part goal: beat Green Bay, win the division, win the Super Bowl.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2006,
+   "title": "Comeback in Arizona",
+   "text": "Defense and special teams wipe out a 20-point deficit to win 24-23. Chicago goes on to take the NFC title.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2007,
+   "title": "Super Bowl XLI",
+   "text": "On February 4 Hester runs the opening kickoff back for a touchdown. Indianapolis still wins 29-17 in the rain.",
+   "url": "https://en.wikipedia.org/wiki/Super_Bowl_XLI"
+  },
+  {
+   "year": 2009,
+   "title": "Jay Cutler trade",
+   "text": "Chicago sends Kyle Orton and draft picks to Denver for Pro Bowl passer Jay Cutler.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2011,
+   "title": "NFC title game against Green Bay",
+   "text": "On January 23 the rivals meet in the playoffs for the first time since 1941. Green Bay wins 21-14 in Chicago.",
+   "url": "https://en.wikipedia.org/wiki/2010_NFC_Championship_Game"
+  },
+  {
+   "year": 2013,
+   "title": "Trestman era, Ditka's 89",
+   "text": "Marc Trestman arrives from the CFL and his offense sets club records. Ditka's jersey becomes the fourteenth number retired.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2015,
+   "title": "John Fox hired",
+   "text": "Fox takes over with new general manager Ryan Pace. A Thanksgiving win at Lambeau Field highlights a 6-10 season.",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Chicago_Bears"
+  },
+  {
+   "year": 2017,
+   "title": "Trubisky at number two",
+   "text": "Chicago drafts quarterback Mitchell Trubisky second overall. He replaces Mike Glennon after four games.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2018,
+   "title": "Nagy and Mack",
+   "text": "New coach Matt Nagy gets Khalil Mack in a trade for two first-round picks. The Bears win the North at 12-4.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2019,
+   "title": "The Double Doink",
+   "text": "On January 6 Cody Parkey's tipped 43-yard kick strikes upright and crossbar. Philadelphia escapes Soldier Field, 16-15.",
+   "url": "https://en.wikipedia.org/wiki/Double_Doink"
+  },
+  {
+   "year": 2021,
+   "title": "Trade up for Justin Fields",
+   "text": "Chicago moves up to draft Fields eleventh overall. Nagy and Pace are fired after a 6-11 year.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2022,
+   "title": "Eberflus and a rebuild",
+   "text": "Ryan Poles hires Matt Eberflus. Ten straight losses and a 3-14 finish earn the first pick in the draft.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2023,
+   "title": "The Panthers trade",
+   "text": "Poles sends the top pick to Carolina for D.J. Moore and picks. The Arlington Park land purchase also closes.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2024,
+   "title": "Caleb Williams and the Hail Maryland",
+   "text": "Williams goes first overall. A last-second Washington heave starts a ten-game slide; Eberflus becomes the first Bears coach fired midseason.",
+   "url": "https://en.wikipedia.org/wiki/2024_Chicago_Bears_season"
+  },
+  {
+   "year": 2025,
+   "title": "Ben Johnson's first year",
+   "text": "Johnson leaves Detroit to coach Chicago. Six late comebacks, a 3,942-yard Williams season and an 11-6 record win the NFC North.",
+   "url": "https://en.wikipedia.org/wiki/2025_Chicago_Bears_season"
+  },
+  {
+   "year": 2026,
+   "title": "January thriller and heartbreak",
+   "text": "Down 21-3, the Bears stun Green Bay 31-27 for their first playoff win since 2010, then lose to the Rams in overtime, 20-17.",
+   "url": "https://en.wikipedia.org/wiki/2025_Chicago_Bears_season"
+  },
+  {
+   "year": 2026,
+   "title": "Stadium talks turn to Indiana",
+   "text": "In June the team's board votes to keep developing a stadium project in Hammond, Indiana.",
+   "url": "https://en.wikipedia.org/wiki/Chicago_Bears"
+  },
+  {
+   "year": 2026,
+   "title": "Mike Ditka dies",
+   "text": "The Super Bowl coach and Hall of Fame tight end dies in Chicago on October 9, aged 86.",
+   "url": "https://en.wikipedia.org/wiki/Mike_Ditka"
+  },
+  {
+   "year": 2026,
+   "title": "9-2 after Thanksgiving",
+   "text": "A 39-35 comeback in Detroit makes Chicago 9-2, its best start since 2006. Jeffery Simmons arrived by trade in late October.",
+   "url": "https://en.wikipedia.org/wiki/2026_Chicago_Bears_season"
+  }
+ ],
+ "coaches": [
+  {
+   "name": "Robert E. Brannan",
+   "from": 1919,
+   "to": 1919,
+   "record": "6-1 in 1919 before the league existed; club record books do not count him",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "George Halas",
+   "from": 1920,
+   "to": 1929,
+   "record": "84-31-19",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Ralph Jones",
+   "from": 1930,
+   "to": 1932,
+   "record": "24-10-7",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "George Halas",
+   "from": 1933,
+   "to": 1942,
+   "record": "84-22-4",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Hunk Anderson (co-coach)",
+   "from": 1942,
+   "to": 1945,
+   "record": "23-11-2",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Luke Johnsos (co-coach)",
+   "from": 1942,
+   "to": 1945,
+   "record": "23-11-2",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "George Halas",
+   "from": 1946,
+   "to": 1955,
+   "record": "75-42-2",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Paddy Driscoll",
+   "from": 1956,
+   "to": 1957,
+   "record": "14-9-1",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "George Halas",
+   "from": 1958,
+   "to": 1967,
+   "record": "75-53-6",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Jim Dooley",
+   "from": 1968,
+   "to": 1971,
+   "record": "20-36",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Abe Gibron",
+   "from": 1972,
+   "to": 1974,
+   "record": "11-30-1",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Jack Pardee",
+   "from": 1975,
+   "to": 1977,
+   "record": "20-22",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Neill Armstrong",
+   "from": 1978,
+   "to": 1981,
+   "record": "30-34",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Mike Ditka",
+   "from": 1982,
+   "to": 1992,
+   "record": "106-62",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Dave Wannstedt",
+   "from": 1993,
+   "to": 1998,
+   "record": "40-56",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Dick Jauron",
+   "from": 1999,
+   "to": 2003,
+   "record": "35-45",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Lovie Smith",
+   "from": 2004,
+   "to": 2012,
+   "record": "81-63",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Marc Trestman",
+   "from": 2013,
+   "to": 2014,
+   "record": "13-19",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "John Fox",
+   "from": 2015,
+   "to": 2017,
+   "record": "14-34",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Matt Nagy",
+   "from": 2018,
+   "to": 2021,
+   "record": "34-31",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Matt Eberflus",
+   "from": 2022,
+   "to": 2024,
+   "record": "14-32",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Thomas Brown (interim)",
+   "from": 2024,
+   "to": 2024,
+   "record": "1-4",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_head_coaches"
+  },
+  {
+   "name": "Ben Johnson",
+   "from": 2025,
+   "to": null,
+   "record": "11-6 in 2025; 9-2 in 2026 through Week 12",
+   "url": "https://en.wikipedia.org/wiki/2026_Chicago_Bears_season"
+  }
+ ],
+ "quarterbacks": [
+  {
+   "name": "Vince Evans",
+   "from": 1979,
+   "to": 1983,
+   "note": "Ten starts in 1980 and all 16 in 1981.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Jim McMahon",
+   "from": 1982,
+   "to": 1988,
+   "note": "46-15 as a starter; 3-0 in the 1985 postseason.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Steve Fuller",
+   "from": 1984,
+   "to": 1986,
+   "note": "Started both 1984 playoff games and five games in 1985.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Mike Tomczak",
+   "from": 1986,
+   "to": 1990,
+   "note": "Led the team in starts in 1986 and 1989; won the 1988 season's Fog Bowl playoff start.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Jim Harbaugh",
+   "from": 1988,
+   "to": 1993,
+   "note": "65 starts, 35-30.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Steve Walsh",
+   "from": 1994,
+   "to": 1994,
+   "note": "11 starts and a 1-1 playoff record.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Erik Kramer",
+   "from": 1994,
+   "to": 1998,
+   "note": "Started all 16 games in 1995. His 3,838-yard season was the club record until 2025.",
+   "url": "https://en.wikipedia.org/wiki/2025_Chicago_Bears_season"
+  },
+  {
+   "name": "Dave Krieg",
+   "from": 1996,
+   "to": 1996,
+   "note": "12 starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Steve Stenstrom",
+   "from": 1998,
+   "to": 1998,
+   "note": "Seven starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Shane Matthews",
+   "from": 1999,
+   "to": 2001,
+   "note": "Led the team with seven starts in 1999.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Cade McNown",
+   "from": 1999,
+   "to": 2000,
+   "note": "Nine starts in 2000.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Jim Miller",
+   "from": 1999,
+   "to": 2002,
+   "note": "13 starts for the 13-3 team of 2001.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Chris Chandler",
+   "from": 2002,
+   "to": 2003,
+   "note": "13 starts over two seasons.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Kordell Stewart",
+   "from": 2003,
+   "to": 2003,
+   "note": "Seven starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Craig Krenzel",
+   "from": 2004,
+   "to": 2004,
+   "note": "Five starts, level with Chad Hutchinson.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Chad Hutchinson",
+   "from": 2004,
+   "to": 2004,
+   "note": "Five starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Rex Grossman",
+   "from": 2003,
+   "to": 2008,
+   "note": "Started all 16 games in 2006 and Super Bowl XLI.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Kyle Orton",
+   "from": 2005,
+   "to": 2008,
+   "note": "15 starts in both 2005 and 2008.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Brian Griese",
+   "from": 2007,
+   "to": 2007,
+   "note": "Six starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Jay Cutler",
+   "from": 2009,
+   "to": 2016,
+   "note": "Most starts in club history with 102, and a 51-51 record.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Caleb Hanie",
+   "from": 2011,
+   "to": 2011,
+   "note": "Four starts after Cutler was hurt.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Josh McCown",
+   "from": 2011,
+   "to": 2013,
+   "note": "Seven starts in relief of Cutler.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Brian Hoyer",
+   "from": 2016,
+   "to": 2016,
+   "note": "Five starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Matt Barkley",
+   "from": 2016,
+   "to": 2016,
+   "note": "Team-high six starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Mitchell Trubisky",
+   "from": 2017,
+   "to": 2020,
+   "note": "50 starts, 29-21.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Nick Foles",
+   "from": 2020,
+   "to": 2021,
+   "note": "Seven starts in 2020 and one in 2021.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Andy Dalton",
+   "from": 2021,
+   "to": 2021,
+   "note": "Six starts.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Justin Fields",
+   "from": 2021,
+   "to": 2023,
+   "note": "38 starts over three seasons.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Tyson Bagent",
+   "from": 2023,
+   "to": 2026,
+   "note": "Four starts in 2023 and one in 2026.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Caleb Williams",
+   "from": 2024,
+   "to": null,
+   "note": "Every game in 2024 and 2025; 1-1 in the playoffs; eight of the first 11 games in 2026.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  },
+  {
+   "name": "Case Keenum",
+   "from": 2026,
+   "to": 2026,
+   "note": "Two starts while Williams was injured.",
+   "url": "https://en.wikipedia.org/wiki/List_of_Chicago_Bears_starting_quarterbacks"
+  }
+ ],
+ "rivals": [
+  {
+   "team": "Green Bay Packers",
+   "record": "Packers lead 110-98-6",
+   "asOf": "2026-10-11",
+   "text": "First played in 1921 and the NFL's most-played matchup. Green Bay passed Chicago in the series during 2017; the Bears lead 2-1 in playoff meetings after the January 2026 comeback. Next: December 25, 2026.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Packers_rivalry"
+  },
+  {
+   "team": "Detroit Lions",
+   "record": "Bears lead 106-82-5",
+   "asOf": "2026-11-26",
+   "text": "Began in 1930 when the Lions were the Portsmouth Spartans, and has been played every season since. Their 1932 tiebreaker led the NFL to create a championship game. Next: January 3, 2027.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Lions_rivalry"
+  },
+  {
+   "team": "Minnesota Vikings",
+   "record": "Vikings lead 70-59-2",
+   "asOf": "2026-09-20",
+   "text": "Minnesota beat Chicago 37-13 in its first game ever, in 1961. The one playoff meeting went to the Bears, 35-18, in the 1994 wild card round. Next: January 9 or 10, 2027.",
+   "url": "https://en.wikipedia.org/wiki/Bears%E2%80%93Vikings_rivalry"
+  }
+ ],
+ "scheme2026": [
+  {
+   "text": "Offense. Johnson teaches the run game to the whole unit himself each week, receivers included, even as head coach.",
+   "who": "Ben Solak, ESPN",
+   "title": "Why Ben Johnson's Bears offense works and 2026 expectations",
+   "url": "https://abc7chicago.com/post/ben-johnsons-bears-offense-works-2026-expectations/19701954/",
+   "date": "2026-08-19",
+   "quote": "installs the running game on a weekly basis himself"
+  },
+  {
+   "text": "Offense. Motion at the snap on runs jumped after the 2025 bye, making run fits harder for defenses.",
+   "who": "Ben Solak, ESPN",
+   "title": "Why Ben Johnson's Bears offense works and 2026 expectations",
+   "url": "https://abc7chicago.com/post/ben-johnsons-bears-offense-works-2026-expectations/19701954/",
+   "date": "2026-08-19",
+   "quote": "from 54.4% of runs pre-bye to 75.7% of runs post-bye"
+  },
+  {
+   "text": "Offense. After that bye the run game leaned hard to the right, behind guard Jonah Jackson and tackle Darnell Wright.",
+   "who": "Ben Solak, ESPN",
+   "title": "Why Ben Johnson's Bears offense works and 2026 expectations",
+   "url": "https://abc7chicago.com/post/ben-johnsons-bears-offense-works-2026-expectations/19701954/",
+   "date": "2026-08-19",
+   "quote": "66% of their RB carries go to the offense's right side"
+  },
+  {
+   "text": "Offense. Runs are meant to hit big, not just to stay on schedule.",
+   "who": "Press Taylor, offensive coordinator",
+   "title": "Why Ben Johnson's Bears offense works and 2026 expectations",
+   "url": "https://abc7chicago.com/post/ben-johnsons-bears-offense-works-2026-expectations/19701954/",
+   "date": "2026-08-19",
+   "quote": "We look at the run game as a way to attack defenses and really be explosive"
+  },
+  {
+   "text": "Offense. Long calls were squeezed into single code words, with a fresh list each week, to speed up the operation.",
+   "who": "Ben Solak, ESPN",
+   "title": "Why Ben Johnson's Bears offense works and 2026 expectations",
+   "url": "https://abc7chicago.com/post/ben-johnsons-bears-offense-works-2026-expectations/19701954/",
+   "date": "2026-08-19",
+   "quote": "up to 10 full playcalls on the one-word sheet for any given week"
+  },
+  {
+   "text": "Offense. Under-center snaps rose from 29 percent in 2024 to about half in Johnson's first year.",
+   "who": "Courtney Cronin, ESPN",
+   "title": "How the Bears, Caleb Williams became an offensive juggernaut",
+   "url": "https://abc7chicago.com/post/how-bears-caleb-williams-became-offensive-juggernaut/18414207/",
+   "date": "2026-01-16",
+   "quote": "That figure spiked to 49% of snaps (5th) in 2025"
+  },
+  {
+   "text": "Offense. Play action became the engine of the passing game for Caleb Williams.",
+   "who": "Courtney Cronin, ESPN",
+   "title": "How the Bears, Caleb Williams became an offensive juggernaut",
+   "url": "https://abc7chicago.com/post/how-bears-caleb-williams-became-offensive-juggernaut/18414207/",
+   "date": "2026-01-16",
+   "quote": "increased play-action dropbacks (19% as a rookie, 32% in 2025)"
+  },
+  {
+   "text": "Offense. Three-tight-end sets are used to drag defenses out of the nickel looks they practice most.",
+   "who": "Ben Johnson, head coach",
+   "title": "Bears coach Ben Johnson now has three premium talents at tight end, and his offense is about to get wild",
+   "url": "https://chicago.suntimes.com/bears/2026/08/04/bears-coach-ben-johnson-now-has-3-premium-talents-at-tight-end-and-his-offense-is-about-to-get-wild",
+   "date": "2026-08-04",
+   "quote": "we may want to attack the lesser-used defense if we can"
+  },
+  {
+   "text": "Offense. Early in 2026 Chicago was near the top of the league in 13 personnel use.",
+   "who": "PhillyVoice",
+   "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+   "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+   "date": "2026-09-25",
+   "quote": "Bears and Falcons are tied for the NFL's third-highest 13 personnel rate"
+  },
+  {
+   "text": "Offense. Through two games in 2026, more than half of Johnson's calls had two or more tight ends.",
+   "who": "PhillyVoice",
+   "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+   "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+   "date": "2026-09-25",
+   "quote": "used at least two tight ends in his play calls at a 54-percent clip"
+  },
+  {
+   "text": "Offense. The base run idea is wide zone from under center.",
+   "who": "PhillyVoice",
+   "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+   "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+   "date": "2026-09-25",
+   "quote": "a heavy under center wide zone run scheme"
+  },
+  {
+   "text": "Offense. Zone and gap runs share the same presentation, with play action built off both.",
+   "who": "Dennis Allen, defensive coordinator",
+   "title": "Bears roll out first look at Ben Johnson's new offensive wrinkle in training camp but the unit shows early growing pains",
+   "url": "https://atozsports.com/nfl/chicago-bears-news/bears-ben-johnson-13-personnel-training-camp-dennis-allen/",
+   "date": "2026-08-04",
+   "quote": "mixing in zone schemes with gap schemes"
+  },
+  {
+   "text": "Offense. Screens to Luther Burden III are part of the plan, mixed with intermediate and deep routes so he stays hard to predict.",
+   "who": "Ben Johnson, head coach",
+   "title": "5 things that stood out to Bears coach Ben Johnson in Week 7 win",
+   "url": "https://www.chicagobears.com/news/5-things-that-stood-out-to-bears-coach-ben-johnson-in-week-7-win-patriots",
+   "date": "2026-10-23",
+   "quote": "We don't want it to just be screens or underneath routes."
+  },
+  {
+   "text": "Offense. At the 2026 bye, no team ran the ball more often per game.",
+   "who": "Chicago Sun-Times",
+   "title": "Bears coach Ben Johnson needs to find explosive run plays, and Kyle Monangai will help",
+   "url": "https://chicago.suntimes.com/bears/2026/11/16/bears-ben-johnson-kyle-monangai-more-explosive-runs-after-bye-week-saints-nfl-coach-running-back",
+   "date": "2026-11-16",
+   "quote": "Johnson runs the ball a league-high 33.7 times per game"
+  },
+  {
+   "text": "Defense. Through seven weeks of 2026 Allen manufactured pressure with one of the league's heaviest blitz diets.",
+   "who": "Chicago Sun-Times",
+   "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+   "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+   "date": "2026-11-07",
+   "quote": "the Bears blitzed a whopping 40% of the time"
+  },
+  {
+   "text": "Defense. After trading for tackle Jeffery Simmons, Allen rushed four far more often in the next game.",
+   "who": "Chicago Sun-Times",
+   "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+   "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+   "date": "2026-11-07",
+   "quote": "He blitzed only 15% of the time against the Seahawks"
+  },
+  {
+   "text": "Defense. Defensive backs are a big part of the rush, including slot corner Kyler Gordon.",
+   "who": "Chicago Sun-Times",
+   "title": "How Dennis Allen's blitzing Bears have dominated third down",
+   "url": "https://chicago.suntimes.com/bears/2026/10/21/bears-patriots-dennis-allen-blitzing-dominated-third-down-thursday-night-football-nfl",
+   "date": "2026-10-21",
+   "quote": "Allen has blitzed a defensive back 59 times this year, second to only the Ravens"
+  },
+  {
+   "text": "Defense. Third down is when the pressure packages come out.",
+   "who": "Ben Johnson, head coach",
+   "title": "How Dennis Allen's blitzing Bears have dominated third down",
+   "url": "https://chicago.suntimes.com/bears/2026/10/21/bears-patriots-dennis-allen-blitzing-dominated-third-down-thursday-night-football-nfl",
+   "date": "2026-10-21",
+   "quote": "He’s always been known to have a great pressure package, primarily on third down"
+  },
+  {
+   "text": "Defense. Coverage often leaves one deep safety behind man-to-man matchups.",
+   "who": "Footballguys",
+   "title": "Reading The Defense Week 6",
+   "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+   "date": "2026-10-16",
+   "quote": "the team utilizes a single-high safety on 63% of plays"
+  },
+  {
+   "text": "Defense. In 2025 the coverage split was close to even, and the zone calls produced a league-best interception rate.",
+   "who": "Courtney Cronin, ESPN",
+   "title": "How Bears DC Dennis Allen has created a takeaway machine",
+   "url": "https://abc7chicago.com/post/how-bears-dc-dennis-allen-has-created-takeaway-machine/18302507/",
+   "date": "2025-12-20",
+   "quote": "a nearly even split between man (49%) and zone coverage (51%)"
+  }
+ ]
+}

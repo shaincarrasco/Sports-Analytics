@@ -227,7 +227,59 @@ jobs:
         run: npm run build -w @sites/football
         env:
           SITE_BASE_PATH: /${{ github.event.repository.name }}/football
-      - name: Assemble the Pages site (hub at /, D1 Hoops at /d1-hoops/, tennis at /tennis/, football at /football/)
+      # --- The Install: the NFL site (apps/nfl). It has its own lockfile and toolchain, and every step is non-fatal and
+      # time-boxed, so it can never hold up the other sites. Data is rebuilt only when nflverse's timestamps change;
+      # otherwise the cached copy is used, and the committed snapshot is the fallback. It runs after the snapshot
+      # commit above and puts the tree back when done, so it never touches what the bot commits.
+      - name: NFL data stamp
+        id: nfl_stamp
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          stamp=$(for f in pbp ftn_charting stats_player stats_team injuries; do curl -fsSL --max-time 15 "https://github.com/nflverse/nflverse-data/releases/download/$f/timestamp.txt" || echo "$f missing"; done | sha256sum | cut -c1-16)
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+      - name: Restore NFL data
+        id: nfl_cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: apps/nfl/app/apps/web/public/data
+          key: nfl-data-${{ hashFiles('apps/nfl/app/pipeline/*.py') }}-${{ steps.nfl_stamp.outputs.stamp }}
+          restore-keys: |
+            nfl-data-${{ hashFiles('apps/nfl/app/pipeline/*.py') }}-
+      - name: Refresh NFL data (nflverse; keeps the last good data if any check fails)
+        id: nfl_refresh
+        if: steps.nfl_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 6
+        working-directory: apps/nfl/app
+        run: |
+          python -m pip install -q -r pipeline/requirements.txt
+          python pipeline/build.py
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+      - name: Save NFL data
+        if: steps.nfl_refresh.outputs.ok == '1'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: apps/nfl/app/apps/web/public/data
+          key: nfl-data-${{ hashFiles('apps/nfl/app/pipeline/*.py') }}-${{ steps.nfl_stamp.outputs.stamp }}
+      - name: Build the NFL site
+        continue-on-error: true
+        timeout-minutes: 5
+        working-directory: apps/nfl/app
+        run: |
+          rm -rf apps/web/public/data.next apps/web/public/data.old
+          [ -f apps/web/public/data/manifest.json ] || git checkout -- apps/web/public/data
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+        env:
+          VITE_HUB: ../
+      - name: Put the NFL snapshot back
+        if: always()
+        continue-on-error: true
+        run: git checkout -q -- apps/nfl && git clean -fdq apps/nfl
+      - name: Assemble the Pages site (hub at /, D1 Hoops at /d1-hoops/, tennis at /tennis/, football at /football/, NFL at /nfl/)
         run: |
           rm -rf pages && mkdir -p pages
           cp -r out pages/d1-hoops
@@ -237,6 +289,7 @@ jobs:
             pages/d1-hoops/data/feeds-2027.json pages/d1-hoops/data/espn-rosters-2027.json
           cp -r apps/tennis/out pages/tennis
           cp -r apps/football/out pages/football
+          if [ -f apps/nfl/app/apps/web/dist/index.html ]; then cp -r apps/nfl/app/apps/web/dist pages/nfl; else echo "::warning::The NFL site did not build; this deploy leaves it out."; fi
           cp site-hub/index.html pages/index.html
           cp site-hub/404.html pages/404.html
           touch pages/.nojekyll

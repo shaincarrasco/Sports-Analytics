@@ -1,0 +1,2723 @@
+[
+ {
+  "team": "ATL",
+  "offCaller": {
+   "name": "Tommy Rees",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+     "date": "2026-12-01",
+     "quote": "Play caller OFF. COORDINATOR Tommy Rees"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Last season, Rees took over playcalling duties for the Browns in Week 10."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Jeff Ulbrich",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Jeff Ulbrich"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Outside zone is the base run: 47% of rushes, second in the league, despite summer reports of a move toward gap schemes.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "OUTSIDE ZONE 47% 96th 2nd"
+     },
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "The Falcons also plan to run more of a gap scheme in the rushing game rather than wide zone"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Gap runs with pulling linemen and counter change up the zone game under line coach Bill Callahan, though gap usage ranks only 21st.",
+    "lib": [
+     "counter"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "Falcons' new rushing scheme built around versatility",
+      "url": "https://www.ajc.com/sports/2026/09/falcons-new-rushing-scheme-built-around-versatility/",
+      "date": "2026-09-03",
+      "quote": "The Falcons have spent this offseason primarily working on wide-zone and gap scheme runs"
+     },
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "Falcons' new rushing scheme built around versatility",
+      "url": "https://www.ajc.com/sports/2026/09/falcons-new-rushing-scheme-built-around-versatility/",
+      "date": "2026-09-03",
+      "quote": "Being able to pull on counter scheme."
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "GAP BLOCKING 18% 41st 21st"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Two tight ends appear on 30% of snaps, seventh most, and three tight ends on another 14%, fifth most.",
+    "lib": [
+     "p12",
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "12 PERSONNEL 30% 82nd 7th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "13 PERSONNEL 14% 69th 5th"
+     },
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "How Falcons offense is adopting NFL's latest — and heaviest — trend",
+      "url": "https://www.ajc.com/sports/2026/08/how-falcons-are-adopting-the-nfls-latest-big-trend-13-personnel/",
+      "date": "2026-08-09",
+      "quote": "you can line up in multiple formations in that personnel group"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Quick throws make up 49% of the passing game, fifth in the league, while called passes rank 31st.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "QUICK PASSING 49% 87th 5th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "CALLED PASS RATE 54% 8th 31st"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "One deep safety shows on 63% of snaps, fourth most, with man coverage at 31%, seventh most.",
+    "lib": [
+     "c1",
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "SINGLE-HIGH COVERAGE 63% 92nd 4th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "MAN COVERAGE 31% 79th 7th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Corners press on 62% of snaps and nickel is the main grouping at 71%, fifth most.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "PRESS COVERAGE 62% 85th 7th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "NICKEL DEFENSE 71% 78th 5th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Ulbrich trusts a four-man rush: the blitz rate ranks 25th, yet pressure without blitzing ranks seventh.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "PRESSURE WITHOUT BLITZ 36% 83rd 7th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "BLITZ RATE 27% 27th 25th"
+     },
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "Why Falcons' pass rush is 'special' with low blitz, high pressure rate",
+      "url": "https://www.ajc.com/sports/2026/09/falcons-pass-rush-is-special-with-low-blitz-yet-high-pressure-rate/",
+      "date": "2026-09-24",
+      "quote": "Through two games, he's at a 19.5% blitz rate, the fourth-lowest mark in the NFL."
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Bijan Robinson",
+    "role": "lead-back",
+    "text": "Carries the run game as the top back, with 27 carries in Week 12 against Minnesota.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Atlanta Falcons Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/atlanta-falcons",
+      "date": "2026-12-01",
+      "quote": "Bijan Robinson recorded 27 carries for 151 yards and one touchdown"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "RB 7 Robinson, Bijan"
+     }
+    ]
+   },
+   {
+    "player": "Kyle Pitts",
+    "role": "move-te",
+    "text": "Works as the main receiving tight end, next to blocking types Charlie Woerner and Austin Hooper in heavy sets.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "How Falcons offense is adopting NFL's latest — and heaviest — trend",
+      "url": "https://www.ajc.com/sports/2026/08/how-falcons-are-adopting-the-nfls-latest-big-trend-13-personnel/",
+      "date": "2026-08-09",
+      "quote": "is the Falcons' primary catching tight end"
+     }
+    ]
+   },
+   {
+    "player": "Charlie Woerner",
+    "role": "inline-te",
+    "text": "Does the dirty work as the standout blocker among the tight ends in two and three tight end groupings.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Atlanta Journal-Constitution, Daniel Flick",
+      "title": "How Falcons offense is adopting NFL's latest — and heaviest — trend",
+      "url": "https://www.ajc.com/sports/2026/08/how-falcons-are-adopting-the-nfls-latest-big-trend-13-personnel/",
+      "date": "2026-08-09",
+      "quote": "has become a standout blocker"
+     }
+    ]
+   },
+   {
+    "player": "Olamide Zaccheaus",
+    "role": "slot",
+    "text": "Starts in the slot in the three-receiver set.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "SWR 14 Zaccheaus, Olamide"
+     }
+    ]
+   },
+   {
+    "player": "Jake Matthews",
+    "role": "left-tackle",
+    "text": "Protects the blind side as the starting left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "LT 70 MATTHEWS, JAKE"
+     }
+    ]
+   },
+   {
+    "player": "Maason Smith",
+    "role": "nose",
+    "text": "Holds the middle of the base 3-4 front as the first nose tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "NT 92 Smith, Maason"
+     }
+    ]
+   },
+   {
+    "player": "James Pearce Jr.",
+    "role": "edge",
+    "text": "Lists first at right outside linebacker, the rush spot in the 3-4, ahead of Za'Darius Smith.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "ROLB 27 Pearce Jr., James"
+     }
+    ]
+   },
+   {
+    "player": "A.J. Terrell",
+    "role": "boundary-corner",
+    "text": "Starts outside at right corner in a defense that presses often.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Atlanta Falcons Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ATL",
+      "date": "2026-11-30",
+      "quote": "RCB 24 Terrell Jr., A.J."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "CAR",
+  "offCaller": {
+   "name": "Brad Idzik",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+     "date": "2026-12-01",
+     "quote": "Play caller OFF. COORDINATOR Brad Idzik"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Idzik is a first-time playcaller"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Todd Wash (interim, replaced Ejiro Evero on Oct. 30)",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Todd Wash"
+    },
+    {
+     "who": "Panthers.com, Darin Gantt",
+     "title": "Five things to know about interim defensive coordinator Todd Wash",
+     "url": "https://www.panthers.com/news/five-things-to-know-about-interim-defensive-coordinator-todd-wash-panthers",
+     "date": "2026-10-30",
+     "quote": "Veteran defensive line coach Todd Wash was named interim defensive coordinator on Friday."
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Outside zone leads the run game at 43% of rushes, fifth most, and powers Chuba Hubbard's 198-yard Week 12.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "OUTSIDE ZONE 43% 90th 5th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "8 of his 10 missed tackles forced on outside zone runs"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "In-breaking routes take 42% of targets, second most, and Bryce Young keeps throwing between the numbers.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "IN-BREAKING TARGETS 42% 97th 2nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "came on throws between the numbers"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Two tight ends play on 32% of snaps, fourth most, plus three tight ends on 13%, seventh most.",
+    "lib": [
+     "p12",
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "12 PERSONNEL 32% 88th 4th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "13 PERSONNEL 13% 65th 7th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Early-down play action runs at 39%, fifth most, built off the zone run game.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "EARLY DOWN PLAY ACTION 39% 86th 5th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Zone covers 87% of snaps, second most, and press is used least in the league; most of the season was under Evero.",
+    "lib": [
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "ZONE COVERAGE 87% 94th 2nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "PRESS COVERAGE 27% 2nd 32nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "SINGLE-HIGH COVERAGE 58% 81st 5th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Base is a 3-4, and Wash has a history of mixing odd and even fronts from his Jacksonville years.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "Base 3-4"
+     },
+     {
+      "who": "ESPN, Mike Kaye (ABC11)",
+      "title": "With 10 games left and Ejiro Evero out, what's next for Panthers' defense?",
+      "url": "https://abc11.com/post/10-games-left-ejiro-evero-whats-panthers-defense/20000956/",
+      "date": "2026-10-30",
+      "quote": "His hybrid front in Jacksonville mixed and matched odd- and even-front tendencies"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Chuba Hubbard",
+    "role": "lead-back",
+    "text": "Leads the backfield and ran for 198 yards and three scores in Week 12.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Carolina Panthers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/carolina-panthers",
+      "date": "2026-12-01",
+      "quote": "Chuba Hubbard rushed for 198 yards and three touchdowns"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "RB 30 Hubbard, Chuba"
+     }
+    ]
+   },
+   {
+    "player": "Jalen Coker",
+    "role": "slot",
+    "text": "Lists as the slot receiver and moves around, but he also ran more routes wide than inside in Week 1.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "SWR 18 Coker, Jalen"
+     },
+     {
+      "who": "Panthers.com, Kassidy Hill",
+      "title": "Tetairoa McMillan, Jalen Coker, and a simple balance that has created a complex offense for the Panthers",
+      "url": "https://www.panthers.com/news/tetairoa-mcmillan-jalen-coker-and-a-simple-balance-that-has-created-a-complex-offense-for-the-panthers-bryce-young-falcons",
+      "date": "2026-09-17",
+      "quote": "Coker (34 routes) was out wide 58.8 percent of the time"
+     }
+    ]
+   },
+   {
+    "player": "Rasheed Walker",
+    "role": "left-tackle",
+    "text": "Starts at left tackle with Ikem Ekwonu on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "LT 63 Walker, Rasheed"
+     }
+    ]
+   },
+   {
+    "player": "Bobby Brown III",
+    "role": "nose",
+    "text": "Lines up as the first nose tackle in the 3-4, ahead of rookie Lee Hunter.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "NT 97 Brown III, Bobby"
+     }
+    ]
+   },
+   {
+    "player": "Jaelan Phillips",
+    "role": "edge",
+    "text": "Rushes from outside linebacker as the top pass rusher.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "LOLB 5 Phillips, Jaelan"
+     },
+     {
+      "who": "ESPN, Mike Kaye (ABC11)",
+      "title": "With 10 games left and Ejiro Evero out, what's next for Panthers' defense?",
+      "url": "https://abc11.com/post/10-games-left-ejiro-evero-whats-panthers-defense/20000956/",
+      "date": "2026-10-30",
+      "quote": "the Panthers took it easy on the top pass rusher ahead of their final 10 games"
+     }
+    ]
+   },
+   {
+    "player": "Tre'von Moehrig",
+    "role": "nickel",
+    "text": "Plays the nickel spot even though he is listed on the roster as a safety.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "NB 7 Moehrig, Tre'von"
+     }
+    ]
+   },
+   {
+    "player": "Mike Jackson",
+    "role": "boundary-corner",
+    "text": "Starts outside at left corner with Jaycee Horn on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "LCB 2 Jackson, Mike"
+     }
+    ]
+   },
+   {
+    "player": "Trevor Etienne",
+    "role": "returner",
+    "text": "Handles punts and backs up on kickoffs behind Anthony Tyus.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Carolina Panthers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/CAR",
+      "date": "2026-11-30",
+      "quote": "PR 23 Etienne, Trevor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "NO",
+  "offCaller": {
+   "name": "Kellen Moore",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+     "date": "2026-12-01",
+     "quote": "HEAD COACH Play caller Kellen Moore"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "This is Moore's second year calling plays as a head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Brandon Staley",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Brandon Staley"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Three receivers are the default at 70% of snaps, fourth most.",
+    "lib": [
+     "p11"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "11 PERSONNEL 70% 89th 4th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "No offense calls more passes: 66% of plays, first in the league, with fast tempo ranked seventh.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "CALLED PASS RATE 66% 96th 1st"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "TEMPO 33.3s 79th 7th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Inside zone is the signature run at 30% of rushes, fourth most; the run game coordinator was fired at the bye.",
+    "lib": [
+     "inside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "INSIDE ZONE 30% 91st 4th"
+     },
+     {
+      "who": "NewOrleansSaints.com, John DeShazier",
+      "title": "New Orleans Saints make run game change in effort to boost production",
+      "url": "https://www.neworleanssaints.com/news/new-orleans-saints-make-run-game-change-in-effort-to-boost-production",
+      "date": "2026-11-02",
+      "quote": "Run game coordinator T.J. Paganetti was fired over the weekend"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Out-breaking routes draw 37% of targets, third most.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "OUT-BREAKING TARGETS 37% 94th 3rd"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Moore lives in shotgun with motion; last season no team ran more shotgun plays that also used motion.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "New Orleans ran 276 plays that were both out of the shotgun and used motion"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "One deep safety appears on 65% of snaps, second most, mostly with zone behind it.",
+    "lib": [
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "SINGLE-HIGH COVERAGE 65% 95th 2nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "ZONE COVERAGE 80% 73rd 10th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Staley starts from a 3-4 but plays nickel on 69% of snaps and blitzes at the ninth-highest rate.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "Base 3-4"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "NICKEL DEFENSE 69% 74th 9th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "New Orleans Saints Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/new-orleans-saints",
+      "date": "2026-12-01",
+      "quote": "BLITZ RATE 36% 66th 9th"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Travis Etienne",
+    "role": "lead-back",
+    "text": "Tops the running back list ahead of Alvin Kamara.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "RB 3 Etienne Jr., Travis"
+     }
+    ]
+   },
+   {
+    "player": "Devaughn Vele",
+    "role": "slot",
+    "text": "Starts inside, with Chris Olave and Jordyn Tyson outside.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "SWR 14 Vele, Devaughn"
+     }
+    ]
+   },
+   {
+    "player": "Kelvin Banks Jr.",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "LT 71 Banks Jr., Kelvin"
+     }
+    ]
+   },
+   {
+    "player": "Khristian Boyd",
+    "role": "nose",
+    "text": "Lists first at nose tackle in the 3-4.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "NT 97 Boyd, Khristian"
+     }
+    ]
+   },
+   {
+    "player": "Chase Young",
+    "role": "edge",
+    "text": "Rushes from right outside linebacker.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "ROLB 99 Young, Chase"
+     }
+    ]
+   },
+   {
+    "player": "Pete Werner",
+    "role": "mike",
+    "text": "Starts in the middle next to Kaden Elliss.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "MLB 20 Werner, Pete"
+     }
+    ]
+   },
+   {
+    "player": "Kaden Elliss",
+    "role": "will",
+    "text": "Plays weakside linebacker and led the team in tackles in the Week 9 win over Cleveland.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "WLB 55 ELLISS, KADEN"
+     },
+     {
+      "who": "NewOrleansSaints.com, John DeShazier",
+      "title": "New Orleans Saints run defense executed the 'old' to produce a better 'new'",
+      "url": "https://www.neworleanssaints.com/news/new-orleans-saints-run-defense-executed-the-old-to-produce-a-better-new",
+      "date": "2026-11-12",
+      "quote": "who totaled a team-high 11 tackles against the Browns"
+     }
+    ]
+   },
+   {
+    "player": "Jonas Sanker",
+    "role": "nickel",
+    "text": "Plays nickel, a safety by trade covering the slot.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 New Orleans Saints Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/NO",
+      "date": "2026-11-29",
+      "quote": "NB 7 Sanker, Jonas"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "TB",
+  "offCaller": {
+   "name": "Zac Robinson",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+     "date": "2026-12-01",
+     "quote": "Play caller OFF. COORDINATOR Zac Robinson"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "This is Robinson's first year with the Bucs after two seasons calling plays as the Falcons' offensive coordinator."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Todd Bowles",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Todd Bowles"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Gap blocking makes up 30% of runs, fifth most; the team led the league in rushing yards through Week 10.",
+    "lib": [
+     "power",
+     "counter"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "GAP BLOCKING 30% 90th 5th"
+     },
+     {
+      "who": "Buccaneers.com, Brianna Dix",
+      "title": "Defense Benefiting from Playing \"Together\" and Challenge of Facing Jahmyr Gibbs in Week 11 | Bucs Blitz",
+      "url": "https://www.buccaneers.com/news/defense-benefiting-from-playing-together-challenge-of-jahmyr-gibbs-week-11-bucs-blitz",
+      "date": "2026-11-18",
+      "quote": "the Buccaneers rank first in the NFL in rushing but last in the league in passing"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Motion happens on 71% of plays, sixth most, matching Robinson's Atlanta habits.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "MOTION 71% 82nd 6th"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Offensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-offensive-preview-training-camp-2026",
+      "date": "2026-07-22",
+      "quote": "Robinson has tended to favor pre-snap motion, as well."
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Three receivers play on 65% of snaps, sixth most, though the team site expected more two tight end looks.",
+    "lib": [
+     "p11"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "11 PERSONNEL 65% 80th 6th"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Offensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-offensive-preview-training-camp-2026",
+      "date": "2026-07-22",
+      "quote": "Buccaneer fans might also see more \"12\" personnel in 2026"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Short, quick throws are 46% of the passing game, eighth most.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "QUICK PASSING 46% 77th 8th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Bowles sends blitzes on 45% of dropbacks, the second-highest rate in football.",
+    "lib": [
+     "firezone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "BLITZ RATE 45% 91st 2nd"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Defensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-defensive-preview-training-camp-2026",
+      "date": "2026-07-23",
+      "quote": "he's considered one of the best blitz designers in the NFL"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Cover 3 is the calling card: 63.4% of dropbacks against Chicago in Week 9, with four interceptions.",
+    "lib": [
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "The Buccaneers played Cover 3 on 63.4% of the Bears' dropbacks in Week 9"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "SINGLE-HIGH COVERAGE 64% 94th 3rd"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "The base 3-4 stays on the field for 36% of snaps, eighth most, and dime is never used.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "Base 3-4"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "BASE DEFENSE 36% 64th 8th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "DIME DEFENSE 0% 21st 32nd"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Emeka Egbuka",
+    "role": "Z",
+    "text": "Was slotted in camp to play mostly Z, with Chris Godwin back inside.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Offensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-offensive-preview-training-camp-2026",
+      "date": "2026-07-22",
+      "quote": "Egbuka is expected to play primarily the \"Z\" position"
+     }
+    ]
+   },
+   {
+    "player": "Chris Godwin Jr.",
+    "role": "slot",
+    "text": "Starts in the slot, the spot the team site expected him to dominate again.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "SWR 14 GODWIN JR., CHRIS"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Offensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-offensive-preview-training-camp-2026",
+      "date": "2026-07-22",
+      "quote": "Godwin is likely to go back to dominating in the slot"
+     }
+    ]
+   },
+   {
+    "player": "Ted Hurst III",
+    "role": "X",
+    "text": "Was one of three X options in camp and now lists first at left receiver, with Jalen McMillan on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Offensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-offensive-preview-training-camp-2026",
+      "date": "2026-07-22",
+      "quote": "all options for the \"X.\""
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "LWR 17 Hurst III, Ted"
+     }
+    ]
+   },
+   {
+    "player": "Bucky Irving",
+    "role": "lead-back",
+    "text": "Leads the backfield and ran for 144 yards in Week 12, mostly outside the tackles.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Tampa Bay Buccaneers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "quote": "Bucky Irving rushed for 144 yards and two touchdowns on 15 carries"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "RB 7 Irving, Bucky"
+     }
+    ]
+   },
+   {
+    "player": "Tristan Wirfs",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "LT 78 Wirfs, Tristan"
+     }
+    ]
+   },
+   {
+    "player": "Vita Vea",
+    "role": "nose",
+    "text": "Anchors the 3-4 at nose tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "NT 50 VEA, VITA"
+     }
+    ]
+   },
+   {
+    "player": "Josiah Trotter",
+    "role": "mike",
+    "text": "Starts in the middle as a rookie, a downhill thumper the team also likes as a blitzer.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "MLB 45 Trotter, Josiah"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Defensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-defensive-preview-training-camp-2026",
+      "date": "2026-07-23",
+      "quote": "Trotter is a downhill thumper who wasn't asked to do a lot in coverage"
+     }
+    ]
+   },
+   {
+    "player": "Keionte Scott",
+    "role": "nickel",
+    "text": "Plays nickel as a rookie; camp reports left the job open between him and Jacob Parrish.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Tampa Bay Buccaneers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/TB",
+      "date": "2026-11-30",
+      "quote": "NB 22 Scott, Keionte"
+     },
+     {
+      "who": "Buccaneers.com, Scott Smith",
+      "title": "Tampa Bay Buccaneers' Defensive Preview, Training Camp 2026",
+      "url": "https://www.buccaneers.com/news/buccaneers-defensive-preview-training-camp-2026",
+      "date": "2026-07-23",
+      "quote": "Scott is an aggressive defender who makes a lot of plays behind the line of scrimmage."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "ARI",
+  "offCaller": {
+   "name": "Mike LaFleur",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+     "date": "2026-12-01",
+     "quote": "HEAD COACH Play caller Mike LaFleur"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "LaFleur is in his first year as the Cardinals' head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Teryl Austin (interim, replaced Nick Rallis on Nov. 23)",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Teryl Austin"
+    },
+    {
+     "who": "Ourlads",
+     "title": "2026 Arizona Cardinals Depth Chart",
+     "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+     "date": "2026-11-29",
+     "quote": "DC: Teryl Austin (interim)"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Three tight ends play on 31% of snaps, second only to the Rams, and on 63% of snaps in Week 12.",
+    "lib": [
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "13 PERSONNEL 31% 99th 2nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "used 13 personnel on 39 of 62 (62.9%) offensive snaps against the Commanders in Week 12"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Two tight end sets nearly vanish at 7%, last in the league; LaFleur jumps from one tight end to three.",
+    "lib": [
+     "p11",
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "12 PERSONNEL 7% 4th 32nd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "11 PERSONNEL 57% 56th 14th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Quick passing is 51% of throws, third most, while downfield attempts rank 27th.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "QUICK PASSING 51% 93rd 3rd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "DOWNFIELD PASSING 28% 11th 27th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Man blocking leads the run menu at 34%, sixth most, with outside zone close behind at 30%.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "MAN BLOCKING 34% 85th 6th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "OUTSIDE ZONE 30% 52nd 14th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Two-deep safety shells cover 57% of snaps, third most, with zone at 87%; Rallis called most of that sample.",
+    "lib": [
+     "c2",
+     "c4",
+     "c6"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "SPLIT-SAFETY COVERAGE 57% 93rd 3rd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "ZONE COVERAGE 87% 92nd 3rd"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Base 3-4 personnel stays on for 50% of snaps, fourth most, while nickel ranks 27th.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "Base 3-4"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "BASE DEFENSE 50% 93rd 4th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "NICKEL DEFENSE 48% 23rd 27th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Blitzing pays little: the rate ranks 19th and pressure when blitzing ranks 30th.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "BLITZ RATE 31% 43rd 19th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Arizona Cardinals Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/arizona-cardinals",
+      "date": "2026-12-01",
+      "quote": "PRESSURE WHEN BLITZING 33% 1st 30th"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Tyler Allgeier",
+    "role": "lead-back",
+    "text": "Runs first with Jeremiyah Love, James Conner and Trey Benson all on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "RB 22 Allgeier, Tyler"
+     }
+    ]
+   },
+   {
+    "player": "Jayden Williams",
+    "role": "left-tackle",
+    "text": "Starts at left tackle as a rookie with Paris Johnson Jr. on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "LT 66 Williams, Jayden"
+     }
+    ]
+   },
+   {
+    "player": "Roy Lopez",
+    "role": "nose",
+    "text": "Lists first at nose tackle in the base 3-4.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "NT 51 Lopez, Roy"
+     }
+    ]
+   },
+   {
+    "player": "Josh Sweat",
+    "role": "edge",
+    "text": "Rushes from right outside linebacker.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "ROLB 10 Sweat, Josh"
+     }
+    ]
+   },
+   {
+    "player": "Mack Wilson",
+    "role": "mike",
+    "text": "Starts at middle linebacker.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "MLB 1 Wilson Sr., Mack"
+     }
+    ]
+   },
+   {
+    "player": "Jack Gibbens",
+    "role": "will",
+    "text": "Starts at weakside linebacker, ahead of Cody Simon.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "WLB 50 Gibbens, Jack"
+     }
+    ]
+   },
+   {
+    "player": "Kalen King",
+    "role": "nickel",
+    "text": "Lists first at nickel, ahead of Garrett Williams.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "NB 35 King, Kalen"
+     }
+    ]
+   },
+   {
+    "player": "Devin Duvernay",
+    "role": "returner",
+    "text": "Returns both punts and kickoffs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "PR 81 Duvernay, Devin"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Arizona Cardinals Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/ARZ",
+      "date": "2026-11-29",
+      "quote": "KR 81 Duvernay, Devin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "LAR",
+  "offCaller": {
+   "name": "Sean McVay",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+     "date": "2026-12-01",
+     "quote": "HEAD COACH Play caller Sean McVay"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "has been calling plays since he was hired in Los Angeles"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Chris Shula",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Chris Shula"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Three tight ends are the identity: 41% of snaps, first in the league, and 63.5% in Week 10.",
+    "lib": [
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "13 PERSONNEL 41% 100th 1st"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "The Rams deployed 13 personnel on 63.5% of their plays against the Cardinals in Week 10"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Duo is the signature run; ESPN charts it on over 40% of 2025 handoffs, more than any other team.",
+    "lib": [
+     "duo"
+    ],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN, Ben Solak (TSN)",
+      "title": "How the Rams' offense flows through the run game",
+      "url": "https://www.tsn.ca/nfl/article/how-the-rams-offence-flows-through-the-run-game-n1-47600318/",
+      "date": "2026-01-15",
+      "quote": "The Rams run it more than any other team -- on over 40% of their handoffs"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Man-blocked runs are 57% of rushes, first in the league, while gap runs nearly disappear at 1%.",
+    "lib": [
+     "duo"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "MAN BLOCKING 57% 100th 1st"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "GAP BLOCKING 1% 1st 32nd"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Motion shows on 73% of plays, fifth most, and out-breaking routes take 36% of targets, fourth most.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "MOTION 73% 89th 5th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "OUT-BREAKING TARGETS 36% 94th 4th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Six defensive backs is Shula's favorite look: dime on 45% of snaps, first, with nickel last at 19%.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "DIME DEFENSE 45% 100th 1st"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "NICKEL DEFENSE 19% 1st 32nd"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Two-deep shells cover 56% of snaps, fourth most, behind a 3-4 base front.",
+    "lib": [
+     "c2",
+     "c4",
+     "c6",
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "SPLIT-SAFETY COVERAGE 56% 92nd 4th"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "Base 3-4"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Corners press on 69% of snaps, third, and man ranks fourth; spring coverage expected mostly pattern-match zone.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "PRESS COVERAGE 69% 95th 3rd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "MAN COVERAGE 33% 86th 4th"
+     },
+     {
+      "who": "TheRams.com, Wyatt Miller",
+      "title": "Trent McDuffie and Jaylen Watson could 'unleash' the Rams defense by bringing a different skill set than former corners",
+      "url": "https://www.therams.com/news/trent-mcduffie-and-jaylen-watson-could-unleash-the-rams-defense-by-bringing-a-different-skill-set-than-former-corners",
+      "date": "2026-03-16",
+      "quote": "The Rams could still run a primary pattern-match system"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Kyren Williams",
+    "role": "lead-back",
+    "text": "Lists first at running back, though Blake Corum took 32 carries in the Week 12 win over Green Bay.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "RB 23 Williams, Kyren"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Los Angeles Rams Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/los-angeles-rams",
+      "date": "2026-12-01",
+      "quote": "Blake Corum carried the ball 32 times for a career-high 184 rushing yards"
+     }
+    ]
+   },
+   {
+    "player": "Alaric Jackson",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "LT 77 Jackson, Alaric"
+     }
+    ]
+   },
+   {
+    "player": "Myles Garrett",
+    "role": "edge",
+    "text": "Rushes from right outside linebacker, opposite Byron Young.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "ROLB 95 GARRETT, MYLES"
+     }
+    ]
+   },
+   {
+    "player": "Kobie Turner",
+    "role": "nose",
+    "text": "Lists at nose tackle, between Braden Fiske and Aaron Donald.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "NT 91 Turner, Kobie"
+     }
+    ]
+   },
+   {
+    "player": "Quentin Lake",
+    "role": "nickel",
+    "text": "Covers the slot as the nickel; the team site calls him a safety and star.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "NB 37 Lake, Quentin"
+     },
+     {
+      "who": "TheRams.com, Wyatt Miller",
+      "title": "Trent McDuffie and Jaylen Watson could 'unleash' the Rams defense by bringing a different skill set than former corners",
+      "url": "https://www.therams.com/news/trent-mcduffie-and-jaylen-watson-could-unleash-the-rams-defense-by-bringing-a-different-skill-set-than-former-corners",
+      "date": "2026-03-16",
+      "quote": "frees up inside linebacker Nate Landman and safety/star Quentin Lake to be more versatile"
+     }
+    ]
+   },
+   {
+    "player": "Kam Curl",
+    "role": "box-safety",
+    "text": "Drops near the line as an enforcer and blitzes more, per a spring team-site film study.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "TheRams.com, Wyatt Miller",
+      "title": "Trent McDuffie and Jaylen Watson could 'unleash' the Rams defense by bringing a different skill set than former corners",
+      "url": "https://www.therams.com/news/trent-mcduffie-and-jaylen-watson-could-unleash-the-rams-defense-by-bringing-a-different-skill-set-than-former-corners",
+      "date": "2026-03-16",
+      "quote": "when they really just started blitzing him a lot more"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "SS 3 Curl, Kam"
+     }
+    ]
+   },
+   {
+    "player": "Trent McDuffie",
+    "role": "boundary-corner",
+    "text": "Starts outside at right corner and brings the press style the defense now leans on.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "RCB 22 McDuffie, Trent"
+     },
+     {
+      "who": "TheRams.com, Wyatt Miller",
+      "title": "Trent McDuffie and Jaylen Watson could 'unleash' the Rams defense by bringing a different skill set than former corners",
+      "url": "https://www.therams.com/news/trent-mcduffie-and-jaylen-watson-could-unleash-the-rams-defense-by-bringing-a-different-skill-set-than-former-corners",
+      "date": "2026-03-16",
+      "quote": "Watson and McDuffie's physicality and ability to play press coverage"
+     }
+    ]
+   },
+   {
+    "player": "Xavier Smith",
+    "role": "returner",
+    "text": "Returns punts first and backs up on kickoffs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Los Angeles Rams Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/LAR",
+      "date": "2026-11-28",
+      "quote": "PR 14 Smith, Xavier"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "SF",
+  "offCaller": {
+   "name": "Kyle Shanahan",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+     "date": "2026-12-01",
+     "quote": "HEAD COACH Play caller Kyle Shanahan"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Shanahan is entering his 10th season in San Francisco and has called the plays in each of them."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Raheem Morris",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+     "date": "2026-12-01",
+     "quote": "Play caller DEF. COORDINATOR Raheem Morris"
+    },
+    {
+     "who": "The San Francisco Standard",
+     "title": "How Raheem Morris is already reshaping the 49ers' defense",
+     "url": "https://sfstandard.com/2026/09/21/49ers-defense-raheem-morris-evolution/",
+     "date": "2026-09-21",
+     "quote": "Led by new defensive coordinator Raheem Morris"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Two-back sets play on 33% of snaps, first in the league, keeping Kyle Juszczyk central.",
+    "lib": [
+     "p21"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "21 PERSONNEL 33% 100th 1st"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "FB 44 JUSZCZYK, KYLE"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Motion happens on 77% of plays, second most.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "MOTION 77% 97th 2nd"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Outside zone stays the main run at 39% of rushes, seventh most.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "OUTSIDE ZONE 39% 82nd 7th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "In-breaking routes draw 42% of targets, the highest share in football.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "IN-BREAKING TARGETS 42% 98th 1st"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "A double-reverse screen, drawn up for McCaffrey and flipped to Deebo Samuel, gains 25 yards against Seattle in Week 12.",
+    "lib": [
+     "rb-screen"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "The San Francisco Standard, Kerry Crowley",
+      "title": "The wide back returns: The 49ers unleashed Deebo Samuel to beat the Seahawks",
+      "url": "https://sfstandard.com/2026/11/30/deebo-samuel-49ers-seahawks-wide-back/",
+      "date": "2026-11-30",
+      "quote": "the 49ers practiced a double-reverse screen Saturday"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Morris adds five-man fronts with a hybrid \"fever backer\", a break from years of plain 4-3; Ourlads still lists a 4-3 base.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN, Nick Wagoner (ABC7 Bay Area)",
+      "title": "How the 49ers' defense looks different under Raheem Morris",
+      "url": "https://abc7news.com/post/how-49ers-defense-looks-different-raheem-morris/19661426/",
+      "date": "2026-08-11",
+      "quote": "And he does so through the use of five-man fronts"
+     },
+     {
+      "who": "ESPN, Nick Wagoner (ABC7 Bay Area)",
+      "title": "How the 49ers' defense looks different under Raheem Morris",
+      "url": "https://abc7news.com/post/how-49ers-defense-looks-different-raheem-morris/19661426/",
+      "date": "2026-08-11",
+      "quote": "passing mention of a position Morris calls the \"fever backer.\""
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "Base 4-3"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Zone covers 86% of snaps, fourth most, usually with one deep safety at 56%.",
+    "lib": [
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "ZONE COVERAGE 86% 92nd 4th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "San Francisco 49ers Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/san-francisco-49ers",
+      "date": "2026-12-01",
+      "quote": "SINGLE-HIGH COVERAGE 56% 76th 7th"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Deebo Samuel Sr.",
+    "role": "gadget",
+    "text": "Plays wide back again: a perimeter receiver who takes handoffs and screens, with five carries in Week 12.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "The San Francisco Standard, Kerry Crowley",
+      "title": "The wide back returns: The 49ers unleashed Deebo Samuel to beat the Seahawks",
+      "url": "https://sfstandard.com/2026/11/30/deebo-samuel-49ers-seahawks-wide-back/",
+      "date": "2026-11-30",
+      "quote": "Five came on his five carries, a season high, which went for 22 yards."
+     }
+    ]
+   },
+   {
+    "player": "Christian McCaffrey",
+    "role": "lead-back",
+    "text": "Leads the backfield ahead of rookie Kaelon Black.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "RB 23 MCCAFFREY, CHRISTIAN"
+     },
+     {
+      "who": "The San Francisco Standard, Kerry Crowley",
+      "title": "The wide back returns: The 49ers unleashed Deebo Samuel to beat the Seahawks",
+      "url": "https://sfstandard.com/2026/11/30/deebo-samuel-49ers-seahawks-wide-back/",
+      "date": "2026-11-30",
+      "quote": "McCaffrey and backup Kaelon Black have been available for every game this season"
+     }
+    ]
+   },
+   {
+    "player": "Kyle Juszczyk",
+    "role": "fullback",
+    "text": "Plays fullback in the two-back sets the offense uses more than anyone.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "FB 44 JUSZCZYK, KYLE"
+     }
+    ]
+   },
+   {
+    "player": "Trent Williams",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "LT 71 WILLIAMS, TRENT"
+     }
+    ]
+   },
+   {
+    "player": "Nick Bosa",
+    "role": "edge",
+    "text": "Rushes from right end as the main pass rusher.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "RDE 97 Bosa, Nick"
+     },
+     {
+      "who": "The San Francisco Standard",
+      "title": "How Raheem Morris is already reshaping the 49ers' defense",
+      "url": "https://sfstandard.com/2026/09/21/49ers-defense-raheem-morris-evolution/",
+      "date": "2026-09-21",
+      "quote": "Bosa's impact has been seismic, even if he hasn't quite closed out a sack yet."
+     }
+    ]
+   },
+   {
+    "player": "Fred Warner",
+    "role": "mike",
+    "text": "Runs the middle and makes the checks, and Morris also lines him up on the edge to blitz.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "MLB 54 WARNER, FRED"
+     },
+     {
+      "who": "The San Francisco Standard",
+      "title": "How Raheem Morris is already reshaping the 49ers' defense",
+      "url": "https://sfstandard.com/2026/09/21/49ers-defense-raheem-morris-evolution/",
+      "date": "2026-09-21",
+      "quote": "even lining up Warner as an edge defender"
+     }
+    ]
+   },
+   {
+    "player": "Dre Greenlaw",
+    "role": "will",
+    "text": "Starts at weakside linebacker next to Warner.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "WLB 57 Greenlaw, Dre"
+     }
+    ]
+   },
+   {
+    "player": "Upton Stout",
+    "role": "nickel",
+    "text": "Plays the \"star\", an every-down nickel who covers the slot, fits the run and sometimes rushes.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 San Francisco 49ers Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SF",
+      "date": "2026-11-30",
+      "quote": "NB 20 Stout, Upton"
+     },
+     {
+      "who": "ESPN, Nick Wagoner (ABC7 Bay Area)",
+      "title": "How the 49ers' defense looks different under Raheem Morris",
+      "url": "https://abc7news.com/post/how-49ers-defense-looks-different-raheem-morris/19661426/",
+      "date": "2026-08-11",
+      "quote": "expected to inherit the role for the 49ers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "SEA",
+  "offCaller": {
+   "name": "Brian Fleury",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+     "date": "2026-12-01",
+     "quote": "Play caller OFF. COORDINATOR Brian Fleury"
+    },
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "This is Fleury's first season in Seattle and his first offensive coordinator job."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Mike Macdonald",
+   "sources": [
+    {
+     "who": "NFL Next Gen Stats",
+     "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+     "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+     "date": "2026-12-01",
+     "quote": "HEAD COACH Play caller Mike Macdonald"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Early-down play action runs at 38%, sixth most, in a West Coast system carried over from Klint Kubiak.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "EARLY DOWN PLAY ACTION 38% 84th 6th"
+     },
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "a scheme that's largely similar to Kubiak's"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Outside zone is the top run at 38% of rushes, ninth most.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "OUTSIDE ZONE 38% 78th 9th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Heavier sets mix in: two tight ends on 27% of snaps and two backs on 11%, seventh most.",
+    "lib": [
+     "p12",
+     "p21"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "12 PERSONNEL 27% 74th 12th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "21 PERSONNEL 11% 73rd 7th"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Motion ranks only 29th at 58%, which conflicts with preseason reports that Fleury would bring more pre-snap movement.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "MOTION 58% 15th 29th"
+     },
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "Among them: more pre-snap movement"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Extra defensive backs are the base: nickel on 70%, dime on 21%, and traditional base on 9%, second-fewest.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "DIME DEFENSE 21% 92nd 3rd"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "BASE DEFENSE 9% 4th 31st"
+     },
+     {
+      "who": "FOX Sports",
+      "title": "The Darkside 2.0: How Seahawks DC Aden Durde's Guides NFL's Best Defense",
+      "url": "https://www.foxsports.com/stories/nfl/darkside-seahawks-defense-defensive-coordinator-aden-durde",
+      "date": "2026-09-09",
+      "quote": "The Seahawks played base defense on 6.2% of their defensive snaps last season"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Zone with two deep safeties leads the menu: zone on 85%, fifth most, split-safety on 53%, sixth.",
+    "lib": [
+     "c2",
+     "c4",
+     "c6"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "ZONE COVERAGE 85% 88th 5th"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "SPLIT-SAFETY COVERAGE 53% 84th 6th"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Macdonald rarely blitzes, 31st at 22%, yet pressure without a blitz ranks sixth.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "BLITZ RATE 22% 14th 31st"
+     },
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "PRESSURE WITHOUT BLITZ 37% 85th 6th"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Cooper Kupp",
+    "role": "slot",
+    "text": "Starts in the slot, with Jaxon Smith-Njigba and Rashid Shaheed outside.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "SWR 10 KUPP, COOPER"
+     }
+    ]
+   },
+   {
+    "player": "Charles Cross",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "LT 67 Cross, Charles"
+     }
+    ]
+   },
+   {
+    "player": "Brady Russell",
+    "role": "fullback",
+    "text": "Is the listed fullback with Robbie Ouzts on reserve.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "FB 38 Russell, Brady"
+     }
+    ]
+   },
+   {
+    "player": "Byron Murphy II",
+    "role": "nose",
+    "text": "Ourlads lists him at nose tackle, but the team site calls Jarran Reed the nose tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "NT 91 Murphy II, Byron"
+     },
+     {
+      "who": "Seahawks.com, Ari Horton",
+      "title": "Seahawks Offensive Coordinator Brian Fleury 'Vision' Will Come To Life In Season Opener",
+      "url": "https://www.seahawks.com/news/seahawks-offensive-coordinator-brian-fleury-vision-will-come-to-life-in-season-opener",
+      "date": "2026-09-07",
+      "quote": "Seahawks nose tackle Jarran Reed"
+     }
+    ]
+   },
+   {
+    "player": "Ernest Jones",
+    "role": "mike",
+    "text": "Starts at middle linebacker.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "MLB 13 Jones IV, Ernest"
+     }
+    ]
+   },
+   {
+    "player": "Nick Emmanwori",
+    "role": "nickel",
+    "text": "Starts at nickel as a safety-sized slot defender who can also play near the line.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "NB 3 Emmanwori, Nick"
+     },
+     {
+      "who": "Seahawks On SI, Michael Hanich",
+      "title": "Seahawks Have Interesting Plan For Nick Emmanwori",
+      "url": "https://www.si.com/nfl/seahawks/onsi/seahawks-news/settle-seahawks-nick-emmanwori-potentially-playing-more-positions",
+      "date": "2026-02-26",
+      "quote": "Macdonald will have Emmanwori at the starting nickel unless something drastic or unexpected happens."
+     }
+    ]
+   },
+   {
+    "player": "Devon Witherspoon",
+    "role": "blitzer",
+    "text": "Starts at corner and rushes off it: three pass rushes and two sacks in Week 10.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "NFL Next Gen Stats",
+      "title": "Seattle Seahawks Tendencies & Stats | NFL Next Gen Trends",
+      "url": "https://www.nfl.com/stats/ngs/trends/teams/seattle-seahawks",
+      "date": "2026-12-01",
+      "quote": "He also rushed the passer three times, recording three unblocked pressures and recording two sacks"
+     }
+    ]
+   },
+   {
+    "player": "Rashid Shaheed",
+    "role": "returner",
+    "text": "Returns both punts and kickoffs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "PR 22 Shaheed, Rashid"
+     },
+     {
+      "who": "Ourlads",
+      "title": "2026 Seattle Seahawks Depth Chart",
+      "url": "https://www.ourlads.com/nfldepthcharts/depthchart/SEA",
+      "date": "2026-11-29",
+      "quote": "KR 22 Shaheed, Rashid"
+     }
+    ]
+   }
+  ]
+ }
+]
