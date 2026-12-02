@@ -3,7 +3,7 @@
 // so a new page is added in one place.
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowLeftRight, BadgeDollarSign, Bot, GitCompare, GraduationCap, TrendingUp, Receipt, BarChart3, BookOpen, CalendarDays, HeartPulse, History, Layers, LayoutGrid,
+  ArrowLeftRight, BadgeDollarSign, Bot, Target, GitCompare, GraduationCap, TrendingUp, Receipt, BarChart3, BookOpen, CalendarDays, HeartPulse, History, Layers, LayoutGrid,
   LineChart, Newspaper, PenTool, ScatterChart, ShieldAlert, Sparkles, Swords, Ticket, Trophy, Users, UsersRound,
 } from "lucide-react";
 
@@ -60,6 +60,7 @@ export const HUBS: Hub[] = [
       { href: "/matchup/", label: "Matchup simulator", desc: "Any two teams, any site, with injuries", icon: Swords },
       { href: "/lineups/", label: "Lineup lab", desc: "Put any five players on the floor and grade the fit", icon: UsersRound },
       { href: "/charts/build/", label: "Make a chart", desc: "Build, share and download your own chart", icon: PenTool },
+      { href: "/picks/", label: "Game picks", desc: "A pick for every game and why: price, ratings, rest, last game, injuries", icon: Target },
       { href: "/parlays/", label: "Parlay advisor", desc: "Book prices checked against Polymarket, and parlays built from them", icon: Ticket },
       { href: "/bot/", label: "Paper bot", desc: "$1,000 of paper money on every game's Polymarket price", icon: Bot },
       { href: "/receipts/", label: "Receipts", desc: "The track record, game by game, graded after the buzzer", icon: Receipt },
