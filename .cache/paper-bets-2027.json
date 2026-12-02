@@ -74743,7 +74743,7 @@
    "away": "Bob Jones",
    "reason": "no-line",
    "espnEventId": "401911396",
-   "tries": 1
+   "tries": 2
   },
   "375029": {
    "day": "2026-11-16",
@@ -75776,7 +75776,7 @@
   "noLine": 134,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 18,
+  "awaitingLine": 17,
   "awaitingResult": 1
  },
  "summary": {
@@ -77297,5 +77297,5 @@
    }
   }
  },
- "updatedAt": "2026-12-02T22:18:45.606Z"
+ "updatedAt": "2026-12-02T23:36:47.019Z"
 }
