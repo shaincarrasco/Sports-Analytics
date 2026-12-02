@@ -157,3 +157,27 @@ so the market price might be beatable there even though it isn't overall. Same s
 | T15c | Bets from T15a or T15b, whichever passes, at 2 cents after costs | ROI range above 0 |
 
 If T15a and T15b fail, "mid-major specials" on the page are highlights (upset chances, rated mid-majors), not edges.
+
+## Round 3 results (2026-12-02)
+Trained on 5,584 priced games from 2025-26 and tested on 1,280 from 2026-27 to date. Ranges are 95% day-bootstrap intervals.
+Code: `bot/research/situational.mjs`, `bot/research/round3.py`, `bot/research/t15.py`; fitted sizes in
+`scripts/lib/situational-model.json`.
+
+| Trial | Result | Verdict |
+| --- | --- | --- |
+| T12 | Situation factors added to DHR: test log loss gain +0.0003 (−0.0006 to +0.0012) | fail |
+| T13 | Situation factors added to Polymarket: gain +0.0001 (−0.0001 to +0.0004) | fail |
+| T14 | Sizes in points against DHR's margin. Only long road trips held their sign in both seasons (−0.4 a game per straight road game last season, −0.2 this season); back-to-backs, games packed into a few days, bounce-backs after a loss, letdowns after an upset win, rest and streaks flipped sign | sizes shown, not used |
+| T15a | Two mid-majors: DHR scored 0.585 log loss against Polymarket's 0.543; the fitted weight on DHR went to zero | fail (no difference) |
+| T15b | Mid-major against a power team: gain −0.0020 (−0.0055 to +0.0021) | fail |
+| T15c | Not run: needs T15a or T15b to pass | — |
+
+So the picks page (`/picks/`) takes the market price when there is one and DHR otherwise. Schedule, situation, injuries,
+playing style and coaching records are shown as reasons with what they measured; none of them moves a pick or a bot bet.
+Mid-major specials are highlights, not edges.
+
+Coaching records come from ESPN's season-by-season head-coach lists (`scripts/fetch-coaches.mjs`). Those lists often
+file a coach hired in the spring under the season that just ended, and the 2023-24 list names long-retired coaches for
+some teams. The page therefore gives time in the job as a range, leaves each coach's first listed season out of the
+averages, and treats a single odd season between two with the same coach as noise. Checked by hand against known hires:
+the current coach's name was right in every case checked; the start season was a year early in about half of recent hires.

@@ -70,6 +70,8 @@ for (const g of usable) {
   rows.push(row);
 }
 await writeFile(join(DIR, "features.json.gz"), gzipSync(JSON.stringify(rows)));
+// Every game's walk-forward DHR [margin, home win chance], priced or not: round 3 needs each team's earlier games.
+await writeFile(join(DIR, "dhr-all.json.gz"), gzipSync(JSON.stringify(Object.fromEntries([...pred].map(([id, p]) => [id, p.dhr])))));
 const all = usable.filter(g => d1(g.home) && d1(g.away)), ll = k => -all.reduce((s, g) => { const p = Math.min(0.995, Math.max(0.005, pred.get(g.id)[k][1])); return s + Math.log(g.hs > g.as ? p : 1 - p); }, 0) / all.length;
 console.log(`games ${games.length}, D-I ${all.length}, rows ${rows.length}, dropped ${JSON.stringify(drop)}, mapped teams ${info.size}`);
 for (const [k] of CAPS) console.log(k, "log loss over all D-I games", ll(k).toFixed(4), "margin MAE", (all.reduce((s, g) => s + Math.abs(pred.get(g.id)[k][0] - (g.hs - g.as)), 0) / all.length).toFixed(3));
