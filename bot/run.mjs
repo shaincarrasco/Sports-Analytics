@@ -3,6 +3,7 @@
 // serves a read-only dashboard on http://127.0.0.1:4790. Paper only: it holds no keys and has no order code.
 // node bot/run.mjs            run forever          node bot/run.mjs --once     one pass, then exit
 // HOOPS_BOT_DIR / HOOPS_BOT_PORT override the data folder and port.
+import { execFile, spawn } from "node:child_process";
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { homedir } from "node:os";
@@ -133,7 +134,7 @@ function maybePublish() {
   if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < PUBLISH_MS) return;
   publishing = true; publishedAt = Date.now();
   const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash });
-  publish(DIR, snap)
+  publish(DIR, snap, config.publishRemote)
     .then(() => { if (publishError) log("publish recovered"); publishError = null; })
     .catch(e => { const m = String(e.stderr || e.message).trim().split("\n")[0]; if (m !== publishError) log(`publish failed: ${m}`); publishError = m; })
     .finally(() => { publishing = false; });
@@ -162,11 +163,27 @@ const server = createServer(async (req, res) => {
 });
 if (!ONCE) server.on("error", e => { log(`dashboard: ${e.message}`); if (e.code === "EADDRINUSE") process.exit(1); }).listen(PORT, "127.0.0.1", () => log(`dashboard http://127.0.0.1:${PORT}`));
 
+// Staying up on a Mac: hold a no-sleep assertion while on the charger (caffeinate -s, released when this process exits; no
+// sudo, and on battery the Mac sleeps as usual), and warn when the battery is low, since a dead battery stops the bot.
+// {"caffeinate": false} in config.json turns the assertion off. On Linux (the Pi) neither applies.
+if (process.platform === "darwin" && !ONCE && config.caffeinate !== false) spawn("/usr/bin/caffeinate", ["-s", "-w", String(process.pid)], { stdio: "ignore" }).on("error", e => log(`caffeinate: ${e.message}`));
+let batteryAt = 0;
+function checkBattery() {
+  if (process.platform !== "darwin" || Date.now() - batteryAt < 10 * 60e3) return;
+  batteryAt = Date.now();
+  execFile("/usr/bin/pmset", ["-g", "batt"], (err, out) => {
+    if (err || !/Battery Power/.test(out)) return;
+    const pct = Number(/(\d+)%/.exec(out)?.[1]);
+    if (pct <= 25) notify(`battery:${etDay(Date.now())}:${pct <= 10 ? "low" : "warn"}`, `Bot: Mac battery at ${pct}%`, "Plug the Mac in. The paper bot stops when the battery runs out.", { priority: true });
+  });
+}
+
 let fails = 0, stop = false;
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, async () => { stop = true; await save().catch(() => {}); process.exit(0); });
 log(`start: cash $${state.cash.toFixed(2)}, ${Object.keys(state.games).length} games on file`);
 while (!stop) {
   let wait = PRE_MS;
+  checkBattery();
   try { wait = await pass(); if (fails) log("recovered"); fails = 0; }
   catch (e) { fails++; last.error = e.message; log(`pass failed (${fails}): ${e.stack ?? e.message}`); if (fails === 10) notify(`down:${etDay(Date.now())}`, "Bot can't reach its feeds", e.message, { priority: true }); wait = Math.min(5 * 60e3, 15e3 * fails); }
   if (ONCE) { log(`equity $${(last.equity ?? state.cash).toFixed(2)}, pairs ${last.pairs.length}, legs ${last.legs.length}`); process.exit(0); }

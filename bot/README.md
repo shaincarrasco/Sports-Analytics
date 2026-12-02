@@ -44,5 +44,19 @@ still to be played never leaves this Mac. The branch is one commit, amended and 
 `~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
 check is over 75 minutes old.
 
-The bot runs on this Mac, so it misses games while the Mac sleeps or is off (including when the battery runs out). Positions
-still settle when it wakes, and the outage shows as a dashed stretch on the public balance chart.
+## Staying up
+On the Mac the bot holds a no-sleep assertion while the Mac is on its charger (`caffeinate -s`, tied to the bot's process, no
+sudo; `{"caffeinate": false}` turns it off) and sends a priority alert when the battery drops to 25% and 10%. It still stops
+when the Mac is unplugged and the battery runs out, and after a reboot it waits for a login (FileVault). Positions still
+settle when it comes back, and the outage shows as a dashed stretch on the public balance chart.
+
+For round-the-clock running, move it to the Raspberry Pi once the Pi has its own power supply:
+
+```bash
+bot/install-pi.sh --move     # first time: deploy key, ntfy alerts, stop the Mac copy, carry the ledger, start the service
+bot/install-pi.sh            # later updates
+ssh pi4 journalctl -u hoops-bot    # or ~/.hoops-bot/bot.log on the Pi
+```
+
+It runs there as the systemd service `hoops-bot` (starts at boot, restarts itself, no login needed), alerts go to the Pi's
+ntfy topic `hoops-bot`, and it publishes with its own deploy key. Run only one copy: two bots on one ledger trade twice.

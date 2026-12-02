@@ -56,6 +56,7 @@ const exists = p => access(p).then(() => true, () => false);
 
 /** Write the snapshot to the bot-data branch. Throws on failure; the caller logs and tries again later. */
 export async function publish(dir, snap, remote = REMOTE) {
+  remote ??= REMOTE;
   const repo = join(dir, "publish");
   if (!(await exists(join(repo, ".git")))) await run("git", ["clone", "-q", "--depth", "1", "--branch", BRANCH, "--single-branch", remote, repo], { timeout: 120e3 });
   await writeFile(join(repo, FILE), JSON.stringify(snap));
