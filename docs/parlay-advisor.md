@@ -167,7 +167,7 @@ Code: `bot/research/situational.mjs`, `bot/research/round3.py`, `bot/research/t1
 | --- | --- | --- |
 | T12 | Situation factors added to DHR: test log loss gain +0.0003 (−0.0006 to +0.0012) | fail |
 | T13 | Situation factors added to Polymarket: gain +0.0001 (−0.0001 to +0.0004) | fail |
-| T14 | Sizes in points against DHR's margin. Only long road trips held their sign in both seasons (−0.4 a game per straight road game last season, −0.2 this season); back-to-backs, games packed into a few days, bounce-backs after a loss, letdowns after an upset win, rest and streaks flipped sign | sizes shown, not used |
+| T14 | Sizes in points against DHR's margin. Only long road trips were clearly measured last season and kept their sign this season (−0.4 a game per straight road game, then −0.2). Back-to-backs, last margin, bounce-backs after an upset loss and altitude kept their sign but were too small to trust last season; rest, games packed into a few days, bounce-backs after any loss, letdowns after an upset win, form and streaks flipped sign | sizes shown, not used |
 | T15a | Two mid-majors: DHR scored 0.585 log loss against Polymarket's 0.543; the fitted weight on DHR went to zero | fail (no difference) |
 | T15b | Mid-major against a power team: gain −0.0020 (−0.0055 to +0.0021) | fail |
 | T15c | Not run: needs T15a or T15b to pass | — |
