@@ -122,3 +122,26 @@ machinery finds signal when there is some. DraftKings data was checked on identi
 
 What is wired in: the live combined model (bot `live_blend`, page Live tab), a pregame fallback chain (Polymarket, then DraftKings spread,
 then DHR) and a forward scoreboard of every predictor. What is not: anything that failed.
+
+## Round 3: schedule and situation (registered 2026-12-02, before any of these factors was computed or looked at)
+Asked for: tired teams (games packed into a few days), bounce-back games and similar, and a reason for every pick.
+Round 2 already tried rest days (one number, home minus away) inside the all-signals stack, and cross-validation dropped it.
+This round looks at a wider set, each from the team's own schedule before the game day, as home minus away:
+- **Fatigue**: days since the last game (capped at 7), second game of a back-to-back, games in the previous 4 days, games in
+  the previous 7 days, consecutive games away from home before this one (capped at 4; 0 if this one is at home).
+- **Last game**: lost it; its margin (capped at 25); how far it beat or missed the walk-forward DHR expectation (capped at 25);
+  an upset loss (lost while DHR gave at least 65%); an upset win (won while DHR gave at most 35%; the "letdown" idea).
+- **Form**: mean of the last 3 games against DHR expectation; win or loss streak (signed, capped at 5).
+- **Altitude**: the home team plays at about 4,000 ft or higher (home games only).
+Travel distance and time zones are left out: the history has no venue locations. Injuries are left out of the tests (the
+ledger starts this season) and shown on the page as an untested estimate.
+Same split as round 2: learn on 2025-26 (time-ordered cross-validation picks the ridge strength), score once on 2026-27 to date.
+
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T12 | Logistic on the DHR logit plus the factors | 2026-27 log loss below DHR alone, range by day above 0 |
+| T13 | Logistic on Polymarket's logit 10 minutes before the tip plus the factors | 2026-27 log loss below Polymarket alone, range above 0 |
+| T14 | Per factor: points it adds to the margin beyond DHR (least squares on the DHR miss), learned on 2025-26 | Reported, with the 2026-27 sign; this sizes the reasons shown, it is not a pass/fail |
+
+A failed T12 or T13 still allows the page to show the factors as reasons, labelled with their measured size, but they don't
+move a pick and the bot doesn't bet on them.
