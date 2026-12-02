@@ -1,0 +1,1853 @@
+[
+ {
+  "team": "BAL",
+  "offCaller": {
+   "name": "Declan Doyle",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Doyle is calling plays for the first time of his eight-year NFL career."
+    },
+    {
+     "who": "Ryan Mink, Baltimore Ravens",
+     "title": "What We Learned About Declan Doyle’s New Offense",
+     "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+     "date": "2026-09-15",
+     "quote": "what Doyle would cook up for his NFL debut as a play caller"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Jesse Minter",
+   "sources": [
+    {
+     "who": "Jason La Canfora, Ravens On SI",
+     "title": "Ravens Rookie Head Coach Jesse Minter Still Resisting Calls To Divest Play Calling Duties",
+     "url": "https://www.si.com/nfl/ravens/onsi/ravens-rookie-head-coach-jesse-minter-still-resisting-calls-to-divest-play-calling-duties-01m856dbqbnh",
+     "date": "2026-11-23",
+     "quote": "Jesse Minter Still Resisting Calls To Divest Play Calling Duties"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Doyle moves Derrick Henry's runs under center, a sharp change after years of pistol snaps.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "Today, the Ravens went under center for 19 Derrick Henry rushes"
+     },
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "One of the biggest changes has been putting Jackson under center"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Bootlegs off Henry's run fakes make edge defenders hesitate, which then opens cutback lanes.",
+    "lib": [
+     "boot"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "After getting killed by boots, Colts DE's started hanging back, opening up cutback lanes for Henry"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "An unbalanced line loads one side, then the quarterback reads the end and keeps behind tight end blocks.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "Ravens go unbalanced (just one OL and a TE to the left of the C)"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "A dressed-up slow screen: a false pull and a fake reverse hide the running back.",
+    "lib": [
+     "rb-screen"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "False Pull + Fake Reverse + RB Slow Screen"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Zay Flowers can start in the backfield, which gives him a free release into a choice route.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "Flowers lined up in the backfield next to Lamar Jackson at the start of the play"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Minter builds the defense to keep Kyle Hamilton close to the ball as a movable piece.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "How Jesse Minter Plans to Deploy Kyle Hamilton, Return Ravens Defense to the Top",
+      "url": "https://www.baltimoreravens.com/news/jesse-minter-kyle-hamilton-weapon-plans-to-deploy-defense",
+      "date": "2026-01-30",
+      "quote": "As much as you can do to get a guy like Kyle near the point of attack"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Zay Flowers",
+    "role": "slot",
+    "text": "Moves inside far more than in past years, where defenders cannot jam him as easily.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "Flowers was used much more in the slot where he could get free releases"
+     }
+    ]
+   },
+   {
+    "player": "Derrick Henry",
+    "role": "lead-back",
+    "text": "Carries the under-center run game as the main ball carrier.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "Today, the Ravens went under center for 19 Derrick Henry rushes"
+     }
+    ]
+   },
+   {
+    "player": "Kyle Hamilton",
+    "role": "box-safety",
+    "text": "A do-everything safety; Minter wants him near the line. He has also played slot and free safety.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "How Jesse Minter Plans to Deploy Kyle Hamilton, Return Ravens Defense to the Top",
+      "url": "https://www.baltimoreravens.com/news/jesse-minter-kyle-hamilton-weapon-plans-to-deploy-defense",
+      "date": "2026-01-30",
+      "quote": "He is a positionless defensive player that I would classify as a weapon on defense."
+     },
+     {
+      "who": "Matt Verderame, Sports Illustrated",
+      "title": "Ravens Coach Jesse Minter Has Another Chess Piece at Safety",
+      "url": "https://www.si.com/nfl/ravens-coach-jesse-minter-has-another-chess-piece-kyle-hamilton",
+      "date": "2026-08-28",
+      "quote": "He can play anywhere and in any role, as evidenced by his usage last season."
+     }
+    ]
+   },
+   {
+    "player": "Marlon Humphrey",
+    "role": "nickel",
+    "text": "Listed as the slot corner in August; benched for a November game and due back after.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Verderame, Sports Illustrated",
+      "title": "Ravens Coach Jesse Minter Has Another Chess Piece at Safety",
+      "url": "https://www.si.com/nfl/ravens-coach-jesse-minter-has-another-chess-piece-kyle-hamilton",
+      "date": "2026-08-28",
+      "quote": "slot man Marlon Humphrey"
+     },
+     {
+      "who": "Jason La Canfora, Ravens On SI",
+      "title": "Ravens Rookie Head Coach Jesse Minter Still Resisting Calls To Divest Play Calling Duties",
+      "url": "https://www.si.com/nfl/ravens/onsi/ravens-rookie-head-coach-jesse-minter-still-resisting-calls-to-divest-play-calling-duties-01m856dbqbnh",
+      "date": "2026-11-23",
+      "quote": "will return to practice to this week, Minter said, after being deactivated Sunday"
+     }
+    ]
+   },
+   {
+    "player": "Ronnie Stanley",
+    "role": "left-tackle",
+    "text": "Starts at left tackle, though Doyle also flips him to the right in an unbalanced look.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Ryan Mink, Baltimore Ravens",
+      "title": "What We Learned About Declan Doyle’s New Offense",
+      "url": "https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026",
+      "date": "2026-09-15",
+      "quote": "sending left tackle Ronnie Stanley to the right side of the offensive line"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "CIN",
+  "offCaller": {
+   "name": "Zac Taylor",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "He has been the playcaller for all eight seasons."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Al Golden",
+   "sources": [
+    {
+     "who": "Charlie Goldsmith, FOX19",
+     "title": "The Bengals’ left-handed defense",
+     "url": "https://www.fox19.com/2026/10/27/bengals-left-handed-defense/",
+     "date": "2026-10-27",
+     "quote": "third down blitzes dialed up from Golden"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Joe Burrow lives in shotgun and mostly takes plain straight dropbacks.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The magic behind the curtain on Ja’Marr Chase’s biceps catch",
+      "url": "https://www.fox19.com/2026/10/12/magic-behind-curtain-jamarr-chases-biceps-catch/",
+      "date": "2026-10-12",
+      "quote": "Almost always, the Bengals have Burrow drop back in a straightforward fashion out of shotgun."
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Signature shot: shotgun play action with a pulling guard and moved pocket, throwing a deep post to Chase.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The magic behind the curtain on Ja’Marr Chase’s biceps catch",
+      "url": "https://www.fox19.com/2026/10/12/magic-behind-curtain-jamarr-chases-biceps-catch/",
+      "date": "2026-10-12",
+      "quote": "the first time that the Bengals had used a shotgun play action pass with a pulling guard"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Near the goal line, quick throws rule: slants to Higgins, in-breakers to Gesicki, outs to Chase.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "Plays like slants to Higgins, in-breaking routes to Mike Gesicki and out routes to Chase"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "A 13-personnel call near the goal line draws big bodies, then throws to Sample. The page's \"three receivers\" clashes with that label.",
+    "lib": [
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "The Bengals were in 13 personnel with Chase and three receivers in the game."
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Golden stops runs between the tackles with light boxes, trusting the front to win.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The Bengals’ left-handed defense",
+      "url": "https://www.fox19.com/2026/10/27/bengals-left-handed-defense/",
+      "date": "2026-10-27",
+      "quote": "even while they’re playing the second-highest percentage of light boxes"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Third-down blitzes that free two rushers are Golden's big-moment call.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The Bengals’ left-handed defense",
+      "url": "https://www.fox19.com/2026/10/27/bengals-left-handed-defense/",
+      "date": "2026-10-27",
+      "quote": "the Bengals ended up with two unblocked rushers on each play"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Big run package lines T.J. Slaton up beside Dexter Lawrence, with true edge setters replacing a linebacker.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The new wrinkles in the Bengals’ run defense",
+      "url": "https://www.fox19.com/2026/09/08/new-wrinkles-bengals-run-defense/",
+      "date": "2026-09-08",
+      "quote": "playing Slaton next to Lawrence gives the Bengals’ run defense a powerful wrinkle"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Boye Mafe",
+    "role": "edge",
+    "text": "Outside-backer type who sets the edge in base and rushes the passer.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The new wrinkles in the Bengals’ run defense",
+      "url": "https://www.fox19.com/2026/09/08/new-wrinkles-bengals-run-defense/",
+      "date": "2026-09-08",
+      "quote": "Golden cites Mafe as an “outside backer” type whose versatility can make an impact on the edge"
+     }
+    ]
+   },
+   {
+    "player": "Shemar Stewart",
+    "role": "edge",
+    "text": "Long, heavy defensive end projected as the best run stopper at the position when healthy.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The new wrinkles in the Bengals’ run defense",
+      "url": "https://www.fox19.com/2026/09/08/new-wrinkles-bengals-run-defense/",
+      "date": "2026-09-08",
+      "quote": "He profiles as the team’s best run stopper at that position"
+     }
+    ]
+   },
+   {
+    "player": "Tedarrell Slaton",
+    "role": "nose",
+    "text": "A career nose tackle who now also slides out over the tackle in big groups.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The new wrinkles in the Bengals’ run defense",
+      "url": "https://www.fox19.com/2026/09/08/new-wrinkles-bengals-run-defense/",
+      "date": "2026-09-08",
+      "quote": "He has spent nearly his entire career at nose tackle (playing over the center)."
+     }
+    ]
+   },
+   {
+    "player": "Drew Sample",
+    "role": "inline-te",
+    "text": "Blocks edge rushers one-on-one to buy time on deep play action.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The magic behind the curtain on Ja’Marr Chase’s biceps catch",
+      "url": "https://www.fox19.com/2026/10/12/magic-behind-curtain-jamarr-chases-biceps-catch/",
+      "date": "2026-10-12",
+      "quote": "called for Drew Sample to hold up on the edge for a bit against edge rusher Chop Robinson"
+     }
+    ]
+   },
+   {
+    "player": "Mike Gesicki",
+    "role": "move-te",
+    "text": "Red zone target known for an in-breaking route along the back line.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "Gesicki ran his trademark in-breaking route along the back line of the end zone."
+     }
+    ]
+   },
+   {
+    "player": "D.J. Ivey",
+    "role": "boundary-corner",
+    "text": "Became a full-time outside corner in the first Ravens game after a tight-end-stopper job.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The Bengals’ left-handed defense",
+      "url": "https://www.fox19.com/2026/10/27/bengals-left-handed-defense/",
+      "date": "2026-10-27",
+      "quote": "Ivey was a full-time outside corner"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "CLE",
+  "offCaller": {
+   "name": "Todd Monken",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Playcaller:Todd Monken, head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Mike Rutenberg",
+   "sources": [
+    {
+     "who": "Daniel Oyefusi, ESPN (TSN)",
+     "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+     "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+     "date": "2026-10-07",
+     "quote": "He does a good job of calling the game."
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "defense",
+    "text": "Man coverage is the identity; through four weeks nobody plays it more often.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "Cleveland has used man on an NFL-high 50% of opponent dropbacks this season"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Rutenberg adds zone to the old system. A zone-heavy Week 1 plan failed and shrank afterward.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "we got some more zone concepts that we run as well"
+     },
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "Cleveland's defense played a high rate of zone coverage -- 80%"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Disguised Cover 4 baits throws: a corner drops, reads the quarterback and undercuts the route.",
+    "lib": [
+     "c4"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "came from a disguised Cover 4 coverage"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Carson Schwesinger lines up on the edge for 23 percent of his snaps through four games, often to blitz.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "23% of Schwesinger's snaps have come at outside linebacker"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Jared Verse slides inside to rush over guards who rarely see his speed.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "moving players such as defensive end Jared Verse and linebacker Carson Schwesinger around"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Monken's system leans on more than one tight end, a preseason preview says.",
+    "lib": [
+     "p12"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Zachary Krueger, NBC Sports",
+      "title": "2026 Cleveland Browns Fantasy Preview: Harold Fannin ready for his encore",
+      "url": "https://www.nbcsports.com/fantasy/football/news/2026-cleveland-browns-fantasy-preview-harold-fannin-ready-for-his-encore",
+      "date": "2026-06-24",
+      "quote": "Monken’s offense, which is known for deploying multiple tight ends"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "With Shedeur Sanders starting, deep throws to Boston and Concepcion supply the big plays; based on one game.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Kelsey Russo, Cleveland Browns",
+      "title": "Shedeur Sanders showcases deep ball in loss to the Saints | 3 Big Takeaways",
+      "url": "https://www.clevelandbrowns.com/news/shedeur-sanders-showcases-deep-ball-in-loss-to-the-saints-3-big-takeaways",
+      "date": "2026-11-08",
+      "quote": "Sanders demonstrated his ability to throw the deep ball over the course of the game"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Quinshon Judkins",
+    "role": "lead-back",
+    "text": "Early-down, between-the-tackles runner who leads the backfield in the preseason outlook.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Zachary Krueger, NBC Sports",
+      "title": "2026 Cleveland Browns Fantasy Preview: Harold Fannin ready for his encore",
+      "url": "https://www.nbcsports.com/fantasy/football/news/2026-cleveland-browns-fantasy-preview-harold-fannin-ready-for-his-encore",
+      "date": "2026-06-24",
+      "quote": "Judkins made his living between the tackles last season for the Browns"
+     }
+    ]
+   },
+   {
+    "player": "Dylan Sampson",
+    "role": "third-down-back",
+    "text": "Receiving back projected for most third-down snaps and targets.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Zachary Krueger, NBC Sports",
+      "title": "2026 Cleveland Browns Fantasy Preview: Harold Fannin ready for his encore",
+      "url": "https://www.nbcsports.com/fantasy/football/news/2026-cleveland-browns-fantasy-preview-harold-fannin-ready-for-his-encore",
+      "date": "2026-06-24",
+      "quote": "should see some added work on third down"
+     }
+    ]
+   },
+   {
+    "player": "Denzel Boston",
+    "role": "X",
+    "text": "Tall rookie expected to work mainly outside and as a red zone target.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Zachary Krueger, NBC Sports",
+      "title": "2026 Cleveland Browns Fantasy Preview: Harold Fannin ready for his encore",
+      "url": "https://www.nbcsports.com/fantasy/football/news/2026-cleveland-browns-fantasy-preview-harold-fannin-ready-for-his-encore",
+      "date": "2026-06-24",
+      "quote": "figures to see plenty of work on the outside this season"
+     }
+    ]
+   },
+   {
+    "player": "Jared Verse",
+    "role": "edge",
+    "text": "Defensive end who also moves inside on passing downs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "moving players such as defensive end Jared Verse and linebacker Carson Schwesinger around"
+     }
+    ]
+   },
+   {
+    "player": "Carson Schwesinger",
+    "role": "blitzer",
+    "text": "Linebacker who blitzes more this year, often from an edge alignment.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Daniel Oyefusi, ESPN (TSN)",
+      "title": "How Cleveland Browns’ defence reemerged as a strength after Week 1",
+      "url": "https://www.tsn.ca/nfl/article/how-browns-defence-reemerged-as-a-strength-after-week-1-n1-50122062/",
+      "date": "2026-10-07",
+      "quote": "Schwesinger has blitzed at a higher rate than in his rookie season"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "PIT",
+  "offCaller": {
+   "name": "Mike McCarthy",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Playcaller:Mike McCarthy, head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Patrick Graham",
+   "sources": [
+    {
+     "who": "Charlie Goldsmith, FOX19",
+     "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+     "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+     "date": "2026-11-16",
+     "quote": "Graham resorted to abandoning the blitz because of how poorly it was working."
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "McCarthy wants a fullback and teaches the run game from two-back rules.",
+    "lib": [
+     "p21"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Tim Benz, TribLive",
+      "title": "Run game improvements under Mike McCarthy just as big of a task as bettering the Steelers’ passing attack",
+      "url": "https://community.triblive.com/news/4064588",
+      "date": "2026-06-01",
+      "quote": "still teach from the foundation of a two-back offense"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Outside zone is paired with inside zone, with gap runs and play fakes built off them.",
+    "lib": [
+     "outside-zone",
+     "inside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Tim Benz, TribLive",
+      "title": "Run game improvements under Mike McCarthy just as big of a task as bettering the Steelers’ passing attack",
+      "url": "https://community.triblive.com/news/4064588",
+      "date": "2026-06-01",
+      "quote": "We’re very distinctive about what the outside zone will be to us"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "The passing game is McCarthy's West Coast style, described in September when Aaron Rodgers was the quarterback.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "His West Coast style is a favorite of quarterback Aaron Rodgers"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Graham keeps the 3-4 base but asks players up front to trade spots.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Brooke Pryor, ESPN",
+      "title": "New and improved Steelers defense? 'You embrace the change'",
+      "url": "https://africa.espn.com/nfl/story/_/id/49003538/new-improved-pittsburgh-steelers-defense-2026-nfl-embrace-change",
+      "date": "2026-06-09",
+      "quote": "the 3-4 base structure and the unit's attitude"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Against Cincinnati, Graham opens with blitzes, then backs off into two-high shells.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "The Steelers adjusted in the second quarter, playing more two-high."
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "In the low red zone, Graham drops seven or eight and rushes only three or four.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "compelled to drop seven or eight defenders in coverage in the red zone"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Versus 13 personnel near the goal, six linemen come in and the edge rushers drop into coverage.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "The Steelers countered with six defensive linemen, including four defensive tackles."
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "T.J. Watt",
+    "role": "edge",
+    "text": "Outside rusher who now moves around the front instead of staying on the left side.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Brooke Pryor, ESPN",
+      "title": "New and improved Steelers defense? 'You embrace the change'",
+      "url": "https://africa.espn.com/nfl/story/_/id/49003538/new-improved-pittsburgh-steelers-defense-2026-nfl-embrace-change",
+      "date": "2026-06-09",
+      "quote": "I think you're going to see a lot more movement out of not just me"
+     }
+    ]
+   },
+   {
+    "player": "Riley Nowakowski",
+    "role": "fullback",
+    "text": "Rookie lead blocker drafted to bring back a traditional fullback.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Tim Benz, TribLive",
+      "title": "Run game improvements under Mike McCarthy just as big of a task as bettering the Steelers’ passing attack",
+      "url": "https://community.triblive.com/news/4064588",
+      "date": "2026-06-01",
+      "quote": "could result in the Steelers using a traditional fullback more often"
+     }
+    ]
+   },
+   {
+    "player": "Brandin Echols",
+    "role": "nickel",
+    "text": "Worked almost only in the slot during camp, while Jalen Ramsey was out.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jacob Punturi, Steelers On SI",
+      "title": "Steelers CB Room Has Exploded at Training Camp",
+      "url": "https://www.si.com/nfl/steelers/onsi/pittsburgh-steelers-cornerback-room-exploded-training-camp",
+      "date": "2026-08-05",
+      "quote": "With Ramsey sidelined, he's worked almost exclusively as the nickel."
+     }
+    ]
+   },
+   {
+    "player": "Asante Samuel Jr.",
+    "role": "boundary-corner",
+    "text": "Outside corner who plays deep cushions against top receivers.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "out-breaking and curl routes against overmatched outside corners"
+     },
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The beautiful chess match as the Bengals shredded Patrick Graham and the Steelers",
+      "url": "https://www.fox19.com/2026/11/16/beautiful-chess-match-bengals-shredded-patrick-graham-steelers/",
+      "date": "2026-11-16",
+      "quote": "giving them all of the cushion they could desire"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "BUF",
+  "offCaller": {
+   "name": "Joe Brady",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "now calling plays while taking over as head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Jim Leonhard",
+   "sources": [
+    {
+     "who": "Alec White, Buffalo Bills",
+     "title": "Jim Leonhard: Bills' game plan was to be \"aggressive\" regardless of Lamar Jackson injury",
+     "url": "https://www.buffalobills.com/news/jim-leonhard-bills-game-plan-was-to-be-aggressive-regardless-of-lamar-jackson-injury",
+     "date": "2026-11-02",
+     "quote": "Leonhard said he will continue to call defensive plays from the booth moving forward."
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Under-center play action is the calling card, second-most in the league entering Week 6.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Bills vs. Raiders: How Maxx Crosby can disrupt Josh Allen, Buffalo offense",
+      "url": "https://www.cbssports.com/nfl/news/bills-vs-raiders-week-6-maxx-crosby-josh-allen",
+      "date": "2026-10-16",
+      "quote": "Allen is utilizing under-center play action on 25.5% of his dropbacks in 2026"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Brady runs on first down more than any caller, 59 percent since taking over in 2023.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "The Bills designed runs on 59% of their first-down plays since Brady took over"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Leonhard switches Buffalo from a 4-3 to three linemen and four linebackers.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Wawrow, Associated Press (TSN)",
+      "title": "Jim Leonhard bringing aggressive approach in transforming Buffalo Bills defense",
+      "url": "https://www.tsn.ca/nfl/article/leonhard-bringing-aggressive-approach-in-transforming-bills-defense/",
+      "date": "2026-09-11",
+      "quote": "Buffalo is making the switch to a three linemen/four linebacker system"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Coming out of the bye, Leonhard blitzes Baltimore on almost two-thirds of dropbacks.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Alec White, Buffalo Bills",
+      "title": "Jim Leonhard: Bills' game plan was to be \"aggressive\" regardless of Lamar Jackson injury",
+      "url": "https://www.buffalobills.com/news/jim-leonhard-bills-game-plan-was-to-be-aggressive-regardless-of-lamar-jackson-injury",
+      "date": "2026-11-02",
+      "quote": "posting a 64.5% blitz rate on Ravens QB dropbacks"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "The front is designed to isolate guards so Ed Oliver and others get one-on-ones.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Alaina Getzenberg, ESPN (TSN)",
+      "title": "Early impressions of Buffalo Bills defence under new defensive coordinator Jim Leonhard",
+      "url": "https://www.tsn.ca/nfl/article/early-impressions-of-bills-defence-under-new-coordinator-leonhard-n1-48900580/",
+      "date": "2026-05-29",
+      "quote": "create some one-on-ones and isolate some guards"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Many fronts and personnel groups; a linebacker, safety or nickel can be the active rusher.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Alaina Getzenberg, ESPN (TSN)",
+      "title": "Early impressions of Buffalo Bills defence under new defensive coordinator Jim Leonhard",
+      "url": "https://www.tsn.ca/nfl/article/early-impressions-of-bills-defence-under-new-coordinator-leonhard-n1-48900580/",
+      "date": "2026-05-29",
+      "quote": "We got a bunch of different fronts, a bunch of different personnels that we can use"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "James Cook",
+    "role": "lead-back",
+    "text": "The run threat that sells Josh Allen's under-center play action.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Bills vs. Raiders: How Maxx Crosby can disrupt Josh Allen, Buffalo offense",
+      "url": "https://www.cbssports.com/nfl/news/bills-vs-raiders-week-6-maxx-crosby-josh-allen",
+      "date": "2026-10-16",
+      "quote": "their deadly under-center play action game, featuring himself and James Cook"
+     }
+    ]
+   },
+   {
+    "player": "Tylan Grable",
+    "role": "swing-tackle",
+    "text": "First tackle off the bench; filled in at right tackle for Spencer Brown in Week 5 and struggled.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Bills vs. Raiders: How Maxx Crosby can disrupt Josh Allen, Buffalo offense",
+      "url": "https://www.cbssports.com/nfl/news/bills-vs-raiders-week-6-maxx-crosby-josh-allen",
+      "date": "2026-10-16",
+      "quote": "Tylan Grable, his substitute, struggled."
+     }
+    ]
+   },
+   {
+    "player": "Greg Rousseau",
+    "role": "edge",
+    "text": "Former end now listed as a 3-4 outside linebacker who lines up over tackles.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Owen Klein, Bills On SI",
+      "title": "Bills' New Positional Changes Reflect Defense's Stark Transition",
+      "url": "https://www.si.com/nfl/bills/onsi/defense-bills-new-positional-changes-reflect-jim-leonhard-stark-transition",
+      "date": "2026-03-17",
+      "quote": "Greg Rousseau listed as an OLB"
+     }
+    ]
+   },
+   {
+    "player": "Bradley Chubb",
+    "role": "edge",
+    "text": "Outside linebacker and edge rusher added for the new 3-4.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Wawrow, Associated Press (TSN)",
+      "title": "Jim Leonhard bringing aggressive approach in transforming Buffalo Bills defense",
+      "url": "https://www.tsn.ca/nfl/article/leonhard-bringing-aggressive-approach-in-transforming-bills-defense/",
+      "date": "2026-09-11",
+      "quote": "edge rusher Bradley Chubb said"
+     }
+    ]
+   },
+   {
+    "player": "Javon Solomon",
+    "role": "edge",
+    "text": "Rotational rusher, moved to outside linebacker in the new front.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Owen Klein, Bills On SI",
+      "title": "Bills' New Positional Changes Reflect Defense's Stark Transition",
+      "url": "https://www.si.com/nfl/bills/onsi/defense-bills-new-positional-changes-reflect-jim-leonhard-stark-transition",
+      "date": "2026-03-17",
+      "quote": "are all now listed as outside linebackers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "MIA",
+  "offCaller": {
+   "name": "Bobby Slowik",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Playcaller:Bobby Slowik, offensive coordinator"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Jeff Hafley",
+   "sources": [
+    {
+     "who": "John Norton, Footballguys",
+     "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+     "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+     "date": "2026-07-30",
+     "quote": "The scheme will be Hafley's, and the head coach will call plays."
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Miami stays a run-first team even as running room shrinks.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Kyle Crabbs, A to Z Sports",
+      "title": "2026 Miami Dolphins quarterly report card: Where is the offense growing versus regressing?",
+      "url": "https://atozsports.com/nfl/miami-dolphins-news/2026-miami-dolphins-quarterly-report-card-where-is-the-offense-growing-versus-regressing/",
+      "date": "2026-11-10",
+      "quote": "they are still a run-first offense"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Slowik shortened the throws at midseason; that was with Malik Willis, who is now on reserve.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Kyle Crabbs, A to Z Sports",
+      "title": "2026 Miami Dolphins quarterly report card: Where is the offense growing versus regressing?",
+      "url": "https://atozsports.com/nfl/miami-dolphins-news/2026-miami-dolphins-quarterly-report-card-where-is-the-offense-growing-versus-regressing/",
+      "date": "2026-11-10",
+      "quote": "shortened the average depth of target for quarterback Malik Willis in recent weeks"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Hafley's base is a 4-3 with an even front most of the time.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+      "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+      "date": "2026-07-30",
+      "quote": "it is a base 4-3 that will have an even front most of the time"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Coaches call it multiple, so 3-4 looks get mixed in with the 4-3.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+      "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+      "date": "2026-07-30",
+      "quote": "They will shift around, showing 3-4 looks among others"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Against Cincinnati, Miami sits in two-high shells all game and gives up the checkdown.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Charlie Goldsmith, FOX19",
+      "title": "The magic behind the curtain on Ja’Marr Chase’s biceps catch",
+      "url": "https://www.fox19.com/2026/10/12/magic-behind-curtain-jamarr-chases-biceps-catch/",
+      "date": "2026-10-12",
+      "quote": "the Dolphins’ secondary gave the Bengals two-high safety looks"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Hafley is still tuning his pressure packages; sacks doubled in the second quarter of the season.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Kyle Crabbs, A to Z Sports",
+      "title": "2026 Miami Dolphins quarterly report card: How much progress did the defense make in the second quarter?",
+      "url": "https://atozsports.com/nfl/miami-dolphins-news/2026-miami-dolphins-quarterly-report-card-how-much-progress-did-the-defense-make-in-the-second-quarter/",
+      "date": "2026-11-09",
+      "quote": "Some of this is a testament to Jeff Hafley feeling out his pressure packages."
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Ollie Gordon II",
+    "role": "lead-back",
+    "text": "Emerged as the main runner, with no reliable second back behind him.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Kyle Crabbs, A to Z Sports",
+      "title": "2026 Miami Dolphins quarterly report card: Where is the offense growing versus regressing?",
+      "url": "https://atozsports.com/nfl/miami-dolphins-news/2026-miami-dolphins-quarterly-report-card-where-is-the-offense-growing-versus-regressing/",
+      "date": "2026-11-10",
+      "quote": "thanks in large part to the emergence of running back Ollie Gordon II"
+     }
+    ]
+   },
+   {
+    "player": "Chop Robinson",
+    "role": "edge",
+    "text": "Moves from pass-rush specialist to a three-down chance; his rush sparks the midseason sack jump.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+      "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+      "date": "2026-07-30",
+      "quote": "Robinson will now get a shot at the three-down role"
+     },
+     {
+      "who": "Kyle Crabbs, A to Z Sports",
+      "title": "2026 Miami Dolphins quarterly report card: How much progress did the defense make in the second quarter?",
+      "url": "https://atozsports.com/nfl/miami-dolphins-news/2026-miami-dolphins-quarterly-report-card-how-much-progress-did-the-defense-make-in-the-second-quarter/",
+      "date": "2026-11-09",
+      "quote": "Some of this is a testament to the switch flipped by Chop Robinson."
+     }
+    ]
+   },
+   {
+    "player": "Joshua Uche",
+    "role": "edge",
+    "text": "Entered camp as the other starting edge, though the same page expects a rotation role.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+      "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+      "date": "2026-07-30",
+      "quote": "Josh Uche is penciled in as the other starter entering camp."
+     }
+    ]
+   },
+   {
+    "player": "Kenneth Grant",
+    "role": "nose",
+    "text": "Big run anchor who keeps a nose tackle job in the new 4-3.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info, Part 31: Miami Dolphins",
+      "url": "https://www.footballguys.com/article/2026-eyes-of-the-guru-idp-info-part-31-miami-dolphins",
+      "date": "2026-07-30",
+      "quote": "Kenneth Grant was drafted to anchor the run defense at nose tackle in a 3-4."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "NE",
+  "offCaller": {
+   "name": "Josh McDaniels",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Playcaller: Josh McDaniels, offensive coordinator"
+    },
+    {
+     "who": "Evan Lazar, New England Patriots",
+     "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+     "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+     "date": "2026-11-30",
+     "quote": "McDaniels schemed up mostly short passes"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Zak Kuhr",
+   "sources": [
+    {
+     "who": "Evan Lazar, New England Patriots",
+     "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+     "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+     "date": "2026-11-09",
+     "quote": "which are becoming more prevalent on DC Zak Kuhr's call sheet"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Week 12 run plan: option looks spread the box, then crack tosses attack outside.",
+    "lib": [
+     "toss-sweep"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "spreading the Chargers defense with option designs and running the ball outside in toss schemes"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "With backup Tommy DeVito, McDaniels calls short throws and his most play action this season.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "McDaniels schemed up mostly short passes and a season-high 38.5% play-action pass rate"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Counter-hot is a McDaniels staple: a receiver fakes an insert block, then slips free near the goal line.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "selling an insert block on his 11-yard TD to uncover on counter-hot, a McDaniels staple"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Fullback Reggie Gilliam leads GF counter and lead iso runs to close out games.",
+    "lib": [
+     "counter",
+     "iso"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "combining on runs of 11 (GF counter) and 8 yards (lead ISO)"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Kuhr calls match-quarters more often, such as poach, where a safety takes the crosser from trips.",
+    "lib": [
+     "c4"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "I'm also a believer in match-quarters calls such as \"poach\" and \"two-read\" schemes"
+     },
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "S Kevin Byard plays the crosser from the three-receiver side"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Simulated pressure: seven crowd the line, some drop out, and the shell becomes Cover 3.",
+    "lib": [
+     "c3"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "the Pats fall into Cover-3 after simulating pressure with seven up on the line of scrimmage"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Man coverage graded well before Week 9, but busts led to simpler, zone-heavier calls in Week 12.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "entering Week 9 ranked fifth-best in EPA per drop-back in man coverage (-0.30)"
+     },
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "the coaches simplified their defensive calls coming out of the bye week"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Rhamondre Stevenson",
+    "role": "lead-back",
+    "text": "The every-down back, trusted to run, catch and pick up blitzes.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "Stevenson is New England's entire backfield right now"
+     }
+    ]
+   },
+   {
+    "player": "Reggie Gilliam",
+    "role": "fullback",
+    "text": "Lead blocker on iso and counter.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "The 8-yard run was Gilliam's best lead block of the season."
+     }
+    ]
+   },
+   {
+    "player": "Caleb Lomu",
+    "role": "swing-tackle",
+    "text": "Rookie who fills in at left tackle and plays jumbo tight end.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "Rookie Caleb Lomu played the last 16 snaps for Campbell at left tackle"
+     },
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "issues blocking as the jumbo tight end"
+     }
+    ]
+   },
+   {
+    "player": "Marcus Jones",
+    "role": "nickel",
+    "text": "Slot corner who can also rotate to the deep middle in a disguise.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Drake Maye film breakdown, Patriots coverage issues, quick-hit film notes from Week 9 loss to the Packers",
+      "url": "https://www.patriots.com/news/after-further-review-drake-maye-film-breakdown-patriots-coverage-issues-quick-hit-film-notes-from-week-9-loss-to-the-packers",
+      "date": "2026-11-09",
+      "quote": "with NCB Marcus Jones as the post-safety in a Cover-1 scheme"
+     }
+    ]
+   },
+   {
+    "player": "Kevin Byard",
+    "role": "deep-safety",
+    "text": "Plays the deep middle in single-high calls.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "he did allow a 22-yard completion in front of his post-safety perch"
+     }
+    ]
+   },
+   {
+    "player": "Christian Elliss",
+    "role": "blitzer",
+    "text": "Linebacker used as an inside blitzer and in man coverage.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "with two pressures as an interior blitzer"
+     }
+    ]
+   },
+   {
+    "player": "Elijah Ponder",
+    "role": "edge",
+    "text": "Outside rusher who also drops into short zones on simulated pressures.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "pass-rusher Elijah Ponder drops out of the rush into a short zone"
+     }
+    ]
+   },
+   {
+    "player": "Cory Durden",
+    "role": "nose",
+    "text": "Power tackle who two-gaps over the center.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Evan Lazar, New England Patriots",
+      "title": "After Further Review: Patriots offensive adjustments for DeVito, defense breakdown and quick-hit film notes from win over the Chargers",
+      "url": "https://www.patriots.com/news/after-further-review-patriots-offensive-adjustments-for-devito-defense-breakdown-and-quick-hit-film-notes-from-win-over-the-chargers",
+      "date": "2026-11-30",
+      "quote": "He stuffed a run two-gapping at nose tackle"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "NYJ",
+  "offCaller": {
+   "name": "Frank Reich",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation (ABC7)",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Playcaller:Frank Reich, offensive coordinator"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Brian Duker",
+   "sources": [
+    {
+     "who": "Amanda Vogt, New York Jets",
+     "title": "DC Brian Duker Had Playcalling 'Lead' Against Buffalo Bills",
+     "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026",
+     "date": "2026-11-16",
+     "quote": "this game I wanted to give [Duker] the lead"
+    },
+    {
+     "who": "Amanda Vogt, New York Jets",
+     "title": "DC Brian Duker Had Playcalling 'Lead' Against Buffalo Bills",
+     "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026",
+     "date": "2026-11-16",
+     "quote": "Glenn hasn't decided who will be calling plays"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Reich uses more two-tight-end sets, with rookie Kenyon Sadiq aligned off the ball.",
+    "lib": [
+     "p12"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation (ABC7)",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "He will lean into the running game and will use more 12 personnel"
+     },
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Film Breakdown | Geno Smith Leading Explosive Offense vs. Detroit",
+      "url": "https://www.newyorkjets.com/news/film-breakdown-geno-smith-kenyon-sadiq-jelani-woods-isaiah-williams-create-explosives-against-detroit-09-29-2026",
+      "date": "2026-09-29",
+      "quote": "The Jets switched from 11 personnel to 12 (1 RB, 2 TEs, 2 WRs)"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "From 12 personnel, a run fake holds the defense while Sadiq crosses behind the safety.",
+    "lib": [
+     "p12"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Film Breakdown | Geno Smith Leading Explosive Offense vs. Detroit",
+      "url": "https://www.newyorkjets.com/news/film-breakdown-geno-smith-kenyon-sadiq-jelani-woods-isaiah-williams-create-explosives-against-detroit-09-29-2026",
+      "date": "2026-09-29",
+      "quote": "Smith faked a handoff to RB Breece Hall as Sadiq ran a crossing route to the left"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "On third-and-long, 11 personnel puts two receivers left and Garrett Wilson alone to the right.",
+    "lib": [
+     "p11"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Film Breakdown | Geno Smith Leading Explosive Offense vs. Detroit",
+      "url": "https://www.newyorkjets.com/news/film-breakdown-geno-smith-kenyon-sadiq-jelani-woods-isaiah-williams-create-explosives-against-detroit-09-29-2026",
+      "date": "2026-09-29",
+      "quote": "in 11 personnel with Williams and Sterling Shepard out to the left and Garrett Wilson on the right"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Coverage swings by opponent; against Cleveland it is about 59 percent zone, with man up sharply.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Notebook | How Winning One-on-Ones Generated 8 Sacks for the Jets' Defense",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-how-winning-one-on-ones-generated-8-sacks-for-the-jets-defense-10-12-2026",
+      "date": "2026-10-12",
+      "quote": "played 26 of them in zone coverage (59.1%)"
+     },
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Notebook | How Winning One-on-Ones Generated 8 Sacks for the Jets' Defense",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-how-winning-one-on-ones-generated-8-sacks-for-the-jets-defense-10-12-2026",
+      "date": "2026-10-12",
+      "quote": "which is 10 more snaps than last week against the Bears"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Extra-rusher pressures are a matchup weapon, called heavily in the eight-sack Browns game.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Notebook | How Winning One-on-Ones Generated 8 Sacks for the Jets' Defense",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-how-winning-one-on-ones-generated-8-sacks-for-the-jets-defense-10-12-2026",
+      "date": "2026-10-12",
+      "quote": "take advantage of some of the pressures that we have in our system"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Aaron Glenn called it for nine weeks; Duker took the lead in Week 10, and later weeks are unconfirmed.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "DC Brian Duker Had Playcalling 'Lead' Against Buffalo Bills",
+      "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026",
+      "date": "2026-11-16",
+      "quote": "I had the lead in the first games going up to this point"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Breece Hall",
+    "role": "lead-back",
+    "text": "First back in a three-man committee.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "Hall remains the chairman of the talented RB committee"
+     }
+    ]
+   },
+   {
+    "player": "Andrew Beck",
+    "role": "fullback",
+    "text": "Blocks and catches from fullback or tight end.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "Beck is a strong blocker and clutch receiver whether lined up at FB or TE."
+     }
+    ]
+   },
+   {
+    "player": "Kenyon Sadiq",
+    "role": "move-te",
+    "text": "Rookie tight end who lines up off the ball and runs crossers.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Film Breakdown | Geno Smith Leading Explosive Offense vs. Detroit",
+      "url": "https://www.newyorkjets.com/news/film-breakdown-geno-smith-kenyon-sadiq-jelani-woods-isaiah-williams-create-explosives-against-detroit-09-29-2026",
+      "date": "2026-09-29",
+      "quote": "Sadiq lined up off the ball behind Wilson on the right side"
+     }
+    ]
+   },
+   {
+    "player": "David Bailey",
+    "role": "edge",
+    "text": "Rookie edge rusher with three sacks in the Browns game.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Notebook | How Winning One-on-Ones Generated 8 Sacks for the Jets' Defense",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-how-winning-one-on-ones-generated-8-sacks-for-the-jets-defense-10-12-2026",
+      "date": "2026-10-12",
+      "quote": "everything you'd want in an edge"
+     }
+    ]
+   },
+   {
+    "player": "Demario Davis",
+    "role": "mike",
+    "text": "Plays the middle and takes the call from the coach; offseason depth charts differ on MIKE or WILL.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "goes to the middle of the LB corps"
+     },
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "DC Brian Duker Had Playcalling 'Lead' Against Buffalo Bills",
+      "url": "https://www.newyorkjets.com/news/jets-defensive-coordinator-brian-duker-had-playcalling-lead-against-buffalo-bills-11-16-2026",
+      "date": "2026-11-16",
+      "quote": "he got the calls out to DD [LB Demario Davis] in a good amount of time"
+     }
+    ]
+   },
+   {
+    "player": "Jarvis Brownlee Jr.",
+    "role": "nickel",
+    "text": "Slot corner sent often when the Jets bring extra rushers.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "At nickel, Brownlee returns from injury"
+     },
+     {
+      "who": "Amanda Vogt, New York Jets",
+      "title": "Jets Notebook | How Winning One-on-Ones Generated 8 Sacks for the Jets' Defense",
+      "url": "https://www.newyorkjets.com/news/jets-notebook-how-winning-one-on-ones-generated-8-sacks-for-the-jets-defense-10-12-2026",
+      "date": "2026-10-12",
+      "quote": "was often used when the Jets aggressively blitzed"
+     }
+    ]
+   },
+   {
+    "player": "Brandon Stephens",
+    "role": "boundary-corner",
+    "text": "Usually plays right corner.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "Stephens usually works RCB"
+     }
+    ]
+   },
+   {
+    "player": "Isaiah Williams",
+    "role": "returner",
+    "text": "Handles punts and kickoffs after a top-two kickoff average last year.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Randy Lange, New York Jets",
+      "title": "Breaking Down the Jets' Active Roster, Position by Position",
+      "url": "https://www.newyorkjets.com/news/jets-53-man-roster-position-breakdown-09-01-2026",
+      "date": "2026-09-01",
+      "quote": "top NFL punt/KO returner Williams"
+     }
+    ]
+   }
+  ]
+ }
+]

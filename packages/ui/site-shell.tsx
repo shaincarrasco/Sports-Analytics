@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Search, type LucideIcon } from "lucide-react";
+import MoreSports from "./more-sports";
 
 export type NavItem = {
   href: string; label: string; icon: LucideIcon;
@@ -113,7 +114,7 @@ export default function SiteShell({ config, children, updated, picker, account, 
         </div>
       </header>
       <main id="main" className="mx-auto max-w-[1440px] px-4 pb-28 pt-6 sm:px-6 lg:pb-16">{children}</main>
-      {footer && <footer className="mx-auto hidden max-w-[1440px] px-6 pb-10 text-xs text-dim lg:block">{footer}</footer>}
+      {footer && <footer className="mx-auto hidden max-w-[1440px] px-6 pb-10 text-xs text-dim lg:block"><MoreSports />{footer}</footer>}
       <nav aria-label="Tabs" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${mobile.length}, minmax(0, 1fr))` }}>
           {mobile.map(n => {

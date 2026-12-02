@@ -1,0 +1,1867 @@
+[
+ {
+  "team": "CHI",
+  "offCaller": {
+   "name": "Ben Johnson",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "has the same responsibility as the Bears' head coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Dennis Allen",
+   "sources": [
+    {
+     "who": "Patrick Finley, Chicago Sun-Times",
+     "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+     "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+     "date": "2026-11-07",
+     "quote": "Bears defensive coordinator Dennis Allen blitzed slot cornerback Kyler Gordon as his fifth pass rusher"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Wide zone from under center is the base run, and Johnson designs and calls it himself.",
+    "lib": [
+     "outside-zone"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "a heavy under center wide zone run scheme"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Three-tight-end sets are a feature: after two games Chicago ties for third in the league in 13 personnel use.",
+    "lib": [
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "the Bears and Falcons are tied for the NFL's third-highest 13 personnel rate"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Two or more tight ends play on 54 percent of early-season calls, widening the front with extra gaps to defend.",
+    "lib": [
+     "p12",
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "used at least two tight ends in his play calls at a 54-percent clip"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Motion before run plays either distracts defenders or gives Chicago more blockers than defenders on one side.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "intentionally create mathematical blocking advantages on one side the field"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Play action is a staple: Johnson's first Bears offense used it on 31.7 percent of dropbacks, second in the league.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "the Bears used play-action on 31.7% of dropbacks, second in the NFL"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Man coverage with one deep safety leads the plan, with dime personnel mixed in, through six weeks.",
+    "lib": [
+     "c1"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 6",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+      "date": "2026-10-16",
+      "quote": "the team utilizes a single-high safety on 63% of plays"
+     },
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 6",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+      "date": "2026-10-16",
+      "quote": "running man coverage at one of the league's highest rates"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Allen blitzes on 40 percent of plays through seven weeks, then only 15 percent against Seattle after the Jeffery Simmons trade.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Patrick Finley, Chicago Sun-Times",
+      "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+      "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+      "date": "2026-11-07",
+      "quote": "the Bears blitzed a whopping 40% of the time"
+     },
+     {
+      "who": "Patrick Finley, Chicago Sun-Times",
+      "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+      "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+      "date": "2026-11-07",
+      "quote": "He blitzed only 15% of the time against the Seahawks"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "D'Andre Swift",
+    "role": "lead-back",
+    "text": "Speed half of a two-back pair, the open-field threat on Chicago's wide zone runs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "with Swift's athleticism, quickness and vision making him a dangerous open-field weapon"
+     }
+    ]
+   },
+   {
+    "player": "Kyle Monangai",
+    "role": "lead-back",
+    "text": "Power half of the same pair, sharing the load with Swift as the downhill runner.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "with Monangai's downhill power being the perfect complement"
+     }
+    ]
+   },
+   {
+    "player": "Sam Roush",
+    "role": "inline-te",
+    "text": "Drafted as an inline tight end to make the three-tight-end sets work.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "draft an inline tight end on Day 2 despite already having one"
+     }
+    ]
+   },
+   {
+    "player": "Jeffery Simmons",
+    "role": "three-tech",
+    "text": "Interior tackle who slides out to end on obvious passing downs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Patrick Finley, Chicago Sun-Times",
+      "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+      "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+      "date": "2026-11-07",
+      "quote": "moving Simmons from tackle to end on obvious passing downs"
+     }
+    ]
+   },
+   {
+    "player": "Kyler Gordon",
+    "role": "nickel",
+    "text": "Slot corner who doubles as a blitzer, with four sacks in five games.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Patrick Finley, Chicago Sun-Times",
+      "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+      "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+      "date": "2026-11-07",
+      "quote": "blitzed slot cornerback Kyler Gordon as his fifth pass rusher"
+     },
+     {
+      "who": "Patrick Finley, Chicago Sun-Times",
+      "title": "Bears defensive coordinator Dennis Allen's big question: To blitz or not to blitz?",
+      "url": "https://chicago.suntimes.com/bears/2026/11/07/bears-buccaneers-dennis-allen-blitz-not-jeffery-simmons-pressure-kyler-gordon-seahawks-nfl-sunday-night-football",
+      "date": "2026-11-07",
+      "quote": "He has four sacks in five games."
+     }
+    ]
+   },
+   {
+    "player": "Austin Booker",
+    "role": "edge",
+    "text": "Edge rusher who emerges as a steady sack source by midseason.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 6",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+      "date": "2026-10-16",
+      "quote": "Booker has a sack in three of the last four games"
+     }
+    ]
+   },
+   {
+    "player": "Montez Sweat",
+    "role": "edge",
+    "text": "Plays edge opposite Booker and rushes one on one.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 6",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+      "date": "2026-10-16",
+      "quote": "Montez Sweat, who has shown the ability to get streaky and create disruption"
+     }
+    ]
+   },
+   {
+    "player": "Jaylon Johnson",
+    "role": "boundary-corner",
+    "text": "Leads Chicago's corners in snaps in a system that isolates them on outside receivers.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 6",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week06",
+      "date": "2026-10-16",
+      "quote": "Jaylon Johnson leads the cornerback position in snaps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "DET",
+  "offCaller": {
+   "name": "Drew Petzing",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Petzing enters his first season as offensive coordinator in Detroit"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Kelvin Sheppard",
+   "sources": [
+    {
+     "who": "Mike Payton, A to Z Sports",
+     "title": "Something has changed dramatically with the Detroit Lions' defense, and three weeks of numbers tell the story",
+     "url": "https://atozsports.com/nfl/detroit-lions-news/something-has-changed-dramatically-with-the-detroit-lions-defense-and-three-weeks-of-numbers-tell-the-story/",
+     "date": "2026-11-02",
+     "quote": "Detroit Lions defensive coordinator Kelvin Sheppard"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Petzing changes personnel groupings week to week instead of leaning on one look or one star.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "it's not going to run through one personnel, it's going to change week to week"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "The run game funnels through one back: Jahmyr Gibbs leads the league in carries after David Montgomery's trade.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "Jahmyr Gibbs is indeed leading the NFL in carries"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Sam LaPorta works up the seams and Jameson Williams supplies the deep speed in the passing game.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "tight end Sam LaPorta can stretch the seams and provide additional big plays"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "After early zone struggles, Sheppard turns back to man coverage and the defense recovers.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Mike Payton, A to Z Sports",
+      "title": "Something has changed dramatically with the Detroit Lions' defense, and three weeks of numbers tell the story",
+      "url": "https://atozsports.com/nfl/detroit-lions-news/something-has-changed-dramatically-with-the-detroit-lions-defense-and-three-weeks-of-numbers-tell-the-story/",
+      "date": "2026-11-02",
+      "quote": "Detroit moved back to more man coverage looks and started doing smarter things"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Signature matchup plan: D.J. Reed takes the opponent's second receiver while two defenders bracket the top one.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Mike Payton, A to Z Sports",
+      "title": "Something has changed dramatically with the Detroit Lions' defense, and three weeks of numbers tell the story",
+      "url": "https://atozsports.com/nfl/detroit-lions-news/something-has-changed-dramatically-with-the-detroit-lions-defense-and-three-weeks-of-numbers-tell-the-story/",
+      "date": "2026-11-02",
+      "quote": "putting Reed on every team’s No. 2 receiver while bracketing the No. 1 guy"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Much of the sack production comes from inside, led by Alim McNeill; edge Aidan Hutchinson is out for the season.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "They're one of the league leaders in sacks, and the interior gets quite a few of them"
+     },
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info: Week 11",
+      "url": "https://www.footballguys.com/article/2026-eyes-the-guru-idp-info-week11",
+      "date": "2026-11-18",
+      "quote": "Alim McNeill leads all interior linemen in sacks with 6.5."
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Jahmyr Gibbs",
+    "role": "lead-back",
+    "text": "Every-week workhorse who leads the league in rushing yards and scrimmage yards through ten weeks.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "Jahmyr Gibbs, who leads the NFL in rushing yards, yards from scrimmage and total touchdowns"
+     }
+    ]
+   },
+   {
+    "player": "Penei Sewell",
+    "role": "left-tackle",
+    "text": "Moves from right tackle to the left side after Taylor Decker's release.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "The Lions then switched All-Pro right tackle Penei Sewell to left tackle"
+     }
+    ]
+   },
+   {
+    "player": "D.J. Reed",
+    "role": "boundary-corner",
+    "text": "Shadows the opponent's second receiver in man coverage.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Mike Payton, A to Z Sports",
+      "title": "Something has changed dramatically with the Detroit Lions' defense, and three weeks of numbers tell the story",
+      "url": "https://atozsports.com/nfl/detroit-lions-news/something-has-changed-dramatically-with-the-detroit-lions-defense-and-three-weeks-of-numbers-tell-the-story/",
+      "date": "2026-11-02",
+      "quote": "putting Reed on every team’s No. 2 receiver"
+     }
+    ]
+   },
+   {
+    "player": "Derrick Moore",
+    "role": "edge",
+    "text": "Rookie edge whose snaps jump to 68 percent once Hutchinson goes down.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info: Week 11",
+      "url": "https://www.footballguys.com/article/2026-eyes-the-guru-idp-info-week11",
+      "date": "2026-11-18",
+      "quote": "The total jumped to 68% with the Hutchinson injury last week"
+     }
+    ]
+   },
+   {
+    "player": "Derrick Barnes",
+    "role": "mike",
+    "text": "Takes over as lead linebacker with Jack Campbell out and never leaves the field in Week 10.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info: Week 11",
+      "url": "https://www.footballguys.com/article/2026-eyes-the-guru-idp-info-week11",
+      "date": "2026-11-18",
+      "quote": "Derrick Barnes has taken over the lead role at linebacker"
+     }
+    ]
+   },
+   {
+    "player": "Malcolm Rodriguez",
+    "role": "will",
+    "text": "Part of a weakside rotation that keeps changing hands.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Mike Payton, A to Z Sports",
+      "title": "Something has changed dramatically with the Detroit Lions' defense, and three weeks of numbers tell the story",
+      "url": "https://atozsports.com/nfl/detroit-lions-news/something-has-changed-dramatically-with-the-detroit-lions-defense-and-three-weeks-of-numbers-tell-the-story/",
+      "date": "2026-11-02",
+      "quote": "Rodriguez, Trevor Nowaske, Rolder, and White before his injury have all taken turns there"
+     }
+    ]
+   },
+   {
+    "player": "Alim McNeill",
+    "role": "three-tech",
+    "text": "Interior rusher who leads the team, and all interior linemen, with 6.5 sacks.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Scott Smith, Buccaneers.com",
+      "title": "2026 Game Preview: Buccaneers-Lions, Week 11",
+      "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-lions-week-11",
+      "date": "2026-11-19",
+      "quote": "career season with a team high 6.5 sacks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "GB",
+  "offCaller": {
+   "name": "Matt LaFleur",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "LaFleur has called the offensive plays during his time as Packers coach"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Jonathan Gannon",
+   "sources": [
+    {
+     "who": "Wes Hodkiewicz, Packers.com",
+     "title": "Packers winning with element of defensive surprise",
+     "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+     "date": "2026-10-22",
+     "quote": "Welcome to the Packers' defense under coordinator Jonathan Gannon"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Three-tight-end sets are the new wrinkle, producing explosive runs and passes in the opener.",
+    "lib": [
+     "p13"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Parker Hurley, Heavy",
+      "title": "Matt LaFleur Opens Up on New Packers Offensive Wrinkle",
+      "url": "https://heavy.com/sports/nfl/green-bay-packers/matt-lafleur-new-wrinkle/",
+      "date": "2026-09-17",
+      "quote": "We had a couple of explosives out of 13 personnel"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "LaFleur runs by design more than most: 44 percent of plays, fourth in the league.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "The Packers had the fourth-highest designed rush percentage in the NFL last season (44%)"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Max protection is a habit, keeping seven or more blockers in on 12.9 percent of dropbacks.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "Green Bay used max protection (seven-plus blockers) on 12.9% of dropbacks, ranking fourth"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Gannon plays mainly from a 3-4 base and gets pressure more from linebackers than a four-man line.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 10",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week10",
+      "date": "2026-11-13",
+      "quote": "The following teams primarily base out of a 3-4"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Disguise comes first: the aim is to bother the quarterback before the snap.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "You have to affect the quarterback pre-snap"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Safeties trade jobs: Xavier McKinney rushes through the B-gap while Evan Williams shows near the line, then drops.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "came untouched through the B-gap to register a hit"
+     },
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "started the play near the line of scrimmage before floating back in coverage"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Kaleb Johnson",
+    "role": "lead-back",
+    "text": "Looks like the top runner while Josh Jacobs is out, in a three-man rotation.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "Johnson does look like the lead back, though he struggled in his first extended time"
+     }
+    ]
+   },
+   {
+    "player": "Chris Brooks",
+    "role": "third-down-back",
+    "text": "Back who comes in to pass block.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "Brooks returned to his pass-blocking role"
+     }
+    ]
+   },
+   {
+    "player": "Mark Redman",
+    "role": "inline-te",
+    "text": "Blocking tight end who makes the three-tight-end sets possible.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Parker Hurley, Heavy",
+      "title": "Matt LaFleur Opens Up on New Packers Offensive Wrinkle",
+      "url": "https://heavy.com/sports/nfl/green-bay-packers/matt-lafleur-new-wrinkle/",
+      "date": "2026-09-17",
+      "quote": "Smith is the more valuable pass catcher and Redman is a strong blocker"
+     }
+    ]
+   },
+   {
+    "player": "Tucker Kraft",
+    "role": "move-te",
+    "text": "Moves around as an extra receiver, extra blocker or fullback in big sets.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Parker Hurley, Heavy",
+      "title": "Matt LaFleur Opens Up on New Packers Offensive Wrinkle",
+      "url": "https://heavy.com/sports/nfl/green-bay-packers/matt-lafleur-new-wrinkle/",
+      "date": "2026-09-17",
+      "quote": "He can be an extra wideout, an extra blocker, or a fullback if needed"
+     }
+    ]
+   },
+   {
+    "player": "Xavier McKinney",
+    "role": "blitzer",
+    "text": "Safety who also rushes, reaching Dak Prescott untouched on a third-down pressure.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "came untouched through the B-gap to register a hit on Dallas quarterback Dak Prescott"
+     }
+    ]
+   },
+   {
+    "player": "Evan Williams",
+    "role": "box-safety",
+    "text": "Lines up near the line of scrimmage as a disguise, then drops under routes.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "safety started the play near the line of scrimmage before floating back in coverage"
+     }
+    ]
+   },
+   {
+    "player": "Javon Bullard",
+    "role": "nickel",
+    "text": "Starting slot corner the past two years and part of Gannon's three-safety group.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Wes Hodkiewicz, Packers.com",
+      "title": "Packers winning with element of defensive surprise",
+      "url": "https://www.packers.com/news/packers-winning-with-element-of-defensive-surprise-oct-22-2026",
+      "date": "2026-10-22",
+      "quote": "the team's starting nickel cornerback the past two years"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "MIN",
+  "offCaller": {
+   "name": "Kevin O'Connell",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "O'Connell has called the Vikings' plays in every season since he arrived as head coach in 2022"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Brian Flores",
+   "sources": [
+    {
+     "who": "Matt Montgomery, Footballguys",
+     "title": "Reading The Defense Week 10",
+     "url": "https://www.footballguys.com/article/2026-reading-the-defense-week10",
+     "date": "2026-11-13",
+     "quote": "Defensive coordinator Brian Flores has called Cashman the \"heartbeat\" of the defense"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "O'Connell prefers under center: Minnesota has the third-lowest shotgun rate since 2022, unlike Kyler Murray's Arizona offenses.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "Minnesota has the third-lowest shotgun snap percentage in the NFL (53%)"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "On third-and-short he likes to throw, though designed runs rose in 2025 and are expected to stay up.",
+    "lib": [],
+    "season": 2025,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "the Vikings have the highest designed pass rate (57.3%) on third-and-2 or shorter during his tenure"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "The base depth chart carries a true fullback, rookie Max Bredeson, so two-back sets are part of the plan.",
+    "lib": [
+     "p21"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starter: Max Bredeson"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Flores sends five or more rushers 67.9 percent of the time, more than double the league average of 29.1.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Becker, Opta Analyst",
+      "title": "NFL blitz rate: Minnesota Vikings and Brian Flores",
+      "url": "https://theanalyst.com/articles/nfl-blitz-rate-minnesota-vikings-brian-flores",
+      "date": "2026-11-11",
+      "quote": "Minnesota is blitzing with five or more defensemen a whopping 67.9% of the time."
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Signature look: crowd the line with up to seven possible rushers, then often drop into two deep safeties.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 10",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week10",
+      "date": "2026-11-13",
+      "quote": "The Vikings frequently use a \"mug\" concept, showing as many as seven potential rushers"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "The base is a 3-4 that builds pressure from its outside linebackers.",
+    "lib": [
+     "odd34"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 10",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week10",
+      "date": "2026-11-13",
+      "quote": "The following teams primarily base out of a 3-4: the Minnesota Vikings"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Against Chicago's heavy sets, Flores answers with base personnel and five- or six-man fronts to keep every gap filled.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "frequently used base defense and employed five-man and six-man fronts against the Bears"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Aaron Jones",
+    "role": "lead-back",
+    "text": "Gets the larger Week 10 workload; the Week 1 depth chart lists him level with Jordan Mason.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "His 11 attempts were the most since Mason return from IR"
+     },
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starters: Aaron Jones, Sr. OR Jordan Mason"
+     }
+    ]
+   },
+   {
+    "player": "Jordan Mason",
+    "role": "short-yardage",
+    "text": "Likely goal-line runner in a split backfield with Jones.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "he's likely the one getting the goal-line opportunities"
+     }
+    ]
+   },
+   {
+    "player": "Max Bredeson",
+    "role": "fullback",
+    "text": "Listed starter at fullback on the Week 1 depth chart.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starter: Max Bredeson"
+     }
+    ]
+   },
+   {
+    "player": "Christian Darrisaw",
+    "role": "left-tackle",
+    "text": "Listed starter at left tackle, with Ryan Van Demark behind him.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starter: Christian Darrisaw"
+     }
+    ]
+   },
+   {
+    "player": "Dallas Turner",
+    "role": "edge",
+    "text": "Edge rusher used all over the field; leads the league in pressures after two games.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation via TSN",
+      "title": "Evaluating surprise early-season trends for 32 NFL teams",
+      "url": "https://www.tsn.ca/nfl/article/evaluating-surprise-early-season-trends-for-32-nfl-teams-n1-49998629/",
+      "date": "2026-09-23",
+      "quote": "he has been all over the field"
+     }
+    ]
+   },
+   {
+    "player": "Andrew Van Ginkel",
+    "role": "edge",
+    "text": "Starts at outside linebacker opposite Turner.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starters: Dallas Turner and Andrew Van Ginkel"
+     }
+    ]
+   },
+   {
+    "player": "Blake Cashman",
+    "role": "blitzer",
+    "text": "Inside linebacker who covers, fits the run and rushes, which makes the disguises work.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Montgomery, Footballguys",
+      "title": "Reading The Defense Week 10",
+      "url": "https://www.footballguys.com/article/2026-reading-the-defense-week10",
+      "date": "2026-11-13",
+      "quote": "cover in the passing game, and be used as an effective pass rusher"
+     }
+    ]
+   },
+   {
+    "player": "Myles Price",
+    "role": "returner",
+    "text": "First on the depth chart for both punts and kickoffs.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Lindsey Young, Vikings.com",
+      "title": "Vikings Release Depth Chart Ahead of 2026 Week 1 Border Battle vs. Packers",
+      "url": "https://www.vikings.com/news/depth-chart-nfl-regular-season-2026",
+      "date": "2026-09-09",
+      "quote": "Starter: Myles Price"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "DAL",
+  "offCaller": {
+   "name": "Brian Schottenheimer",
+   "sources": [
+    {
+     "who": "Garrett Podell, CBS Sports",
+     "title": "Brian Schottenheimer issues challenge to George Pickens as Cowboys search for answers on offense",
+     "url": "https://www.cbssports.com/nfl/news/cowboys-brian-schottenheimer-challenges-george-pickens/",
+     "date": "2026-10-22",
+     "quote": "as the head coach and the play caller"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Mike Pettine",
+   "sources": [
+    {
+     "who": "Tommy Yarrish, DallasCowboys.com",
+     "title": "Mike Pettine to take over as Cowboys defensive play-caller, Christian Parker remains DC",
+     "url": "https://www.dallascowboys.com/news/mike-pettine-to-take-over-as-cowboys-defensive-play-caller-christian-parker-remains-dc",
+     "date": "2026-11-18",
+     "quote": "Senior defensive assistant Mike Pettine will take over as the Cowboys' defensive play-caller"
+    },
+    {
+     "who": "FOX Sports",
+     "title": "Cowboys Demote DC Christian Parker In Damning Manner",
+     "url": "https://www.foxsports.com/stories/nfl/cowboys-defense-stats-dc-christian-parker-mike-pettine-history",
+     "date": "2026-11-18",
+     "quote": "Dallas has taken playcalling duties away from defensive coordinator Christian Parker in favor of Mike Pettine"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Motion falls to 42.7 percent, 31st; that conflicts with preseason reports crediting Schottenheimer with more shifts and motion.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Brian Schottenheimer issues challenge to George Pickens as Cowboys search for answers on offense",
+      "url": "https://www.cbssports.com/nfl/news/cowboys-brian-schottenheimer-challenges-george-pickens/",
+      "date": "2026-10-22",
+      "quote": "the Cowboys rank as second-to-last in the NFL in motion rate (42.7%)"
+     },
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "He brought more shifts and motions to the offense so things were not static"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Dallas lives in shotgun; its under-center rate of 30.4 percent ranks 28th through six games.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Brian Schottenheimer issues challenge to George Pickens as Cowboys search for answers on offense",
+      "url": "https://www.cbssports.com/nfl/news/cowboys-brian-schottenheimer-challenges-george-pickens/",
+      "date": "2026-10-22",
+      "quote": "28th out of 32 teams in under-center rate (30.4%)"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "No team runs less often through six games, partly because Dallas keeps playing from behind.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Garrett Podell, CBS Sports",
+      "title": "Brian Schottenheimer issues challenge to George Pickens as Cowboys search for answers on offense",
+      "url": "https://www.cbssports.com/nfl/news/cowboys-brian-schottenheimer-challenges-george-pickens/",
+      "date": "2026-10-22",
+      "quote": "Run rate 41.5% (24th) 32.5% (Last)"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Pettine replaces Christian Parker as caller on November 18, so earlier scheme notes describe Parker's calls.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "FOX Sports",
+      "title": "Cowboys Demote DC Christian Parker In Damning Manner",
+      "url": "https://www.foxsports.com/stories/nfl/cowboys-defense-stats-dc-christian-parker-mike-pettine-history",
+      "date": "2026-11-18",
+      "quote": "Parker will remain the team's \"defensive coordinator.\""
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Under Parker, one pressure sends six with a single deep safety and man coverage underneath.",
+    "lib": [
+     "c1"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Why hasn't Christian Parker saved the Cowboys' defense?",
+      "url": "https://www.phillyvoice.com/know-your-enemy-eagles-cowboys-christian-parker-caleb-downs-nfc-east-nfl/",
+      "date": "2026-10-23",
+      "quote": "rushed 6 with one safety deep and appeared to be playing man coverage underneath"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Javonte Williams",
+    "role": "lead-back",
+    "text": "Clear top back; no true backup stands behind him.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "If Williams misses time, there likely isn't a clean backup option"
+     }
+    ]
+   },
+   {
+    "player": "Caleb Downs",
+    "role": "nickel",
+    "text": "Moves between safety and slot corner, though slot coverage has been costly so far.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Why hasn't Christian Parker saved the Cowboys' defense?",
+      "url": "https://www.phillyvoice.com/know-your-enemy-eagles-cowboys-christian-parker-caleb-downs-nfc-east-nfl/",
+      "date": "2026-10-23",
+      "quote": "with his Cooper DeJean-esque ability to move between safety and nickelback"
+     }
+    ]
+   },
+   {
+    "player": "Joey Porter Jr.",
+    "role": "boundary-corner",
+    "text": "In line to start at corner after DaRon Bland's ankle injury.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info: Week 11",
+      "url": "https://www.footballguys.com/article/2026-eyes-the-guru-idp-info-week11",
+      "date": "2026-11-18",
+      "quote": "Cobie Durant and Joey Porter Jr. are in line to be the starters at corner."
+     }
+    ]
+   },
+   {
+    "player": "Cobie Durant",
+    "role": "boundary-corner",
+    "text": "In line to start across from Porter while Bland is out.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Norton, Footballguys",
+      "title": "Eyes of the Guru IDP Info: Week 11",
+      "url": "https://www.footballguys.com/article/2026-eyes-the-guru-idp-info-week11",
+      "date": "2026-11-18",
+      "quote": "Cobie Durant and Joey Porter Jr. are in line to be the starters at corner."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "NYG",
+  "offCaller": {
+   "name": "Matt Nagy",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Nagy is putting together an offense with elements from Kansas City and Andy Reid's West Coast scheme"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Dennard Wilson",
+   "sources": [
+    {
+     "who": "Stephen Whyno, AP via TSN",
+     "title": "Reese, Giants defence buzzing under coordinator Wilson",
+     "url": "https://www.tsn.ca/nfl/article/reese-giants-defence-buzzing-under-coordinator-wilson/",
+     "date": "2026-11-10",
+     "quote": "Wilson is dialing up more blitzes now than early on"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Signature play: empty set, a receiver motions in, two crack blocks, and a toss to Cam Skattebo or quarterback keeper.",
+    "lib": [
+     "toss-sweep",
+     "empty"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "each time using running back Cam Skattebo on the toss"
+     },
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "a receiver motioned inside from the left, J.J. McCarthy took the snap"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "The playbook blends Andy Reid's passing ideas with Greg Roman's run game and Brian Callahan's input.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "along with senior offensive assistant Greg Roman's run-game concepts"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "The team site expects a run-first identity, with fullback Patrick Ricard leading the way for Skattebo.",
+    "lib": [
+     "p21"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Citak, Giants.com",
+      "title": "20 Questions in 20 Days: What does the new offense look like?",
+      "url": "https://www.giants.com/news/2026-nfl-season-jaxson-dart-matt-nagy-brian-callahan-greg-roman-cam-skattebo-john-harbaugh",
+      "date": "2026-07-12",
+      "quote": "One thing I am confident in saying about the offense is that it will lean into the run game."
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Wilson blitzes more as the season goes on, covering for Brian Burns and Tremaine Edmunds being out.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Stephen Whyno, AP via TSN",
+      "title": "Reese, Giants defence buzzing under coordinator Wilson",
+      "url": "https://www.tsn.ca/nfl/article/reese-giants-defence-buzzing-under-coordinator-wilson/",
+      "date": "2026-11-10",
+      "quote": "Wilson is dialing up more blitzes now than early on"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Arvell Reese lines up off the ball and then rushes from different gaps, a heavy load for a rookie.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Stephen Whyno, AP via TSN",
+      "title": "Reese, Giants defence buzzing under coordinator Wilson",
+      "url": "https://www.tsn.ca/nfl/article/reese-giants-defence-buzzing-under-coordinator-wilson/",
+      "date": "2026-11-10",
+      "quote": "He’s off the ball, and then he has to go in this gap, rush this way"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Cam Skattebo",
+    "role": "lead-back",
+    "text": "Dominates the touches, with Devin Singletary second.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "Skattebo dominated opportunities in a split we should expect to continue"
+     }
+    ]
+   },
+   {
+    "player": "Patrick Ricard",
+    "role": "fullback",
+    "text": "Blocking fullback signed to toughen the run game.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Matt Citak, Giants.com",
+      "title": "20 Questions in 20 Days: What does the new offense look like?",
+      "url": "https://www.giants.com/news/2026-nfl-season-jaxson-dart-matt-nagy-brian-callahan-greg-roman-cam-skattebo-john-harbaugh",
+      "date": "2026-07-12",
+      "quote": "along with the signing of fullback Patrick Ricard, should add a nasty element"
+     }
+    ]
+   },
+   {
+    "player": "DJ Reader",
+    "role": "nose",
+    "text": "Veteran who anchors the middle after Dexter Lawrence's trade.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Stephen Whyno, AP via TSN",
+      "title": "Reese, Giants defence buzzing under coordinator Wilson",
+      "url": "https://www.tsn.ca/nfl/article/reese-giants-defence-buzzing-under-coordinator-wilson/",
+      "date": "2026-11-10",
+      "quote": "He’s been an anchor for us"
+     }
+    ]
+   },
+   {
+    "player": "Arvell Reese",
+    "role": "blitzer",
+    "text": "Every-down linebacker who also rushes; three sacks in one November game.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Stephen Whyno, AP via TSN",
+      "title": "Reese, Giants defence buzzing under coordinator Wilson",
+      "url": "https://www.tsn.ca/nfl/article/reese-giants-defence-buzzing-under-coordinator-wilson/",
+      "date": "2026-11-10",
+      "quote": "as an every-down linebacker, not just an edge rusher"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "PHI",
+  "offCaller": {
+   "name": "Sean Mannion",
+   "sources": [
+    {
+     "who": "Jeff Neiburg, The Philadelphia Inquirer",
+     "title": "Sean Mannion fine-tuned communication — and got a vote of confidence from Nick Sirianni — during the Eagles bye week",
+     "url": "https://www.inquirer.com/eagles/offensive-coordinator-sean-mannion-nfl-week-11-nick-sirianni-20261119.html",
+     "date": "2026-11-19",
+     "quote": "Sean Mannion remains the Eagles' offensive coordinator and play-caller entering Week 11."
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Vic Fangio",
+   "sources": [
+    {
+     "who": "Devin Jackson, The Philadelphia Inquirer",
+     "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+     "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+     "date": "2026-10-14",
+     "quote": "Fangio has gotten creative to assist an area"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Mannion's new system leans on play action, under-center snaps and throws over the middle.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "It features heavy play-action, under center and throws over the middle of the field"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Its roots are the Sean McVay, Kyle Shanahan and Matt LaFleur offenses.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "a brand-new scheme influenced by the likes of Sean McVay, Kyle Shanahan and Matt LaFleur"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Fangio likes two deep safeties before the snap, often with nickel and four linemen even against heavy sets.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "who prefers to play both of his safeties deep – at least pre-snap"
+     },
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "often leans on his nickel defense/four-man front even against offenses that go heavier up front"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "No team plays more light boxes: six or fewer between the tackles on 65.5 percent of snaps through five weeks.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "The unit still leads the NFL in the number of light boxes"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Safeties rotate jobs at the snap, and play action has caught them out of position.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "caught out of position as they are rotating coverage responsibilities at the snap"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Through five weeks Fangio's 21.5 percent blitz rate is below past years, with delayed linebacker rushes as a changeup.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "the blitz percentage this year (21.5%) has not been as high"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Jordan Mailata",
+    "role": "left-tackle",
+    "text": "Starts at left tackle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "left tackle Jordan Mailata labeling him an \"evil genius.\""
+     }
+    ]
+   },
+   {
+    "player": "Cooper DeJean",
+    "role": "nickel",
+    "text": "Mans the slot in nickel and drops to safety in base personnel.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "Playing nickel would allow Cooper DeJean to man the slot"
+     },
+     {
+      "who": "Geoff Mosher, PhillyVoice",
+      "title": "Know your enemy: Bears run game is masterful blend of scheme, personnel usage, athleticism and math advantages",
+      "url": "https://www.phillyvoice.com/know-your-enemy-bears-eagles-run-game-dandre-swift-ben-johnson-matchup-nfl-leaders/",
+      "date": "2026-09-25",
+      "quote": "If Fangio decides to play more base defense, DeJean will remain at safety"
+     }
+    ]
+   },
+   {
+    "player": "Jalen Carter",
+    "role": "three-tech",
+    "text": "Interior disruptor who wins against the run and strips quarterbacks.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "Carter disrupting run plays in the backfield helped the defense create negative plays"
+     }
+    ]
+   },
+   {
+    "player": "Jalyx Hunt",
+    "role": "edge",
+    "text": "Edge rusher who leads the team in pressures through five weeks.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "Hunt, who leads the team in pressures (16)"
+     }
+    ]
+   },
+   {
+    "player": "Quinyon Mitchell",
+    "role": "boundary-corner",
+    "text": "One of the starting corners opponents avoid testing.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "rather than cornerbacks Quinyon Mitchell, Riq Woolen, and Cooper DeJean"
+     }
+    ]
+   },
+   {
+    "player": "Riq Woolen",
+    "role": "boundary-corner",
+    "text": "Corner opponents avoid, throwing at linebackers and safeties instead.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "rather than cornerbacks Quinyon Mitchell, Riq Woolen, and Cooper DeJean"
+     }
+    ]
+   },
+   {
+    "player": "Andrew Mukuba",
+    "role": "deep-safety",
+    "text": "Young safety on the back end beside a changing partner.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Devin Jackson, The Philadelphia Inquirer",
+      "title": "The Eagles will need dominant defense to reach the playoffs. The film says these are their strengths (and shortcomings)",
+      "url": "https://www.inquirer.com/eagles/defense-film-2026-nfl-week-6-20261014.html",
+      "date": "2026-10-14",
+      "quote": "With young safety Andrew Mukuba on the back end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "team": "WAS",
+  "offCaller": {
+   "name": "David Blough",
+   "sources": [
+    {
+     "who": "ESPN NFL Nation",
+     "title": "Who calls plays for every NFL team in 2026? What to know",
+     "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+     "date": "2026-09-03",
+     "quote": "Blough was influenced by Johnson in particular and will use a lot of play-action passes"
+    }
+   ]
+  },
+  "defCaller": {
+   "name": "Daronte Jones",
+   "sources": [
+    {
+     "who": "Nicki Jhabvala, The Athletic via NFL.com",
+     "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+     "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+     "date": "2026-11-17",
+     "quote": "Jones' defense didn't ease up to simply attempt to prevent a subsequent Giants score"
+    }
+   ]
+  },
+  "scheme": [
+   {
+    "side": "offense",
+    "text": "Blough's plan centers on play action from under center, with far less no-huddle than Kliff Kingsbury used.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "more snaps from under center and far less no-huddle than Washington used under Kliff Kingsbury"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Bootlegs come off that play action to get Jayden Daniels into space.",
+    "lib": [
+     "boot"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "the heavy play-action system -- which will at times feature bootlegs"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Two-tight-end sets are expected to climb well past last season's 23.8 percent, per a June report.",
+    "lib": [
+     "p12"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "That number will be much higher this season, perhaps doubling."
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Slot receivers work the middle from condensed splits, lined up closer to the ball.",
+    "lib": [
+     "tight"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "running routes when aligned in condensed splits, or closer to the ball"
+     }
+    ]
+   },
+   {
+    "side": "offense",
+    "text": "Parts of Kingsbury's offense stay in shotgun and pistol looks, including some run-pass options.",
+    "lib": [
+     "pistol"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "elements from Kingsbury's offense will remain when the team is in shotgun or pistol formation"
+     },
+     {
+      "who": "ESPN NFL Nation",
+      "title": "Who calls plays for every NFL team in 2026? What to know",
+      "url": "https://abc7.com/post/calls-plays-every-nfl-team-2026-what-know/19783946/",
+      "date": "2026-09-03",
+      "quote": "They will retain some elements of Kingsbury's system -- some run-pass option."
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Protecting a late lead, Jones calls Cover 0 blitzes instead of easing off.",
+    "lib": [
+     "c0"
+    ],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "it dialed up the pressure with Cover 0 blitzes during New York's final drive"
+     }
+    ]
+   },
+   {
+    "side": "defense",
+    "text": "Jones disguises looks and swaps packages; early coverage mix-ups eased after the Week 7 bye.",
+    "lib": [],
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "I like the disguises. I like that Daronte's in and out of packages."
+     },
+     {
+      "who": "ESPN NFL Nation via TSN",
+      "title": "Evaluating surprise early-season trends for 32 NFL teams",
+      "url": "https://www.tsn.ca/nfl/article/evaluating-surprise-early-season-trends-for-32-nfl-teams-n1-49998629/",
+      "date": "2026-09-23",
+      "quote": "it led to multiple coverage confusions and big plays"
+     }
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "player": "Jacory Croskey-Merritt",
+    "role": "lead-back",
+    "text": "Expected rushing leader when healthy with few targets; the same page says no back has seized the job.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "with Croskey-Merritt leading in rushing volume but receiving minimal pass game work"
+     },
+     {
+      "who": "Jeff Bell, Footballguys",
+      "title": "Backfield Breakdowns: Week 11",
+      "url": "https://www.footballguys.com/article/2026-backfield-breakdowns-week11",
+      "date": "2026-11-17",
+      "quote": "Neither White nor Ekeler has cemented themselves as the top option in the backfield"
+     }
+    ]
+   },
+   {
+    "player": "Luke McCaffrey",
+    "role": "slot",
+    "text": "Slot receiver who works the middle of the field.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "McLaurin said slot receivers such as Luke McCaffrey and Jaylin Lane"
+     }
+    ]
+   },
+   {
+    "player": "Antonio Williams",
+    "role": "slot",
+    "text": "Rookie grouped with the slot receivers who work the middle.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "John Keim, ESPN",
+      "title": "Commanders believe Daniels, revamped scheme can make it work",
+      "url": "https://africa.espn.com/nfl/story/_/id/49041279/no-brandon-aiyuk-no-stefon-diggs-commanders-jayden-daniels-new-offense-david-blough",
+      "date": "2026-06-13",
+      "quote": "as well as third-round pick Williams -- will be able to work the middle of the field more"
+     }
+    ]
+   },
+   {
+    "player": "Rasul Douglas",
+    "role": "boundary-corner",
+    "text": "Corner on the deep throws who seals the Giants win with an interception.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "Cornerback Rasul Douglas deflected the ball on one of those deep pass attempts"
+     }
+    ]
+   },
+   {
+    "player": "Jeremy Reaves",
+    "role": "blitzer",
+    "text": "Safety who reaches the quarterback twice on the late Cover 0 pressures.",
+    "season": 2026,
+    "sources": [
+     {
+      "who": "Nicki Jhabvala, The Athletic via NFL.com",
+      "title": "The Commanders' defense is making progress, but here comes Joe Burrow",
+      "url": "https://www.nfl.com/news/the-commanders-defense-is-making-progress-but-here-comes-joe-burrow",
+      "date": "2026-11-17",
+      "quote": "safety Jeremy Reaves got a hand on McCarthy's arm"
+     }
+    ]
+   }
+  ]
+ }
+]

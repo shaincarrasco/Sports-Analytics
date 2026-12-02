@@ -1,0 +1,3141 @@
+[
+  {
+    "id": "slant-flat",
+    "title": "Slant-Flat",
+    "aka": [
+      "dragon",
+      "slant-arrow"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "One receiver cuts inside on a quick slant while a teammate runs to the sideline, so one underneath defender has two routes to cover.",
+        "sources": [
+          {
+            "who": "The Stanford Daily (Kaushik Sampath)",
+            "title": "Stanford Film Study: Dragon Concept",
+            "url": "https://stanforddaily.com/2022/09/15/stanford-film-study-dragon-concept/",
+            "date": "2022-09-15",
+            "quote": "The dragon concept pairs a slant route with a route to the flat."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slant / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slant-flat",
+            "date": "2026-07-21",
+            "quote": "One defender must defend two receivers moving in different directions"
+          },
+          {
+            "who": "vIQtory Sports",
+            "title": "The Complete Coaching Guide To Football Routes",
+            "url": "https://www.viqtorysports.com/the-complete-guide-to-football-routes-with-diagrams/",
+            "date": "2023-12-11",
+            "quote": "allowing the offense to stretch the defense horizontally"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs three to five steps upfield, then breaks inside on the slant.",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "Teach your Z and X to push 5 steps and then break flat."
+          },
+          {
+            "who": "vIQtory Sports",
+            "title": "The Complete Coaching Guide To Football Routes",
+            "url": "https://www.viqtorysports.com/the-complete-guide-to-football-routes-with-diagrams/",
+            "date": "2023-12-11",
+            "quote": "run three steps upfield, plant their outside foot"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot, tight end or back",
+        "text": "Runs to the flat right away, about 3 yards deep in one system and 6 yards at the sideline in another.",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "I teach our guys to aim at 6 yards on the sideline"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "Expand arrow route with urgency at a landmark of 3 yards."
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the flat defender. If he runs out with the flat route, throw the slant. If he takes the slant, throw the flat.",
+        "sources": [
+          {
+            "who": "The Stanford Daily (Kaushik Sampath)",
+            "title": "Stanford Film Study: Dragon Concept",
+            "url": "https://stanforddaily.com/2022/09/15/stanford-film-study-dragon-concept/",
+            "date": "2022-09-15",
+            "quote": "if the linebacker goes with the flat route, then the slant will be open"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slant / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slant-flat",
+            "date": "2026-07-21",
+            "quote": "Throw the slant if he expands. Throw the flat if he sits inside."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 3, the outside linebacker has both routes near him. The slant opens behind him when he runs to the flat.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "As the LB flies to the flat, the slant should be open behind him."
+          },
+          {
+            "who": "The Stanford Daily (Kaushik Sampath)",
+            "title": "Stanford Film Study: Dragon Concept",
+            "url": "https://stanforddaily.com/2022/09/15/stanford-film-study-dragon-concept/",
+            "date": "2022-09-15",
+            "quote": "In Cover 3, this often exposes one of the outside linebackers."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against man coverage, the two routes cross paths, which gets in a defender's way and often frees the slant.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "The crossing action of the Slant and the Arrow creates a natural picking action."
+          },
+          {
+            "who": "The Stanford Daily (Kaushik Sampath)",
+            "title": "Stanford Film Study: Dragon Concept",
+            "url": "https://stanforddaily.com/2022/09/15/stanford-film-study-dragon-concept/",
+            "date": "2022-09-15",
+            "quote": "In man coverage, the slant will often be open"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Cover 2 the cornerback sits in the flat and gets in the way of the short route, though the slant may still open.",
+        "coverage": "c2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "the CB sitting in the flat will disrupt the arrow route"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slant / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slant-flat",
+            "date": "2026-07-21",
+            "quote": "Hit the slant behind the corner if the linebacker widens."
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Sources disagree on Cover 0. One says it handles quick slants. Another shows a backside slant scoring against it.",
+        "coverage": "c0",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "Coverage School: What is Cover 0 in Football?",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+            "date": "2022-05-12",
+            "quote": "Cover 0 does well against both short and quick breaking routes, such as a hitch or a slant"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "an 80-yard touchdown versus Cover 0"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Coaches like it at the goal line, where they expect man coverage. It also fits many other downs and distances.",
+        "sources": [
+          {
+            "who": "Win With The Pass (Erick Streelman)",
+            "title": "The Slant Arrow & Slant Wheel Concept",
+            "url": "https://winwiththepass.com/orange-slant-wheel-concept/",
+            "date": "2017-04-01",
+            "quote": "My favorite time to call Orange is on the goaline."
+          },
+          {
+            "who": "The Stanford Daily (Kaushik Sampath)",
+            "title": "Stanford Film Study: Dragon Concept",
+            "url": "https://stanforddaily.com/2022/09/15/stanford-film-study-dragon-concept/",
+            "date": "2022-09-15",
+            "quote": "The Cardinal used the concept once again on the goal line."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "shows up in multiple down-and-distance situations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stick",
+    "title": "Stick",
+    "aka": [
+      "y-stick",
+      "flat-stick",
+      "tare (3x1 version)"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "A tight end or slot stops in a soft spot about 5 yards deep while a teammate runs to the flat and another goes deep.",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "The inside receiver reads the coverage and either sits in a soft spot against zone or breaks outside"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "at the top of your route, turn and settle in the zone void"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "tight end or slot",
+        "text": "Runs 5 to 6 yards. Against zone he stops in the open space. Against man he breaks out toward the sideline.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "Best release vertically for 5 yards, at the top of your route, run away from man coverage"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "The Stick route should break at 5-6 yards with a sharp plant."
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or back",
+        "text": "Runs to the flat at about 3 yards to pull the flat defender toward the sideline.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "Expand arrow route with urgency at a landmark of 3 yards."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "No. 3 can sit down (quick curl/hitch) versus zone coverage when No. 2 bursts to the flat."
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the flat defender. If he widens, throw the stick. If he stays inside, throw the flat route.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "If the nickel widens with the arrow route, the QB should transition to throw the stick route."
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "The quarterback keys off the flat defender to determine the best option."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 3, one flat defender has the stick and the flat route near him. Teams that match routes closely can shrink the gap.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "Cover 3- The QB will identify and read the flat defender."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, quarters underneath zones, and linebackers with dual run/pass responsibility"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "Defenders pattern-match Stick routes, making it difficult to find soft spots."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 4, the quarterback reads the flat defender and throws where he is not.",
+        "coverage": "c4",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "Cover 4- The QB will identify and read the flat defender."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, quarters underneath zones, and linebackers with dual run/pass responsibility"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Cover 2 the cornerback becomes the flat defender. He can jump or jam the flat route, which makes the read harder.",
+        "coverage": "c2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "In a cover 2 defense, the CB becomes the flat defender post-snap."
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "Cornerbacks jam the flat route, forcing the QB into a tougher read."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on man coverage. Two say the stick can break away from it. Another lists tight press man as a problem.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Stick Concept: A Complete Guide to this Versatile Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/stick-concept",
+            "date": "2022-04-25",
+            "quote": "The QB can look to trust his TE running out of his stick cut"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "The Stick route can sit in a zone or break away against man-to-man."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Press man, hard flat defenders, and zone blitz rotating into the stick window"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams call it on third down, in the red zone, and when they want the ball out fast against pressure.",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Mastering the Stick Route: The Ultimate Short-Game Weapon in Football",
+            "url": "https://footballplaycard.com/blog/mastering-the-stick-concept-football",
+            "date": "2025-03-08",
+            "quote": "Ideal for quick game situations, especially on third downs and red-zone plays"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "These combinations show up often versus man-coverage/pressure defenses and in third-down situations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snag",
+    "title": "Snag",
+    "aka": [
+      "spot",
+      "triangle",
+      "y-corner"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "Three receivers on one side form a triangle: one deep near the sideline, one short inside, and one short outside.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "a corner route on top, a short spot route (the snag) underneath and inside, and a flat route"
+          },
+          {
+            "who": "Steelers Depot (Alex Kozora)",
+            "title": "Steelers All-22: Spot Concept",
+            "url": "https://steelersdepot.com/2015/05/all-22-steelers-spot-concept",
+            "date": "2015-05-27",
+            "quote": "involves three routes: flat, curl (spot/snag), and corner"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "a curl-7-flat combo run out of a bunch look"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Cuts inside to about 5 or 6 yards and stops in open space. Against man he keeps moving away from his defender.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "Take an inside release and work flat and inside to about 5 or 6 yards"
+          },
+          {
+            "who": "Steelers Depot (Alex Kozora)",
+            "title": "Steelers All-22: Spot Concept",
+            "url": "https://steelersdepot.com/2015/05/all-22-steelers-spot-concept",
+            "date": "2015-05-27",
+            "quote": "Sit against zone and show the QB your numbers."
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Runs upfield about 10 yards, then breaks to the sideline on a corner route that ends around 12 to 15 yards.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "then break toward the back pylon, finishing around 12 to 15 yards"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "back or inside receiver",
+        "text": "Runs to the flat fast, 2 to 3 yards deep, to pull the flat defender wide. One coach has the back catch it at the line.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "Get width fast at 2 to 3 yards and turn up near the numbers."
+          },
+          {
+            "who": "Brophy Football",
+            "title": "Snag Route: Noel Mazzone (NY Jets)",
+            "url": "https://brophyfootball.blogspot.com/2009/09/snag-route-noel-mazzone-ny-jets.html",
+            "date": "2009-09-08",
+            "quote": "He should catch the ball AT the line of scrimmage."
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Against two deep safeties, read the cornerback. Against one deep safety, read the flat defender. Some teams go flat, snag, then corner.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "Against one high, go flat to snag."
+          },
+          {
+            "who": "Steelers Depot (Alex Kozora)",
+            "title": "Steelers All-22: Spot Concept",
+            "url": "https://steelersdepot.com/2015/05/all-22-steelers-spot-concept",
+            "date": "2015-05-27",
+            "quote": "The progression: flat, snag, corner. The goal: stress the flat defender."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 3 the cornerback drops deep, so one flat defender has to cover both the snag and the flat route.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "which leaves the curl to flat defender covering two routes"
+          },
+          {
+            "who": "Brophy Football",
+            "title": "Snag Route: Noel Mazzone (NY Jets)",
+            "url": "https://brophyfootball.blogspot.com/2009/09/snag-route-noel-mazzone-ny-jets.html",
+            "date": "2009-09-08",
+            "quote": "The whole point is to stretch the WLB (curl-flat defender) as quickly as possible."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 2. The full triangle puts the cornerback in a bind, but one coach says the two-man version has trouble.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "If he squats on the flat, throw the corner route over his head"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 2, soft zone, and man if the snag receiver can post up"
+          },
+          {
+            "who": "Brophy Football",
+            "title": "Snag Route: Noel Mazzone (NY Jets)",
+            "url": "https://brophyfootball.blogspot.com/2009/09/snag-route-noel-mazzone-ny-jets.html",
+            "date": "2009-09-08",
+            "quote": "1st problem – man 2nd problem – Cover 2"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on man coverage. Crossing paths can slow the man covering the flat, yet one coach calls man the snag's first problem.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "The snag and the flat cross paths, which is tough on the defender assigned to the flat runner"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 2, soft zone, and man if the snag receiver can post up"
+          },
+          {
+            "who": "Brophy Football",
+            "title": "Snag Route: Noel Mazzone (NY Jets)",
+            "url": "https://brophyfootball.blogspot.com/2009/09/snag-route-noel-mazzone-ny-jets.html",
+            "date": "2009-09-08",
+            "quote": "1st problem – man 2nd problem – Cover 2"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams use it on third down and in the red zone, where the corner route reaches the back of the end zone.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "Snag fits early downs, third and medium and the red zone"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "show up in third-down situations to give the quarterback a clear target"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Red zone, third down, or anytime the offense wants a compact concept to one side."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smash",
+    "title": "Smash",
+    "aka": [
+      "hitch-corner",
+      "smash-7"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "The outside receiver stops short while an inside receiver runs behind him toward the sideline, so the cornerback can't cover both.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Smash Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-smash-concept/",
+            "date": "2015-11-12",
+            "quote": "seeks to stress zone coverage with paired high-low routes"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "A short hitch or stop route outside with a corner route behind it."
+          },
+          {
+            "who": "Sportology X",
+            "title": "The Snag Concept",
+            "url": "https://www.sportologyx.com/blog/snag-concept/",
+            "date": "2026-11-17",
+            "quote": "a hitch outside and a corner from the slot"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Sells a deep route, then stops and turns around at about 6 yards.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "Sell a hard vertical release, settle hitch route at 6 yards."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Smash Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-smash-concept/",
+            "date": "2015-11-12",
+            "quote": "the low route is usually a quick hitch or curl, settling into an unoccupied zone"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Runs straight for 10 yards, then angles to the sideline and catches it 12 to 15 yards downfield.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "Work vertical to 10 yards, steep vertical angle out of cut."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Smash Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-smash-concept/",
+            "date": "2015-11-12",
+            "quote": "a corner route that gets the receiver 12-15 yards downfield"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the cornerback. If he drops back, throw the short hitch. If he stays low, throw the corner route over him.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "If the corner plays low and honors the hitch, the quarterback will throw the corner route"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Smash Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-smash-concept/",
+            "date": "2015-11-12",
+            "quote": "If he squats on the hitch route, then the quarterback throws the corner route"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 2 the cornerback plays low in the flat, which leaves space behind him and outside the safety.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "the corner route has plenty of room to operate against the safety in the natural void"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "is most people's weapon of choice vs. Cover 2"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 2, soft corners, and red-zone situations where the corner route threatens the pylon"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against man coverage, the cornerback follows the hitch and the corner route gets one-on-one space.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "With the CB’s locked on the hitch route runners, the corner routes become legitimate options"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Smash Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-smash-concept/",
+            "date": "2015-11-12",
+            "quote": "he has a chance for a big play on the corner route"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Cover 3 the cornerback drops deep and an outside linebacker can jump a late hitch throw.",
+        "coverage": "c3",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "a late throw will create the potential for the OLB to undercut the hitch route"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 4. One says the quarterback can easily put the cornerback in a bind. Another says matching rules hurt it.",
+        "coverage": "c4",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Smash Concept: A Complete Guide to a Universal Pass Play",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/smash-concept",
+            "date": "2022-04-25",
+            "quote": "The QB can high-low the CB with ease against Cover 4 defenses."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cloud coverage that traps the hitch with safety help over the corner, and Cover 4 match rules"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams call it against two deep safeties and in the red zone. One coach prefers it to the short side of the field.",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Against two-high defenses or corners squatting in the flat."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "Smash will be a better throw to the Boundary and Levels will be a better throw to the Field"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "curl-flat",
+    "title": "Curl-Flat",
+    "aka": [
+      "hank (with a sit route over the middle)",
+      "hook-flat"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "One receiver runs downfield and turns back while a teammate runs to the flat, so the flat defender can't cover both.",
+        "sources": [
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "It is a horizontal stretch play designed to put the defensive Flat player in a bind"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Curl / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/curl-flat",
+            "date": "2026-07-21",
+            "quote": "The concept horizontally stretches the curl/flat defender."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Ryan Dukarm)",
+            "title": "ITP Glossary: Hank Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-hank-concept-2/",
+            "date": "2017-03-06",
+            "quote": "This creates both a high-low read along the outside (curl-flat)"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs hard to about 12 yards, then stops and comes back toward the ball. Some teach 10 yards.",
+        "sources": [
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "comes out to a depth of 12 yards"
+          },
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "This is a 12-yard hook route."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Curl / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/curl-flat",
+            "date": "2026-07-21",
+            "quote": "Outside receiver: Curl at 10–12 yards"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or back",
+        "text": "Runs to the flat right away, a yard or two upfield at most. Width matters more than depth.",
+        "sources": [
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "Can work up the field a yard or two but width is the most important thing."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Curl / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/curl-flat",
+            "date": "2026-07-21",
+            "quote": "Flat routes should gain width immediately."
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "tight end",
+        "text": "Sits down over the ball, about 5 yards deep in one version and 6 to 8 in another, to hold the inside linebackers.",
+        "sources": [
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "He runs 6-8 yards over the ball and sits down"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "if the TE were to run 5 yard Hook route over the ball between the Hook players"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Check the middle route first, then the flat defender. If he widens, throw the curl. If he drops under it, throw the flat.",
+        "sources": [
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "If the curl/flat defender gets depth in the curl window, throw the flat route."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Curl / Flat Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/curl-flat",
+            "date": "2026-07-21",
+            "quote": "Throw the curl if he expands. Throw the flat if he settles inside."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "He then can read the Flat player and throw off of his movement"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Cover 3 is the main target. The cornerback must stay deep, so one flat defender faces both routes.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "almost impossible for Cover 3 defenses to stop"
+          },
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "It is designed to beat Cover 3."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Ryan Dukarm)",
+            "title": "ITP Glossary: Hank Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-hank-concept-2/",
+            "date": "2017-03-06",
+            "quote": "Iowa will counter with a Cover 3 zone defense."
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "It is a weaker call against Cover 2, which has five short defenders for five short routes.",
+        "coverage": "c2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "Hank is not good against Cover 2."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "It is not the best play against Cover 2 or Man coverage"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Sources disagree on Cover 4. One says the safety slides over and takes the curl. Another says it works a couple of ways.",
+        "coverage": "c4",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "Against quarters this play isn’t great because it is designed to match the concept."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "It also has a couple of ways that it works well vs. Quarters coverage."
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "It is not the best call against man. Against press man, the outside receiver cuts the route short at 8 to 10 yards.",
+        "coverage": "c1",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Curl-Flat",
+            "url": "https://coachhoover.blogspot.com/2010/09/curl-flat.html",
+            "date": "2010-09-18",
+            "quote": "It is not the best play against Cover 2 or Man coverage"
+          },
+          {
+            "who": "USA Football (Zach Dunn)",
+            "title": "Teaching the Quarterback to read Hank",
+            "url": "https://blogs.usafootball.com/blog/7736/teaching-the-quarterback-to-read-hank",
+            "date": "2019-12-14",
+            "quote": "Your break will happen at more like 8-10 yards."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "levels",
+    "title": "Levels",
+    "aka": [
+      "indy"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "Two receivers on the same side break inside at different depths, so the linebacker between them can't cover both.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "sends two receivers from the same side on in breaking routes at different depths"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "the concept consists of both WRs running \"In\" routes"
+          },
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "putting a hook or apex defender in a vertical stretch"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Breaks inside at about 5 yards and looks for space past the first underneath defender.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "then break flat inside at about 5 yards"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "run the smash (five-yard square-in)"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "works back inside on the 5 yard In route"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Runs 10 to 12 yards, then breaks square across the middle behind the short route.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "push to 10 to 12 yards and break square inside"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "runs an intermediate dig route"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the defender between the two routes. If he jumps the short one, throw the deep one, and the reverse.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "If he jumps the quick in, the dig opens behind him."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "on Levels your QB is reading the OLB"
+          },
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "You can see Bridgewater reading the apex here and throwing in rhythm"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Cover 2 is a main target. The quarterback reads the outside linebacker instead of the cornerback.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "Levels is one of the very best pass plays to attack the Cover 2 pass defense."
+          },
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "The outside linebacker or nickel over #2 is the read."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 3. Two give it good throws there. One coach says the routes run into coverage.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 4, and man coverage if rubs create separation"
+          },
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "If he jumps the quick in, throw the dig behind him."
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "with the routes running right into the underneath coverage"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against man coverage, both routes run away from the defender, and the short one can create traffic.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "which can create traffic for man defenders"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 4, and man coverage if rubs create separation"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Tampa 2 is a listed problem because the middle linebacker drops deep. One coach still shows a dig with room against a wide safety.",
+        "coverage": "tampa2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Robber coverage, Tampa 2 middle runners, and pressure forcing the ball out early"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "so the TE has sufficient leverage on his Dig route"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "It fits second and medium and third and medium. One coach prefers it to the wide side of the field.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "The Levels Concept",
+            "url": "https://www.sportologyx.com/blog/levels-concept/",
+            "date": "2026-11-17",
+            "quote": "a solid call on second and medium and third and medium"
+          },
+          {
+            "who": "Coach Hoover Football (Barry Hoover)",
+            "title": "Levels",
+            "url": "https://coachhoover.blogspot.com/2011/06/levels.html",
+            "date": "2011-06-15",
+            "quote": "Smash will be a better throw to the Boundary and Levels will be a better throw to the Field"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dagger",
+    "title": "Dagger",
+    "aka": [],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "An inside receiver runs deep to clear space, and an outside receiver breaks across the middle behind him.",
+        "sources": [
+          {
+            "who": "Football Nation",
+            "title": "The Dagger Concept: Creating a Window for the Deep Dig",
+            "url": "https://www.footballnationusa.com/post/what-is-dagger-concept-football",
+            "date": "2026-08-20",
+            "quote": "Dagger pairs a vertical route from an inside receiver with a deep dig from an outside receiver."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "with a clear-out seam from No. 2 and a deep dig from No. 1"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "Dagger is a 3-man combination involving a vertical route from the slot receiver"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot receiver",
+        "text": "Runs straight deep, past the safeties if he can, to pull defenders out of the middle.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "the slot receiver must look to take the top off the defense"
+          },
+          {
+            "who": "Football Nation",
+            "title": "The Dagger Concept: Creating a Window for the Deep Dig",
+            "url": "https://www.footballnationusa.com/post/what-is-dagger-concept-football",
+            "date": "2026-08-20",
+            "quote": "The inside receiver must be a credible deep threat"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs 12 to 15 yards, then breaks in across the middle. He is the main target.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "a 15-yard deep dig or square-in from the primary receiver"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "break back to the middle of the field at a depth of 12 to 15 yards"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Sources differ. One reads the drag against the dig. Another reads the nickel in Cover 3. A third says no single order exists.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "the dagger becomes a high-low read between the drag route and the dig"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "Five Plays that Beat Cover 3",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/five-plays-that-beat-cover-3",
+            "date": "2023-01-12",
+            "quote": "job to read the nickel and throw off of him"
+          },
+          {
+            "who": "Football Nation",
+            "title": "The Dagger Concept: Creating a Window for the Deep Dig",
+            "url": "https://www.footballnationusa.com/post/what-is-dagger-concept-football",
+            "date": "2026-08-20",
+            "quote": "There is no single progression used by every team."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 3, the deep route holds the middle safety and the dig comes open behind the linebackers.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "Cover 1/Cover 3 (occupy free safety in middle of the field)"
+          },
+          {
+            "who": "Football Nation",
+            "title": "The Dagger Concept: Creating a Window for the Deep Dig",
+            "url": "https://www.footballnationusa.com/post/what-is-dagger-concept-football",
+            "date": "2026-08-20",
+            "quote": "the inside vertical can occupy the middle safety and influence a hook defender"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 1 if the dig wins, and safeties occupied by vertical routes"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 2, the deep inside route takes the middle linebacker or near safety away from the dig.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "A combination that beats Cover 2 (clear-out Mike’ backer)"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "Against Cover 2 or Cover 4, the vertical route should clear out the play side 2-high safety."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 1, the deep route occupies its own defender and the free safety, so the dig gets a one-on-one chance.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "the vertical should occupy the man defender, as well as the centerfield free safety"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 1 if the dig wins, and safeties occupied by vertical routes"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Sources disagree on Tampa 2. One lists it as a problem. Another says the deep route draws the middle linebacker and a safety.",
+        "coverage": "tampa2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Robber coverage, Tampa 2, and pass rush that prevents the dig from developing"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "Against Tampa 2 the vertical gets the attention of both the middle linebacker and the play side safety."
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams call it on second and long and third and 8 or more. The line has to block long enough.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Dagger Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-dagger-concept/",
+            "date": "2015-09-25",
+            "quote": "look for the dagger concept to be used in 2nd and long as well as 3rd and 8+"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "When the offense wants an intermediate shot over linebackers."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shallow",
+    "title": "Shallow Cross / Drive",
+    "aka": [
+      "shallow cross",
+      "drive",
+      "hi-lo"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "One receiver runs a short route across the field while another breaks in behind him, so a linebacker has to pick one.",
+        "sources": [
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "A drive concept is basically a shallow cross paired with a dig route"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "a basic route, and shallow drag route working from opposite directions of one another"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Master the Drive Concept: One of Football's Most Reliable Route Concepts",
+            "url": "https://footballplaycard.com/blog/mastering-the-drive-concept-football",
+            "date": "2025-11-12",
+            "quote": "It’s built around a shallow drag and intermediate dig"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot receiver",
+        "text": "Runs across the field about 3 to 5 yards deep and keeps moving against man coverage.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "Shallow drag route. Landmark is 3-4 yards."
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Master the Drive Concept: One of Football's Most Reliable Route Concepts",
+            "url": "https://footballplaycard.com/blog/mastering-the-drive-concept-football",
+            "date": "2025-11-12",
+            "quote": "runs across the field at a depth of 3–5 yards"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "tight end or other receiver",
+        "text": "Runs 10 to 12 yards and breaks in over the middle behind the short crosser. Against zone he stops in open space.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "Landmark is 10-12 yards. Tempo and settle in open zone voids."
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Master the Drive Concept: One of Football's Most Reliable Route Concepts",
+            "url": "https://footballplaycard.com/blog/mastering-the-drive-concept-football",
+            "date": "2025-11-12",
+            "quote": "runs a 10–12 yard dig behind the drag"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the inside linebacker. If he chases the short route, throw behind him. If he drops, throw short.",
+        "sources": [
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "decide if they should attack the shallow cross or deepen up and play the dig behind them"
+          },
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "he stays low on the shallow and Joe Burrow simply works to the dig behind him"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "drop to cover the basic route, or play low honoring the drag route"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against man coverage, the short crosser can outrun the defender chasing him across the field.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Taylor Kolste)",
+            "title": "ITP Glossary: Shallow Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-shallow-cross-concept/",
+            "date": "2018-06-07",
+            "quote": "the shallow cross will likely be able to run away from his defender"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Master the Drive Concept: One of Football's Most Reliable Route Concepts",
+            "url": "https://footballplaycard.com/blog/mastering-the-drive-concept-football",
+            "date": "2025-11-12",
+            "quote": "The shallow route excels against man coverage, often outrunning trailing defenders across the field."
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "With both the drag and basic route runner being able to stay on the move"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 4. Three like it against two deep safeties. Two others say defenders can take away the crossing routes.",
+        "coverage": "c4",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "the drag/basic/flare combination creates a natural triangle read for the QB"
+          },
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "a two high structure (against which this is best to run)"
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "takes advantage of teams that try to play 2-high safeties against the Air Raid Offense"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Master the Drive Concept: One of Football's Most Reliable Route Concepts",
+            "url": "https://footballplaycard.com/blog/mastering-the-drive-concept-football",
+            "date": "2025-11-12",
+            "quote": "Safeties and LBs pass off crossing routes, disrupting timing."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Taylor Kolste)",
+            "title": "ITP Glossary: Shallow Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-shallow-cross-concept/",
+            "date": "2018-06-07",
+            "quote": "versus either quarters or Cover 2, the SAM can take away the shallow cross"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 3. One calls it the best target. Another says four short defenders give the defense the numbers.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Taylor Kolste)",
+            "title": "ITP Glossary: Shallow Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-shallow-cross-concept/",
+            "date": "2018-06-07",
+            "quote": "This play is best versus Cover 3"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Man coverage, linebackers chasing the shallow, and Cover 3 hook windows"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "This naturally gives the defense the numbers advantage to defend the shallow cross concept."
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Sources disagree on Cover 2. Two say it handles crossing routes, so throws go to the back. Another likes the concept against two deep safeties.",
+        "coverage": "c2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Taylor Kolste)",
+            "title": "ITP Glossary: Shallow Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-shallow-cross-concept/",
+            "date": "2018-06-07",
+            "quote": "The ball is most likely to go to the swing route against Cover 2"
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "Cover 2 Defense Install Guide",
+            "url": "https://www.viqtorysports.com/what-is-cover-2-in-football-explained/",
+            "date": "2021-04-08",
+            "quote": "highly effective against teams that like to run mesh or any other crossing concepts"
+          },
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "a two high structure (against which this is best to run)"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "It is an answer to the blitz because the short crosser runs into the space a rushing linebacker leaves.",
+        "sources": [
+          {
+            "who": "SB Nation / And The Valley Shook (Max Toscano)",
+            "title": "For Peetz Sake, Part One: Joe Brady, Levels, and Drive",
+            "url": "https://www.andthevalleyshook.com/2021/1/22/22242464/for-peetz-sake-part-one-joe-brady-levels-and-drive",
+            "date": "2021-01-22",
+            "quote": "Shallow crossers are great hots against blitzes from interior backers"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Shallow Cross Concept: Everything You Need to Know",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/shallow-cross-concept",
+            "date": "2022-04-24",
+            "quote": "vs any blitz look, or if the QB feels immediate pressure"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Against man, pressure, or zone defenses that vacate the low middle."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flood",
+    "title": "Flood (Sail)",
+    "aka": [
+      "sail",
+      "outside vertical stretch",
+      "three-level stretch"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "Three receivers go to the same side at three depths: deep, middle and short. A zone has too few defenders there.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "puts three receivers on one side of the field"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "A three-level stretch to one side: deep, intermediate, and flat."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "a three-level combination (9-7-flat) that targets Cover 3"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs deep to take the cornerback and the deep defender away from the middle route.",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "The outside receiver runs deep to remove the top coverage."
+          },
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "He pushes the deep defender away from the sail window and must stay vertical."
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Runs upfield, then breaks to the sideline 12 to 15 yards deep.",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "The second receiver attacks the intermediate zone, typically 12-15 yards deep."
+          },
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "breaks toward the sideline, working to about 12 to 15 yards"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "back or tight end",
+        "text": "Runs to the flat, 2 to 5 yards deep, to hold the flat defender down.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "2 to 5 yards deep, and holds the flat defender down"
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "A running back or tight end releases underneath to keep defenders honest."
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Sources differ. Most read the flat defender and throw the route he leaves. Others look deep first and work down.",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "Train QBs to read the curl/flat defender and progress through their options."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "if the curl-flat defender sits short, there is a clear hole in the zone"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "The quarterback reads the play like your typical three-level stretch: from deep to short."
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 3, the cornerback follows the deep route, so one flat defender has to handle the two routes underneath.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "That puts stress on the curl-flat defender (strong safety) to sink with enough depth"
+          },
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "That is two defenders against three routes."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 4, and zone teams that do not match vertical spacing well"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Against man coverage every route has its own defender, so the numbers edge goes away.",
+        "coverage": "c1",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "flood loses its numbers advantage because every route has a defender"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Man coverage, fast pressure off the boot side, and hard flat defenders collisioning the low route"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Cover 2, a cornerback who drops under a deep safety leaves only a tight window for the middle throw.",
+        "coverage": "c2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "A sinking cornerback and deep safety over the top force the QB into a tight window throw."
+          },
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "It is a tighter, deeper window than against Cover 3"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams pair it with a run fake or a rollout, which brings the quarterback closer to the three routes.",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Off play-action, boot, or rollouts when the quarterback can read high-to-low."
+          },
+          {
+            "who": "Sportology X",
+            "title": "Flood Concept in Football: Routes, Reads and the Primary Read",
+            "url": "https://www.sportologyx.com/blog/flood-concept/",
+            "date": "2026-10-29",
+            "quote": "The most common partner is play action."
+          },
+          {
+            "who": "Football Play Card",
+            "title": "Sail Concept in Football: Route Breakdown & Coaching Guide",
+            "url": "https://footballplaycard.com/blog/mastering-the-sail-concept-football",
+            "date": "2025-02-27",
+            "quote": "Introduce play-action to influence linebackers and create bigger throwing lanes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "four-verts",
+    "title": "Four Verticals",
+    "aka": [
+      "four verts",
+      "verts",
+      "all go"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "Four receivers run deep at the same time, so the deep defenders have more routes than they can cover.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Four Verticals Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-four-verticals-concept/",
+            "date": "2016-01-15",
+            "quote": "A passing concept where four pass catchers go deep at the same time."
+          },
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "sends four receivers up the field at once to stretch the deep coverage horizontally"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Runs up the hash and reaches his lane by 10 to 12 yards. In some calls he bends between two deep safeties.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "The inside receivers release vertically and get to their landmark by 10 to 12 yards."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Four Verticals Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-four-verticals-concept/",
+            "date": "2016-01-15",
+            "quote": "having the inside trips receiver bend his route toward the middle"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs deep near the sideline. Against Cover 3 he can stop and come back at 12 to 15 yards.",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "can convert the 9 routes to comebacks (break at a depth of 12 to 15 yards)"
+          },
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "outside receivers stay 3 to 5 yards from the sideline at the top of their route"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback reads the deep safeties, moves one with his eyes, and throws to the route he leaves. The back is the checkdown.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "The quarterback holds the safety with his eyes, then throws the seam away from him."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Four Verticals Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-four-verticals-concept/",
+            "date": "2016-01-15",
+            "quote": "trying to influence the safety towards one of the two routes"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 2, each deep safety has to split two deep routes.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "Five Plays that Beat Cover 2 (Diagrams and Video)",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/five-plays-that-beat-cover-2-diagrams-and-video",
+            "date": "2023-01-10",
+            "quote": "both safeties are put in a bind, and forced to split the difference between the 2 WRs"
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "Cover 2 Defense Install Guide",
+            "url": "https://www.viqtorysports.com/what-is-cover-2-in-football-explained/",
+            "date": "2021-04-08",
+            "quote": "Where the defense struggles is when they get four vertical routes."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "two deep-half safeties (have to split both verticals)"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 3, the middle safety can't cover both inside routes up the seams.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "The middle safety cannot cover both seams."
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "the two inside seam routes attacking the free safety in the deep middle of the field"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 2 seams, Cover 3 seams, and man coverage without enough safety help"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Cover 4 has four deep defenders for four deep routes, so the throw often goes short to the back.",
+        "coverage": "c4",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "The verticals are covered on paper, so the read often moves underneath."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "quarters matching verticals, and Tampa 2 if the middle runner carries well"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Tampa 2, the middle linebacker runs deep and helps cover the middle that plain Cover 2 leaves open.",
+        "coverage": "tampa2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "quarters matching verticals, and Tampa 2 if the middle runner carries well"
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "Cover 2 Defense Install Guide",
+            "url": "https://www.viqtorysports.com/what-is-cover-2-in-football-explained/",
+            "date": "2021-04-08",
+            "quote": "it allows their athletic middle linebacker to carry any middle-of-the-field routes"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams call it near the red zone, about the 15 to 25 yard line, against Cover 2. It needs strong protection.",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "four verticals is also a route we see in the high red zone (15- to 25-yard line)"
+          },
+          {
+            "who": "Sportology X",
+            "title": "Four Verticals",
+            "url": "https://www.sportologyx.com/blog/four-verticals/",
+            "date": "2026-10-12",
+            "quote": "Four verticals needs time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "y-cross",
+    "title": "Y-Cross",
+    "aka": [
+      "saints (Chip Kelly's version)"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "A tight end or slot runs a deep crossing route while other receivers run deep or to the flat to clear space.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "a crossing or over route from either a tight end or a slot receiver"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "The core of this concept is the post, crosser and RB stretching the flat to the boundary."
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "fill the void with the cross"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "tight end or slot",
+        "text": "Runs inside the outside linebacker and over the middle linebacker, aiming 18 to 22 yards deep. Against zone he stops in space.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "Release inside of the Sam LB, and over the Mike LB. Landmark is 18-22 yards."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "settle in the first zone after the Mike linebacker"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs a deep route or post past the safety to hold him back. This is the first big-play look.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "Post Route over top of the free safety."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "This concept involves a deep route or routes to occupy the safeties"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Look at the deep route first, then the crosser. If the safety comes down on the crosser, throw the post behind him.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "then works to the primary route, which is the crossing route"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "if the safety drives on the deep cross, the quarterback takes the shot deep to the post"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "the QB should identify whether the FS freezes his feet or plays downhill"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 4, a safety who plays forward leaves the post open behind him.",
+        "coverage": "c4",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "This creates the potential for the post-route runner to win over the top of the defense."
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "the play is effective against Cover 2, 3 and 4, as well as man coverages"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 4, and linebackers that lose depth on play-action"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 3. Several like the crosser there. One notes the deep middle safety already sits where the post goes.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "the play is effective against Cover 2, 3 and 4, as well as man coverages"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "is a problem for both two-deep and three-deep zone coverages"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Cover 3, Cover 4, and linebackers that lose depth on play-action"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "already occupying the middle of the field pre and post snap"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on man coverage. Most say the crosser runs away from it. One says a good matchup defender can stop it.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "The offense has two routes in the post, and crosser running away from man coverage."
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "The deep cross is also an excellent man beater on its own"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Man coverage with a good matchup defender, robber safety, and pressure that cuts off the crosser"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "In Cover 2, the quarterback looks at the post, then works the crosser against a linebacker.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Mark Schofield)",
+            "title": "ITP Glossary: Y-Cross Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-y-cross/",
+            "date": "2016-02-08",
+            "quote": "the play is effective against Cover 2, 3 and 4, as well as man coverages"
+          },
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "Y-Cross creates two natural high-low reads against a 2-high defense"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams use it as a drop-back call or off a run fake, which holds the linebackers in front of the crosser.",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "The Y Cross Concept: The Guide to Attacking the Middle of the Field",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/y-cross",
+            "date": "2022-04-21",
+            "quote": "This is a drop-back concept that can be run from a variety of formations, dressed up with play action"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "With the linebackers held by the run action"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "A staple against zone because the crosser can keep moving or settle in a void."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mills",
+    "title": "Mills",
+    "aka": [
+      "post-dig",
+      "pin"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "One receiver breaks in at middle depth to draw a safety forward, and another runs a post into the space behind him.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Mills Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-mills-concept/",
+            "date": "2015-10-15",
+            "quote": "bait a safety into overplaying the dig route"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "it sets the bait for the safety while opening up the middle of the field"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "A post over the top paired with a dig underneath."
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs deep and breaks to the middle on a post. Some coaches have him fake to the corner first.",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Mills Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-mills-concept/",
+            "date": "2015-10-15",
+            "quote": "the WR breaks to the corner before cutting back to the post"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "the receiver (Eric Decker) stems to the corner and then breaks back to the post"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "slot or tight end",
+        "text": "Breaks in across the middle to draw the safety. Sources differ on depth: 8 to 10 yards or 12 to 15 yards.",
+        "sources": [
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "run a dig roughly 8-10 yards down the field"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Mills Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/mills",
+            "date": "2026-07-21",
+            "quote": "Slot receiver: Deep dig at 12–15 yards"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback watches the safety. If he comes forward on the dig, throw the post. If he stays deep, throw the dig.",
+        "sources": [
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "If he goes low, throw the post; if he stays high, throw the dig."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Mills Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/mills",
+            "date": "2026-07-21",
+            "quote": "If the safety stays deep over the post, the dig opens"
+          },
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Mills Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-mills-concept/",
+            "date": "2015-10-15",
+            "quote": "watching whether he drives forward on the dig route or stays deep on the post"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Cover 4 is the main target. The safety jumps the dig and leaves the cornerback alone with the post.",
+        "coverage": "c4",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Mills Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-mills-concept/",
+            "date": "2015-10-15",
+            "quote": "it is primarily used to attack Cover 4"
+          },
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "The Pin route is a Cover 4 (or quarters) beater"
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "helps beat any two high coverage, such as cover 2 or cover 4"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 2, the post goes between the two deep safeties.",
+        "coverage": "c2",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "CoachYouths",
+            "title": "Mills Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/mills",
+            "date": "2026-07-21",
+            "quote": "Attack the post between the safeties when available."
+          },
+          {
+            "who": "vIQtory Sports (Chris Haddad)",
+            "title": "The Air Raid Offense Explained For New Coaches",
+            "url": "https://www.viqtorysports.com/what-is-the-air-raid-offense/",
+            "date": "2021-03-19",
+            "quote": "helps beat any two high coverage, such as cover 2 or cover 4"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Sources disagree on Cover 3. One says it can work if the deep safety bites. Another says a disciplined single safety stops it.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "Inside the Pylon / The Scouting Academy (Daniel Syed)",
+            "title": "ITP Glossary: Mills Concept",
+            "url": "https://scoutingacademy.com/itp-glossary-mills-concept/",
+            "date": "2015-10-15",
+            "quote": "can also be successful against a single-high safety coverage, such as Cover 1 or Cover 3"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Mills Passing Concept",
+            "url": "https://www.footballplaybookdesigner.com/library/article/mills",
+            "date": "2026-07-21",
+            "quote": "Read the middle safety and throw opposite his leverage."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Single-high safety staying disciplined, Tampa 2, and pressure before the post wins"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "One guide lists Tampa 2 as a bad matchup for it.",
+        "coverage": "tampa2",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Single-high safety staying disciplined, Tampa 2, and pressure before the post wins"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Teams call it when safeties jump middle routes, and inside the red zone against Cover 4 teams.",
+        "sources": [
+          {
+            "who": "Bleacher Report (Matt Bowen)",
+            "title": "NFL 101: Introducing the Basic Route Combinations",
+            "url": "https://bleacherreport.com/articles/2024638-nfl-101-introducing-the-basic-route-combinations",
+            "date": "2014-04-11",
+            "quote": "one of the top concepts we see inside the red zone versus Cover 4 teams"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "When safeties are aggressive against intermediate in-breakers."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boot",
+    "title": "Play-Action Bootleg",
+    "aka": [
+      "naked",
+      "keeper",
+      "waggle (with a pulling guard)"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "The quarterback fakes a handoff one way, then rolls out the other way and throws to receivers on that side.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "the quarterback fakes a run one way, then rolls out the other way"
+          },
+          {
+            "who": "SB Nation / Rock M Nation (Tim Bussen)",
+            "title": "Film Room: An Introduction to Drinkwitz's Offense, Part Six",
+            "url": "https://www.rockmnation.com/2019/12/26/21023637/film-room-introduction-eliah-eli-drinkwitz-screens-bootlegs-waggle-naked-post-football-offense",
+            "date": "2019-12-26",
+            "quote": "attacking the backside of that faked play"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "show hard run action to the backside, leak a player into the flat"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs deep or breaks to the sideline to pull the cornerback and deep defender away.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "runs a vertical, a post or a comeback to push the corner and the deep defender"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "run a deep vertical or out-breaking route to the frontside"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "far-side receiver",
+        "text": "Runs from the far side across the field, about 10 to 15 yards deep, toward the rolling quarterback.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "crossing the field at about 10 to 15 yards"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "bring a deep crossing route over the middle"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "tight end or back",
+        "text": "Sells the run block, then slips into the flat 2 to 5 yards deep.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "The tight end or a back releases into the flat at 2 to 5 yards."
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "the tight end is free to leak out into the flat"
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "Sources differ. Many look deep, then crosser, then flat. Others start short. If all are covered, the quarterback runs.",
+        "sources": [
+          {
+            "who": "Dusty Evely (Substack)",
+            "title": "When Open Isn't Open Part 1: PA Boot",
+            "url": "https://dustyevely.substack.com/p/when-open-isnt-open-part-1-pa-boot",
+            "date": "2023-02-14",
+            "quote": "the read on this is deep to shallow"
+          },
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "Others go low to high, starting with the flat"
+          },
+          {
+            "who": "SB Nation / Niners Nation (David Neumann)",
+            "title": "Chip Kelly offense 101: Passing game, part 3",
+            "url": "https://www.ninersnation.com/2016/2/15/10971268/chip-kelly-offense-101-passing-game-saints-boot-noise-cross",
+            "date": "2016-02-15",
+            "quote": "the ball tends to make its way to the flat or the crossing route"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against Cover 3, the run fake pulls linebackers forward and throws go over their heads, in front of the lone deep safety.",
+        "coverage": "c3",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "The Read Optional (Oliver Connolly)",
+            "title": "How NFL defenses are evolving to stop the boot-action explosion",
+            "url": "https://www.readoptional.com/p/how-nfl-defenses-are-evolving-to",
+            "date": "2021-09-23",
+            "quote": "have built in a series of cover-3/man-free specific beaters"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Overpursuit, zone-heavy teams, and defensive ends chasing the run fake"
+          }
+        ]
+      },
+      {
+        "slot": "beats",
+        "text": "Against man with one deep safety, crossing routes pull defenders across the field while their eyes are on the run fake.",
+        "coverage": "c1",
+        "verdict": "wins",
+        "sources": [
+          {
+            "who": "The Read Optional (Oliver Connolly)",
+            "title": "How NFL defenses are evolving to stop the boot-action explosion",
+            "url": "https://www.readoptional.com/p/how-nfl-defenses-are-evolving-to",
+            "date": "2021-09-23",
+            "quote": "have built in a series of cover-3/man-free specific beaters"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Run-first defenses, man coverage losing receivers across the field, and linebackers with poor eye discipline"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "In Cover 4, a safety can come down on the crosser, though that leaves a cornerback alone with the post.",
+        "coverage": "c4",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "RUNCODHIT Football",
+            "title": "Play Action Passes-Defending the Bootleg",
+            "url": "http://runcodhit.blogspot.com/2010/09/play-action-passes-defending-bootleg.html",
+            "date": "2010-09-03",
+            "quote": "Quarters coverage allows the free safety to play the intermediate route aggressively"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Call it after defenders chase the run hard. Avoid it when the unblocked edge defender stays home or attacks the quarterback.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "What Is a Bootleg Play in Football? Naked Boot and Reads",
+            "url": "https://www.sportologyx.com/blog/football-bootleg/",
+            "date": "2026-11-02",
+            "quote": "Call it after the backside end and linebackers have been chasing the run."
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Disciplined backside contain, edge blitz, and quarterbacks who cannot escape quickly"
+          },
+          {
+            "who": "The Read Optional (Oliver Connolly)",
+            "title": "How NFL defenses are evolving to stop the boot-action explosion",
+            "url": "https://www.readoptional.com/p/how-nfl-defenses-are-evolving-to",
+            "date": "2021-09-23",
+            "quote": "a defender is responsible for attacking the quarterback no matter what"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rb-screen",
+    "title": "Running Back Screen",
+    "aka": [
+      "slow screen",
+      "slip screen",
+      "delay screen"
+    ],
+    "claims": [
+      {
+        "slot": "what",
+        "text": "The line lets rushers come at the quarterback, who throws short to a back with blockers in front of him.",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "The quarterback invites the rush, then throws short to a back behind releasing blockers."
+          },
+          {
+            "who": "FBCoachSimpson",
+            "title": "The Screen Game: Easy Answers for Pressure and Speed",
+            "url": "https://fbcoachsimpson.com/blog/the-screen-game-easy-answers-for-pressure-and-speed-1",
+            "date": "2026-08-31",
+            "quote": "The line invites the rush, the back slips out"
+          },
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "the line invites the rush and then leaks out in front of the back"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "back",
+        "text": "Acts like a blocker, then slides a yard or two outside the tackle and behind the line to catch it.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "about 1 to 2 yards outside the tackle and a yard or two behind the line"
+          },
+          {
+            "who": "SB Nation / Rock M Nation (Tim Bussen)",
+            "title": "Film Room: An Introduction to Drinkwitz's Offense, Part Six",
+            "url": "https://www.rockmnation.com/2019/12/26/21023637/film-room-introduction-eliah-eli-drinkwitz-screens-bootlegs-waggle-naked-post-football-offense",
+            "date": "2019-12-26",
+            "quote": "then pivots out and gets behind the guard and center who are releasing"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "offensive line",
+        "text": "Pass blocks for about two counts, lets rushers go, then runs out to block. Leaving early gives the play away.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "Linemen pass set firmly for a count of two, punch, then let the defenders go"
+          },
+          {
+            "who": "FBCoachSimpson",
+            "title": "The Screen Game: Easy Answers for Pressure and Speed",
+            "url": "https://fbcoachsimpson.com/blog/the-screen-game-easy-answers-for-pressure-and-speed-1",
+            "date": "2026-08-31",
+            "quote": "They have to sell the pass set first."
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slip Screen",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slip-screen",
+            "date": "2026-07-21",
+            "quote": "Sell pass protection before releasing under control"
+          }
+        ]
+      },
+      {
+        "slot": "job",
+        "player": "outside receiver",
+        "text": "Runs his defender deep first, then turns to block.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "receivers run off their defenders before turning to block"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slip Screen",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slip-screen",
+            "date": "2026-07-21",
+            "quote": "Clear defensive backs and prevent backside pursuit."
+          }
+        ]
+      },
+      {
+        "slot": "read",
+        "text": "The quarterback drops deep, waits for the blockers, then throws over the rush. If the back is covered, he throws it away.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "the throw comes after the line releases and the back has turned around"
+          },
+          {
+            "who": "CoachYouths",
+            "title": "Slip Screen",
+            "url": "https://www.footballplaybookdesigner.com/library/article/slip-screen",
+            "date": "2026-07-21",
+            "quote": "Throw the ball away if the screen is covered."
+          },
+          {
+            "who": "Coaches Insider (Tom Karlo, Grossmont High School)",
+            "title": "Detachment Screens",
+            "url": "https://coachesinsider.com/football/detachment-screens-article/",
+            "date": "2016-08-12",
+            "quote": "Quarterback has to get depth against blitz"
+          }
+        ]
+      },
+      {
+        "slot": "loses",
+        "text": "Sources split here. Throw Deep says Cover 0 helps against screens by manning the back. Others call screens good against the blitz.",
+        "coverage": "c0",
+        "verdict": "struggles",
+        "sources": [
+          {
+            "who": "Throw Deep Publishing (Michael Campbell)",
+            "title": "Coverage School: What is Cover 0 in Football?",
+            "url": "https://throwdeeppublishing.com/blogs/football-glossary/what-is-cover-0-in-football",
+            "date": "2022-05-12",
+            "quote": "Cover 0 can also be helpful against a heavy screen team."
+          },
+          {
+            "who": "FBCoachSimpson",
+            "title": "The Screen Game: Easy Answers for Pressure and Speed",
+            "url": "https://fbcoachsimpson.com/blog/the-screen-game-easy-answers-for-pressure-and-speed-1",
+            "date": "2026-08-31",
+            "quote": "the slow screen is your best friend, because every man they send is a man running away"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Blitz, wide rush lanes, and defensive linemen running upfield"
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Call it on second or third and long, or against heavy blitzing. One coach likes it on third and 20.",
+        "sources": [
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Against aggressive pass rush or blitz teams, especially on second/third and long."
+          },
+          {
+            "who": "Coaches Insider (Tom Karlo, Grossmont High School)",
+            "title": "Detachment Screens",
+            "url": "https://coachesinsider.com/football/detachment-screens-article/",
+            "date": "2016-08-12",
+            "quote": "We like to run the play in third and 20"
+          },
+          {
+            "who": "FBCoachSimpson",
+            "title": "The Screen Game: Easy Answers for Pressure and Speed",
+            "url": "https://fbcoachsimpson.com/blog/the-screen-game-easy-answers-for-pressure-and-speed-1",
+            "date": "2026-08-31",
+            "quote": "Call it against heavy pressure."
+          }
+        ]
+      },
+      {
+        "slot": "when",
+        "text": "Avoid it against linebackers who watch the quarterback, rushers who hold their ground, or zone blitzes that drop defenders underneath.",
+        "sources": [
+          {
+            "who": "Sportology X",
+            "title": "Football Screen Plays",
+            "url": "https://www.sportologyx.com/blog/football-screen-plays/",
+            "date": "2026-10-13",
+            "quote": "Avoid them against linebackers who sit and read the quarterback's eyes."
+          },
+          {
+            "who": "Coaches Insider (Tom Karlo, Grossmont High School)",
+            "title": "Detachment Screens",
+            "url": "https://coachesinsider.com/football/detachment-screens-article/",
+            "date": "2016-08-12",
+            "quote": "2-gapping defensive line"
+          },
+          {
+            "who": "CFBTrack",
+            "title": "Pass Concepts: Football Play Diagrams",
+            "url": "https://cfbtrack.com/football-plays/pass-concepts",
+            "date": "2026-04-29",
+            "quote": "Zone blitz with droppers underneath, patient rushers, and defensive tackles who retrace quickly"
+          }
+        ]
+      }
+    ]
+  }
+]

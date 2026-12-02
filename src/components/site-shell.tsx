@@ -8,6 +8,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Search, Star } from "lucide-react";
 import AccountButton from "./account-button";
 import CommandSearch from "./command-search";
+import MoreSports from "@sports/ui/more-sports";
 import ThemePicker from "@sports/ui/theme-picker";
 import { useTeamSwatches } from "./team-swatches";
 import HubPreview from "./nav/hub-preview";
@@ -189,6 +190,7 @@ export default function SiteShell({ children, updated }: { children: React.React
 
       <main id="main" className={`mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:pb-16 ${pinned ? "pb-[calc(11rem+env(safe-area-inset-bottom))]" : "pb-28"}`}>{children}</main>
       <footer className="mx-auto hidden max-w-[1440px] px-6 pb-10 text-xs text-dim lg:block">
+        <MoreSports />
         Box scores and schedules from College Basketball Data. Ratings and projections are D1 Hoops originals — see <Link className="underline hover:text-ink" href="/methodology/">methodology</Link>.
       </footer>
       <nav aria-label="Tabs" className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden ${typing ? "hidden" : ""}`}>
