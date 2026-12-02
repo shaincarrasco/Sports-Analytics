@@ -16,6 +16,7 @@ This repo is a monorepo of sports sites built from shared blocks; see [docs/BLOC
 | Players | Leaderboards with presets, filters, percentiles; player profiles with bio, game-by-game log and shot diet |
 | Matchup | Project any two teams on any floor |
 | Parlay advisor | Sportsbook prices checked live against Polymarket, parlays built only from prices above fair, and a slip checker (behind the Projections switch) |
+| Paper bot | A $1,000 paper-money bot on Polymarket's real order books: balance, settled trades, strategies, forecast grades |
 | Conferences | Strength rankings, depth chart, standings with projected records |
 | Methodology | How DHR v2 works, live calibration, glossary |
 
@@ -29,7 +30,7 @@ This repo is a monorepo of sports sites built from shared blocks; see [docs/BLOC
 Method details: [METRICS.md](./METRICS.md). Design + code conventions: [docs/DESIGN.md](./docs/DESIGN.md).
 
 ## Paper bot
-`bot/` is a $1,000 paper-money bot that trades every D-I game on Polymarket's real order books. No real orders. See [bot/README.md](./bot/README.md) and the tests behind it in [docs/parlay-advisor.md](./docs/parlay-advisor.md).
+`bot/` is a $1,000 paper-money bot that trades every D-I game on Polymarket's real order books. No real orders. Its record is public on the site's `/bot/` page, published from the bot to the `bot-data` branch. See [bot/README.md](./bot/README.md) and the tests behind it in [docs/parlay-advisor.md](./docs/parlay-advisor.md).
 
 ## Run locally
 ```bash

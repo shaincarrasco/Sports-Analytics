@@ -1,0 +1,68 @@
+// The bot's public record for the D1 Hoops /bot/ page. snapshot() is pure: it keeps only finished business (settled games,
+// graded shouts and parlays) plus totals, so the site never shows which side the bot holds in a game still to be played.
+// publish() writes it as bot.json on the repo's `bot-data` branch, a data-only branch the site reads at runtime. The branch is
+// one commit, amended and force-pushed each time, so a season of half-hourly updates doesn't pile up thousands of commits.
+import { execFile } from "node:child_process";
+import { access, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import { predictorBoard, scoreboard } from "./engine.mjs";
+import { legText } from "../scripts/lib/legs.mjs";
+
+const run = promisify(execFile);
+const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
+const r4 = v => (v == null ? null : Math.round(v * 1e4) / 1e4);
+export const BRANCH = "bot-data", FILE = "bot.json", REMOTE = "https://github.com/shaincarrasco/Sports-Analytics.git";
+
+/** Thin a [t, value] curve to at most `max` points, always keeping the first and last. */
+export function thin(curve, max = 400) {
+  if (curve.length <= max) return curve.map(([t, v]) => [t, r2(v)]);
+  const step = (curve.length - 1) / (max - 1);
+  return Array.from({ length: max }, (_, i) => curve[Math.round(i * step)]).map(([t, v]) => [t, r2(v)]);
+}
+
+export function snapshot(state, { now, lastPass, equity }) {
+  const games = Object.values(state.games);
+  const open = games.filter(g => g.status === "watch" && g.fills.length);
+  const settled = games.filter(g => g.status === "settled").sort((a, b) => b.settledAt - a.settledAt);
+  const traded = settled.filter(g => g.fills.length);
+  const skips = {};
+  for (const g of settled) if (!g.fills.length) { const why = g.skip ?? "nothing met its rules"; skips[why] = (skips[why] ?? 0) + 1; }
+  const graded = state.shouts.filter(s => s.result === "win" || s.result === "loss");
+  const closed = state.shouts.filter(s => s.closeFair != null && s.result != null);
+  return {
+    v: 1, at: now, lastPass, startedAt: state.startedAt, start: state.start,
+    cash: r2(state.cash), equity: r2(equity),
+    open: { games: open.length, spent: r2(open.reduce((s, g) => s + g.spent, 0)) },
+    watched: settled.length, skips,
+    board: scoreboard(state).map(r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict })),
+    predictors: predictorBoard(state),
+    curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
+    trades: traded.slice(0, 60).map(g => ({
+      away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
+      fills: g.fills.map(f => ({ strat: f.strat, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl) })),
+    })),
+    shouts: {
+      graded: graded.length, wins: graded.filter(s => s.result === "win").length, units: r2(graded.reduce((a, s) => a + s.profit, 0)),
+      clv: closed.length ? r4(closed.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / closed.length) : null, closed: closed.length,
+      recent: state.shouts.filter(s => s.result != null).slice(-20).reverse().map(s => ({ text: legText(s), american: s.american, start: s.start, result: s.result, profit: r2(s.profit) })),
+    },
+    parlays: state.parlays.filter(p => p.result != null).slice(-10).reverse().map(p => ({ day: p.day, dec: r2(p.dec), prob: r4(p.prob), result: p.result, profit: r2(p.profit), legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })),
+  };
+}
+
+const git = (cwd, ...args) => run("git", args, { cwd, timeout: 60e3 });
+const exists = p => access(p).then(() => true, () => false);
+
+/** Write the snapshot to the bot-data branch. Throws on failure; the caller logs and tries again later. */
+export async function publish(dir, snap, remote = REMOTE) {
+  const repo = join(dir, "publish");
+  if (!(await exists(join(repo, ".git")))) await run("git", ["clone", "-q", "--depth", "1", "--branch", BRANCH, "--single-branch", remote, repo], { timeout: 120e3 });
+  await writeFile(join(repo, FILE), JSON.stringify(snap));
+  await git(repo, "add", FILE);
+  const changed = await git(repo, "diff", "--cached", "--quiet").then(() => false, () => true);
+  if (!changed) return false;
+  await git(repo, "commit", "-q", "--amend", "-m", "Paper bot snapshot");
+  await git(repo, "push", "-q", "--force-with-lease", "origin", BRANCH);
+  return true;
+}

@@ -22,7 +22,7 @@ const r4 = v => Math.round(v * 1e4) / 1e4;
 const other = s => (s === "home" ? "away" : "home");
 
 export function newState(now) {
-  return { version: 1, startedAt: now, start: LIMITS.start, cash: LIMITS.start, twinCash: 0, games: {}, shouts: [], parlays: [], sent: {}, notes: [], equity: [], predictors: {} };
+  return { version: 1, startedAt: now, start: LIMITS.start, cash: LIMITS.start, twinCash: 0, games: {}, shouts: [], parlays: [], sent: {}, notes: [], equity: [], predictors: {}, offline: [] };
 }
 
 export function watchGame(state, p) {

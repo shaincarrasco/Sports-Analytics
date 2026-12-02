@@ -36,4 +36,13 @@ macOS banners, plus phone pushes when `~/.hoops-bot/config.json` holds `{"ntfy":
 editing). Alerts: shouts (DraftKings above Polymarket), parlay of the day, game on (bot has money in it), close games, overtime,
 upsets, payouts of $3 or more, and a 4 a.m. Eastern summary. Twelve an hour at most, apart from the summary and outages.
 
-The bot runs on this Mac, so it misses games while the Mac sleeps. Positions still settle when it wakes.
+## Public page
+Every half hour the bot writes its record to `bot.json` on the repo's data-only `bot-data` branch (`bot/publish.mjs`), and the
+site's `/bot/` page reads it from GitHub at runtime, so the page is fresh without a rebuild. Only finished business is published:
+settled trades, graded shouts and parlays, totals, the balance curve and the stretches the bot was offline. The side of a game
+still to be played never leaves this Mac. The branch is one commit, amended and force-pushed each time; a clone lives in
+`~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
+check is over 75 minutes old.
+
+The bot runs on this Mac, so it misses games while the Mac sleeps or is off (including when the battery runs out). Positions
+still settle when it wakes, and the outage shows as a dashed stretch on the public balance chart.

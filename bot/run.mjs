@@ -14,12 +14,13 @@ import { pmFair } from "../scripts/lib/edge.mjs";
 import { equity, newState, predictorBoard, scoreboard, settle, step, watchGame } from "./engine.mjs";
 import { grade, shout, voidGame } from "./picks.mjs";
 import { makeNotifier } from "./notify.mjs";
+import { publish, snapshot } from "./publish.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
 const ONCE = process.argv.includes("--once");
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard";
-const REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
+const PUBLISH_MS = 30 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
 const etDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
 const readJson = async (p, f) => { try { return JSON.parse(await readFile(p, "utf8")); } catch (e) { if (e.code === "ENOENT") return f; throw e; } };
 const log = m => console.log(`${new Date().toISOString()} ${m}`);
@@ -30,6 +31,8 @@ const STATE = join(DIR, "state.json");
 // A damaged ledger is never replaced by a fresh $1,000: stop and say so.
 const state = (await readJson(STATE, null)) ?? newState(Date.now());
 const config = await readJson(join(DIR, "config.json"), {});
+// Ledgers from before outages were recorded: find them once in the balance samples, while those are still 10 minutes apart.
+if (!state.offline) { state.offline = []; for (let i = 1; i < state.equity.length; i++) if (state.equity[i][0] - state.equity[i - 1][0] > OFFLINE_MS) state.offline.push([state.equity[i - 1][0], state.equity[i][0]]); }
 const notify = makeNotifier({ state, config, log });
 const save = async () => { const tmp = `${STATE}.tmp`; await writeFile(tmp, JSON.stringify(state)); await rename(tmp, STATE); };
 let dirty = true, savedAt = 0;
@@ -106,7 +109,11 @@ async function pass() {
   // Equity curve (every 10 minutes) and a 4 a.m. Eastern summary.
   const byslug = new Map(pairs.map(p => [p.pm.slug, p])), eq = equity(state, (g, side) => (byslug.has(g.slug) ? bookFor(byslug.get(g.slug), side) : null));
   last.equity = eq;
-  if (!state.equity.length || now - state.equity.at(-1)[0] > 10 * 60e3) state.equity.push([now, eq]);
+  if (!state.equity.length || now - state.equity.at(-1)[0] > 10 * 60e3) {
+    // A silence much longer than the 10-minute sample is time the bot wasn't running (the Mac was off or asleep).
+    if (state.equity.length && now - state.equity.at(-1)[0] > OFFLINE_MS) state.offline.push([state.equity.at(-1)[0], now]);
+    state.equity.push([now, eq]);
+  }
   if (state.equity.length > 6000) state.equity = state.equity.filter((_, i) => i % 2 === 0);
   const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", hour12: false }).format(new Date(now)));
   const played = Object.values(state.games).filter(g => g.status === "settled" && now - g.settledAt < 24 * 3600e3);
@@ -115,8 +122,21 @@ async function pass() {
     notify(`day:${etDay(now)}`, `Bot: $${eq.toFixed(2)} (${pnl >= 0 ? "+" : "-"}$${Math.abs(pnl).toFixed(2)} last night)`, `${t.length} of ${played.length} games traded. ${scoreboard(state).slice(1).map(r => `${r.name} ${r.pnl >= 0 ? "+" : ""}${r.pnl.toFixed(2)}`).join(", ")}.`, { priority: true });
   }
   await saveIfNeeded();
+  maybePublish();
   const live = pairs.some(p => p.espn.state === "in"), next = Math.min(...pairs.filter(p => p.espn.state === "pre").map(p => Date.parse(p.espn.date)));
   return live ? LIVE_MS : next - Date.now() < 2.2 * 3600e3 ? PRE_MS : IDLE_MS;
+}
+
+// The public record for the site's /bot/ page (bot/publish.mjs), every half hour. {"publish": false} in config.json turns it off.
+let publishedAt = 0, publishing = false, publishError = null;
+function maybePublish() {
+  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < PUBLISH_MS) return;
+  publishing = true; publishedAt = Date.now();
+  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash });
+  publish(DIR, snap)
+    .then(() => { if (publishError) log("publish recovered"); publishError = null; })
+    .catch(e => { const m = String(e.stderr || e.message).trim().split("\n")[0]; if (m !== publishError) log(`publish failed: ${m}`); publishError = m; })
+    .finally(() => { publishing = false; });
 }
 
 function view() {
