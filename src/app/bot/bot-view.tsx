@@ -1,0 +1,274 @@
+"use client";
+// The paper bot's public record. The bot runs on one Mac and writes bot.json to the repo's data-only `bot-data` branch every
+// half hour (bot/publish.mjs); this page reads it straight from GitHub, so it is fresh without a site rebuild. The snapshot
+// holds settled business only, never the side of a game still to be played.
+import Link from "next/link";
+import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { usePolledJson } from "@sports/ui/polling";
+import { ErrorState, Loading } from "@sports/ui/states";
+import FocusTabs, { type FocusTab } from "@/components/focus-tabs";
+
+export const BOT_URL = "https://raw.githubusercontent.com/shaincarrasco/Sports-Analytics/bot-data/bot.json";
+const STALE_MS = 75 * 60e3;
+
+type Row = { name: string; games: number; wins: number; cost: number; pnl: number; roi: number | null; range: [number, number] | null; fees: number; twinPnl: number | null; verdict: string };
+type Pred = { name: string; games: number; logLoss: number; gain: number | null; range: [number, number] | null };
+type Fill = { strat: string; team: string; price: number; cost: number; pnl: number | null };
+type Trade = { away: string; home: string; start: string; settledAt: number; result: "home" | "away" | "void"; spent: number; pnl: number; fills: Fill[] };
+type Graded = { text: string; american: number; start: string; result: string; profit: number };
+type Parlay = { day: string; dec: number; prob: number; result: string; profit: number; legs: { text: string; american: number; result: string | null }[] };
+type Snap = {
+  v: number; at: number; lastPass: number | null; startedAt: number; start: number; cash: number; equity: number;
+  open: { games: number; spent: number }; watched: number; skips: Record<string, number>;
+  board: Row[]; predictors: Pred[]; curve: [number, number][]; offline?: [number, number][]; trades: Trade[];
+  shouts: { graded: number; wins: number; units: number; clv: number | null; closed: number; recent: Graded[] };
+  parlays: Parlay[];
+};
+
+const STRATS: Record<string, { label: string; desc: string }> = {
+  maker_join: { label: "Resting bids", desc: "Before tip-off it waits at the best bid on a coin-flip side and pays no fee. Fills only if the market trades down to it." },
+  live_blend: { label: "Live model", desc: "During the game it buys when a blend of price, tip-off price, score and clock beats the asking price by 5 cents, twice in a row." },
+  every_game: { label: "Every game", desc: "$1 on any game nothing else touched, so every game gets traded. Expected to lose the fees." },
+};
+const VERDICT: Record<string, string> = { "too few games": "Too few games", "not proven": "No edge proven", "edge shown": "Edge shown", losing: "Losing" };
+
+const money = (v: number, digits = 2) => `$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+const signedMoney = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${money(v)}`);
+const pct = (v: number | null, digits = 1) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(digits)}%`);
+const tone = (v: number | null) => (v == null || v === 0 ? "" : v > 0 ? "text-win" : "text-loss");
+const when = (t: number | string, time = true) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", ...(time ? { hour: "numeric", minute: "2-digit" } : {}) });
+const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} hr ago` : when(t, false); };
+const cents = (p: number) => `${Math.round(p * 100)}¢`;
+const american = (a: number) => (a > 0 ? `+${a}` : `${a}`);
+
+export default function BotView() {
+  const { data, error } = usePolledJson<Snap>(BOT_URL, 5 * 60e3);
+  if (!data) return error ? <ErrorState message={`The bot's record could not be loaded (${error}).`} /> : <Loading label="Loading the bot's record" />;
+  const all = data.board.find(r => r.name === "all");
+  const tabs: FocusTab[] = [
+    { id: "strategies", label: "Strategies", content: <Strategies board={data.board} /> },
+    { id: "trades", label: "Trades", badge: data.trades.length || null, content: <Trades trades={data.trades} watched={data.watched} skips={data.skips} /> },
+    { id: "forecasts", label: "Forecasts", content: <Forecasts preds={data.predictors} /> },
+    { id: "shouts", label: "Shouts", badge: data.shouts.graded || null, content: <Shouts s={data.shouts} parlays={data.parlays} /> },
+  ];
+  return (
+    <>
+      <Status snap={data} />
+      <section aria-labelledby="bal-h" className="mb-10">
+        <h2 id="bal-h" className="h-section mb-3">Balance</h2>
+        <p className="font-display text-[72px] font-bold leading-none tnum sm:text-[104px]">{money(data.equity)}</p>
+        <p className="mt-2 text-lg tnum"><b className={tone(data.equity - data.start)}>{signedMoney(data.equity - data.start)}</b> <span className="text-mute">since {when(data.startedAt, false)}, from {money(data.start, 0)}</span></p>
+        {all && all.games > 0 && (
+          <p className="mt-1 text-sm text-mute tnum">{all.games} games settled, {all.wins} won. {money(all.cost)} staked, {pct(all.roi)} back on it.{data.open.games ? ` ${money(data.open.spent)} riding on ${data.open.games} game${data.open.games === 1 ? "" : "s"} not yet settled.` : ""}</p>
+        )}
+        <div className="deck mt-6 p-4 sm:p-5"><EquityCurve curve={data.curve} offline={data.offline ?? []} start={data.start} /></div>
+      </section>
+      <FocusTabs tabs={tabs} />
+      <footer className="mt-10 max-w-3xl space-y-3 border-t border-line pt-6 text-[13px] text-mute">
+        <p>How the fills stay honest: a bet fills at the next look at the order book (20 seconds or more later), at that look&apos;s prices, and only within a cent of the price it decided on. A resting bid fills only once sellers come down to it. Fees are Polymarket&apos;s own rate. Payouts come from Polymarket&apos;s settlement, not the final score.</p>
+        <p>The bot runs on one computer, so it misses games while that computer is off. What it holds still settles when it comes back.</p>
+        <p>Paper money, for information, not advice. Follow the law where you are, 21 and over. If betting stops being fun, call or text 1-800-GAMBLER. See also the <Link href="/parlays/" className="link underline">parlay advisor</Link> and <Link href="/receipts/" className="link underline">the model&apos;s receipts</Link>.</p>
+      </footer>
+    </>
+  );
+}
+
+function Status({ snap }: { snap: Snap }) {
+  const seen = snap.lastPass ?? snap.at, stale = Date.now() - seen > STALE_MS;
+  if (!stale) return <p className="mb-6 flex items-center gap-2 text-[13px] text-mute" role="status"><span className="h-[7px] w-[7px] rounded-full bg-win" aria-hidden />Running. Updated {ago(snap.at)}.</p>;
+  return (
+    <p className="deck mb-6 p-4 text-sm" role="status">
+      <b>The bot is offline.</b> <span className="text-mute">Its last check was {when(seen)} ({ago(seen)}). Games in that gap are not traded; anything it already held settles when it comes back.</span>
+    </p>
+  );
+}
+
+function EquityCurve({ curve, offline, start }: { curve: [number, number][]; offline: [number, number][]; start: number }) {
+  const [hover, setHover] = useState<number | null>(null);
+  if (curve.length < 2) return <p className="text-sm text-mute">The balance chart starts after the first few hours of trading.</p>;
+  const t0 = curve[0][0], t1 = curve.at(-1)![0];
+  const vs = curve.map(p => p[1]);
+  const span = Math.max(...vs, start) - Math.min(...vs, start), pad = Math.max(1, span * 0.15);
+  const lo = Math.min(...vs, start) - pad, hi = Math.max(...vs, start) + pad;
+  const X = (t: number) => (t1 > t0 ? ((t - t0) / (t1 - t0)) * 100 : 50);
+  const Y = (v: number) => 100 - ((v - lo) / (hi - lo)) * 100;
+  // Stretches when the bot wasn't running (it records them) are drawn dashed rather than as a flat, made-up line.
+  const pt = ([t, v]: [number, number]) => `${X(t).toFixed(2)},${Y(v).toFixed(2)}`;
+  const isGap = (i: number) => i > 0 && offline.some(([a, b]) => curve[i - 1][0] <= a && b <= curve[i][0]);
+  const line = curve.map((p, i) => `${i && !isGap(i) ? "L" : "M"}${pt(p)}`).join(" ");
+  const gaps = curve.flatMap((p, i) => (isGap(i) ? [`M${pt(curve[i - 1])} L${pt(p)}`] : [])).join(" ");
+  const ticks = [...new Set([lo + pad * 0.5, (lo + hi) / 2, hi - pad * 0.5].map(v => Math.round(v)))].filter(v => Math.abs(v - start) > (hi - lo) * 0.08);
+  const nearest = (frac: number) => { const t = t0 + frac * (t1 - t0); let best = 0; curve.forEach(([ct], i) => { if (Math.abs(ct - t) < Math.abs(curve[best][0] - t)) best = i; }); return best; };
+  const move = (e: PointerEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(); setHover(nearest(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)))); };
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    setHover(h => Math.min(curve.length - 1, Math.max(0, (h ?? curve.length - 1) + (e.key === "ArrowLeft" ? -1 : 1))));
+  };
+  const h = hover == null ? null : curve[hover];
+  const last = curve.at(-1)!;
+
+  return (
+    <figure>
+      <figcaption className="mb-3 flex flex-wrap items-baseline gap-x-4 text-sm text-mute">
+        <span>Balance over time, open bets valued at their bid{gaps ? "; dashed where the bot was offline" : ""}</span>
+        <span className="ml-auto tnum">{h ? <>{when(h[0])} <b className="text-ink">{money(h[1])}</b></> : <>Now <b className="text-ink">{money(last[1])}</b></>}</span>
+      </figcaption>
+      <div
+        className="relative ml-12 h-[180px] touch-none outline-none focus-visible:ring-2 focus-visible:ring-bulb"
+        role="img" tabIndex={0}
+        aria-label={`Balance from ${money(curve[0][1])} on ${when(t0, false)} to ${money(last[1])} on ${when(t1, false)}, low ${money(Math.min(...vs))}, high ${money(Math.max(...vs))}. Use the arrow keys to step through it.`}
+        onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}
+      >
+        {ticks.map(t => (
+          <div key={t} className="absolute inset-x-0 border-t border-dashed border-line" style={{ top: `${Y(t)}%` }} aria-hidden>
+            <span className="absolute -left-12 -top-2 w-10 text-right text-[10.5px] text-dim tnum">${t.toLocaleString("en-US")}</span>
+          </div>
+        ))}
+        <div className="absolute inset-x-0 border-t border-line2" style={{ top: `${Y(start)}%` }} aria-hidden>
+          <span className="absolute -left-12 -top-2 w-10 text-right text-[10.5px] text-mute tnum">{money(start, 0)}</span>
+        </div>
+        <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+          <path d={line} fill="none" stroke="rgb(var(--bulb-rgb))" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+          {gaps && <path d={gaps} fill="none" stroke="rgb(var(--dim-rgb))" strokeWidth="1.5" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
+        </svg>
+        {h && (
+          <>
+            <div className="pointer-events-none absolute inset-y-0 border-l border-line2" style={{ left: `${X(h[0])}%` }} aria-hidden />
+            <span className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-deck bg-bulb" style={{ left: `${X(h[0])}%`, top: `${Y(h[1])}%` }} aria-hidden />
+          </>
+        )}
+      </div>
+      <div className="ml-12 mt-1.5 flex justify-between text-[11px] text-dim" aria-hidden>
+        <span>{when(t0, false)}</span>
+        <span>{when(t1, false)}</span>
+      </div>
+    </figure>
+  );
+}
+
+function Strategies({ board }: { board: Row[] }) {
+  const rows = board.filter(r => r.name !== "all"), all = board.find(r => r.name === "all");
+  return (
+    <div className="space-y-6">
+      <ul className="grid gap-4 md:grid-cols-3">
+        {rows.map(r => (
+          <li key={r.name} className="deck flex flex-col p-4">
+            <p className="flex items-baseline justify-between gap-3"><b className="text-[15px]">{STRATS[r.name]?.label ?? r.name}</b><span className="text-[12.5px] text-mute">{VERDICT[r.verdict] ?? r.verdict}</span></p>
+            <p className={`mt-2 font-display text-4xl font-bold leading-none tnum ${tone(r.pnl)}`}>{signedMoney(r.pnl)}</p>
+            <p className="mt-2 text-[13px] tnum">{r.games} game{r.games === 1 ? "" : "s"}, {r.wins} won · {money(r.cost)} staked</p>
+            <p className="text-[13px] text-mute tnum">Return {pct(r.roi)}{r.range ? `, plausibly ${pct(r.range[0], 0)} to ${pct(r.range[1], 0)}` : ""}</p>
+            <p className="mt-3 border-t border-line pt-3 text-[12.5px] leading-snug text-mute">{STRATS[r.name]?.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="max-w-3xl space-y-2 text-[13px] text-mute">
+        <p>Return is profit over money staked; the small range under it is where the true return per game plausibly sits, given how few games there are. A strategy needs 20 games before it gets a verdict, and &ldquo;edge shown&rdquo; only when a running betting test against chance reaches 20 to 1.</p>
+        {all?.twinPnl != null && <p>Every bet the bot pays the asking price for has a coin-flip twin: the same dollars at the same moment on a random side. The twins are at <b className={`tnum ${tone(all.twinPnl)}`}>{signedMoney(all.twinPnl)}</b>. Beating them is the bar, not beating zero.</p>}
+      </div>
+    </div>
+  );
+}
+
+function Trades({ trades, watched, skips }: { trades: Trade[]; watched: number; skips: Record<string, number> }) {
+  const skipped = Object.entries(skips).sort((a, b) => b[1] - a[1]);
+  const traded = watched - skipped.reduce((s, [, n]) => s + n, 0);
+  return (
+    <div className="space-y-4">
+      <p className="text-[13px] text-mute">{watched} games watched, {traded} traded.{skipped.length ? ` Not traded: ${skipped.map(([why, n]) => `${why} (${n})`).join(", ")}.` : ""}</p>
+      {trades.length ? (
+        <ul className="deck overflow-hidden">
+          {trades.map(t => {
+            const winner = t.result === "void" ? null : t[t.result];
+            return (
+              <li key={`${t.away}-${t.home}-${t.start}`} className="flex gap-3 border-b border-line px-4 py-3 last:border-0">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15px] font-semibold">{t.away} at {t.home}</p>
+                  <p className="text-[12.5px] text-mute">{when(t.start, false)} · {winner ? `${winner} won` : "Voided, stake returned"}</p>
+                  <ul className="mt-1 space-y-0.5 text-[12.5px] text-mute tnum">
+                    {t.fills.map((f, i) => <li key={i}>{STRATS[f.strat]?.label ?? f.strat}: {f.team} at {cents(f.price)}, {money(f.cost)}</li>)}
+                  </ul>
+                </div>
+                <div className="shrink-0 text-right tnum">
+                  <p className={`text-[15px] font-semibold ${tone(t.pnl)}`}>{signedMoney(t.pnl)}</p>
+                  <p className="text-[12.5px] text-mute">on {money(t.spent)}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : <p className="text-sm text-mute">No trades have settled yet.</p>}
+    </div>
+  );
+}
+
+const PRED_LABEL: Record<string, string> = {
+  "pregame Polymarket": "Polymarket price", "pregame DraftKings spread": "DraftKings spread", "pregame DHR": "DHR (our ratings)",
+  "live Polymarket price": "Polymarket live price", "live combined model": "Live model (price, tip-off price, score, clock)",
+};
+
+function Forecasts({ preds }: { preds: Pred[] }) {
+  const group = (prefix: string) => preds.filter(p => p.name.startsWith(prefix)).sort((a, b) => a.logLoss - b.logLoss);
+  const blend = preds.find(p => p.name === "live combined model");
+  const table = (title: string, rows: Pred[], note: string) => rows.length > 0 && (
+    <section>
+      <h3 className="label mb-2">{title}</h3>
+      <ul className="deck overflow-hidden">
+        {rows.map((p, i) => (
+          <li key={p.name} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
+            <p className="min-w-0 flex-1 text-[15px]">{PRED_LABEL[p.name] ?? p.name}{i === 0 && rows.length > 1 && <span className="ml-2 text-[12px] font-semibold text-win">Best so far</span>}</p>
+            <p className="shrink-0 text-right tnum"><b>{p.logLoss.toFixed(3)}</b> <span className="text-[12.5px] text-mute">over {p.games} games</span></p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[12.5px] text-mute">{note}</p>
+    </section>
+  );
+  if (!preds.length) return <p className="text-sm text-mute">Forecasts are graded as games finish. None have finished yet.</p>;
+  return (
+    <div className="max-w-3xl space-y-8">
+      <p className="text-[13px] text-mute">Each forecast&apos;s win chance is graded on the same games with log loss: lower is better, and a coin flip scores 0.693. A forecast that beats the market price is the only kind worth betting on.</p>
+      {table("Before tip-off", group("pregame "), "In last season's 5,584 games, nothing we tried beat Polymarket's own price before tip-off. This keeps checking.")}
+      {table("During the game", group("live "), blend?.range ? `The live model's lead over the price alone is ${blend.gain?.toFixed(4)}, with a range of ${blend.range[0].toFixed(4)} to ${blend.range[1].toFixed(4)}. ${blend.range[0] > 0 ? "The whole range is above zero, so the lead looks real." : "The range still includes zero, so the lead isn't proven yet."}` : "Graded once a few games have finished.")}
+    </div>
+  );
+}
+
+function Shouts({ s, parlays }: { s: Snap["shouts"]; parlays: Parlay[] }) {
+  return (
+    <div className="max-w-3xl space-y-8">
+      <p className="text-[13px] text-mute">A shout is a DraftKings price that pays more than Polymarket says it should, sent as an alert before tip-off and graded from the final score at 1 unit each. The bot doesn&apos;t bet them; they are logged to see whether the gap is real.</p>
+      <dl className="grid gap-4 sm:grid-cols-3">
+        <div className="deck p-4"><dt className="label">Record</dt><dd className="mt-1 font-display text-3xl font-bold tnum">{s.wins}–{s.graded - s.wins}</dd></div>
+        <div className="deck p-4"><dt className="label">Units</dt><dd className={`mt-1 font-display text-3xl font-bold tnum ${tone(s.units)}`}>{s.units > 0 ? "+" : s.units < 0 ? "−" : ""}{Math.abs(s.units).toFixed(2)}</dd></div>
+        <div className="deck p-4"><dt className="label">Price at tip-off</dt><dd className={`mt-1 font-display text-3xl font-bold tnum ${tone(s.clv)}`}>{pct(s.clv)}</dd><p className="mt-1 text-[12px] text-mute">Average value left at tip-off, over {s.closed} shouts</p></div>
+      </dl>
+      {s.recent.length > 0 && (
+        <section>
+          <h3 className="label mb-2">Latest graded</h3>
+          <ul className="deck overflow-hidden">
+            {s.recent.map((r, i) => (
+              <li key={i} className="flex items-center gap-3 border-b border-line px-4 py-2.5 last:border-0">
+                <p className="min-w-0 flex-1 truncate text-[14px]">{r.text} <span className="text-mute tnum">{american(r.american)}</span></p>
+                <p className={`shrink-0 text-[13px] font-semibold capitalize tnum ${tone(r.profit)}`}>{r.result}{r.profit ? ` ${r.profit > 0 ? "+" : "−"}${Math.abs(r.profit).toFixed(2)}` : ""}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {parlays.length > 0 && (
+        <section>
+          <h3 className="label mb-2">Parlay of the day</h3>
+          <ul className="space-y-3">
+            {parlays.map(p => (
+              <li key={p.day} className="deck p-4">
+                <p className="flex items-baseline justify-between gap-3"><b>{when(`${p.day}T12:00:00Z`, false)}</b><span className={`text-[13px] font-semibold capitalize tnum ${tone(p.profit)}`}>{p.result}, pays {p.dec.toFixed(2)}x</span></p>
+                <ul className="mt-1 text-[13px] text-mute">{p.legs.map((l, i) => <li key={i}>{l.text} {american(l.american)}{l.result ? `: ${l.result}` : ""}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// Paper bot loop. Reads Polymarket books and ESPN scores, feeds bot/engine.mjs, keeps state in ~/.hoops-bot, sends alerts,
+// serves a read-only dashboard on http://127.0.0.1:4790. Paper only: it holds no keys and has no order code.
+// node bot/run.mjs            run forever          node bot/run.mjs --once     one pass, then exit
+// HOOPS_BOT_DIR / HOOPS_BOT_PORT override the data folder and port.
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { books as fetchBooks, compactScoreboard, getJson, openGames, pairGames, settlement } from "../scripts/lib/polymarket.mjs";
+import { gameMarkets, legText, legsFor, liveAlerts, parseEspnLine, priceText, tokensFor } from "../scripts/lib/legs.mjs";
+import { pmFair } from "../scripts/lib/edge.mjs";
+import { equity, newState, predictorBoard, scoreboard, settle, step, watchGame } from "./engine.mjs";
+import { grade, shout, voidGame } from "./picks.mjs";
+import { makeNotifier } from "./notify.mjs";
+import { publish, snapshot } from "./publish.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
+const ONCE = process.argv.includes("--once");
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard";
+const PUBLISH_MS = 30 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
+const etDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
+const readJson = async (p, f) => { try { return JSON.parse(await readFile(p, "utf8")); } catch (e) { if (e.code === "ENOENT") return f; throw e; } };
+const log = m => console.log(`${new Date().toISOString()} ${m}`);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+await mkdir(DIR, { recursive: true });
+const STATE = join(DIR, "state.json");
+// A damaged ledger is never replaced by a fresh $1,000: stop and say so.
+const state = (await readJson(STATE, null)) ?? newState(Date.now());
+const config = await readJson(join(DIR, "config.json"), {});
+// Ledgers from before outages were recorded: find them once in the balance samples, while those are still 10 minutes apart.
+if (!state.offline) { state.offline = []; for (let i = 1; i < state.equity.length; i++) if (state.equity[i][0] - state.equity[i - 1][0] > OFFLINE_MS) state.offline.push([state.equity[i - 1][0], state.equity[i][0]]); }
+const notify = makeNotifier({ state, config, log });
+const save = async () => { const tmp = `${STATE}.tmp`; await writeFile(tmp, JSON.stringify(state)); await rename(tmp, STATE); };
+let dirty = true, savedAt = 0;
+const saveIfNeeded = async () => { if (!dirty && Date.now() - savedAt < 2 * 60e3) return; dirty = false; savedAt = Date.now(); await save(); };
+const ledger = row => { dirty = true; return appendFile(join(DIR, "ledger.jsonl"), JSON.stringify({ t: new Date().toISOString(), ...row }) + "\n"); };
+
+// DHR's pregame number comes from the published site (two games files a day); a missing file just leaves DHR out.
+const SITE = config.site ?? "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops";
+let dhr = new Map(), dhrAt = 0;
+async function loadDhr(days) {
+  const next = new Map();
+  for (const d of days) try { for (const g of (await getJson(`${SITE}/data/app/games/${d}.json`, { tries: 1 })).games ?? []) if (g.espnId && g.pred?.wp != null) next.set(String(g.espnId), g.pred.wp); } catch { /* no games file that day, or the site is down */ }
+  if (next.size) dhr = next;
+}
+let pm = [], pmAt = 0, last = { pairs: [], books: new Map(), legs: [], at: 0, error: null };
+const bookFor = (pair, side) => last.books.get(pair.pm.tokens[side === "home" ? pair.homeIdx : 1 - pair.homeIdx]);
+
+async function pass() {
+  const now = Date.now();
+  if (now - pmAt > REFRESH_PM_MS) { pm = await openGames(now + WINDOW_MS); pmAt = now; }
+  const days = [...new Set([etDay(now - 6 * 3600e3), etDay(now), etDay(now + 12 * 3600e3)])];
+  if (now - dhrAt > 60 * 60e3) { dhrAt = now; await loadDhr(days); }
+  const events = new Map();
+  for (const d of days) for (const ev of compactScoreboard(await getJson(`${ESPN}?dates=${d.replaceAll("-", "")}&groups=50&limit=400`))) events.set(ev.id, ev);
+  // Games the bot already holds stay paired even after Polymarket drops them from the open list.
+  const pairs = pairGames(pm.filter(g => !g.closed), [...events.values()]).filter(p => p.espn.state !== "post" || state.games[p.pm.slug]);
+  const lines = new Map(pairs.map(p => [p.pm.slug, p.espn.state === "pre" ? parseEspnLine(p.espn.odds) : null]));
+  const tokens = [...new Set(pairs.filter(p => p.espn.state !== "post").flatMap(p => [...p.pm.tokens, ...tokensFor(gameMarkets(p), lines.get(p.pm.slug))]))];
+  const books = tokens.length ? await fetchBooks(tokens) : new Map();
+  last = { ...last, pairs, books, at: Date.now(), error: null };
+
+  for (const p of pairs) {
+    const { espn } = p, g = watchGame(state, { slug: p.pm.slug, espnId: espn.id, start: espn.date, home: espn.home.short, away: espn.away.short, homeIdx: p.homeIdx, feeRate: p.pm.feeRate, accepting: p.pm.accepting });
+    if (g.status !== "watch" || espn.state === "post") continue;
+    if (/POSTPONED|CANCELED/.test(espn.name)) continue;
+    const phase = espn.state === "in" ? "live" : Date.parse(espn.date) > Date.now() ? "pre" : "wait"; // past the listed tip but not live yet: no trades
+    if (phase === "wait" || espn.name === "STATUS_DELAYED") { if (g.resting) g.resting = null; continue; }
+    const ctx = { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), dhr: dhr.get(espn.id) ?? null, books: { home: bookFor(p, "home"), away: bookFor(p, "away") } };
+    for (const e of step(state, g, ctx)) {
+      await ledger(e);
+      if (e.type === "fill") log(`fill ${g.away} at ${g.home}: ${e.fill.strat} ${g[e.fill.side]} $${e.fill.cost} @ ${e.fill.price}`);
+    }
+    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent)) notify(a.key, a.title, a.body);
+  }
+
+  // Shouts and the parlay of the day.
+  const legs = pairs.filter(p => p.espn.state === "pre").flatMap(p => legsFor(gameMarkets(p), lines.get(p.pm.slug), t => books.get(t)));
+  last.legs = legs;
+  const soon = legs.filter(l => Date.parse(l.start) - now < 12 * 3600e3);
+  const { fresh, parlay } = shout(state, soon, Date.now(), etDay(now));
+  for (const s of fresh) { await ledger({ type: "shout", shout: s }); notify(`shout:${s.id}`, "Shout (unproven edge)", `${legText(s)} ${priceText(s.american)} at DraftKings. Polymarket fair ${Math.round(s.fair * 100)}%, claimed edge ${(s.ev * 100).toFixed(1)}%, expect about ${(s.keep * 100).toFixed(1)}%.`); }
+  if (parlay) { await ledger({ type: "parlay", parlay }); notify(`parlay:${parlay.day}`, "Parlay of the day (unproven edge)", `${parlay.legs.map(l => `${legText(l)} ${priceText(l.american)}`).join(" + ")}. Pays ${parlay.dec.toFixed(2)}x, ${(parlay.prob * 100).toFixed(0)}% by Polymarket.`); }
+  for (const s of state.shouts) if (s.closeFair == null && s.result == null && Date.parse(s.start) - now < 5 * 60e3) { const l = legs.find(x => x.id === s.id); if (l?.fair != null) s.closeFair = l.fair; }
+
+  // Finals: grade shouts from the score, pay the bot out only on Polymarket's own settlement.
+  for (const ev of events.values()) if (ev.state === "post") {
+    if (ev.done && ev.home.score !== ev.away.score) grade(state, ev.id, ev.home.score, ev.away.score);
+    else if (/POSTPONED|CANCELED/.test(ev.name)) voidGame(state, ev.id);
+  }
+  for (const g of Object.values(state.games)) {
+    if (g.status !== "watch") continue;
+    const ev = events.get(g.espnId), over = ev?.state === "post" || Date.now() - Date.parse(g.start) > 4 * 3600e3;
+    if (!over || Date.now() - (g.askedAt ?? 0) < 2 * 60e3) continue;
+    g.askedAt = Date.now();
+    // An untouched game Polymarket never settles (postponed, delisted) is dropped after three days; one with money in it is kept until it pays.
+    if (!g.fills.length && Date.now() - Date.parse(g.start) > 3 * 864e5) { delete state.games[g.slug]; continue; }
+    const s = await settlement(g.slug);
+    if (s) {
+      const e = settle(state, g, [s[g.homeIdx], s[1 - g.homeIdx]], Date.now());
+      if (e) { await ledger(e); log(`settled ${g.away} at ${g.home}: ${e.pnl >= 0 ? "+" : ""}$${e.pnl.toFixed(2)} on $${e.spent.toFixed(2)}`); if (Math.abs(e.pnl) >= 3) notify(`paid:${g.slug}`, e.pnl > 0 ? "Bot won" : "Bot lost", `${g.away} at ${g.home}: ${e.pnl > 0 ? "+" : "-"}$${Math.abs(e.pnl).toFixed(2)} on $${e.spent.toFixed(2)}.`); }
+    }
+  }
+
+  // Equity curve (every 10 minutes) and a 4 a.m. Eastern summary.
+  const byslug = new Map(pairs.map(p => [p.pm.slug, p])), eq = equity(state, (g, side) => (byslug.has(g.slug) ? bookFor(byslug.get(g.slug), side) : null));
+  last.equity = eq;
+  if (!state.equity.length || now - state.equity.at(-1)[0] > 10 * 60e3) {
+    // A silence much longer than the 10-minute sample is time the bot wasn't running (the Mac was off or asleep).
+    if (state.equity.length && now - state.equity.at(-1)[0] > OFFLINE_MS) state.offline.push([state.equity.at(-1)[0], now]);
+    state.equity.push([now, eq]);
+  }
+  if (state.equity.length > 6000) state.equity = state.equity.filter((_, i) => i % 2 === 0);
+  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", hour12: false }).format(new Date(now)));
+  const played = Object.values(state.games).filter(g => g.status === "settled" && now - g.settledAt < 24 * 3600e3);
+  if (hour >= 4 && hour < 12 && played.length) {
+    const t = played.filter(g => g.fills.length), pnl = t.reduce((s, g) => s + g.pnl, 0);
+    notify(`day:${etDay(now)}`, `Bot: $${eq.toFixed(2)} (${pnl >= 0 ? "+" : "-"}$${Math.abs(pnl).toFixed(2)} last night)`, `${t.length} of ${played.length} games traded. ${scoreboard(state).slice(1).map(r => `${r.name} ${r.pnl >= 0 ? "+" : ""}${r.pnl.toFixed(2)}`).join(", ")}.`, { priority: true });
+  }
+  await saveIfNeeded();
+  maybePublish();
+  const live = pairs.some(p => p.espn.state === "in"), next = Math.min(...pairs.filter(p => p.espn.state === "pre").map(p => Date.parse(p.espn.date)));
+  return live ? LIVE_MS : next - Date.now() < 2.2 * 3600e3 ? PRE_MS : IDLE_MS;
+}
+
+// The public record for the site's /bot/ page (bot/publish.mjs), every half hour. {"publish": false} in config.json turns it off.
+let publishedAt = 0, publishing = false, publishError = null;
+function maybePublish() {
+  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < PUBLISH_MS) return;
+  publishing = true; publishedAt = Date.now();
+  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash });
+  publish(DIR, snap)
+    .then(() => { if (publishError) log("publish recovered"); publishError = null; })
+    .catch(e => { const m = String(e.stderr || e.message).trim().split("\n")[0]; if (m !== publishError) log(`publish failed: ${m}`); publishError = m; })
+    .finally(() => { publishing = false; });
+}
+
+function view() {
+  const by = new Map(last.pairs.map(p => [p.pm.slug, p]));
+  const games = Object.values(state.games).filter(g => g.status === "watch" || Date.now() - g.settledAt < 36 * 3600e3).map(g => {
+    const p = by.get(g.slug), ev = p?.espn, fair = p ? pmFair(bookFor(p, "home"), { maxSpread: 0.06, minDepth: 25 }).fair : null;
+    return { slug: g.slug, home: g.home, away: g.away, start: g.start, status: g.status, spent: g.spent, pnl: g.pnl, skip: g.skip, result: g.result, resting: g.resting, pending: g.pending?.strat ?? null, fair, liveFair: g.liveFair ?? null, state: ev?.state ?? null, period: ev?.period ?? null, clock: ev?.clock ?? null, hs: ev?.home.score ?? null, as: ev?.away.score ?? null,
+      fills: g.fills.map(f => ({ t: f.t, strat: f.strat, side: f.side, price: f.price, shares: f.shares, cost: f.cost, pnl: f.pnl ?? null, left: f.left ?? null })) };
+  });
+  const sh = state.shouts, gr = sh.filter(s => s.result === "win" || s.result === "loss");
+  return { at: last.at, error: last.error, startedAt: state.startedAt, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
+    shouts: sh.slice(-60).reverse().map(s => ({ ...s, text: legText(s) })), shoutRecord: { graded: gr.length, units: gr.reduce((a, s) => a + s.profit, 0), closed: sh.filter(s => s.closeFair != null).length, clv: (() => { const c = sh.filter(s => s.closeFair != null); return c.length ? c.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / c.length : null; })() },
+    parlays: state.parlays.slice(-20).reverse().map(p => ({ ...p, legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })) };
+}
+
+const server = createServer(async (req, res) => {
+  // Loopback only, GET only, and only our own host name (a web page must not read this through DNS tricks).
+  if (req.method !== "GET" || !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host ?? "")) { res.writeHead(403).end(); return; }
+  const path = (req.url ?? "/").split("?")[0];
+  if (path === "/api") { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end(JSON.stringify(view())); return; }
+  if (path === "/" ) { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" }).end(await readFile(join(HERE, "dashboard.html"))); return; }
+  res.writeHead(404).end();
+});
+if (!ONCE) server.on("error", e => { log(`dashboard: ${e.message}`); if (e.code === "EADDRINUSE") process.exit(1); }).listen(PORT, "127.0.0.1", () => log(`dashboard http://127.0.0.1:${PORT}`));
+
+let fails = 0, stop = false;
+for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, async () => { stop = true; await save().catch(() => {}); process.exit(0); });
+log(`start: cash $${state.cash.toFixed(2)}, ${Object.keys(state.games).length} games on file`);
+while (!stop) {
+  let wait = PRE_MS;
+  try { wait = await pass(); if (fails) log("recovered"); fails = 0; }
+  catch (e) { fails++; last.error = e.message; log(`pass failed (${fails}): ${e.stack ?? e.message}`); if (fails === 10) notify(`down:${etDay(Date.now())}`, "Bot can't reach its feeds", e.message, { priority: true }); wait = Math.min(5 * 60e3, 15e3 * fails); }
+  if (ONCE) { log(`equity $${(last.equity ?? state.cash).toFixed(2)}, pairs ${last.pairs.length}, legs ${last.legs.length}`); process.exit(0); }
+  await sleep(wait);
+}

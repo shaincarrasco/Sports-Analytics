@@ -1,0 +1,48 @@
+# Hoops paper bot
+
+$1,000 of **paper** money, every D-I game that has a live Polymarket market, $10 per game at most, in small pieces at separate moments.
+It reads public order books and scores. It holds no wallet or key and contains no order-placement code.
+
+```bash
+bot/install.sh               # install or update, start now and at login
+open http://127.0.0.1:4790   # dashboard
+bot/install.sh --uninstall   # stop (the ledger stays in ~/.hoops-bot)
+npx vitest run bot           # tests
+```
+
+## What it does
+| Strategy | When | Size | Backtest (docs/parlay-advisor.md) |
+| --- | --- | --- | --- |
+| `maker_join` | Pregame, joins the best bid on a coin-flip side, pulled 5 min before the tip | 5 shares, $0.25 to $4.75 | not testable on history, forward test |
+| `live_blend` | Live, the combined model (price, tip-off price, score, clock) beats the ask by 5 cents on two looks | $1, three times at most | predicts better than the price (T8), bets not proven (T9) |
+| `every_game` | Nothing else traded the game: second half, or just before the tip for a heavy favourite | $1 | expected to lose the costs |
+
+Two earlier strategies were dropped before any fill: `live_swing` (lost money in every backtest) and `book_gap` (DraftKings got zero weight
+when the fit saw 5,584 games).
+
+The dashboard also grades every predictor on the same games as they finish: Polymarket, DraftKings, DHR, and the combined live model.
+
+A game with no two-sided Polymarket market, or a spread over 6 cents, can't be traded; the dashboard says why.
+
+## Honest fills
+- A taker order fills at the next look (20 s or more later), at that look's asks, and only within 1 cent of the decision price.
+- A resting bid fills only once the best ask has come down to it. Fees are Polymarket's own rate for that market.
+- Payouts come from Polymarket's settlement, not from the score.
+- Every taker fill has a coin-flip twin (same dollars, same moment, random side). A strategy earns "edge shown" when an
+  anytime-valid betting test reaches 20, one result per game.
+
+## Alerts
+macOS banners, plus phone pushes when `~/.hoops-bot/config.json` holds `{"ntfy": "https://your-ntfy-host/your-topic"}` (restart after
+editing). Alerts: shouts (DraftKings above Polymarket), parlay of the day, game on (bot has money in it), close games, overtime,
+upsets, payouts of $3 or more, and a 4 a.m. Eastern summary. Twelve an hour at most, apart from the summary and outages.
+
+## Public page
+Every half hour the bot writes its record to `bot.json` on the repo's data-only `bot-data` branch (`bot/publish.mjs`), and the
+site's `/bot/` page reads it from GitHub at runtime, so the page is fresh without a rebuild. Only finished business is published:
+settled trades, graded shouts and parlays, totals, the balance curve and the stretches the bot was offline. The side of a game
+still to be played never leaves this Mac. The branch is one commit, amended and force-pushed each time; a clone lives in
+`~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
+check is over 75 minutes old.
+
+The bot runs on this Mac, so it misses games while the Mac sleeps or is off (including when the battery runs out). Positions
+still settle when it wakes, and the outage shows as a dashed stretch on the public balance chart.
