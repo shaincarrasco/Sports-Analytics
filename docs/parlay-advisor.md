@@ -145,3 +145,15 @@ Same split as round 2: learn on 2025-26 (time-ordered cross-validation picks the
 
 A failed T12 or T13 still allows the page to show the factors as reasons, labelled with their measured size, but they don't
 move a pick and the bot doesn't bet on them.
+
+### Registered 2026-12-02 after T12-T14 ran, before any mid-major split was looked at
+Mid-major = any conference outside the ACC, Big Ten, Big 12, Big East and SEC. Smaller markets get less money and attention,
+so the market price might be beatable there even though it isn't overall. Same split and costs as round 2.
+
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T15a | Games between two mid-majors: logistic on Polymarket's logit plus (DHR logit minus Polymarket logit), ridge by cross-validation | 2026-27 log loss below Polymarket alone, range above 0 |
+| T15b | Mid-major against a power-conference team: same | same |
+| T15c | Bets from T15a or T15b, whichever passes, at 2 cents after costs | ROI range above 0 |
+
+If T15a and T15b fail, "mid-major specials" on the page are highlights (upset chances, rated mid-majors), not edges.
