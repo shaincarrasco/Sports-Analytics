@@ -122,3 +122,62 @@ machinery finds signal when there is some. DraftKings data was checked on identi
 
 What is wired in: the live combined model (bot `live_blend`, page Live tab), a pregame fallback chain (Polymarket, then DraftKings spread,
 then DHR) and a forward scoreboard of every predictor. What is not: anything that failed.
+
+## Round 3: schedule and situation (registered 2026-12-02, before any of these factors was computed or looked at)
+Asked for: tired teams (games packed into a few days), bounce-back games and similar, and a reason for every pick.
+Round 2 already tried rest days (one number, home minus away) inside the all-signals stack, and cross-validation dropped it.
+This round looks at a wider set, each from the team's own schedule before the game day, as home minus away:
+- **Fatigue**: days since the last game (capped at 7), second game of a back-to-back, games in the previous 4 days, games in
+  the previous 7 days, consecutive games away from home before this one (capped at 4; 0 if this one is at home).
+- **Last game**: lost it; its margin (capped at 25); how far it beat or missed the walk-forward DHR expectation (capped at 25);
+  an upset loss (lost while DHR gave at least 65%); an upset win (won while DHR gave at most 35%; the "letdown" idea).
+- **Form**: mean of the last 3 games against DHR expectation; win or loss streak (signed, capped at 5).
+- **Altitude**: the home team plays at about 4,000 ft or higher (home games only).
+Travel distance and time zones are left out: the history has no venue locations. Injuries are left out of the tests (the
+ledger starts this season) and shown on the page as an untested estimate.
+Same split as round 2: learn on 2025-26 (time-ordered cross-validation picks the ridge strength), score once on 2026-27 to date.
+
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T12 | Logistic on the DHR logit plus the factors | 2026-27 log loss below DHR alone, range by day above 0 |
+| T13 | Logistic on Polymarket's logit 10 minutes before the tip plus the factors | 2026-27 log loss below Polymarket alone, range above 0 |
+| T14 | Per factor: points it adds to the margin beyond DHR (least squares on the DHR miss), learned on 2025-26 | Reported, with the 2026-27 sign; this sizes the reasons shown, it is not a pass/fail |
+
+A failed T12 or T13 still allows the page to show the factors as reasons, labelled with their measured size, but they don't
+move a pick and the bot doesn't bet on them.
+
+### Registered 2026-12-02 after T12-T14 ran, before any mid-major split was looked at
+Mid-major = any conference outside the ACC, Big Ten, Big 12, Big East and SEC. Smaller markets get less money and attention,
+so the market price might be beatable there even though it isn't overall. Same split and costs as round 2.
+
+| Trial | Rule | Pass |
+| --- | --- | --- |
+| T15a | Games between two mid-majors: logistic on Polymarket's logit plus (DHR logit minus Polymarket logit), ridge by cross-validation | 2026-27 log loss below Polymarket alone, range above 0 |
+| T15b | Mid-major against a power-conference team: same | same |
+| T15c | Bets from T15a or T15b, whichever passes, at 2 cents after costs | ROI range above 0 |
+
+If T15a and T15b fail, "mid-major specials" on the page are highlights (upset chances, rated mid-majors), not edges.
+
+## Round 3 results (2026-12-02)
+Trained on 5,584 priced games from 2025-26 and tested on 1,280 from 2026-27 to date. Ranges are 95% day-bootstrap intervals.
+Code: `bot/research/situational.mjs`, `bot/research/round3.py`, `bot/research/t15.py`; fitted sizes in
+`scripts/lib/situational-model.json`.
+
+| Trial | Result | Verdict |
+| --- | --- | --- |
+| T12 | Situation factors added to DHR: test log loss gain +0.0003 (−0.0006 to +0.0012) | fail |
+| T13 | Situation factors added to Polymarket: gain +0.0001 (−0.0001 to +0.0004) | fail |
+| T14 | Sizes in points against DHR's margin. Only long road trips were clearly measured last season and kept their sign this season (−0.4 a game per straight road game, then −0.2). Back-to-backs, last margin, bounce-backs after an upset loss and altitude kept their sign but were too small to trust last season; rest, games packed into a few days, bounce-backs after any loss, letdowns after an upset win, form and streaks flipped sign | sizes shown, not used |
+| T15a | Two mid-majors: DHR scored 0.585 log loss against Polymarket's 0.543; the fitted weight on DHR went to zero | fail (no difference) |
+| T15b | Mid-major against a power team: gain −0.0020 (−0.0055 to +0.0021) | fail |
+| T15c | Not run: needs T15a or T15b to pass | — |
+
+So the picks page (`/picks/`) takes the market price when there is one and DHR otherwise. Schedule, situation, injuries,
+playing style and coaching records are shown as reasons with what they measured; none of them moves a pick or a bot bet.
+Mid-major specials are highlights, not edges.
+
+Coaching records come from ESPN's season-by-season head-coach lists (`scripts/fetch-coaches.mjs`). Those lists often
+file a coach hired in the spring under the season that just ended, and the 2023-24 list names long-retired coaches for
+some teams. The page therefore gives time in the job as a range, leaves each coach's first listed season out of the
+averages, and treats a single odd season between two with the same coach as noise. Checked by hand against known hires:
+the current coach's name was right in every case checked; the start season was a year early in about half of recent hires.

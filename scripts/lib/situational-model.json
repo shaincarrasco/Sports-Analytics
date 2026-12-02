@@ -1,0 +1,194 @@
+{
+ "registered": "docs/parlay-advisor.md, round 3",
+ "trainedOn": "2025-11-03..2026-04-06",
+ "testedOn": "2026-11-01..2026-11-30",
+ "trainGames": 5584,
+ "testGames": 1280,
+ "intercept": -0.55,
+ "points": {
+  "rest": {
+   "points": 0.097,
+   "se": 0.195,
+   "t": 0.5,
+   "test": -1.369,
+   "testSe": 0.442,
+   "sameSign": false
+  },
+  "b2b": {
+   "points": -0.196,
+   "se": 1.061,
+   "t": -0.18,
+   "test": -2.658,
+   "testSe": 2.91,
+   "sameSign": true
+  },
+  "g4": {
+   "points": 0.495,
+   "se": 0.552,
+   "t": 0.9,
+   "test": -1.843,
+   "testSe": 1.061,
+   "sameSign": false
+  },
+  "g7": {
+   "points": -0.277,
+   "se": 0.281,
+   "t": -0.99,
+   "test": -0.938,
+   "testSe": 0.625,
+   "sameSign": true
+  },
+  "road": {
+   "points": -0.399,
+   "se": 0.165,
+   "t": -2.42,
+   "test": -0.209,
+   "testSe": 0.359,
+   "sameSign": true
+  },
+  "lastLoss": {
+   "points": 0.738,
+   "se": 0.587,
+   "t": 1.26,
+   "test": -2.916,
+   "testSe": 1.565,
+   "sameSign": false
+  },
+  "lastMargin": {
+   "points": 0.035,
+   "se": 0.019,
+   "t": 1.83,
+   "test": 0.05,
+   "testSe": 0.039,
+   "sameSign": true
+  },
+  "lastMiss": {
+   "points": -0.017,
+   "se": 0.018,
+   "t": -0.95,
+   "test": -0.025,
+   "testSe": 0.035,
+   "sameSign": true
+  },
+  "upsetLoss": {
+   "points": 0.131,
+   "se": 0.533,
+   "t": 0.25,
+   "test": 0.439,
+   "testSe": 1.338,
+   "sameSign": true
+  },
+  "upsetWin": {
+   "points": 0.617,
+   "se": 0.53,
+   "t": 1.16,
+   "test": -1.454,
+   "testSe": 1.281,
+   "sameSign": false
+  },
+  "form3": {
+   "points": 0.021,
+   "se": 0.021,
+   "t": 0.98,
+   "test": -0.009,
+   "testSe": 0.042,
+   "sameSign": false
+  },
+  "streak": {
+   "points": 0.031,
+   "se": 0.09,
+   "t": 0.34,
+   "test": -0.569,
+   "testSe": 0.262,
+   "sameSign": false
+  },
+  "altitude": {
+   "points": 0.099,
+   "se": 0.746,
+   "t": 0.13,
+   "test": 1.651,
+   "testSe": 1.962,
+   "sameSign": true
+  }
+ },
+ "T12": {
+  "lambda": 3000,
+  "cv": 0.5546,
+  "baseCv": 0.5547,
+  "gain": 0.0003,
+  "range": [
+   -0.0006,
+   0.0012
+  ],
+  "pass": false,
+  "weights": {
+   "rest": 0.0024,
+   "b2b": -0.0441,
+   "g4": 0.0013,
+   "g7": -0.0101,
+   "road": -0.0112,
+   "lastLoss": -0.0065,
+   "lastMargin": 0.0006,
+   "lastMiss": 0.0003,
+   "upsetLoss": 0.0208,
+   "upsetWin": 0.0147,
+   "form3": 0.0014,
+   "streak": 0.0019,
+   "altitude": 0.0258
+  }
+ },
+ "T13": {
+  "lambda": 10000.0,
+  "cv": 0.5423,
+  "baseCv": 0.5423,
+  "gain": 0.0001,
+  "range": [
+   -0.0001,
+   0.0004
+  ],
+  "pass": false,
+  "weights": {
+   "rest": 0.0002,
+   "b2b": -0.001,
+   "g4": 0.0017,
+   "g7": -0.0024,
+   "road": -0.0034,
+   "lastLoss": -0.0033,
+   "lastMargin": 0.0002,
+   "lastMiss": 0.0001,
+   "upsetLoss": 0.0091,
+   "upsetWin": 0.005,
+   "form3": 0.0004,
+   "streak": 0.0007,
+   "altitude": 0.0069
+  }
+ },
+ "T15": {
+  "T15a": {
+   "train": 3919,
+   "test": 785,
+   "weight": -0.001,
+   "gain": 0.0,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "pass": false,
+   "llPmTest": 0.5431,
+   "llDhrTest": 0.5853
+  },
+  "T15b": {
+   "train": 641,
+   "test": 378,
+   "weight": 0.27,
+   "gain": -0.002,
+   "range": [
+    -0.0055,
+    0.0021
+   ],
+   "pass": false,
+   "llPmTest": 0.1528,
+   "llDhrTest": 0.1751
+  }
+ }
+}

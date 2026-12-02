@@ -58,6 +58,10 @@ jobs:
       - name: Fetch player game logs and roster bios (ESPN, incremental)
         continue-on-error: true
         run: node scripts/fetch-espn-player-games.mjs
+      - name: Fetch head coaches (ESPN, non-fatal)
+        if: github.event_name != 'schedule' || github.event.schedule == '30 11 * * *'
+        continue-on-error: true
+        run: node scripts/fetch-coaches.mjs
       - name: Fetch recruiting star ratings (non-fatal)
         if: github.event_name != 'schedule' || github.event.schedule == '30 11 * * *'
         continue-on-error: true

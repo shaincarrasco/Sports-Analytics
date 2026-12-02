@@ -68,5 +68,6 @@ export function useEdges(on: boolean) {
     const pre = ev?.state === "pre" && Date.parse(game.start) > (live.at ?? 0);
     return { game, ev, legs: pre ? legsFor(game, parseEspnLine(ev.odds), t => live.books.get(t)) : [], liveFair: b?.bid != null && b.ask != null && b.ask - b.bid <= 0.1 ? (b.bid + b.ask) / 2 : null };
   }), [file.data, live]);
-  return { file, rows, at: live.at, error: live.error };
+  // events: ESPN's live state for every Division I game on those days, priced or not (the picks page grades them all).
+  return { file, rows, events: live.events, at: live.at, error: live.error };
 }
