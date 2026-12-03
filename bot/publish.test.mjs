@@ -6,7 +6,7 @@ const game = (s, slug, home, away) => watchGame(s, { slug, espnId: slug, start: 
 const leg = (gameId, result) => ({ gameId, market: "moneyline", side: "home", home: "Duke", away: "Florida", start: "2026-12-01T23:00Z", american: 120, dec: 2.2, fair: 0.5, ev: 0.1, result, profit: result === "win" ? 1.2 : result === "loss" ? -1 : null, closeFair: null });
 
 describe("public snapshot", () => {
-  it("shows settled trades but never the side of a game still to be played", () => {
+  it("keeps settled trades in the record and open bets only in the live section", () => {
     const s = newState(0);
     const done = game(s, "done", "Duke", "Florida");
     done.fills = [{ t: 1, strat: "every_game", side: "home", price: 0.6, shares: 1 / 0.6, cost: 1, fee: 0.01 }];
@@ -19,9 +19,14 @@ describe("public snapshot", () => {
     s.parlays = [{ day: "2026-12-01", dec: 3, prob: 0.3, result: null, profit: null, legs: [leg("open", null)] }];
 
     const snap = snapshot(s, { now: 10, lastPass: 9, equity: 1000.67 });
-    const text = JSON.stringify(snap);
+    const { live, ...record } = snap;
+    const text = JSON.stringify(record);
     expect(text).not.toContain("Kansas");
     expect(text).not.toContain("Gonzaga");
+    expect(live.positions).toHaveLength(1);
+    expect(live.positions[0]).toMatchObject({ home: "Kansas", away: "Gonzaga", spent: 2, ifAway: { team: "Gonzaga", pays: 5, profit: 3 }, ifHome: { team: "Kansas", pays: 0, profit: -2 } });
+    expect(live.shouts).toHaveLength(1);
+    expect(live.parlay).toMatchObject({ dec: 3, payout: 3, profit: 2 });
     expect(snap.open).toEqual({ games: 1, spent: 2 });
     expect(snap.trades).toHaveLength(1);
     expect(snap.trades[0]).toMatchObject({ home: "Duke", result: "home", fills: [{ strat: "every_game", team: "Duke", cost: 1 }] });

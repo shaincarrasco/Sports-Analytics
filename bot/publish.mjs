@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
+import { liveBets } from "./why.mjs";
 
 const run = promisify(execFile);
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
@@ -21,7 +22,9 @@ export function thin(curve, max = 400) {
   return Array.from({ length: max }, (_, i) => curve[Math.round(i * step)]).map(([t, v]) => [t, r2(v)]);
 }
 
-export function snapshot(state, { now, lastPass, equity }) {
+// Since 2026-12-02 (Shain asked to see every live bet, its payout and why it was placed) the snapshot also carries `live`:
+// the open positions, waiting bids, open shouts and the open parlay, built by bot/why.mjs. markOf and liveOf come from run.mjs.
+export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
   const games = Object.values(state.games);
   const open = games.filter(g => g.status === "watch" && g.fills.length);
   const settled = games.filter(g => g.status === "settled").sort((a, b) => b.settledAt - a.settledAt);
@@ -38,6 +41,7 @@ export function snapshot(state, { now, lastPass, equity }) {
     board: scoreboard(state).map(r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict })),
     predictors: predictorBoard(state),
     curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
+    live: liveBets(state, { markOf, liveOf }),
     trades: traded.slice(0, 60).map(g => ({
       away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
       fills: g.fills.map(f => ({ strat: f.strat, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl) })),

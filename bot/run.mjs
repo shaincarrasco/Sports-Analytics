@@ -21,7 +21,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
 const ONCE = process.argv.includes("--once");
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard";
-const PUBLISH_MS = 30 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
+const PUBLISH_MS = 30 * 60e3, PUBLISH_LIVE_MS = 5 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
 const etDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
 const readJson = async (p, f) => { try { return JSON.parse(await readFile(p, "utf8")); } catch (e) { if (e.code === "ENOENT") return f; throw e; } };
 const log = m => console.log(`${new Date().toISOString()} ${m}`);
@@ -130,10 +130,15 @@ async function pass() {
 
 // The public record for the site's /bot/ page (bot/publish.mjs), every half hour. {"publish": false} in config.json turns it off.
 let publishedAt = 0, publishing = false, publishError = null;
+// While anything is open (a position, a bid, an order, a shout or a parlay), every 5 minutes, so the Live bets tab keeps up.
+const busy = () => Object.values(state.games).some(g => g.status === "watch" && (g.fills.length || g.resting || g.pending)) || state.shouts.some(s => s.result == null) || state.parlays.some(p => p.result == null);
 function maybePublish() {
-  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < PUBLISH_MS) return;
+  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < (busy() ? PUBLISH_LIVE_MS : PUBLISH_MS)) return;
   publishing = true; publishedAt = Date.now();
-  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash });
+  const by = new Map(last.pairs.map(p => [p.pm.slug, p]));
+  const markOf = (g, side) => { const p = by.get(g.slug); return p ? bookFor(p, side)?.bid ?? null : null; };
+  const liveOf = g => { const ev = by.get(g.slug)?.espn; return ev ? { state: ev.state, period: ev.period, clock: ev.clock, hs: ev.home.score, as: ev.away.score } : null; };
+  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash, markOf, liveOf });
   publish(DIR, snap, config.publishRemote)
     .then(() => { if (publishError) log("publish recovered"); publishError = null; })
     .catch(e => { const m = String(e.stderr || e.message).trim().split("\n")[0]; if (m !== publishError) log(`publish failed: ${m}`); publishError = m; })

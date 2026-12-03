@@ -2,11 +2,14 @@
 // The paper bot's public record. The bot runs on one Mac and writes bot.json to the repo's data-only `bot-data` branch every
 // half hour (bot/publish.mjs); this page reads it straight from GitHub, so it is fresh without a site rebuild. The snapshot
 // holds settled business only, never the side of a game still to be played.
+// Since 2026-12-02 the snapshot also has `live` (bot/why.mjs): every open bet with its payout and why it was placed, shown
+// in the Live bets tab. While anything is open the bot publishes every 5 minutes; scores on that tab come live from ESPN.
 import Link from "next/link";
-import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { usePolledJson } from "@sports/ui/polling";
 import { ErrorState, Loading } from "@sports/ui/states";
 import FocusTabs, { type FocusTab } from "@/components/focus-tabs";
+import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
 
 export const BOT_URL = "https://raw.githubusercontent.com/shaincarrasco/Sports-Analytics/bot-data/bot.json";
 const STALE_MS = 75 * 60e3;
@@ -17,12 +20,20 @@ type Fill = { strat: string; team: string; price: number; cost: number; pnl: num
 type Trade = { away: string; home: string; start: string; settledAt: number; result: "home" | "away" | "void"; spent: number; pnl: number; fills: Fill[] };
 type Graded = { text: string; american: number; start: string; result: string; profit: number };
 type Parlay = { day: string; dec: number; prob: number; result: string; profit: number; legs: { text: string; american: number; result: string | null }[] };
+type LiveState = { state: "pre" | "in" | "post"; period: number; clock: number; hs: number; as: number };
+type GameRef = { slug: string; espnId: string | null; home: string; away: string; start: string; live: LiveState | null };
+type OpenFill = { t: number; strat: string; side: "home" | "away"; team: string; price: number; shares: number; cost: number; fee: number; payout: number; profit: number; value: number | null; why: string };
+type Position = GameRef & { spent: number; value: number | null; ifHome: { team: string; pays: number; profit: number }; ifAway: { team: string; pays: number; profit: number }; fills: OpenFill[] };
+type Waiting = GameRef & { kind: "bid" | "order"; strat: string; team: string; price: number; shares: number; cost: number; payout: number; why: string };
+type OpenShout = { text: string; away: string; home: string; start: string; espnId: string | null; american: number; dec: number; stake: number; payout: number; profit: number; why: string };
+type OpenParlay = { day: string; dec: number; prob: number; stake: number; payout: number; profit: number; legs: { text: string; american: number; start: string; result: string | null }[]; why: string };
+type Live = { positions: Position[]; waiting: Waiting[]; shouts: OpenShout[]; parlay: OpenParlay | null; totals: { games: number; staked: number; value: number | null; waiting: number } };
 type Snap = {
   v: number; at: number; lastPass: number | null; startedAt: number; start: number; cash: number; equity: number;
   open: { games: number; spent: number }; watched: number; skips: Record<string, number>;
   board: Row[]; predictors: Pred[]; curve: [number, number][]; offline?: [number, number][]; trades: Trade[];
   shouts: { graded: number; wins: number; units: number; clv: number | null; closed: number; recent: Graded[] };
-  parlays: Parlay[];
+  parlays: Parlay[]; live?: Live;
 };
 
 const STRATS: Record<string, { label: string; desc: string }> = {
@@ -45,7 +56,9 @@ export default function BotView() {
   const { data, error } = usePolledJson<Snap>(BOT_URL, 5 * 60e3);
   if (!data) return error ? <ErrorState message={`The bot's record could not be loaded (${error}).`} /> : <Loading label="Loading the bot's record" />;
   const all = data.board.find(r => r.name === "all");
+  const live = data.live, openCount = live ? live.positions.length + live.waiting.length + live.shouts.length + (live.parlay ? 1 : 0) : 0;
   const tabs: FocusTab[] = [
+    ...(live ? [{ id: "live", label: "Live bets", badge: openCount || null, content: <LiveBets live={live} at={data.at} /> }] : []),
     { id: "strategies", label: "Strategies", content: <Strategies board={data.board} /> },
     { id: "trades", label: "Trades", badge: data.trades.length || null, content: <Trades trades={data.trades} watched={data.watched} skips={data.skips} /> },
     { id: "forecasts", label: "Forecasts", content: <Forecasts preds={data.predictors} /> },
@@ -267,6 +280,117 @@ function Shouts({ s, parlays }: { s: Snap["shouts"]; parlays: Parlay[] }) {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+const SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard";
+const etDay = (t: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
+/** Live scores for the open games' days, straight from ESPN every minute, so the tab doesn't wait for the next snapshot. */
+function useScores(starts: string[]) {
+  const key = [...new Set(starts.map(etDay))].sort().slice(0, 3).join(",");
+  const [scores, setScores] = useState<Map<string, LiveState>>(new Map());
+  useEffect(() => {
+    if (!key) return;
+    const ctl = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      try {
+        const boards = await Promise.all(key.split(",").map(async d => compactScoreboard(await (await fetch(`${SCOREBOARD}?dates=${d.replaceAll("-", "")}&groups=50&limit=400`, { signal: ctl.signal, cache: "no-store" })).json())));
+        setScores(new Map(boards.flat().map(e => [e.id, { state: e.state as LiveState["state"], period: e.period, clock: e.clock, hs: e.home.score, as: e.away.score }])));
+      } catch { /* keep the snapshot's scores */ }
+      if (!ctl.signal.aborted) timer = setTimeout(tick, 60e3);
+    };
+    tick();
+    return () => { ctl.abort(); clearTimeout(timer); };
+  }, [key]);
+  return scores;
+}
+
+function gameLine(g: { home: string; away: string; start: string }, s: LiveState | null) {
+  if (!s || s.state === "pre") return `${when(g.start)} tip-off`;
+  if (s.state === "post") return `Final ${g.away} ${s.as}, ${g.home} ${s.hs} · waiting for Polymarket to pay out`;
+  const half = s.period > 2 ? "OT" : s.period === 2 ? "2nd half" : "1st half";
+  return `Live: ${g.away} ${s.as}, ${g.home} ${s.hs} · ${half} ${Math.floor(s.clock / 60)}:${String(Math.floor(s.clock % 60)).padStart(2, "0")}`;
+}
+const outcome = (o: { team: string; pays: number; profit: number }) => `If ${o.team} wins: pays ${money(o.pays)} (${signedMoney(o.profit)})`;
+
+function LiveBets({ live, at }: { live: Live; at: number }) {
+  const scores = useScores([...live.positions, ...live.waiting].map(g => g.start));
+  const scoreOf = (g: GameRef) => (g.espnId ? scores.get(g.espnId) : null) ?? g.live;
+  const t = live.totals, empty = !live.positions.length && !live.waiting.length && !live.shouts.length && !live.parlay;
+  if (empty) return <p className="text-sm text-mute">No open bets right now. Bids go up about 2 hours before tip-off; this updates every 5 minutes while anything is open.</p>;
+  return (
+    <div className="max-w-3xl space-y-8">
+      <p className="text-[13px] text-mute tnum">
+        {t.games ? `${money(t.staked)} riding on ${t.games} game${t.games === 1 ? "" : "s"}${t.value != null ? `, worth ${money(t.value)} if sold at the best bid now` : ""}. ` : ""}
+        {t.waiting ? `${money(t.waiting)} in bids waiting to fill. ` : ""}Bets as of {ago(at)}; scores live from ESPN.
+      </p>
+
+      {live.positions.length > 0 && (
+        <section aria-labelledby="pos-h">
+          <h3 id="pos-h" className="label mb-2">Money in</h3>
+          <ul className="space-y-3">
+            {live.positions.map(p => (
+              <li key={p.slug} className="deck p-4" data-testid="live-position">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3"><b className="text-[15px]">{p.away} at {p.home}</b><span className="text-[13px] text-mute tnum">{money(p.spent)} in{p.value != null ? `, worth ${money(p.value)} now` : ""}</span></p>
+                <p className="text-[12.5px] text-mute tnum">{gameLine(p, scoreOf(p))}</p>
+                <p className="mt-2 text-[13.5px] tnum">{outcome(p.ifAway)}. {outcome(p.ifHome)}.</p>
+                <ul className="mt-3 space-y-3 border-t border-line pt-3">
+                  {p.fills.map((f, i) => (
+                    <li key={i} className="text-[13.5px]">
+                      <p className="tnum"><b>{STRATS[f.strat]?.label ?? f.strat}</b>: {f.team}, {f.shares} shares at {cents(f.price)} for {money(f.cost)}. Pays {money(f.payout)} if {f.team} wins ({signedMoney(f.profit)}).</p>
+                      <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{f.why}</p>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {live.waiting.length > 0 && (
+        <section aria-labelledby="wait-h">
+          <h3 id="wait-h" className="label mb-2">Waiting to fill</h3>
+          <ul className="deck overflow-hidden">
+            {live.waiting.map(w => (
+              <li key={w.slug} className="border-b border-line px-4 py-3 last:border-0">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]"><b>{w.team}</b><span className="text-[12.5px] text-mute">{w.away} at {w.home} · {gameLine(w, scoreOf(w))}</span></p>
+                <p className="text-[13px] tnum">{w.kind === "bid" ? "Bid" : "Order"}: {w.shares} shares at {cents(w.price)}, costs {money(w.cost)} if filled, pays {money(w.payout)} if {w.team} wins.</p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{w.why}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {live.shouts.length > 0 && (
+        <section aria-labelledby="shout-h">
+          <h3 id="shout-h" className="label mb-2">Open shouts</h3>
+          <p className="mb-2 text-[12.5px] text-mute">Paper picks at DraftKings, graded at $1 each. The bot doesn&apos;t bet them.</p>
+          <ul className="deck overflow-hidden">
+            {live.shouts.map((s, i) => (
+              <li key={i} className="border-b border-line px-4 py-3 last:border-0">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]"><b>{s.text} <span className="tnum">{american(s.american)}</span></b><span className="text-[12.5px] text-mute">{s.away} at {s.home} · {when(s.start)}</span></p>
+                <p className="text-[13px] tnum">$1 pays {money(s.payout)} if it wins ({signedMoney(s.profit)}).</p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{s.why}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {live.parlay && (
+        <section aria-labelledby="parlay-h">
+          <h3 id="parlay-h" className="label mb-2">Today&apos;s parlay</h3>
+          <div className="deck p-4">
+            <p className="text-[14px] tnum"><b>$1 pays {money(live.parlay.payout)}</b> if every leg wins ({signedMoney(live.parlay.profit)}), {Math.round(live.parlay.prob * 100)}% by Polymarket&apos;s prices.</p>
+            <ul className="mt-2 space-y-0.5 text-[13px]">{live.parlay.legs.map((l, i) => <li key={i} className="tnum">{l.text} {american(l.american)} <span className="text-mute">· {l.result ? l.result : when(l.start)}</span></li>)}</ul>
+            <p className="mt-2 text-[12.5px] leading-snug text-mute">{live.parlay.why}</p>
+          </div>
         </section>
       )}
     </div>
