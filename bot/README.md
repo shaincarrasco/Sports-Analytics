@@ -37,10 +37,13 @@ editing). Alerts: shouts (DraftKings above Polymarket), parlay of the day, game 
 upsets, payouts of $3 or more, and a 4 a.m. Eastern summary. Twelve an hour at most, apart from the summary and outages.
 
 ## Public page
-Every half hour the bot writes its record to `bot.json` on the repo's data-only `bot-data` branch (`bot/publish.mjs`), and the
-site's `/bot/` page reads it from GitHub at runtime, so the page is fresh without a rebuild. Only finished business is published:
-settled trades, graded shouts and parlays, totals, the balance curve and the stretches the bot was offline. The side of a game
-still to be played never leaves this Mac. The branch is one commit, amended and force-pushed each time; a clone lives in
+The bot writes its record to `bot.json` on the repo's data-only `bot-data` branch (`bot/publish.mjs`), and the site's `/bot/`
+page reads it from GitHub at runtime, so the page is fresh without a rebuild. It publishes every 5 minutes while anything is open
+and every half hour otherwise. The record has settled trades, graded shouts and parlays, totals, the balance curve and the
+stretches the bot was offline. Since 2026-12-02 it also has the open business for the page's Live bets tab (`bot/why.mjs`):
+each position with what it pays if either side wins and its value at the best bid, each waiting bid or order, open shouts and
+the open parlay, all with the reason the bot placed them. GitHub's cache can hold an old copy for up to about 5 minutes.
+The branch is one commit, amended and force-pushed each time; a clone lives in
 `~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
 check is over 75 minutes old.
 
