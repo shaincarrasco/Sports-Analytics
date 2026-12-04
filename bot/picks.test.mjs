@@ -56,5 +56,6 @@ describe("notifications", () => {
     expect(liveAlerts(ev(2, 200, 70, 68), 0.5, 0)[0].title).toMatch(/Close/); expect(liveAlerts(ev(3, 280, 80, 80), 0.5, 0)[0].title).toMatch(/Overtime/);
     expect(liveAlerts(ev(2, 500, 60, 50), 0.2, 0)[0].title).toMatch(/Upset/); expect(liveAlerts(ev(2, 500, 50, 60), 0.2, 0)).toEqual([]); expect(liveAlerts(ev(1, 1100, 2, 0), 0.5, 0)).toEqual([]);
     expect(liveAlerts(ev(1, 1150, 2, 0), 0.5, 4)[0].title).toBe("Game on");
+    expect(liveAlerts(ev(1, 1150, 2, 0), 0.5, 2.1, "H at 42¢, pays $5.00 if H wins (+$2.90)")[0].body).toBe("A at H. Bot has $2.10 in: H at 42¢, pays $5.00 if H wins (+$2.90).");
   });
 });

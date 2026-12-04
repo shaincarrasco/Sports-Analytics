@@ -16,6 +16,7 @@ import { equity, newState, predictorBoard, scoreboard, settle, step, watchGame }
 import { grade, shout, voidGame } from "./picks.mjs";
 import { makeNotifier } from "./notify.mjs";
 import { publish, snapshot } from "./publish.mjs";
+import { betText, whyShort } from "./why.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
@@ -34,7 +35,8 @@ const state = (await readJson(STATE, null)) ?? newState(Date.now());
 const config = await readJson(join(DIR, "config.json"), {});
 // Ledgers from before outages were recorded: find them once in the balance samples, while those are still 10 minutes apart.
 if (!state.offline) { state.offline = []; for (let i = 1; i < state.equity.length; i++) if (state.equity[i][0] - state.equity[i - 1][0] > OFFLINE_MS) state.offline.push([state.equity[i - 1][0], state.equity[i][0]]); }
-const notify = makeNotifier({ state, config, log });
+// Tapping a phone push opens the site's bot page, whose first tab lists every open bet with its payout and reason.
+const notify = makeNotifier({ state, config, log, click: `${config.site ?? "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops"}/bot/` });
 const save = async () => { const tmp = `${STATE}.tmp`; await writeFile(tmp, JSON.stringify(state)); await rename(tmp, STATE); };
 let dirty = true, savedAt = 0;
 const saveIfNeeded = async () => { if (!dirty && Date.now() - savedAt < 2 * 60e3) return; dirty = false; savedAt = Date.now(); await save(); };
@@ -75,8 +77,10 @@ async function pass() {
     for (const e of step(state, g, ctx)) {
       await ledger(e);
       if (e.type === "fill") log(`fill ${g.away} at ${g.home}: ${e.fill.strat} ${g[e.fill.side]} $${e.fill.cost} @ ${e.fill.price}`);
+      // Bets made during a game get their own alert; pregame fills are named in the "Game on" alert at the tip.
+      if (e.type === "fill" && phase === "live") notify(`bet:${g.slug}:${g.fills.length}`, `Bot bet $${e.fill.cost.toFixed(2)} on ${g[e.fill.side]}`, `${g.away} ${espn.away.score}, ${g.home} ${espn.home.score}. ${betText(g)}. ${whyShort(g, e.fill)}`);
     }
-    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent)) notify(a.key, a.title, a.body);
+    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent, betText(g))) notify(a.key, a.title, a.body);
   }
 
   // Shouts and the parlay of the day.

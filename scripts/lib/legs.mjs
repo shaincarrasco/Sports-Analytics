@@ -47,10 +47,11 @@ export const legText = l => (l.market === "moneyline" ? `${l[l.side]} to win` : 
 export const priceText = a => (a == null ? "-" : plus(a));
 
 /** Live-game alerts. `tipFair` = Polymarket's home chance at the tip (or null), `stake` = paper dollars in the game. */
-export function liveAlerts(ev, tipFair, stake = 0) {
+export function liveAlerts(ev, tipFair, stake = 0, bet = "") {
+  // `bet` says what the bot holds (bot/why.mjs betText), so "Game on" names the side and the payout, not just the dollars.
   const out = [], score = `${ev.away.short} ${ev.away.score}, ${ev.home.short} ${ev.home.score}`, m = ev.home.score - ev.away.score;
   const late = ev.period >= 2 && ev.clock > 0, ot = ev.period > 2;
-  if (stake > 0 && ev.period === 1 && ev.clock > 1080) out.push({ key: `tip:${ev.id}`, title: "Game on", body: `${ev.away.short} at ${ev.home.short}. Bot has $${stake.toFixed(2)} in.` });
+  if (stake > 0 && ev.period === 1 && ev.clock > 1080) out.push({ key: `tip:${ev.id}`, title: "Game on", body: `${ev.away.short} at ${ev.home.short}. Bot has $${stake.toFixed(2)} in${bet ? `: ${bet}` : ""}.` });
   if (late && (ot || ev.clock <= 240) && Math.abs(m) <= 4) out.push({ key: `close:${ev.id}:${ev.period}`, title: ot ? "Overtime, close game" : "Close game, under 4 minutes", body: score });
   if (tipFair != null && ev.period === 2 && ev.clock <= 600 && ev.clock > 0) {
     const dogHome = tipFair <= 0.25, dogAway = tipFair >= 0.75;

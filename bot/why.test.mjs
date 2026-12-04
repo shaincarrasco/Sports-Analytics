@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { newState, watchGame } from "./engine.mjs";
-import { liveBets, whyFill } from "./why.mjs";
+import { betText, liveBets, whyFill, whyShort } from "./why.mjs";
 
 const game = (s, slug, home, away) => watchGame(s, { slug, espnId: `e-${slug}`, start: "2026-12-02T23:00Z", home, away, homeIdx: 0, feeRate: 0.05, accepting: true });
 
@@ -18,6 +18,20 @@ describe("why each bet was placed", () => {
     expect(why).toMatch(/had Duke at 70% against an asking price of 60¢ plus a 1¢ fee: 9¢ of edge/);
     expect(why).toMatch(/Florida up 3, 12:34 left/);
     expect(why).toMatch(/coin-flip twin bought Florida/);
+  });
+});
+
+describe("alert text", () => {
+  it("names the side, the price and what it pays, for one side or both", () => {
+    const s = newState(0), g = game(s, "a", "Vermont", "Princeton");
+    g.fills = [{ t: 1, strat: "maker_join", side: "home", price: 0.42, shares: 5, fee: 0, cost: 2.1, fair: 0.43, phase: "pre" }];
+    g.spent = 2.1;
+    expect(betText(g)).toBe("Vermont at 42¢, pays $5.00 if Vermont wins (+$2.90)");
+    expect(whyShort(g, g.fills[0])).toMatch(/Coin-flip side/);
+    g.fills.push({ t: 2, strat: "live_blend", side: "away", price: 0.5, shares: 1.9, fee: 0.05, cost: 1, fair: 0.62, phase: "live" });
+    g.spent = 3.1;
+    expect(betText(g)).toBe("Vermont at 42¢, pays $5.00 if Vermont wins (+$1.90); Princeton at 53¢, pays $1.90 if Princeton wins (-$1.20)");
+    expect(whyShort(g, g.fills[1])).toBe("Live model had Princeton at 62% against a 50¢ ask.");
   });
 });
 

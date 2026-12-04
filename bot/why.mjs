@@ -79,3 +79,24 @@ export function liveBets(state, { markOf = () => null, liveOf = () => null } = {
   const staked = positions.reduce((s, x) => s + x.spent, 0), vals = positions.map(x => x.value);
   return { positions, waiting, shouts, parlay, totals: { games: positions.length, staked: r2(staked), value: vals.every(v => v != null) ? r2(vals.reduce((s, v) => s + v, 0)) : null, waiting: r2(waiting.reduce((s, w) => s + w.cost, 0)) } };
 }
+
+const usd = v => `$${v.toFixed(2)}`;
+/**
+ * What the bot holds in one game, short enough for a phone alert: "Vermont at 42¢, pays $5.00 if Vermont wins (+$2.90)".
+ * Fills on both sides are listed side by side; profit is against everything spent on the game.
+ */
+export function betText(g) {
+  return ["home", "away"].filter(side => g.fills.some(f => f.side === side)).map(side => {
+    const fs = g.fills.filter(f => f.side === side), shares = fs.reduce((s, f) => s + f.shares, 0), cost = fs.reduce((s, f) => s + f.cost, 0);
+    const profit = shares - g.spent;
+    return `${g[side]} at ${cents(cost / shares)}, pays ${usd(shares)} if ${g[side]} wins (${profit >= 0 ? "+" : "-"}${usd(Math.abs(profit))})`;
+  }).join("; ");
+}
+/** One line on why a fill was made, for the alert; the site's Live bets tab has the full reason. */
+export function whyShort(g, f) {
+  const team = g[f.side];
+  if (f.strat === "maker_join") return `Coin-flip side, filled at the best bid with no fee.`;
+  if (f.strat === "live_blend") return `Live model had ${team} at ${f.fair != null ? pct(f.fair) : "?"} against a ${cents(f.price)} ask.`;
+  if (f.strat === "every_game") return `$1 control bet on the side priced closest to fair.`;
+  return `${f.strat}.`;
+}

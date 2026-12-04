@@ -20,4 +20,4 @@ export function tokensFor(g: EdgeGame, line: EspnLine | null): string[];
 export function legsFor(g: EdgeGame, line: EspnLine | null, bookOf: (token: string) => PmBook | null | undefined): Leg[];
 export function legText(l: Leg): string;
 export function priceText(a: number | null): string;
-export function liveAlerts(ev: LiveEvent, tipFair: number | null, stake?: number): { key: string; title: string; body: string }[];
+export function liveAlerts(ev: LiveEvent, tipFair: number | null, stake?: number, bet?: string): { key: string; title: string; body: string }[];
