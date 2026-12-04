@@ -43,3 +43,31 @@ describe("public snapshot", () => {
     expect(t.at(-1)).toEqual([999, 1333]);
   });
 });
+
+describe("publishing to the bot-data branch", () => {
+  it("still publishes after a push landed without moving the local lease (the bot restarted mid-push)", async () => {
+    const { execFile } = await import("node:child_process"), { mkdtemp, readFile, rm, writeFile } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os"), { join } = await import("node:path"), { promisify } = await import("node:util");
+    const { publish } = await import("./publish.mjs");
+    const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
+    Object.assign(process.env, env);
+    const git = (cwd, ...a) => promisify(execFile)("git", a, { cwd, env });
+    const root = await mkdtemp(join(tmpdir(), "bot-publish-")), bare = join(root, "remote.git"), seed = join(root, "seed");
+    try {
+      await git(root, "init", "-q", "--bare", "-b", "bot-data", bare);
+      await git(root, "clone", "-q", bare, seed);
+      await git(seed, "checkout", "-q", "-b", "bot-data");
+      await writeFile(join(seed, "bot.json"), "{}"); await git(seed, "add", "bot.json"); await git(seed, "commit", "-q", "-m", "seed"); await git(seed, "push", "-q", "origin", "bot-data");
+      const dir = join(root, "bot");
+      expect(await publish(dir, { n: 1 }, bare)).toBe(true);
+      // Someone else's amended push: the remote moves while this clone's origin/bot-data stays put.
+      await git(seed, "fetch", "-q", "origin"); await git(seed, "reset", "-q", "--hard", "origin/bot-data");
+      await writeFile(join(seed, "bot.json"), JSON.stringify({ n: 2 })); await git(seed, "commit", "-q", "-a", "--amend", "-m", "Paper bot snapshot"); await git(seed, "push", "-q", "-f", "origin", "bot-data");
+      expect(await publish(dir, { n: 3 }, bare)).toBe(true);
+      const { stdout } = await git(seed, "ls-remote", bare, "refs/heads/bot-data"), check = join(root, "check");
+      await git(root, "clone", "-q", "--branch", "bot-data", bare, check);
+      expect(JSON.parse(await readFile(join(check, "bot.json"), "utf8"))).toEqual({ n: 3 });
+      expect(stdout).toMatch(/bot-data/);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  });
+});
