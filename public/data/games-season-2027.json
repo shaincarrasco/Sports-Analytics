@@ -59453,7 +59453,7 @@
     },
     {
       "id": "401929280",
-      "date": "2026-12-06T00:00:00.000Z",
+      "date": "2026-12-06T00:30:00.000Z",
       "season": 2027,
       "seasonType": "regular",
       "status": "scheduled",
@@ -59467,7 +59467,7 @@
       "awayScore": null,
       "homeWinner": null,
       "awayWinner": null,
-      "neutralSite": true,
+      "neutralSite": false,
       "conferenceGame": false,
       "tournament": "Big 5 Classic - Championship",
       "venue": "Xfinity Mobile Arena",
