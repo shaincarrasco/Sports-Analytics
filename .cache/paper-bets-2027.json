@@ -78938,7 +78938,7 @@
    "away": "St. Francis (IL)",
    "reason": "no-line",
    "espnEventId": "401911204",
-   "tries": 2
+   "tries": 3
   },
   "375029": {
    "day": "2026-11-16",
@@ -79538,7 +79538,7 @@
    "away": "Baptist Bible",
    "reason": "no-line",
    "espnEventId": "401926155",
-   "tries": 2
+   "tries": 3
   },
   "375561": {
    "day": "2026-12-03",
@@ -79546,7 +79546,7 @@
    "away": "Mitchell College",
    "reason": "no-line",
    "espnEventId": "401925752",
-   "tries": 2
+   "tries": 3
   },
   "375564": {
    "day": "2026-12-03",
@@ -79554,7 +79554,7 @@
    "away": "Virginia-Lynchburg",
    "reason": "no-line",
    "espnEventId": "401922056",
-   "tries": 2
+   "tries": 3
   },
   "375572": {
    "day": "2026-12-03",
@@ -79562,7 +79562,7 @@
    "away": "North Central (MN)",
    "reason": "no-line",
    "espnEventId": "401920850",
-   "tries": 2
+   "tries": 3
   },
   "378037": {
    "day": "2026-11-16",
@@ -81580,5 +81580,5 @@
    }
   }
  },
- "updatedAt": "2026-12-04T14:48:57.770Z"
+ "updatedAt": "2026-12-04T19:52:23.201Z"
 }
