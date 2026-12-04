@@ -68,6 +68,11 @@ export async function publish(dir, snap, remote = REMOTE) {
   const changed = await git(repo, "diff", "--cached", "--quiet").then(() => false, () => true);
   if (!changed) return false;
   await git(repo, "commit", "-q", "--amend", "-m", "Paper bot snapshot");
-  await git(repo, "push", "-q", "--force-with-lease", "origin", BRANCH);
+  // A push cut off by a restart can land without moving origin/bot-data here, and then every later lease check fails
+  // ("stale info"). The bot is the branch's only writer, so on a rejection refresh the lease from the remote and push once more.
+  await git(repo, "push", "-q", "--force-with-lease", "origin", BRANCH).catch(async () => {
+    await git(repo, "fetch", "-q", "origin", BRANCH);
+    await git(repo, "push", "-q", "--force-with-lease", "origin", BRANCH);
+  });
   return true;
 }
