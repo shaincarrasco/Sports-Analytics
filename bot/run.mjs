@@ -16,12 +16,13 @@ import { equity, newState, predictorBoard, scoreboard, settle, step, watchGame }
 import { grade, shout, voidGame } from "./picks.mjs";
 import { makeNotifier } from "./notify.mjs";
 import { publish, snapshot } from "./publish.mjs";
+import { betText, whyShort } from "./why.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
 const ONCE = process.argv.includes("--once");
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard";
-const PUBLISH_MS = 30 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
+const PUBLISH_MS = 30 * 60e3, PUBLISH_LIVE_MS = 5 * 60e3, OFFLINE_MS = 45 * 60e3, REFRESH_PM_MS = 20 * 60e3, LIVE_MS = 20e3, PRE_MS = 60e3, IDLE_MS = 5 * 60e3, WINDOW_MS = 20 * 3600e3;
 const etDay = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
 const readJson = async (p, f) => { try { return JSON.parse(await readFile(p, "utf8")); } catch (e) { if (e.code === "ENOENT") return f; throw e; } };
 const log = m => console.log(`${new Date().toISOString()} ${m}`);
@@ -34,7 +35,8 @@ const state = (await readJson(STATE, null)) ?? newState(Date.now());
 const config = await readJson(join(DIR, "config.json"), {});
 // Ledgers from before outages were recorded: find them once in the balance samples, while those are still 10 minutes apart.
 if (!state.offline) { state.offline = []; for (let i = 1; i < state.equity.length; i++) if (state.equity[i][0] - state.equity[i - 1][0] > OFFLINE_MS) state.offline.push([state.equity[i - 1][0], state.equity[i][0]]); }
-const notify = makeNotifier({ state, config, log });
+// Tapping a phone push opens the site's bot page, whose first tab lists every open bet with its payout and reason.
+const notify = makeNotifier({ state, config, log, click: `${config.site ?? "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops"}/bot/` });
 const save = async () => { const tmp = `${STATE}.tmp`; await writeFile(tmp, JSON.stringify(state)); await rename(tmp, STATE); };
 let dirty = true, savedAt = 0;
 const saveIfNeeded = async () => { if (!dirty && Date.now() - savedAt < 2 * 60e3) return; dirty = false; savedAt = Date.now(); await save(); };
@@ -75,8 +77,10 @@ async function pass() {
     for (const e of step(state, g, ctx)) {
       await ledger(e);
       if (e.type === "fill") log(`fill ${g.away} at ${g.home}: ${e.fill.strat} ${g[e.fill.side]} $${e.fill.cost} @ ${e.fill.price}`);
+      // Bets made during a game get their own alert; pregame fills are named in the "Game on" alert at the tip.
+      if (e.type === "fill" && phase === "live") notify(`bet:${g.slug}:${g.fills.length}`, `Bot bet $${e.fill.cost.toFixed(2)} on ${g[e.fill.side]}`, `${g.away} ${espn.away.score}, ${g.home} ${espn.home.score}. ${betText(g)}. ${whyShort(g, e.fill)}`);
     }
-    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent)) notify(a.key, a.title, a.body);
+    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent, betText(g))) notify(a.key, a.title, a.body);
   }
 
   // Shouts and the parlay of the day.
@@ -130,10 +134,15 @@ async function pass() {
 
 // The public record for the site's /bot/ page (bot/publish.mjs), every half hour. {"publish": false} in config.json turns it off.
 let publishedAt = 0, publishing = false, publishError = null;
+// While anything is open (a position, a bid, an order, a shout or a parlay), every 5 minutes, so the Live bets tab keeps up.
+const busy = () => Object.values(state.games).some(g => g.status === "watch" && (g.fills.length || g.resting || g.pending)) || state.shouts.some(s => s.result == null) || state.parlays.some(p => p.result == null);
 function maybePublish() {
-  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < PUBLISH_MS) return;
+  if (ONCE || config.publish === false || publishing || Date.now() - publishedAt < (busy() ? PUBLISH_LIVE_MS : PUBLISH_MS)) return;
   publishing = true; publishedAt = Date.now();
-  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash });
+  const by = new Map(last.pairs.map(p => [p.pm.slug, p]));
+  const markOf = (g, side) => { const p = by.get(g.slug); return p ? bookFor(p, side)?.bid ?? null : null; };
+  const liveOf = g => { const ev = by.get(g.slug)?.espn; return ev ? { state: ev.state, period: ev.period, clock: ev.clock, hs: ev.home.score, as: ev.away.score } : null; };
+  const snap = snapshot(state, { now: Date.now(), lastPass: last.at, equity: last.equity ?? state.cash, markOf, liveOf });
   publish(DIR, snap, config.publishRemote)
     .then(() => { if (publishError) log("publish recovered"); publishError = null; })
     .catch(e => { const m = String(e.stderr || e.message).trim().split("\n")[0]; if (m !== publishError) log(`publish failed: ${m}`); publishError = m; })

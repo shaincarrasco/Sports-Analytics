@@ -13,13 +13,14 @@ export function gate(sent, key, now, priority = false) {
   if (recent > PER_HOUR) { delete sent[key]; sent[`held:${key}`] = now; return "held"; }
   return "send";
 }
-export function makeNotifier({ state, config, log, now = Date.now }) {
+export function makeNotifier({ state, config, log, now = Date.now, click = null }) {
+  // `click`: the page a phone push opens when tapped (the site's Live bets tab), sent as ntfy's Click header.
   return (key, title, body, { priority = false } = {}) => {
     if (state.sent[`held:${key}`] || gate(state.sent, key, now(), priority) !== "send") return false;
     log(`notify: ${title} | ${body}`);
     // Arguments go through argv, never into the script text: team names come from the network.
     execFile("/usr/bin/osascript", ["-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", title, body], () => {});
-    if (config.ntfy) fetch(config.ntfy, { method: "POST", body, headers: { Title: title.replace(/[^\x20-\x7e]/g, "-"), ...(priority ? { Priority: "high" } : {}) }, signal: AbortSignal.timeout(10000) }).catch(e => log(`ntfy failed: ${e.message}`));
+    if (config.ntfy) fetch(config.ntfy, { method: "POST", body, headers: { Title: title.replace(/[^\x20-\x7e]/g, "-"), ...(priority ? { Priority: "high" } : {}), ...(click ? { Click: click } : {}) }, signal: AbortSignal.timeout(10000) }).catch(e => log(`ntfy failed: ${e.message}`));
     return true;
   };
 }
