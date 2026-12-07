@@ -1,0 +1,63 @@
+/* My parlays: the slip shape and the few effects Tailwind utilities can't say. Colours are palette variables only. */
+
+/* The slip is three stacked pieces (stub, tear line, legs) so the tear line can cut a notch from each edge without
+   knowing how tall the stub is. */
+.slip { --notch: 9px; }
+.top { background: var(--deck); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.body { background: var(--deck); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+/* Overlaps its neighbours by a pixel so no seam of page shows through at fractional zoom. */
+.perf {
+  position: relative; height: calc(var(--notch) * 2 + 2px); margin: -1px 0;
+  background:
+    radial-gradient(circle at 0 50%, transparent calc(var(--notch) - 0.5px), var(--deck) var(--notch)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent calc(var(--notch) - 0.5px), var(--deck) var(--notch)) right / 51% 100% no-repeat;
+}
+.perf::after {
+  content: ""; position: absolute; top: 50%; left: calc(var(--notch) + 8px); right: calc(var(--notch) + 8px);
+  border-top: 1.5px dashed rgb(var(--line-2-rgb));
+}
+/* Light palettes put a white slip on a pale page: a hairline that follows the notches keeps its edge. */
+:global(html[data-theme="light"]) .slip {
+  filter: drop-shadow(0 0 0.5px rgb(var(--line-2-rgb))) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / 0.05));
+}
+
+/* The payout. Inter (Primetime) wants tighter tracking than the condensed display face the other palettes use. */
+.figure { font-family: var(--font-display); font-weight: 800; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+:global(html[data-palette="primetime"]) .figure { font-weight: 700; letter-spacing: -0.03em; }
+.struck { position: relative; }
+.struck::after {
+  content: ""; position: absolute; left: -0.08em; right: -0.08em; top: 52%; height: max(2px, 0.06em);
+  border-radius: 2px; background: rgb(var(--loss-rgb));
+}
+
+/* One segment per leg, in the order the legs are listed: solid once settled, soft while in play. */
+.meter { display: flex; gap: 4px; height: 6px; }
+.meter > span { flex: 1; border-radius: 999px; background: rgb(var(--line-2-rgb)); transition: background-color 300ms ease; }
+.meter > .win { background: rgb(var(--win-rgb)); }
+.meter > .winSoft { background: rgb(var(--win-rgb) / 0.42); }
+.meter > .loss { background: rgb(var(--loss-rgb)); }
+.meter > .lossSoft { background: rgb(var(--loss-rgb) / 0.42); }
+.meter > .even { background: rgb(var(--ink-rgb) / 0.38); }
+/* Tints wash out on white, so light palettes get stronger ones. */
+:global(html[data-theme="light"]) .meter > .winSoft { background: rgb(var(--win-rgb) / 0.55); }
+:global(html[data-theme="light"]) .meter > .lossSoft { background: rgb(var(--loss-rgb) / 0.55); }
+.meter > .drop { background: repeating-linear-gradient(-45deg, rgb(var(--line-2-rgb)) 0 2px, transparent 2px 4px); }
+
+/* A score that just changed lights its row once. */
+@keyframes score-flash {
+  0%, 25% { background-color: rgb(var(--ink-rgb) / 0.13); }
+  100% { background-color: transparent; }
+}
+.flash { animation: score-flash 1.6s ease-out; }
+
+.chip { transition: background-color 300ms ease, color 300ms ease; }
+
+/* Primetime fills fields with the panel colour (they were drawn for the black page), so inside the builder panel or a
+   slip they would vanish: lift them one step. */
+:global(html[data-palette="primetime"]) .builder :global(.field),
+:global(html[data-palette="primetime"]) .slip :global(.field) { background: var(--deck-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash { animation: none; }
+  .meter > span, .chip { transition: none; }
+}
