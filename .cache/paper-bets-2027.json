@@ -94461,7 +94461,7 @@
    "away": "NC Wesleyan",
    "reason": "no-line",
    "espnEventId": "401921144",
-   "tries": 2
+   "tries": 3
   },
   "375682": {
    "day": "2026-12-06",
@@ -94469,7 +94469,7 @@
    "away": "Alice Lloyd College",
    "reason": "no-line",
    "espnEventId": "401922294",
-   "tries": 2
+   "tries": 3
   },
   "375683": {
    "day": "2026-12-06",
@@ -94477,7 +94477,7 @@
    "away": "William Peace",
    "reason": "no-line",
    "espnEventId": "401920417",
-   "tries": 2
+   "tries": 3
   },
   "375684": {
    "day": "2026-12-06",
@@ -94485,7 +94485,7 @@
    "away": "Maine Maritime",
    "reason": "no-line",
    "espnEventId": "401920240",
-   "tries": 2
+   "tries": 3
   },
   "375688": {
    "day": "2026-12-06",
@@ -94493,7 +94493,7 @@
    "away": "Life University",
    "reason": "no-line",
    "espnEventId": "401917907",
-   "tries": 1
+   "tries": 2
   },
   "378037": {
    "day": "2026-11-16",
@@ -94973,7 +94973,7 @@
    "away": "Calumet College",
    "reason": "no-line",
    "espnEventId": "401928860",
-   "tries": 2
+   "tries": 3
   },
   "378200": {
    "day": "2026-12-06",
@@ -94981,7 +94981,7 @@
    "away": "Medgar Evers",
    "reason": "no-line",
    "espnEventId": "401929037",
-   "tries": 1
+   "tries": 2
   },
   "378679": {
    "day": "2026-11-23",
@@ -95018,7 +95018,7 @@
  },
  "since": "2026-11-16",
  "stats": {
-  "gamesInWindow": 1154,
+  "gamesInWindow": 1210,
   "finals": 1133,
   "entries": 992,
   "liveCaptured": 983,
@@ -95030,7 +95030,7 @@
   "noLine": 164,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 6,
+  "awaitingLine": 62,
   "awaitingResult": 1
  },
  "summary": {
@@ -96551,5 +96551,5 @@
    }
   }
  },
- "updatedAt": "2026-12-07T04:16:53.806Z"
+ "updatedAt": "2026-12-07T15:27:53.648Z"
 }
