@@ -94495,6 +94495,14 @@
    "espnEventId": "401917907",
    "tries": 3
   },
+  "375697": {
+   "day": "2026-12-07",
+   "home": "Western Carolina",
+   "away": "Southern Virginia",
+   "reason": "no-line",
+   "espnEventId": "401926209",
+   "tries": 1
+  },
   "378037": {
    "day": "2026-11-16",
    "home": "North Alabama",
@@ -95019,7 +95027,7 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 1210,
-  "finals": 1133,
+  "finals": 1134,
   "entries": 992,
   "liveCaptured": 983,
   "backfilled": 9,
@@ -95027,7 +95035,7 @@
   "open": 23,
   "void": 0,
   "withClosing": 963,
-  "noLine": 164,
+  "noLine": 165,
   "unmatched": 0,
   "noPrediction": 0,
   "awaitingLine": 61,
@@ -96551,5 +96559,5 @@
    }
   }
  },
- "updatedAt": "2026-12-07T16:35:04.691Z"
+ "updatedAt": "2026-12-07T20:07:27.904Z"
 }
