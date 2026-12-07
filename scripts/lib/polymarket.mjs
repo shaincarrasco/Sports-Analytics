@@ -55,11 +55,11 @@ export async function getJson(url, { body = null, timeout = 20000, tries = 3 } =
   }
 }
 
-/** Open games that start before `until` (ms), soonest first. */
-export async function openGames(until) {
+/** Open games that start before `until` (ms), soonest first. `series` picks the sport (men's college basketball by default). */
+export async function openGames(until, series = CBB_SERIES) {
   const out = [];
   for (let offset = 0; offset < 600; offset += 50) {
-    const page = await getJson(`${GAMMA}/events?series_id=${CBB_SERIES}&closed=false&limit=50&offset=${offset}&order=startTime&ascending=true`);
+    const page = await getJson(`${GAMMA}/events?series_id=${series}&closed=false&limit=50&offset=${offset}&order=startTime&ascending=true`);
     for (const e of page) { const g = compactEvent(e); if (g && Date.parse(g.start) <= until) out.push(g); }
     if (page.length < 50 || Date.parse(page.at(-1).startTime) > until) break;
   }
@@ -93,8 +93,8 @@ export function compactScoreboard(data) {
     if (!home || !away) return null;
     const st = ev.status ?? c.status;
     return { id: String(ev.id), date: ev.date, neutral: !!c.neutralSite, state: st?.type?.state ?? "pre", done: !!st?.type?.completed, name: st?.type?.name ?? "", period: st?.period ?? 0, clock: st?.clock ?? 0, odds: c.odds?.[0] ?? null,
-      home: { id: String(home.team?.id), name: home.team?.displayName, short: home.team?.shortDisplayName ?? home.team?.location, score: Number(home.score ?? 0) },
-      away: { id: String(away.team?.id), name: away.team?.displayName, short: away.team?.shortDisplayName ?? away.team?.location, score: Number(away.score ?? 0) } };
+      home: { id: String(home.team?.id), name: home.team?.displayName, short: home.team?.shortDisplayName ?? home.team?.location, score: Number(home.score ?? 0), alt: [home.team?.name, home.team?.location, home.team?.shortDisplayName].filter(Boolean) },
+      away: { id: String(away.team?.id), name: away.team?.displayName, short: away.team?.shortDisplayName ?? away.team?.location, score: Number(away.score ?? 0), alt: [away.team?.name, away.team?.location, away.team?.shortDisplayName].filter(Boolean) } };
   }).filter(Boolean);
 }
 
@@ -103,17 +103,22 @@ export function compactScoreboard(data) {
  * 3 hours with a single candidate. Returns { pm, espn, homeIdx } (homeIdx = which Polymarket outcome is ESPN's home team).
  */
 export function pairGames(pmGames, espnEvents) {
+  // Other sports name teams differently on Polymarket ("Eagles" in the NFL, "Montana State" in college football), so each
+  // side also answers to ESPN's nickname, location and short name. A pair still needs both names to land on opposite sides.
+  const keys = s => [...new Set([s.name, ...(s.alt ?? [])].map(norm).filter(Boolean))];
+  const sideOf = (ev, k) => (keys(ev.home).includes(k) ? "home" : keys(ev.away).includes(k) ? "away" : null);
   const byName = new Map();
-  for (const ev of espnEvents) for (const s of [ev.home, ev.away]) { const k = norm(s.name); byName.set(k, [...(byName.get(k) ?? []), ev]); }
+  for (const ev of espnEvents) for (const s of [ev.home, ev.away]) for (const k of keys(s)) byName.set(k, [...(byName.get(k) ?? []), ev]);
   const near = (ev, g) => Math.abs(Date.parse(ev.date) - Date.parse(g.start)) < 3 * 3600e3;
   const out = [], used = new Set();
   for (const g of pmGames) {
     const n = g.teams.map(norm);
     const cands = [...new Set([...(byName.get(n[0]) ?? []), ...(byName.get(n[1]) ?? [])])].filter(ev => near(ev, g) && !used.has(ev.id));
-    const both = cands.filter(ev => new Set([norm(ev.home.name), norm(ev.away.name), ...n]).size === 2);
+    const both = cands.filter(ev => { const a = sideOf(ev, n[0]), b = sideOf(ev, n[1]); return a && b && a !== b; });
     const ev = both.length === 1 ? both[0] : both.length === 0 && cands.length === 1 ? cands[0] : null;
     if (!ev) continue;
-    const homeIdx = n.indexOf(norm(ev.home.name)) >= 0 ? n.indexOf(norm(ev.home.name)) : 1 - n.indexOf(norm(ev.away.name));
+    const s0 = sideOf(ev, n[0]), s1 = sideOf(ev, n[1]);
+    const homeIdx = s0 === "home" ? 0 : s1 === "home" ? 1 : s0 === "away" ? 1 : 0;
     used.add(ev.id);
     out.push({ pm: g, espn: ev, homeIdx });
   }

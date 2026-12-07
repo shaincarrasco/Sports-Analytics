@@ -9,15 +9,20 @@
 //               twice in a row. Replaced live_swing (lost money in every backtest) before either had a fill.
 //   every_game  $1 on any game nothing else has touched, so every game is traded. Expected to lose the costs.
 // book_gap (DraftKings against Polymarket) was dropped before any fill: given 5,584 games, the fit gave DraftKings no weight.
+//   picks       pregame, $2 on the Picks page's pick (the market favourite), in every sport. Tests the picks people see.
+//   learner     pregame, the sport's learning model (bot/learner.mjs) backs its own chance when it beats the price by 3+ cents.
+// every_game was retired on 2026-12-07 after losing $19.84 on 179 games, mostly on longshots; picks now trades every game.
+// The live strategies run in men's college basketball only: the live model and its clock are fitted to 40-minute games.
 import { allIn, bestPregame, liveBlend, pmFair, secondsLeft, takerFee } from "../scripts/lib/edge.mjs";
 import { walkAsks } from "../scripts/lib/polymarket.mjs";
+import { learn, learnerBet } from "./learner.mjs";
 
 export const LIMITS = {
-  start: 1000, perGame: 10, taker: { live_blend: 1, every_game: 1 }, makerShares: 5,
+  start: 1000, perGame: 10, taker: { live_blend: 1, every_game: 1, picks: 2, learner: 1 }, makerShares: 5,
   gapMs: 6 * 60e3, maxSpread: 0.06, minPrice: 0.03, maxPrice: 0.97, slip: 0.01, pendingMs: 3 * 60e3,
-  maxFills: { live_blend: 3, every_game: 1, maker_join: 1 }, sampleMs: 3 * 60e3,
+  maxFills: { live_blend: 3, every_game: 1, maker_join: 1, picks: 1, learner: 1 }, sampleMs: 3 * 60e3, retired: ["every_game"],
 };
-export const STRATEGIES = ["maker_join", "live_blend", "every_game"];
+export const STRATEGIES = ["maker_join", "live_blend", "picks", "learner", "every_game"];
 const r4 = v => Math.round(v * 1e4) / 1e4;
 const other = s => (s === "home" ? "away" : "home");
 
@@ -59,7 +64,7 @@ export function step(state, g, ctx) {
   if (ctx.phase === "pre" && fair != null) g.preFair = fair;
   if (ctx.phase === "live" && g.tipFair == null && g.preFair != null) g.tipFair = g.preFair;
   const left = ctx.phase === "live" ? secondsLeft(ctx.period, ctx.clock) : null;
-  if (ctx.phase === "pre" && toTip <= 10 * 60e3) g.forecast = { pm: fair, spread: ctx.line?.spread ?? null, dhr: ctx.dhr ?? null }; // last look before the tip stands
+  if (ctx.phase === "pre" && toTip <= 10 * 60e3) g.forecast = { pm: fair, spread: ctx.line?.spread ?? null, dhr: ctx.dhr ?? null, espn: ctx.espn ?? null, book: ctx.book ?? null }; // last look before the tip stands
   const meta = { phase: ctx.phase, left, score: ctx.phase === "live" ? ctx.margin : null };
 
   // 1. A resting bid fills only when the best ask has come down to it. Pulled 5 minutes before the tip, or if the game is live.
@@ -96,8 +101,8 @@ export function step(state, g, ctx) {
   g.skip = null;
   const edgeOf = (side, fh) => { const f = side === "home" ? fh : 1 - fh, ask = books[side].ask; return { side, f, ask, edge: f - allIn(ask, g.feeRate) }; };
   const inRange = x => x.ask >= LIMITS.minPrice && x.ask <= LIMITS.maxPrice;
-  const order = (strat, x) => {
-    const usd = LIMITS.taker[strat];
+  const order = (strat, x, usd = LIMITS.taker[strat]) => {
+    if (LIMITS.retired.includes(strat)) return false;
     if (g.pending || !room(state, g, usd) || count(g, strat) >= LIMITS.maxFills[strat] || now - lastFill(g) < LIMITS.gapMs) return false;
     g.pending = { t: now, strat, side: x.side, usd, fair: x.f, limit: Math.min(LIMITS.maxPrice, x.ask + LIMITS.slip) };
     return true;
@@ -110,11 +115,18 @@ export function step(state, g, ctx) {
       const bid = books[g.makerSide].bid;
       if (bid >= 0.05 && bid <= 0.95 && room(state, g, bid * LIMITS.makerShares)) g.resting = { side: g.makerSide, price: bid, shares: LIMITS.makerShares, t: now };
     }
+    // The Picks page's pick is the market favourite: $2 on it, 30 to 10 minutes before the start.
+    if (toTip < 30 * 60e3 && toTip > 10 * 60e3 && !count(g, "picks")) { const x = edgeOf(fair >= 0.5 ? "home" : "away", fair); if (inRange(x)) order("picks", x); }
+    // The learner bets last, 12 to 3 minutes out, on the same numbers it will be graded on.
+    if (toTip < 12 * 60e3 && toTip > 3 * 60e3 && !count(g, "learner")) {
+      const b = learnerBet(state, g.sport ?? "cbb", { pm: fair, espn: ctx.espn ?? null, dhr: ctx.dhr ?? null, book: ctx.book ?? null }, { home: books.home.ask, away: books.away.ask }, a => allIn(a, g.feeRate));
+      if (b) order("learner", { ...edgeOf(b.side, fair), f: b.p }, b.usd);
+    }
     // A heavy favourite may be decided before the second half, so its one trade goes in before the tip.
     if (!g.spent && toTip < 2 * 60e3 && Math.max(fair, 1 - fair) >= 0.85) { const y = ["home", "away"].map(s => edgeOf(s, fair)).filter(inRange).sort((a, b) => b.edge - a.edge)[0]; if (y) order("every_game", y); }
   }
 
-  if (ctx.phase === "live") {
+  if (ctx.phase === "live" && (g.sport ?? "cbb") === "cbb") {
     if (g.tipFair != null && ctx.period >= 1) {
       const fh = liveBlend({ price: fair, tipPrice: g.tipFair, margin: ctx.margin, remaining: left, period: ctx.period });
       const x = best(fh);
@@ -146,6 +158,7 @@ export function settle(state, g, payoff, now) {
     state.cash = r4(state.cash + f.shares * pay[f.side]);
   }
   if (payoff[0] !== 0.5) gradeForecasts(state, g, payoff[0] > 0.5 ? 1 : 0);
+  if (payoff[0] !== 0.5 && g.forecast?.pm != null) learn(state, g.sport ?? "cbb", g.forecast, payoff[0] > 0.5 ? 1 : 0, now);
   Object.assign(g, { status: "settled", resting: null, pending: null, result: payoff[0] === 0.5 ? "void" : payoff[0] ? "home" : "away", pnl: r4(pnl), settledAt: now });
   return g.fills.length ? { type: "settled", slug: g.slug, pnl: g.pnl, spent: g.spent, result: g.result } : null;
 }
@@ -190,8 +203,8 @@ export function evalue(returns, cap = 3) {
   const wealth = (xs, ls) => ls.reduce((s, l) => s + Math.exp(xs.reduce((a, v) => a + Math.log(Math.max(1e-12, 1 + l * v)), 0)), 0) / ls.length;
   return { good: wealth(x, [0.02, 0.05, 0.1, 0.2, 0.4]), bad: wealth(x.map(v => -v), [0.02, 0.05, 0.1, 0.2, 0.3].map(l => Math.min(l, 0.9 / cap))) };
 }
-export function scoreboard(state) {
-  const done = Object.values(state.games).filter(g => g.status === "settled").flatMap(g => g.fills.map(f => ({ ...f, slug: g.slug })));
+export function scoreboard(state, sport = null) {
+  const done = Object.values(state.games).filter(g => g.status === "settled" && (sport == null || (g.sport ?? "cbb") === sport)).flatMap(g => g.fills.map(f => ({ ...f, slug: g.slug })));
   const row = (name, fs) => {
     const cost = fs.reduce((s, f) => s + f.cost, 0), pnl = fs.reduce((s, f) => s + f.pnl, 0), n = fs.length;
     // Fills in one game share a result, so the range and the test work on games, not fills.

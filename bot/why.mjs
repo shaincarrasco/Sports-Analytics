@@ -3,6 +3,7 @@
 // Pure (no clock, no network); run.mjs passes in the best bid and the live score it already has.
 import { allIn } from "../scripts/lib/edge.mjs";
 import { legText, priceText } from "../scripts/lib/legs.mjs";
+import { sportOf } from "./sports.mjs";
 
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
 const r4 = v => (v == null ? null : Math.round(v * 1e4) / 1e4);
@@ -32,6 +33,10 @@ export function whyFill(g, f) {
     why = `The live model (Polymarket's price, the tip-off price, the score and the clock) had ${team} at ${f.fair != null ? pct(f.fair) : "?"} against an asking price of ${cents(f.price)} plus a ${cents(fee)} fee${edge != null ? `: ${edge}¢ of edge` : ""}, on two looks in a row${when(g, f)}.`;
   } else if (f.strat === "every_game") {
     why = `Nothing else had traded this game, so the bot put $1 on the side priced closest to fair: ${team} at ${cents(f.price)} plus fee, against Polymarket's fair price of ${f.fair != null ? cents(f.fair) : "?"}${when(g, f)}. It's a control: expected to lose about the fees.`;
+  } else if (f.strat === "picks") {
+    why = `${team} is the Picks page's pick: the market favourite, ${f.fair != null ? pct(f.fair) : "?"} by Polymarket's price. The bot put $2 on it at ${cents(f.price)} plus a ${cents(fee)} fee${when(g, f)}, so the picks you see are played and graded.`;
+  } else if (f.strat === "learner") {
+    why = `The ${sportOf(g).toUpperCase()} learning model, which combines Polymarket's price with ESPN's model${sportOf(g) === "cbb" ? ", DHR" : ""} and DraftKings by how much each has earned from past games, had ${team} at ${f.fair != null ? pct(f.fair) : "?"}, 3 cents or more above the asking price of ${cents(f.price)} plus fee${when(g, f)}.`;
   } else why = `${f.strat}: ${team} at ${cents(f.price)}.`;
   if (f.twin) why += ` For comparison, a coin-flip twin bought ${g[f.twin.side]} with the same money at ${cents(f.twin.price)}.`;
   return why;
@@ -43,6 +48,8 @@ export function whyBid(g) {
 }
 export function whyOrder(g) {
   const o = g.pending, team = g[o.side];
+  if (o.strat === "picks") return `$2 on the Picks page's pick, ${team} (${pct(o.fair)} by Polymarket). It fills at the next look if the price is still ${cents(o.limit)} or better.`;
+  if (o.strat === "learner") return `The learning model has ${team} at ${pct(o.fair)}, 3¢ or more above the price. $${o.usd} fills at the next look if the price is still ${cents(o.limit)} or better.`;
   return o.strat === "live_blend"
     ? `The live model rates ${team} at ${pct(o.fair)}, 5¢ or more above the asking price twice in a row. The order fills at the next look if the price is still ${cents(o.limit)} or better.`
     : `Nothing else has traded this game, so $1 goes on ${team}, the side priced closest to fair (${pct(o.fair)}). It fills at the next look if the price is still ${cents(o.limit)} or better.`;
@@ -60,7 +67,7 @@ export function whyParlay(p) {
  */
 export function liveBets(state, { markOf = () => null, liveOf = () => null } = {}) {
   const open = Object.values(state.games).filter(g => g.status === "watch").sort((a, b) => a.start.localeCompare(b.start));
-  const game = g => ({ slug: g.slug, espnId: g.espnId ?? null, home: g.home, away: g.away, start: g.start, live: liveOf(g) });
+  const game = g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, home: g.home, away: g.away, start: g.start, live: liveOf(g) });
   const positions = open.filter(g => g.fills.length).map(g => {
     const fills = g.fills.map(f => {
       const mark = markOf(g, f.side);
@@ -98,5 +105,7 @@ export function whyShort(g, f) {
   if (f.strat === "maker_join") return `Coin-flip side, filled at the best bid with no fee.`;
   if (f.strat === "live_blend") return `Live model had ${team} at ${f.fair != null ? pct(f.fair) : "?"} against a ${cents(f.price)} ask.`;
   if (f.strat === "every_game") return `$1 control bet on the side priced closest to fair.`;
+  if (f.strat === "picks") return `The Picks page's pick (the market favourite).`;
+  if (f.strat === "learner") return `Learning model had ${team} at ${f.fair != null ? pct(f.fair) : "?"}.`;
   return `${f.strat}.`;
 }

@@ -1,0 +1,32 @@
+// The sports the bot trades: Polymarket's series for each, ESPN's scoreboard for scores and start times, and ESPN's
+// own model (BPI for basketball, FPI for football) as a forecaster for the learner. Tennis waits: Polymarket's tennis
+// markets are mostly Challenger and ITF matches that ESPN doesn't cover, so there is no score feed to pair them with yet.
+export const SPORTS = {
+  cbb: { label: "Men's college basketball", short: "CBB", series: 10470, espn: "basketball/mens-college-basketball", queries: ["groups=50&limit=400"] },
+  cwbb: { label: "Women's college basketball", short: "WCBB", series: 10471, espn: "basketball/womens-college-basketball", queries: ["groups=50&limit=400"] },
+  cfb: { label: "College football", short: "CFB", series: 12756, espn: "football/college-football", queries: ["groups=80&limit=300", "groups=81&limit=300"] },
+  nfl: { label: "NFL", short: "NFL", series: 12185, espn: "football/nfl", queries: [""] },
+};
+/** A game's sport: stored on games watched since 2026-12-07; older ones were all men's college basketball. */
+export const sportOf = g => g.sport ?? (String(g.slug ?? "").split("-")[0] in SPORTS ? String(g.slug).split("-")[0] : "cbb");
+
+export const scoreboardUrls = (sport, day) => SPORTS[sport].queries.map(q => `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/scoreboard?dates=${day.replaceAll("-", "")}${q ? `&${q}` : ""}`);
+export const summaryUrl = (sport, id) => `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/summary?event=${id}`;
+
+/** ESPN's model's chance for the home side from a game summary, or null. */
+export function espnPredictor(summary) {
+  const h = Number(summary?.predictor?.homeTeam?.gameProjection), a = Number(summary?.predictor?.awayTeam?.gameProjection);
+  if (!Number.isFinite(h) || !Number.isFinite(a) || h + a <= 0) return null;
+  return Math.round((h / (h + a)) * 1e4) / 1e4;
+}
+
+const american = v => { const s = String(v ?? "").trim().toUpperCase(); if (s === "EVEN") return 100; const n = Number(s.replace(/^\+/, "")); return Number.isFinite(n) && Math.abs(n) >= 100 ? n : null; };
+const implied = a => (a > 0 ? 100 / (a + 100) : -a / (-a + 100));
+/** DraftKings' moneyline from ESPN's odds, margin removed: the home side's chance, or null when either price is missing. */
+export function bookHome(odds) {
+  const h = american(odds?.moneyline?.home?.close?.odds ?? odds?.moneyline?.home?.open?.odds ?? odds?.homeTeamOdds?.moneyLine);
+  const a = american(odds?.moneyline?.away?.close?.odds ?? odds?.moneyline?.away?.open?.odds ?? odds?.awayTeamOdds?.moneyLine);
+  if (h == null || a == null) return null;
+  const ph = implied(h), pa = implied(a);
+  return Math.round((ph / (ph + pa)) * 1e4) / 1e4;
+}

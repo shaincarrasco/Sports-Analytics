@@ -16,9 +16,22 @@ npx vitest run bot           # tests
 | `maker_join` | Pregame, joins the best bid on a coin-flip side, pulled 5 min before the tip | 5 shares, $0.25 to $4.75 | not testable on history, forward test |
 | `live_blend` | Live, the combined model (price, tip-off price, score, clock) beats the ask by 5 cents on two looks | $1, three times at most | predicts better than the price (T8), bets not proven (T9) |
 | `every_game` | Nothing else traded the game: second half, or just before the tip for a heavy favourite | $1 | expected to lose the costs |
+| `picks` | Pregame, 30 to 10 min before the start, the Picks page's pick (the market favourite), every sport | $2 | forward test, against its coin-flip twin |
+| `learner` | Pregame, 12 to 3 min out, when the sport's learning model beats the all-in price by 3 cents | $1 until proven, then quarter Kelly up to $5 | forward test, graded out of sample |
 
 Two earlier strategies were dropped before any fill: `live_swing` (lost money in every backtest) and `book_gap` (DraftKings got zero weight
-when the fit saw 5,584 games).
+when the fit saw 5,584 games). `every_game` was retired on 2026-12-07 after losing $19.84 on 179 games, mostly on longshots; `picks`
+now trades every game.
+
+**Sports** (`bot/sports.mjs`): men's and women's college basketball, college football and the NFL, each paired with ESPN's
+scoreboard. The live strategies and the shouts stay in men's college basketball, where their models were fitted. Tennis waits
+for a score feed: most of Polymarket's tennis markets are Challenger and ITF matches that ESPN doesn't cover.
+
+**Learning models** (`bot/learner.mjs`): one logistic regression per sport on Polymarket's price and on how far ESPN's model
+(BPI/FPI), DHR (men's college basketball) and DraftKings' de-vigged moneyline disagree with it, fitted with a prior that says
+"the price is right". It learns from every finished game, bet on or not. Each game is predicted before the model learns from it
+and scored against the price; a model is proven after 150 such games with the 95% range of its gain above zero. The men's
+college basketball model starts from the bot's past games (298 on 2026-12-07: no gain over the price yet, DHR slightly faded).
 
 The dashboard also grades every predictor on the same games as they finish: Polymarket, DraftKings, DHR, and the combined live model.
 
