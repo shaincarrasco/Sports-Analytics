@@ -69,5 +69,5 @@ describe("publishing to the bot-data branch", () => {
       expect(JSON.parse(await readFile(join(check, "bot.json"), "utf8"))).toEqual({ n: 3 });
       expect(stdout).toMatch(/bot-data/);
     } finally { await rm(root, { recursive: true, force: true }); }
-  });
+  }, 30000); // real git runs: slow when the machine is busy
 });

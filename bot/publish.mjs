@@ -9,6 +9,8 @@ import { promisify } from "node:util";
 import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
 import { liveBets } from "./why.mjs";
+import { SPORTS, sportOf } from "./sports.mjs";
+import { describe } from "./learner.mjs";
 
 const run = promisify(execFile);
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
@@ -24,6 +26,7 @@ export function thin(curve, max = 400) {
 
 // Since 2026-12-02 (Shain asked to see every live bet, its payout and why it was placed) the snapshot also carries `live`:
 // the open positions, waiting bids, open shouts and the open parlay, built by bot/why.mjs. markOf and liveOf come from run.mjs.
+const boardRow = r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict });
 export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
   const games = Object.values(state.games);
   const open = games.filter(g => g.status === "watch" && g.fills.length);
@@ -38,12 +41,16 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
     cash: r2(state.cash), equity: r2(equity),
     open: { games: open.length, spent: r2(open.reduce((s, g) => s + g.spent, 0)) },
     watched: settled.length, skips,
-    board: scoreboard(state).map(r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict })),
+    board: scoreboard(state).map(boardRow),
+    // Since 2026-12-07 the bot trades every sport in bot/sports.mjs: the same record per sport, and what each sport's
+    // learning model has learned and how it has done against the price on games it had not seen.
+    sports: Object.entries(SPORTS).filter(([k]) => games.some(g => sportOf(g) === k)).map(([key, s]) => ({ key, label: s.label, short: s.short, watched: settled.filter(g => sportOf(g) === key).length, board: scoreboard(state, key).map(boardRow) })),
+    models: Object.keys(state.models ?? {}).map(k => describe(k, state.models[k])).filter(Boolean),
     predictors: predictorBoard(state),
     curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
     live: liveBets(state, { markOf, liveOf }),
-    trades: traded.slice(0, 60).map(g => ({
-      away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
+    trades: traded.slice(0, 100).map(g => ({
+      sport: sportOf(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
       fills: g.fills.map(f => ({ strat: f.strat, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl) })),
     })),
     shouts: {

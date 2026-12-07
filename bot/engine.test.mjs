@@ -59,16 +59,45 @@ describe("fills are pessimistic", () => {
 });
 
 describe("every game gets traded", () => {
-  it("buys $1 in the second half when nothing else filled", () => {
+  it("no longer buys the $1 every_game control (retired 2026-12-07), in the second half or before the tip", () => {
     const { s, g } = setup(); step(s, g, pre(30, books(0.5, 0.51)));
     g.resting = null; g.seen = {};
     step(s, g, live(60, 2, 1190, 0, books(0.49, 0.51))); step(s, g, live(60.5, 2, 1180, 0, books(0.49, 0.51)));
-    expect(g.fills.map(f => f.strat)).toEqual(["every_game"]);
-    expect(g.fills[0].twin).toBeTruthy();
+    expect(g.fills.map(f => f.strat)).not.toContain("every_game");
+    const h = setup("h"); step(h.s, h.g, pre(1.8, books(0.95, 0.96))); step(h.s, h.g, pre(1.2, books(0.95, 0.96)));
+    expect(h.g.fills.map(f => f.strat)).not.toContain("every_game");
   });
-  it("buys a heavy favourite's game before the tip", () => {
-    const { s, g } = setup(); step(s, g, pre(1.8, books(0.95, 0.96))); step(s, g, pre(1.2, books(0.95, 0.96)));
-    expect(g.fills.map(f => f.strat)).toEqual(["every_game"]);
+  it("bets $2 on the Picks page's pick, the market favourite, 30 to 10 minutes out, with a coin-flip twin", () => {
+    const { s, g } = setup(); g.makerSide = "home";
+    step(s, g, pre(20, books(0.3, 0.31))); step(s, g, pre(19.5, books(0.3, 0.31)));
+    const f = g.fills.find(x => x.strat === "picks");
+    expect(f).toMatchObject({ side: "away", cost: 2 });
+    expect(f.twin).toBeTruthy();
+  });
+  it("lets the learner bet only where its model beats the price, in any sport", () => {
+    const s = newState(0);
+    const g = watchGame(s, { slug: "nfl-a", sport: "nfl", start: new Date(T0).toISOString(), home: "SEA", away: "DAL", feeRate: 0.05, accepting: true });
+    g.fills.push({ t: T0 - 40 * 60e3, strat: "picks", side: "home", cost: 0, shares: 0, fee: 0 }); // the pick is already in
+    s.models = { nfl: { rows: [], w: [0, 1, 0.6, 0, 0], games: 0, range: null } };
+    step(s, g, pre(8, books(0.49, 0.5), { espn: 0.5 })); step(s, g, pre(7.5, books(0.49, 0.5), { espn: 0.5 }));
+    expect(g.fills.filter(x => x.strat === "learner")).toEqual([]);
+    step(s, g, pre(7, books(0.49, 0.5), { espn: 0.75 })); step(s, g, pre(6.5, books(0.49, 0.5), { espn: 0.75 }));
+    expect(g.fills.filter(x => x.strat === "learner").map(x => [x.side, x.cost])).toEqual([["home", 1]]);
+  });
+  it("keeps the live strategies to men's college basketball", () => {
+    const s = newState(0);
+    const g = watchGame(s, { slug: "nfl-b", sport: "nfl", start: new Date(T0).toISOString(), home: "SEA", away: "DAL", feeRate: 0.05, accepting: true });
+    g.tipFair = 0.5;
+    for (let m = 1; m < 40; m += 0.5) step(s, g, live(m, 2, 600, 21, books(0.2, 0.21)));
+    expect(g.fills).toEqual([]);
+  });
+  it("teaches the sport's learner from every finished game, bet on or not", () => {
+    const s = newState(0);
+    const g = watchGame(s, { slug: "nfl-c", sport: "nfl", start: new Date(T0).toISOString(), home: "SEA", away: "DAL", feeRate: 0.05, accepting: true });
+    step(s, g, pre(8, books(0.6, 0.61), { espn: 0.7 }));
+    settle(s, g, [1, 0], T0 + 4 * 3600e3);
+    expect(s.models.nfl.rows).toHaveLength(1);
+    expect(s.models.nfl.rows[0]).toMatchObject({ y: 1, f: { espn: 0.7 } });
   });
   it("does nothing without a two-sided market or with a wide one", () => {
     const { s, g } = setup();

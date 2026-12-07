@@ -17,6 +17,8 @@ import { grade, shout, voidGame } from "./picks.mjs";
 import { makeNotifier } from "./notify.mjs";
 import { publish, snapshot } from "./publish.mjs";
 import { betText, whyShort } from "./why.mjs";
+import { SPORTS, bookHome, espnPredictor, scoreboardUrls, sportOf, summaryUrl } from "./sports.mjs";
+import { backfill } from "./learner.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
@@ -50,41 +52,78 @@ async function loadDhr(days) {
   for (const d of days) try { for (const g of (await getJson(`${SITE}/data/app/games/${d}.json`, { tries: 1 })).games ?? []) if (g.espnId && g.pred?.wp != null) next.set(String(g.espnId), g.pred.wp); } catch { /* no games file that day, or the site is down */ }
   if (next.size) dhr = next;
 }
+// ESPN's own model (BPI, FPI) for games starting within 3 hours, from each game's summary, refreshed every 30 minutes.
+const espnModel = new Map();
+async function loadEspnModel(pairs, now) {
+  for (const p of pairs) {
+    const k = `${p.sport}:${p.espn.id}`, c = espnModel.get(k);
+    if (p.espn.state !== "pre" || Date.parse(p.espn.date) - now > 3 * 3600e3 || (c && now - c.at < 30 * 60e3)) continue;
+    try { espnModel.set(k, { p: espnPredictor(await getJson(summaryUrl(p.sport, p.espn.id), { tries: 1 })), at: now }); } catch { espnModel.set(k, { p: c?.p ?? null, at: now }); }
+  }
+  for (const [k, c] of [...espnModel]) if (now - c.at > 12 * 3600e3) espnModel.delete(k);
+}
+// The learner starts from the men's college basketball games the bot already watched, so it doesn't begin from nothing.
+if (!state.models?.cbb) {
+  const seen = Object.values(state.games).filter(g => g.status === "settled" && g.result !== "void" && g.forecast?.pm != null && sportOf(g) === "cbb");
+  backfill(state, "cbb", seen.map(g => ({ f: { pm: g.forecast.pm, espn: g.forecast.espn ?? null, dhr: g.forecast.dhr ?? null, book: g.forecast.book ?? null }, y: g.result === "home" ? 1 : 0, t: g.settledAt })));
+  log(`learner: men's college basketball model built from ${state.models.cbb.rows.length} past games`);
+}
 let pm = [], pmAt = 0, last = { pairs: [], books: new Map(), legs: [], at: 0, error: null };
 const bookFor = (pair, side) => last.books.get(pair.pm.tokens[side === "home" ? pair.homeIdx : 1 - pair.homeIdx]);
 
 async function pass() {
   const now = Date.now();
-  if (now - pmAt > REFRESH_PM_MS) { pm = await openGames(now + WINDOW_MS); pmAt = now; }
+  if (now - pmAt > REFRESH_PM_MS) {
+    // Every sport's open games. Men's college basketball must load; another sport failing just sits this round out.
+    const next = [];
+    for (const [sport, sp] of Object.entries(SPORTS)) {
+      try { for (const g of await openGames(now + WINDOW_MS, sp.series)) next.push({ ...g, sport }); }
+      catch (e) { if (sport === "cbb") throw e; log(`${sport}: Polymarket list failed (${e.message})`); }
+    }
+    pm = next; pmAt = now;
+  }
   const days = [...new Set([etDay(now - 6 * 3600e3), etDay(now), etDay(now + 12 * 3600e3)])];
   if (now - dhrAt > 60 * 60e3) { dhrAt = now; await loadDhr(days); }
-  const events = new Map();
-  for (const d of days) for (const ev of compactScoreboard(await getJson(`${ESPN}?dates=${d.replaceAll("-", "")}&groups=50&limit=400`))) events.set(ev.id, ev);
+  // Scores for each sport with something to watch (open Polymarket games or bot money still out).
+  const eventsBy = new Map(), held = new Set(Object.values(state.games).filter(g => g.status === "watch").map(sportOf));
+  for (const sport of Object.keys(SPORTS)) {
+    if (!held.has(sport) && !pm.some(g => g.sport === sport)) continue;
+    const m = new Map();
+    for (const d of days) for (const url of scoreboardUrls(sport, d)) {
+      try { for (const ev of compactScoreboard(await getJson(url))) m.set(ev.id, ev); }
+      catch (e) { if (sport === "cbb") throw e; }
+    }
+    eventsBy.set(sport, m);
+  }
+  const events = eventsBy.get("cbb") ?? new Map();
   // Games the bot already holds stay paired even after Polymarket drops them from the open list.
-  const pairs = pairGames(pm.filter(g => !g.closed), [...events.values()]).filter(p => p.espn.state !== "post" || state.games[p.pm.slug]);
-  const lines = new Map(pairs.map(p => [p.pm.slug, p.espn.state === "pre" ? parseEspnLine(p.espn.odds) : null]));
+  const pairs = [...eventsBy].flatMap(([sport, m]) => pairGames(pm.filter(g => g.sport === sport && !g.closed), [...m.values()]).map(p => ({ ...p, sport }))).filter(p => p.espn.state !== "post" || state.games[p.pm.slug]);
+  await loadEspnModel(pairs, now);
+  const lines = new Map(pairs.map(p => [p.pm.slug, p.espn.state === "pre" && p.sport === "cbb" ? parseEspnLine(p.espn.odds) : null]));
   const tokens = [...new Set(pairs.filter(p => p.espn.state !== "post").flatMap(p => [...p.pm.tokens, ...tokensFor(gameMarkets(p), lines.get(p.pm.slug))]))];
   const books = tokens.length ? await fetchBooks(tokens) : new Map();
   last = { ...last, pairs, books, at: Date.now(), error: null };
 
   for (const p of pairs) {
-    const { espn } = p, g = watchGame(state, { slug: p.pm.slug, espnId: espn.id, start: espn.date, home: espn.home.short, away: espn.away.short, homeIdx: p.homeIdx, feeRate: p.pm.feeRate, accepting: p.pm.accepting });
+    const { espn } = p, g = watchGame(state, { slug: p.pm.slug, sport: p.sport, espnId: espn.id, start: espn.date, home: espn.home.short, away: espn.away.short, homeIdx: p.homeIdx, feeRate: p.pm.feeRate, accepting: p.pm.accepting });
     if (g.status !== "watch" || espn.state === "post") continue;
     if (/POSTPONED|CANCELED/.test(espn.name)) continue;
     const phase = espn.state === "in" ? "live" : Date.parse(espn.date) > Date.now() ? "pre" : "wait"; // past the listed tip but not live yet: no trades
     if (phase === "wait" || espn.name === "STATUS_DELAYED") { if (g.resting) g.resting = null; continue; }
-    const ctx = { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), dhr: dhr.get(espn.id) ?? null, books: { home: bookFor(p, "home"), away: bookFor(p, "away") } };
+    const ctx = { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), dhr: p.sport === "cbb" ? dhr.get(espn.id) ?? null : null, espn: espnModel.get(`${p.sport}:${espn.id}`)?.p ?? null, book: bookHome(espn.odds), books: { home: bookFor(p, "home"), away: bookFor(p, "away") } };
     for (const e of step(state, g, ctx)) {
       await ledger(e);
       if (e.type === "fill") log(`fill ${g.away} at ${g.home}: ${e.fill.strat} ${g[e.fill.side]} $${e.fill.cost} @ ${e.fill.price}`);
       // Bets made during a game get their own alert; pregame fills are named in the "Game on" alert at the tip.
       if (e.type === "fill" && phase === "live") notify(`bet:${g.slug}:${g.fills.length}`, `Bot bet $${e.fill.cost.toFixed(2)} on ${g[e.fill.side]}`, `${g.away} ${espn.away.score}, ${g.home} ${espn.home.score}. ${betText(g)}. ${whyShort(g, e.fill)}`);
     }
-    if (phase === "live") for (const a of liveAlerts(espn, g.tipFair, g.spent, betText(g))) notify(a.key, a.title, a.body);
+    if (phase === "live" && p.sport === "cbb") for (const a of liveAlerts(espn, g.tipFair, g.spent, betText(g))) notify(a.key, a.title, a.body);
+    // Other sports get only the "Game on" alert: the close-game and upset alerts are tuned to 40-minute basketball.
+    else if (phase === "live" && g.spent > 0) notify(`tip:${p.sport}:${espn.id}`, "Game on", `${g.away} at ${g.home} (${SPORTS[p.sport].short}). Bot has $${g.spent.toFixed(2)} in: ${betText(g)}.`);
   }
 
   // Shouts and the parlay of the day.
-  const legs = pairs.filter(p => p.espn.state === "pre").flatMap(p => legsFor(gameMarkets(p), lines.get(p.pm.slug), t => books.get(t)));
+  const legs = pairs.filter(p => p.espn.state === "pre" && p.sport === "cbb").flatMap(p => legsFor(gameMarkets(p), lines.get(p.pm.slug), t => books.get(t)));
   last.legs = legs;
   const soon = legs.filter(l => Date.parse(l.start) - now < 12 * 3600e3);
   const { fresh, parlay } = shout(state, soon, Date.now(), etDay(now));
@@ -99,7 +138,7 @@ async function pass() {
   }
   for (const g of Object.values(state.games)) {
     if (g.status !== "watch") continue;
-    const ev = events.get(g.espnId), over = ev?.state === "post" || Date.now() - Date.parse(g.start) > 4 * 3600e3;
+    const ev = eventsBy.get(sportOf(g))?.get(g.espnId), over = ev?.state === "post" || Date.now() - Date.parse(g.start) > 4 * 3600e3;
     if (!over || Date.now() - (g.askedAt ?? 0) < 2 * 60e3) continue;
     g.askedAt = Date.now();
     // An untouched game Polymarket never settles (postponed, delisted) is dropped after three days; one with money in it is kept until it pays.
