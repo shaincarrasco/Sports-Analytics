@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
-import { liveBets } from "./why.mjs";
+import { liveBets, whyFill } from "./why.mjs";
+import { plans, thinPath } from "./plan.mjs";
 import { SPORTS, sportOf } from "./sports.mjs";
 import { describe } from "./learner.mjs";
 
@@ -49,6 +50,19 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
     predictors: predictorBoard(state),
     curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
     live: liveBets(state, { markOf, liveOf }),
+    // Since 2026-12-07 (Shain wanted charts of who's going to win, past games and why bets lost): the plan for every game
+    // not started yet (bot/plan.mjs), a breakdown of recent finished games (forecasts, bets with reasons, the price path and
+    // the final score), and two compact tables the page charts from: every settled bet and every graded forecast.
+    upcoming: plans(state, now),
+    games: [...traded.slice(0, 120), ...settled.filter(g => !g.fills.length && g.forecast?.pm != null).slice(0, 60)].sort((a, b) => b.settledAt - a.settledAt).map(g => ({
+      slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
+      spent: r2(g.spent), pnl: r4(g.pnl), skip: g.fills.length ? null : g.skip ?? null, tip: r4(g.tipFair ?? null), lp: r4(g.learnerP ?? null),
+      f: g.forecast ? { pm: r4(g.forecast.pm), espn: r4(g.forecast.espn ?? null), dhr: r4(g.forecast.dhr ?? null), book: r4(g.forecast.book ?? null) } : null,
+      fills: g.fills.map(f => ({ strat: f.strat, side: f.side, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl), t: f.t, phase: f.phase ?? null, left: f.left ?? null, score: f.score ?? null, why: whyFill(g, f) })),
+      path: thinPath(g.path, 60),
+    })),
+    history: settled.filter(g => g.fills.length).flatMap(g => g.fills.map(f => [g.settledAt, f.strat, sportOf(g), f.price, r2(f.cost), r4(f.pnl)])).slice(0, 4000),
+    calib: settled.filter(g => g.result !== "void" && g.forecast?.pm != null).slice(0, 4000).map(g => [g.settledAt, sportOf(g), r4(g.forecast.pm), r4(g.forecast.espn ?? null), r4(g.forecast.dhr ?? null), r4(g.forecast.book ?? null), r4(g.learnerP ?? null), g.result === "home" ? 1 : 0]),
     trades: traded.slice(0, 100).map(g => ({
       sport: sportOf(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
       fills: g.fills.map(f => ({ strat: f.strat, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl) })),

@@ -11,6 +11,10 @@ import { ErrorState, Loading } from "@sports/ui/states";
 import FocusTabs, { type FocusTab } from "@/components/focus-tabs";
 import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
 import { SPORTS, scoreboardUrls, type SportKey } from "../../../bot/sports.mjs";
+import Games from "./games";
+import UpNext from "./up-next";
+import css from "./viz.module.css";
+import { STRATS, SportTag, ago, american, cents, money, pct, signedMoney, tone, when, type CalibRow, type Game, type HistoryRow, type Plan } from "./shared";
 // Since 2026-12-07 the bot trades every sport in bot/sports.mjs and each sport has a learning model (bot/learner.mjs). The
 // What's working tab grades every strategy per sport against chance and every model against the price.
 
@@ -40,27 +44,13 @@ type Snap = {
   parlays: Parlay[]; live?: Live;
   sports?: { key: SportKey; label: string; short: string; watched: number; board: Row[] }[];
   models?: Model[];
+  upcoming?: Plan[]; games?: Game[]; history?: HistoryRow[]; calib?: CalibRow[];
 };
 type Model = { sport: SportKey; games: number; tested: number; weights: Record<string, number>; model: number | null; market: number | null; gain: number | null; range: [number, number] | null; proven: boolean; fitAt: number | null; words: string };
 
-const STRATS: Record<string, { label: string; desc: string }> = {
-  maker_join: { label: "Resting bids", desc: "Before tip-off it waits at the best bid on a coin-flip side and pays no fee. Fills only if the market trades down to it." },
-  live_blend: { label: "Live model", desc: "During the game it buys when a blend of price, tip-off price, score and clock beats the asking price by 5 cents, twice in a row." },
-  picks: { label: "Your picks", desc: "Before the start it puts $2 on the Picks page's pick, the market favourite, in every game of every sport, so the picks you see are played and graded." },
-  learner: { label: "Learning model", desc: "Each sport's model learns from every finished game how much to trust ESPN's model, DHR and DraftKings when they disagree with the price. It bets $1 when it beats the price by 3 cents, more once it has proven itself." },
-  every_game: { label: "Every game (retired)", desc: "$1 on any game nothing else touched. Retired Dec 7 after losing $19.84 on 179 games, mostly on longshots; Your picks now trades every game." },
-};
 const LIVE_STRATS = ["maker_join", "picks", "learner", "live_blend"];
 const VERDICT: Record<string, string> = { "too few games": "Too few games", "not proven": "No edge proven", "edge shown": "Edge shown", losing: "Losing" };
 
-const money = (v: number, digits = 2) => `$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-const signedMoney = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${money(v)}`);
-const pct = (v: number | null, digits = 1) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(digits)}%`);
-const tone = (v: number | null) => (v == null || v === 0 ? "" : v > 0 ? "text-win" : "text-loss");
-const when = (t: number | string, time = true) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", ...(time ? { hour: "numeric", minute: "2-digit" } : {}) });
-const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} hr ago` : when(t, false); };
-const cents = (p: number) => `${Math.round(p * 100)}¢`;
-const american = (a: number) => (a > 0 ? `+${a}` : `${a}`);
 
 export default function BotView() {
   const { data, error } = usePolledJson<Snap>(BOT_URL, 5 * 60e3);
@@ -70,14 +60,16 @@ export default function BotView() {
   const live = data.live, openCount = live ? live.positions.length + live.waiting.length + live.shouts.length + (live.parlay ? 1 : 0) : 0;
   const tabs: FocusTab[] = [
     ...(live ? [{ id: "live", label: "Live bets", badge: openCount || null, content: <LiveBets live={live} at={data.at} sport={sport} /> }] : []),
+    // Since 2026-12-07: the plan for every game still to start, and every finished game in depth (charts, forecasts, why).
+    ...(data.upcoming ? [{ id: "next", label: "Up next", badge: data.upcoming.filter(p => !sport || p.sport === sport).length || null, content: <UpNext plans={data.upcoming} sport={sport} at={data.lastPass ?? data.at} /> }] : []),
+    { id: "games", label: "Games", content: <Games games={data.games ?? []} history={data.history ?? []} calib={data.calib ?? []} sport={sport} watched={data.watched} skips={data.skips} /> },
     { id: "working", label: "What's working", content: <Working snap={data} /> },
     { id: "strategies", label: "Strategies", content: <Strategies board={data.board} /> },
-    { id: "trades", label: "Trades", badge: data.trades.length || null, content: <Trades trades={sport ? data.trades.filter(t => (t.sport ?? "cbb") === sport) : data.trades} watched={data.watched} skips={data.skips} /> },
     { id: "forecasts", label: "Forecasts", content: <Forecasts preds={data.predictors} /> },
     { id: "shouts", label: "Shouts", badge: data.shouts.graded || null, content: <Shouts s={data.shouts} parlays={data.parlays} /> },
   ];
   return (
-    <>
+    <div className={css.viz}>
       <Status snap={data} />
       <section aria-labelledby="bal-h" className="mb-10">
         <h2 id="bal-h" className="h-section mb-3">Balance</h2>
@@ -100,7 +92,7 @@ export default function BotView() {
         <p>The bot runs on one computer, so it misses games while that computer is off. What it holds still settles when it comes back.</p>
         <p>Paper money, for information, not advice. Follow the law where you are, 21 and over. If betting stops being fun, call or text 1-800-GAMBLER. See also the <Link href="/parlays/" className="link underline">parlay advisor</Link> and <Link href="/receipts/" className="link underline">the model&apos;s receipts</Link>.</p>
       </footer>
-    </>
+    </div>
   );
 }
 
@@ -178,11 +170,6 @@ function EquityCurve({ curve, offline, start }: { curve: [number, number][]; off
   );
 }
 
-function SportTag({ sport }: { sport?: SportKey }) {
-  if (!sport) return null;
-  return <span className="mr-2 inline-block rounded border border-line px-1.5 py-px align-[2px] text-[10.5px] font-semibold tracking-wide text-mute">{SPORTS[sport]?.short ?? sport}</span>;
-}
-
 const WORD: Record<string, string> = { "edge shown": "Working", losing: "Losing", "not proven": "Not proven", "too few games": "Too few games" };
 /** Every strategy in every sport, and every sport's learning model against the price: what's working and what isn't. */
 function Working({ snap }: { snap: Snap }) {
@@ -255,38 +242,6 @@ function Strategies({ board }: { board: Row[] }) {
         <p>Return is profit over money staked; the small range under it is where the true return per game plausibly sits, given how few games there are. A strategy needs 20 games before it gets a verdict, and &ldquo;edge shown&rdquo; only when a running betting test against chance reaches 20 to 1.</p>
         {all?.twinPnl != null && <p>Every bet the bot pays the asking price for has a coin-flip twin: the same dollars at the same moment on a random side. The twins are at <b className={`tnum ${tone(all.twinPnl)}`}>{signedMoney(all.twinPnl)}</b>. Beating them is the bar, not beating zero.</p>}
       </div>
-    </div>
-  );
-}
-
-function Trades({ trades, watched, skips }: { trades: Trade[]; watched: number; skips: Record<string, number> }) {
-  const skipped = Object.entries(skips).sort((a, b) => b[1] - a[1]);
-  const traded = watched - skipped.reduce((s, [, n]) => s + n, 0);
-  return (
-    <div className="space-y-4">
-      <p className="text-[13px] text-mute">{watched} games watched, {traded} traded.{skipped.length ? ` Not traded: ${skipped.map(([why, n]) => `${why} (${n})`).join(", ")}.` : ""}</p>
-      {trades.length ? (
-        <ul className="deck overflow-hidden">
-          {trades.map(t => {
-            const winner = t.result === "void" ? null : t[t.result];
-            return (
-              <li key={`${t.away}-${t.home}-${t.start}`} className="flex gap-3 border-b border-line px-4 py-3 last:border-0">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[15px] font-semibold"><SportTag sport={t.sport} />{t.away} at {t.home}</p>
-                  <p className="text-[12.5px] text-mute">{when(t.start, false)} · {winner ? `${winner} won` : "Voided, stake returned"}</p>
-                  <ul className="mt-1 space-y-0.5 text-[12.5px] text-mute tnum">
-                    {t.fills.map((f, i) => <li key={i}>{STRATS[f.strat]?.label ?? f.strat}: {f.team} at {cents(f.price)}, {money(f.cost)}</li>)}
-                  </ul>
-                </div>
-                <div className="shrink-0 text-right tnum">
-                  <p className={`text-[15px] font-semibold ${tone(t.pnl)}`}>{signedMoney(t.pnl)}</p>
-                  <p className="text-[12.5px] text-mute">on {money(t.spent)}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : <p className="text-sm text-mute">No trades have settled yet.</p>}
     </div>
   );
 }
@@ -402,7 +357,7 @@ function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: Spo
   const scores = useScores([...live.positions, ...live.waiting]);
   const scoreOf = (g: GameRef) => (g.espnId ? scores.get(`${g.sport ?? "cbb"}:${g.espnId}`) : null) ?? g.live;
   const t = live.totals, empty = !live.positions.length && !live.waiting.length && !live.shouts.length && !live.parlay;
-  if (empty) return <p className="text-sm text-mute">No open bets right now. Bids go up about 2 hours before tip-off; this updates every 5 minutes while anything is open.</p>;
+  if (empty) return <p className="text-sm text-mute">No open bets right now. Bids go up about 2 hours before tip-off and picks 30 minutes before; the Up next tab shows what&apos;s planned for every game. This updates every 5 minutes while anything is open.</p>;
   return (
     <div className="max-w-3xl space-y-8">
       <p className="text-[13px] text-mute tnum">

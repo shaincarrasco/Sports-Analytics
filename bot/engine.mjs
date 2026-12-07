@@ -21,6 +21,7 @@ export const LIMITS = {
   start: 1000, perGame: 10, taker: { live_blend: 1, every_game: 1, picks: 2, learner: 1 }, makerShares: 5,
   gapMs: 6 * 60e3, maxSpread: 0.06, minPrice: 0.03, maxPrice: 0.97, slip: 0.01, pendingMs: 3 * 60e3,
   maxFills: { live_blend: 3, every_game: 1, maker_join: 1, picks: 1, learner: 1 }, sampleMs: 3 * 60e3, retired: ["every_game"],
+  pathMs: { pre: 15 * 60e3, live: 2 * 60e3 }, pathMax: 240,
 };
 export const STRATEGIES = ["maker_join", "live_blend", "picks", "learner", "every_game"];
 const r4 = v => Math.round(v * 1e4) / 1e4;
@@ -66,6 +67,17 @@ export function step(state, g, ctx) {
   const left = ctx.phase === "live" ? secondsLeft(ctx.period, ctx.clock) : null;
   if (ctx.phase === "pre" && toTip <= 10 * 60e3) g.forecast = { pm: fair, spread: ctx.line?.spread ?? null, dhr: ctx.dhr ?? null, espn: ctx.espn ?? null, book: ctx.book ?? null }; // last look before the tip stands
   const meta = { phase: ctx.phase, left, score: ctx.phase === "live" ? ctx.margin : null };
+  // Since 2026-12-07 (Shain asked to see the bets planned for later games, and charts of why past bets won or lost): the
+  // latest pregame numbers stand as g.look, for the site's Up next tab (bot/plan.mjs), and the home side's price is sampled
+  // into g.path ([time, price, home-minus-away margin or null]) every 15 minutes before the start and every 2 during it.
+  if (ctx.phase === "pre") g.look = { t: now, fair, ask: { home: books.home?.ask ?? null, away: books.away?.ask ?? null }, espn: ctx.espn ?? null, dhr: ctx.dhr ?? null, book: ctx.book ?? null };
+  if (fair != null && (ctx.phase === "pre" || ctx.phase === "live") && now - (g.pathAt ?? 0) >= LIMITS.pathMs[ctx.phase]) {
+    g.pathAt = now;
+    const path = (g.path ??= []);
+    path.push([now, r4(fair), ctx.phase === "live" ? ctx.margin ?? null : null]);
+    // Too long: thin the pregame stretch first (every other point), then drop the oldest.
+    if (path.length > LIMITS.pathMax) g.path = path.filter((p, i) => p[2] != null || i % 2 === 0 || i === path.length - 1).slice(-LIMITS.pathMax);
+  }
 
   // 1. A resting bid fills only when the best ask has come down to it. Pulled 5 minutes before the tip, or if the game is live.
   if (g.resting) {
@@ -158,8 +170,13 @@ export function settle(state, g, payoff, now) {
     state.cash = r4(state.cash + f.shares * pay[f.side]);
   }
   if (payoff[0] !== 0.5) gradeForecasts(state, g, payoff[0] > 0.5 ? 1 : 0);
-  if (payoff[0] !== 0.5 && g.forecast?.pm != null) learn(state, g.sport ?? "cbb", g.forecast, payoff[0] > 0.5 ? 1 : 0, now);
+  if (payoff[0] !== 0.5 && g.forecast?.pm != null) {
+    // The model's chance for this game was made before it learned from it: kept for the site's game breakdowns.
+    const m = learn(state, g.sport ?? "cbb", g.forecast, payoff[0] > 0.5 ? 1 : 0, now);
+    if (m) g.learnerP = m.rows.at(-1).p;
+  }
   Object.assign(g, { status: "settled", resting: null, pending: null, result: payoff[0] === 0.5 ? "void" : payoff[0] ? "home" : "away", pnl: r4(pnl), settledAt: now });
+  delete g.look; delete g.pathAt;
   return g.fills.length ? { type: "settled", slug: g.slug, pnl: g.pnl, spent: g.spent, result: g.result } : null;
 }
 

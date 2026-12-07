@@ -56,8 +56,10 @@ async function loadDhr(days) {
 const espnModel = new Map();
 async function loadEspnModel(pairs, now) {
   for (const p of pairs) {
-    const k = `${p.sport}:${p.espn.id}`, c = espnModel.get(k);
-    if (p.espn.state !== "pre" || Date.parse(p.espn.date) - now > 3 * 3600e3 || (c && now - c.at < 30 * 60e3)) continue;
+    const k = `${p.sport}:${p.espn.id}`, c = espnModel.get(k), toStart = Date.parse(p.espn.date) - now;
+    // Since 2026-12-07 the site's Up next tab shows ESPN's number for tonight's later games too: games up to 12 hours out,
+    // refreshed hourly until the last 3 hours, then every 30 minutes as before.
+    if (p.espn.state !== "pre" || toStart > 12 * 3600e3 || (c && now - c.at < (toStart > 3 * 3600e3 ? 60 : 30) * 60e3)) continue;
     try { espnModel.set(k, { p: espnPredictor(await getJson(summaryUrl(p.sport, p.espn.id), { tries: 1 })), at: now }); } catch { espnModel.set(k, { p: c?.p ?? null, at: now }); }
   }
   for (const [k, c] of [...espnModel]) if (now - c.at > 12 * 3600e3) espnModel.delete(k);
@@ -139,6 +141,7 @@ async function pass() {
   for (const g of Object.values(state.games)) {
     if (g.status !== "watch") continue;
     const ev = eventsBy.get(sportOf(g))?.get(g.espnId), over = ev?.state === "post" || Date.now() - Date.parse(g.start) > 4 * 3600e3;
+    if (ev?.state === "post" && ev.done) g.final ??= [ev.home.score, ev.away.score]; // home, away: for the site's game breakdowns
     if (!over || Date.now() - (g.askedAt ?? 0) < 2 * 60e3) continue;
     g.askedAt = Date.now();
     // An untouched game Polymarket never settles (postponed, delisted) is dropped after three days; one with money in it is kept until it pays.
