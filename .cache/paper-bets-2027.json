@@ -94493,7 +94493,7 @@
    "away": "Life University",
    "reason": "no-line",
    "espnEventId": "401917907",
-   "tries": 2
+   "tries": 3
   },
   "378037": {
    "day": "2026-11-16",
@@ -94981,7 +94981,7 @@
    "away": "Medgar Evers",
    "reason": "no-line",
    "espnEventId": "401929037",
-   "tries": 2
+   "tries": 3
   },
   "378679": {
    "day": "2026-11-23",
@@ -95030,7 +95030,7 @@
   "noLine": 164,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 62,
+  "awaitingLine": 61,
   "awaitingResult": 1
  },
  "summary": {
@@ -96551,5 +96551,5 @@
    }
   }
  },
- "updatedAt": "2026-12-07T15:27:53.648Z"
+ "updatedAt": "2026-12-07T16:35:04.691Z"
 }
