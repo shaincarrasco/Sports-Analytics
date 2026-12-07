@@ -57,7 +57,13 @@ page reads it from GitHub at runtime, so the page is fresh without a rebuild. It
 and every half hour otherwise. The record has settled trades, graded shouts and parlays, totals, the balance curve and the
 stretches the bot was offline. Since 2026-12-02 it also has the open business for the page's Live bets tab (`bot/why.mjs`):
 each position with what it pays if either side wins and its value at the best bid, each waiting bid or order, open shouts and
-the open parlay, all with the reason the bot placed them. GitHub's cache can hold an old copy for up to about 5 minutes.
+the open parlay, all with the reason the bot placed them. Since 2026-12-07 it also has `upcoming` (`bot/plan.mjs`: for every
+game not started yet, each forecaster's chance and what each strategy would bet at the latest look, and when), `games` (the
+last 120 traded and 60 untraded finished games: forecasts at the start, every bet with its reason, the price path and the
+final score; `bot/story.mjs` turns one into "why it won or lost"), `history` (every settled bet) and `calib` (every graded
+forecast). The page's Up next and Games tabs chart them. The engine keeps each game's latest pregame look (`g.look`) and
+samples the home price into `g.path` every 15 minutes before the start and every 2 during it. GitHub's cache can hold an
+old copy for up to about 5 minutes.
 The branch is one commit, amended and force-pushed each time; a clone lives in
 `~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
 check is over 75 minutes old.
