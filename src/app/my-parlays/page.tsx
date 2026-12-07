@@ -11,7 +11,7 @@ export default function MyParlaysPage() {
   return (
     <>
       <PageHeader title="My parlays">
-        Enter a parlay you made and follow its games live: the score, whether each leg is covering, and what the slip pays. College basketball, NBA, NFL and college football.
+        Follow your parlays live, leg by leg: the score, whether each leg is covering, and what the slip pays. College basketball, NBA, NFL and college football.
       </PageHeader>
       <MyParlaysView />
     </>

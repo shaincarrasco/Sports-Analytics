@@ -3,12 +3,15 @@
 // parlay in the URL fragment so it opens on another device. Scores come straight from ESPN: every 30 seconds while one of
 // your games is on or about to start, every 5 minutes otherwise, and not at all while the tab is hidden.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link2, Plus, RefreshCw, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Check, Link2, Plus, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { etToday } from "@sports/ui/format";
 import {
-  LEAGUES, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legStatus, legText, parlayStatus, parseAmerican, parseLine, scoreboardUrl,
-  type Event as Game, type LeagueKey, type Leg, type LegStatus, type Market, type MyParlay, type Pick,
+  LEAGUES, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legText, parseAmerican, parseLine, scoreboardUrl,
+  type Event as Game, type LeagueKey, type Leg, type Market, type MyParlay, type Pick,
 } from "@/lib/my-parlays";
+import Slip, { eventKey, grade, money, type Graded } from "./slip";
+import css from "./slip.module.css";
 
 const KEY = "d1h-my-parlays";
 const EVENT = "d1h-my-parlays-change";
@@ -21,8 +24,9 @@ function writeStored(list: MyParlay[]) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* storage unavailable */ }
   window.dispatchEvent(new Event(EVENT));
 }
-function useStored(): [MyParlay[], (f: (l: MyParlay[]) => MyParlay[]) => void] {
-  const [list, setList] = useState<MyParlay[]>([]);
+// The third value is false until storage has been read, so a returning visitor never sees the empty state flash first.
+function useStored(): [MyParlay[], (f: (l: MyParlay[]) => MyParlay[]) => void, boolean] {
+  const [list, setList] = useState<MyParlay[] | null>(null);
   useEffect(() => {
     const sync = () => setList(readStored());
     sync();
@@ -30,10 +34,8 @@ function useStored(): [MyParlay[], (f: (l: MyParlay[]) => MyParlay[]) => void] {
     window.addEventListener("storage", sync);
     return () => { window.removeEventListener(EVENT, sync); window.removeEventListener("storage", sync); };
   }, []);
-  return [list, f => writeStored(f(readStored()))];
+  return [list ?? [], f => writeStored(f(readStored())), list !== null];
 }
-
-const eventKey = (league: LeagueKey, id: string) => `${league}:${id}`;
 
 /** Live events for the legs' league-days. Polls fast only while a tracked game is on or within 10 minutes of starting. */
 function useScores(legs: Leg[]) {
@@ -71,20 +73,12 @@ function useScores(legs: Leg[]) {
   return { events, at, failed };
 }
 
-const when = (t: string) => new Date(t).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-const money = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const LEG_LABEL: Record<LegStatus["state"], string> = { pre: "Not started", live: "Live", won: "Won", lost: "Lost", push: "Push", void: "Void", unknown: "…" };
-const legTone = (s: LegStatus) => (s.state === "won" ? "text-win" : s.state === "lost" ? "text-loss" : s.state === "live" ? (s.ahead ? "text-win" : s.ahead === false ? "text-loss" : "") : "text-mute");
-const liveLabel = (s: LegStatus) => (s.state !== "live" ? LEG_LABEL[s.state] : s.ahead ? "Ahead" : s.ahead === false ? "Behind" : "Even");
-
-function gameLine(l: Leg, e: Game | undefined) {
-  if (!e) return `${l.away} at ${l.home} · ${when(l.start)}`;
-  if (e.state === "pre" && !e.void) return `${e.away.short} at ${e.home.short} · ${when(e.start)}`;
-  return `${e.away.short} ${e.away.score} at ${e.home.short} ${e.home.score} · ${e.detail}`;
-}
+const LABEL = "block text-[13px] font-medium text-mute";
+const GHOST = "inline-flex h-11 items-center gap-2 rounded-full px-3 text-[13.5px] font-semibold transition-colors";
+const QUIET = `${GHOST} text-mute hover:bg-deck2 hover:text-ink`;
 
 export default function MyParlaysView() {
-  const [list, update] = useStored();
+  const [list, update, ready] = useStored();
   const [shared, setShared] = useState<MyParlay | null>(null);
   const [building, setBuilding] = useState(false);
   useEffect(() => {
@@ -95,36 +89,66 @@ export default function MyParlaysView() {
   const legs = useMemo(() => [...list, ...(shared ? [shared] : [])].flatMap(p => p.legs), [list, shared]);
   const { events, at, failed } = useScores(legs);
   const save = (p: MyParlay) => update(l => [p, ...l.filter(x => x.id !== p.id)]);
+  const graded = useMemo(() => list.map(p => ({ p, g: grade(p, events) })), [list, events]);
+  const anyLive = graded.some(({ g }) => g.s.live > 0);
+  const reduce = useReducedMotion();
 
   return (
-    <div className="max-w-3xl space-y-10">
+    <div className="max-w-[1120px] space-y-10">
       {shared && (
-        <section aria-labelledby="sh-h" className="space-y-3">
+        <section aria-labelledby="sh-h" className="max-w-[560px] space-y-3">
           <h2 id="sh-h" className="h-section">From a link</h2>
-          <ParlayCard p={shared} events={events}>
-            <button type="button" className="btn btn-primary" onClick={() => { save(shared); dropHash(); }}>Save to my parlays</button>
-            <button type="button" className="btn" onClick={dropHash}>Dismiss</button>
-          </ParlayCard>
+          <Slip p={shared} g={grade(shared, events)}>
+            <button type="button" className="btn btn-primary ml-2 h-11" onClick={() => { save(shared); dropHash(); }}>Save to my parlays</button>
+            <button type="button" className={QUIET} onClick={dropHash}>Dismiss</button>
+          </Slip>
         </section>
       )}
 
-      <section aria-labelledby="mine-h" className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="mine-h" className="h-section">Your parlays</h2>
-          {legs.length > 0 && <p className="text-[12.5px] text-mute" role="status">{failed ? "Scores didn't load; trying again." : at ? `Scores from ESPN, ${new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : "Loading scores…"}</p>}
+      <section aria-labelledby="mine-h" className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="mine-h" className="h-section">Your parlays{list.length > 1 && <span className="ml-2 font-normal text-mute tnum">{list.length}</span>}</h2>
+          {legs.length > 0 && (
+            <p className="flex items-center gap-2 text-[12.5px] text-mute tnum" role="status">
+              {anyLive && !failed && <span className="live-dot" aria-hidden />}
+              {failed ? "Scores didn't load; trying again." : at ? `Scores from ESPN, ${new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : "Loading scores…"}
+            </p>
+          )}
         </div>
-        {list.length ? (
-          <ul className="space-y-4">{list.map(p => <li key={p.id}><SavedCard p={p} events={events} remove={() => update(l => l.filter(x => x.id !== p.id))} /></li>)}</ul>
-        ) : <p className="deck p-5 text-sm text-mute">No parlays yet. Add one below: pick each game from ESPN&apos;s schedule, then your side, the line and the odds from your slip.</p>}
+        <Riding graded={graded} />
+        {!ready ? null : list.length ? (
+          <ul className="relative grid items-start gap-4 lg:grid-cols-2">
+            <AnimatePresence initial={false} mode="popLayout">
+              {graded.map(({ p, g }) => (
+                <motion.li
+                  key={p.id}
+                  layout={reduce ? false : "position"}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SavedSlip p={p} g={g} remove={() => update(l => l.filter(x => x.id !== p.id))} />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        ) : (
+          <p className="max-w-[560px] rounded-[var(--radius-lg)] border border-dashed border-line2 p-5 text-[14px] leading-relaxed text-mute">
+            No parlays yet. Add one below: pick each game from ESPN&apos;s schedule, then your side, the line and the odds from your slip.
+          </p>
+        )}
       </section>
 
-      <section aria-labelledby="add-h" className="space-y-3">
-        <h2 id="add-h" className="h-section">Add a parlay</h2>
-        {building || !list.length ? <Builder onSave={p => { save(p); setBuilding(false); }} onCancel={list.length ? () => setBuilding(false) : undefined} />
-          : <button type="button" className="btn" onClick={() => setBuilding(true)}><Plus size={16} aria-hidden />Add a parlay</button>}
-      </section>
+      {ready && (
+        <section aria-labelledby="add-h" className="max-w-3xl space-y-3">
+          <h2 id="add-h" className="h-section">Add a parlay</h2>
+          {building || !list.length ? <Builder onSave={p => { save(p); setBuilding(false); }} onCancel={list.length ? () => setBuilding(false) : undefined} />
+            : <button type="button" className="btn h-11" onClick={() => setBuilding(true)}><Plus size={16} aria-hidden />Add a parlay</button>}
+        </section>
+      )}
 
-      <footer className="space-y-2 border-t border-line pt-6 text-[13px] text-mute">
+      <footer className="max-w-3xl space-y-2 border-t border-line pt-6 text-[13px] leading-relaxed text-mute">
         <p>Your parlays are saved in this browser only. &ldquo;Copy link&rdquo; puts a parlay in the link itself so you can open it on your phone; it isn&apos;t stored anywhere else. Clearing your browser data deletes them.</p>
         <p>A pushed or called-off leg drops out and the rest pay at their own odds, the usual sportsbook rule; your book&apos;s rules decide. An over or under shows as won or lost as soon as the total passes the line. Scores update every 30 seconds while one of your games is on.</p>
         <p>For information, not advice. 21 and over. If betting stops being fun, call or text 1-800-GAMBLER.</p>
@@ -133,7 +157,23 @@ export default function MyParlaysView() {
   );
 }
 
-function SavedCard({ p, events, remove }: { p: MyParlay; events: Map<string, Game>; remove: () => void }) {
+/** What's still riding across every open slip. Only worth a line once there are two or more. */
+function Riding({ graded }: { graded: { p: MyParlay; g: Graded }[] }) {
+  const open = graded.filter(({ g }) => g.s.state === "live" || g.s.state === "pending");
+  if (open.length < 2) return null;
+  const staked = open.filter(({ p }) => p.stake != null);
+  const riding = staked.reduce((a, { p }) => a + (p.stake ?? 0), 0);
+  const pays = staked.every(({ g }) => g.s.payout != null) ? staked.reduce((a, { g }) => a + (g.s.payout ?? 0), 0) : null;
+  const live = open.filter(({ g }) => g.s.live > 0).length;
+  return (
+    <p className="text-[14px] text-mute tnum">
+      {open.length} open{live ? `, ${live} with games on` : ""}
+      {riding > 0 && <>: <b className="font-semibold text-ink">{money(riding)}</b> riding{pays != null && <> to pay <b className="font-semibold text-ink">{money(pays)}</b></>}</>}
+    </p>
+  );
+}
+
+function SavedSlip({ p, g, remove }: { p: MyParlay; g: Graded; remove: () => void }) {
   const [copied, setCopied] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -147,48 +187,18 @@ function SavedCard({ p, events, remove }: { p: MyParlay; events: Map<string, Gam
     if (confirm) return remove();
     setConfirm(true); clearTimeout(reset.current); reset.current = setTimeout(() => setConfirm(false), 4000);
   };
+  const ok = copied === "Link copied";
   return (
-    <ParlayCard p={p} events={events}>
-      <button type="button" className="btn" onClick={copy}><Link2 size={15} aria-hidden />Copy link</button>
-      <button type="button" className="btn" onClick={del} aria-live="polite">{confirm ? "Tap again to delete" : "Delete"}</button>
-      {copied && (copied === "Link copied" ? <span className="self-center text-[13px] text-mute" role="status">Link copied</span>
-        : <input className="field w-full text-[12px]" readOnly value={copied} aria-label="Share link" onFocus={e => e.currentTarget.select()} />)}
-    </ParlayCard>
-  );
-}
-
-function ParlayCard({ p, events, children }: { p: MyParlay; events: Map<string, Game>; children?: React.ReactNode }) {
-  const st = p.legs.map(l => legStatus(l, events.get(eventKey(l.league, l.event))));
-  const s = parlayStatus(p, st);
-  const tone = s.state === "won" ? "text-win" : s.state === "lost" ? "text-loss" : s.state === "live" && s.onTrack ? "text-win" : "";
-  const title = p.name || (p.legs.length === 1 ? "Single bet" : `${p.legs.length}-leg parlay`);
-  return (
-    <article className="deck p-4" data-testid="my-parlay">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h3 className="text-[15px] font-semibold">{title}</h3>
-        <p className={`text-[13px] font-semibold tnum ${tone}`}>{s.note}</p>
-      </header>
-      <p className="mt-0.5 text-[13px] text-mute tnum">
-        {p.stake != null ? `${money(p.stake)} ${s.state === "lost" ? "stake lost" : s.payout != null ? `${s.state === "won" || s.state === "push" ? "paid" : "pays"} ${money(s.payout)}` : "staked"}` : s.decimal != null ? `Pays ${s.decimal.toFixed(2)}x` : "Add odds to see the payout"}
-        {p.american != null ? ` · book odds ${americanText(p.american)}` : s.decimal != null && p.legs.length > 1 ? ` · ${s.decimal.toFixed(2)}x from the legs` : ""}
-      </p>
-      <ul className="mt-3 space-y-3 border-t border-line pt-3">
-        {p.legs.map((l, i) => {
-          const e = events.get(eventKey(l.league, l.event));
-          return (
-            <li key={i} className="flex gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-[14.5px] font-semibold">{legText(l)}{l.american != null && <span className="ml-1.5 font-normal text-mute tnum">{americanText(l.american)}</span>}</p>
-                <p className="text-[12.5px] text-mute tnum">{gameLine(l, e)}</p>
-                {st[i].state !== "pre" && st[i].state !== "unknown" && <p className="text-[13px] tnum">{st[i].note}</p>}
-              </div>
-              <p className={`shrink-0 text-[13px] font-semibold ${legTone(st[i])}`}>{liveLabel(st[i])}</p>
-            </li>
-          );
-        })}
-      </ul>
-      {children && <div className="mt-4 flex flex-wrap gap-2">{children}</div>}
-    </article>
+    <Slip p={p} g={g}>
+      <button type="button" className={ok ? `${GHOST} text-ink` : QUIET} onClick={copy}>
+        {ok ? <Check size={16} aria-hidden /> : <Link2 size={16} aria-hidden />}{ok ? "Link copied" : "Copy link"}
+      </button>
+      <button type="button" className={confirm ? `${GHOST} bg-loss/15 text-loss` : QUIET} onClick={del} aria-live="polite">
+        <Trash2 size={16} aria-hidden />{confirm ? "Tap again to delete" : "Delete"}
+      </button>
+      <span className="sr-only" role="status">{ok ? "Link copied" : ""}</span>
+      {copied && !ok && <input className="field min-h-[44px] mx-2 mb-1 w-[calc(100%-1rem)] text-[12px]" readOnly value={copied} aria-label="Share link" onFocus={e => e.currentTarget.select()} />}
+    </Slip>
   );
 }
 
@@ -226,35 +236,38 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
   const saveIt = () => onSave({ id: `p${Date.now().toString(36)}`, name: name.trim().slice(0, 80), stake: stakeV, american: totalV, legs: draft, at: Date.now() });
 
   return (
-    <div className="deck space-y-5 p-4 sm:p-5">
+    <div className={`deck ${css.builder} space-y-6 p-4 sm:p-6`}>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-        <label className="text-[13px] text-mute">League
-          <select className="field mt-1 w-full" value={league} onChange={e => { setLeague(e.target.value as LeagueKey); setGame(null); }}>
+        <label className={LABEL}>League
+          <select className="field min-h-[44px] mt-1.5 w-full" value={league} onChange={e => { setLeague(e.target.value as LeagueKey); setGame(null); }}>
             {(Object.keys(LEAGUES) as LeagueKey[]).map(k => <option key={k} value={k}>{LEAGUES[k].label}</option>)}
           </select>
         </label>
-        <label className="text-[13px] text-mute">Day
-          <input type="date" className="field mt-1 w-full" value={day} onChange={e => { if (e.target.value) { setDay(e.target.value); setGame(null); } }} />
+        <label className={LABEL}>Day
+          <input type="date" className="field min-h-[44px] mt-1.5 w-full" value={day} onChange={e => { if (e.target.value) { setDay(e.target.value); setGame(null); } }} />
         </label>
       </div>
 
       {game ? <LegForm game={game} league={league} day={day} onAdd={l => { setDraft(d => [...d, l]); setGame(null); }} onBack={() => setGame(null)} /> : (
         <div>
-          <label htmlFor="mp-q" className="text-[13px] text-mute">Find a game</label>
-          <div className="mt-1 flex gap-2">
-            <input id="mp-q" className="field w-full" value={q} onChange={e => setQ(e.target.value)} placeholder="Team name" autoComplete="off" />
-            <button type="button" className="btn !px-3" onClick={() => setReload(n => n + 1)} aria-label="Reload games"><RefreshCw size={15} aria-hidden /></button>
+          <label htmlFor="mp-q" className={LABEL}>Find a game</label>
+          <div className="mt-1.5 flex gap-2">
+            <div className="relative min-w-0 flex-1">
+              <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
+              <input id="mp-q" className="field min-h-[44px] w-full pl-9" value={q} onChange={e => setQ(e.target.value)} placeholder="Team name" autoComplete="off" />
+            </div>
+            <button type="button" className="btn h-11 w-11 shrink-0 !p-0" onClick={() => setReload(n => n + 1)} aria-label="Reload games"><RefreshCw size={16} aria-hidden /></button>
           </div>
-          {err ? <p className="mt-2 text-sm text-mute">ESPN&apos;s schedule didn&apos;t load ({err}). Try reload.</p>
-            : !games ? <p className="mt-2 text-sm text-mute">Loading games…</p>
-            : !shown.length ? <p className="mt-2 text-sm text-mute">{games.length ? "No game matches that name on this day." : "No games on this day."}</p>
+          {err ? <p className="mt-3 text-sm text-mute">ESPN&apos;s schedule didn&apos;t load ({err}). Try reload.</p>
+            : !games ? <p className="mt-3 text-sm text-mute">Loading games…</p>
+            : !shown.length ? <p className="mt-3 text-sm text-mute">{games.length ? "No game matches that name on this day." : "No games on this day."}</p>
             : (
-              <ul className="mt-2 max-h-80 overflow-y-auto rounded-[10px] border border-line">
+              <ul className="mt-3 max-h-[22rem] divide-y divide-line overflow-y-auto overscroll-contain rounded-[12px] bg-deck2/50">
                 {shown.slice(0, 60).map(g => (
-                  <li key={g.id} className="border-b border-line last:border-0">
-                    <button type="button" className="flex w-full items-baseline justify-between gap-3 px-3 py-2.5 text-left hover:bg-[var(--deck-2)]" onClick={() => setGame(g)}>
-                      <span className="text-[14px] font-semibold">{g.away.short} at {g.home.short}</span>
-                      <span className="shrink-0 text-[12.5px] text-mute tnum">{g.state === "pre" ? new Date(g.start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : `${g.away.score}–${g.home.score} · ${g.detail}`}</span>
+                  <li key={g.id}>
+                    <button type="button" className="flex min-h-[48px] w-full items-center justify-between gap-3 px-3.5 py-2 text-left transition-colors hover:bg-deck2" onClick={() => setGame(g)}>
+                      <span className="min-w-0 text-[14.5px] font-semibold">{g.away.short} <span className="font-normal text-mute">at</span> {g.home.short}</span>
+                      <span className={`shrink-0 text-[12.5px] tnum ${g.state === "in" ? "font-semibold text-hot" : "text-mute"}`}>{g.state === "pre" ? new Date(g.start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : `${g.away.score}–${g.home.score} · ${g.detail}`}</span>
                     </button>
                   </li>
                 ))}
@@ -264,30 +277,49 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
       )}
 
       {draft.length > 0 && (
-        <div className="space-y-4 border-t border-line pt-4">
-          <ul className="space-y-1.5">
-            {draft.map((l, i) => (
-              <li key={i} className="flex items-center gap-3">
-                <p className="min-w-0 flex-1 text-[14px]"><b>{legText(l)}</b>{l.american != null && <span className="ml-1.5 text-mute tnum">{americanText(l.american)}</span>} <span className="text-[12.5px] text-mute">· {l.away} at {l.home}</span></p>
-                <button type="button" className="btn !h-9 !w-9 !p-0" aria-label={`Remove ${legText(l)}`} onClick={() => setDraft(d => d.filter((_, j) => j !== i))}><X size={15} aria-hidden /></button>
-              </li>
-            ))}
-          </ul>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label className="text-[13px] text-mute">Name (optional)<input className="field mt-1 w-full" value={name} onChange={e => setName(e.target.value)} placeholder="Wednesday 3-leg" maxLength={80} /></label>
-            <label className="text-[13px] text-mute">Stake (optional)<input className="field mt-1 w-full" inputMode="decimal" value={stake} onChange={e => setStake(e.target.value)} placeholder="10" aria-invalid={!stakeOk} /></label>
-            <label className="text-[13px] text-mute">Book&apos;s total odds (optional)<input className="field mt-1 w-full" value={total} onChange={e => setTotal(e.target.value)} placeholder="+595" aria-invalid={!totalOk} /></label>
+        <div className="space-y-5 border-t border-line pt-5">
+          <div>
+            <p className={LABEL}>On this slip</p>
+            <ul className="mt-1.5 divide-y divide-line rounded-[12px] bg-deck2/50">
+              {draft.map((l, i) => (
+                <li key={i} className="flex items-center gap-2 py-1 pl-3.5 pr-1">
+                  <div className="min-w-0 flex-1 py-1.5">
+                    <p className="text-[14.5px] font-semibold leading-snug">{legText(l)}{l.american != null && <span className="ml-2 text-[13px] font-medium text-mute tnum">{americanText(l.american)}</span>}</p>
+                    <p className="text-[12.5px] text-mute">{l.away} at {l.home}</p>
+                  </div>
+                  <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-mute transition-colors hover:bg-deck2 hover:text-ink" aria-label={`Remove ${legText(l)}`} onClick={() => setDraft(d => d.filter((_, j) => j !== i))}><X size={16} aria-hidden /></button>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-[12.5px] text-mute tnum">
-            {!stakeOk ? "The stake should be a dollar amount." : !totalOk ? "Odds look like +595 or −120." : dec != null ? `Pays ${dec.toFixed(2)}x${stakeV != null ? `: ${money(stakeV * dec)} on ${money(stakeV)}` : ""}${totalV == null && draft.length > 1 ? ", from the legs' odds" : ""}.` : "Add every leg's odds, or the book's total, to see the payout."}
-          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <label className={LABEL}>Name (optional)<input className="field min-h-[44px] mt-1.5 w-full" value={name} onChange={e => setName(e.target.value)} placeholder="Wednesday 3-leg" maxLength={80} /></label>
+            <label className={LABEL}>Stake (optional)
+              <span className="relative mt-1.5 block">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" aria-hidden>$</span>
+                <input className="field min-h-[44px] w-full pl-7" inputMode="decimal" value={stake} onChange={e => setStake(e.target.value)} placeholder="10" aria-invalid={!stakeOk} />
+              </span>
+            </label>
+            <label className={LABEL}>Book&apos;s total odds (optional)<input className="field min-h-[44px] mt-1.5 w-full" value={total} onChange={e => setTotal(e.target.value)} placeholder="+595" aria-invalid={!totalOk} /></label>
+          </div>
+          <div className="tnum" aria-live="polite">
+            {!stakeOk ? <p className="text-[13px] text-mute">The stake should be a dollar amount.</p>
+              : !totalOk ? <p className="text-[13px] text-mute">Odds look like +595 or −120.</p>
+              : dec != null ? (
+                <p className="flex flex-wrap items-baseline gap-x-2.5">
+                  <span className="text-[13px] text-mute">Pays</span>
+                  <span className="font-display text-[1.75rem] font-bold leading-none">{stakeV != null ? money(stakeV * dec) : `${dec.toFixed(2)}x`}</span>
+                  <span className="text-[13px] text-mute">{stakeV != null ? `on ${money(stakeV)}, ${dec.toFixed(2)}x` : "your stake"}{totalV == null && draft.length > 1 ? ", from the legs' odds" : ""}</span>
+                </p>
+              ) : <p className="text-[13px] text-mute">Add every leg&apos;s odds, or the book&apos;s total, to see the payout.</p>}
+          </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn btn-primary" disabled={!stakeOk || !totalOk} onClick={saveIt}>Save {draft.length === 1 ? "bet" : "parlay"}</button>
-            {onCancel && <button type="button" className="btn" onClick={onCancel}>Cancel</button>}
+            <button type="button" className="btn btn-primary h-11 px-5" disabled={!stakeOk || !totalOk} onClick={saveIt}>Save {draft.length === 1 ? "bet" : "parlay"}</button>
+            {onCancel && <button type="button" className={QUIET} onClick={onCancel}>Cancel</button>}
           </div>
         </div>
       )}
-      {!draft.length && onCancel && <button type="button" className="btn" onClick={onCancel}>Cancel</button>}
+      {!draft.length && onCancel && <button type="button" className={`${QUIET} -ml-3`} onClick={onCancel}>Cancel</button>}
     </div>
   );
 }
@@ -306,26 +338,29 @@ function LegForm({ game, league, day, onAdd, onBack }: { game: Game; league: Lea
   const sides: [Pick, string][] = isTotal ? [["over", "Over"], ["under", "Under"]] : [["away", game.away.short], ["home", game.home.short]];
   return (
     <div className="space-y-4">
-      <p className="flex flex-wrap items-baseline justify-between gap-2"><b className="text-[15px]">{game.away.short} at {game.home.short}</b><button type="button" className="link text-[13px] underline" onClick={onBack}>Pick another game</button></p>
-      <div role="group" aria-label="Bet type" className="flex flex-wrap gap-2">
-        {([["ml", "Moneyline"], ["spread", "Spread"], ["total", "Total"]] as [Market, string][]).map(([m, label]) => <button key={m} type="button" className="chip" aria-pressed={market === m} onClick={() => choose(m)}>{label}</button>)}
+      <div className="flex flex-wrap items-center justify-between gap-x-3">
+        <p className="text-[16px] font-semibold">{game.away.short} <span className="font-normal text-mute">at</span> {game.home.short}</p>
+        <button type="button" className="link inline-flex h-11 items-center text-[13px] text-mute underline underline-offset-2" onClick={onBack}>Pick another game</button>
       </div>
-      <div role="group" aria-label={isTotal ? "Over or under" : "Team"} className="flex flex-wrap gap-2">
-        {sides.map(([s, label]) => <button key={s} type="button" className="chip" aria-pressed={pick === s} onClick={() => setPick(s)}>{label}</button>)}
+      <div role="group" aria-label="Bet type" className="seg bg-deck2/60">
+        {([["ml", "Moneyline"], ["spread", "Spread"], ["total", "Total"]] as [Market, string][]).map(([m, label]) => <button key={m} type="button" className="min-h-[44px]" aria-pressed={market === m} onClick={() => choose(m)}>{label}</button>)}
+      </div>
+      <div role="group" aria-label={isTotal ? "Over or under" : "Team"} className="seg bg-deck2/60">
+        {sides.map(([s, label]) => <button key={s} type="button" className="min-h-[44px] min-w-0 truncate" aria-pressed={pick === s} onClick={() => setPick(s)}>{label}</button>)}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {market !== "ml" && (
-          <label className="text-[13px] text-mute">{isTotal ? "Total points" : `${pick === "home" ? game.home.short : game.away.short}'s spread`}
-            <input className="field mt-1 w-full" inputMode="decimal" value={line} onChange={e => setLine(e.target.value)} placeholder={isTotal ? "145.5" : "−4.5"} aria-invalid={!!line.trim() && lineV == null} />
+          <label className={LABEL}>{isTotal ? "Total points" : `${pick === "home" ? game.home.short : game.away.short}'s spread`}
+            <input className="field min-h-[44px] mt-1.5 w-full" inputMode="decimal" value={line} onChange={e => setLine(e.target.value)} placeholder={isTotal ? "145.5" : "−4.5"} aria-invalid={!!line.trim() && lineV == null} />
           </label>
         )}
-        <label className="text-[13px] text-mute">Odds (optional)
-          <input className="field mt-1 w-full" value={odds} onChange={e => setOdds(e.target.value)} placeholder="−110" aria-invalid={!oddsOk} />
+        <label className={LABEL}>Odds (optional)
+          <input className="field min-h-[44px] mt-1.5 w-full" value={odds} onChange={e => setOdds(e.target.value)} placeholder="−110" aria-invalid={!oddsOk} />
         </label>
       </div>
       {!oddsOk && <p className="text-[12.5px] text-mute">Odds look like −110 or +150.</p>}
       {line.trim() && lineV == null && <p className="text-[12.5px] text-mute">A line is a whole or half point, like −4.5 or 145.5.</p>}
-      <button type="button" className="btn btn-primary" disabled={!lineOk || !oddsOk || !pickOk} onClick={add}><Plus size={16} aria-hidden />Add leg</button>
+      <button type="button" className="btn btn-primary h-11 px-5" disabled={!lineOk || !oddsOk || !pickOk} onClick={add}><Plus size={16} aria-hidden />Add leg</button>
     </div>
   );
 }
