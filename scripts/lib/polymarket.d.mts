@@ -2,3 +2,12 @@ export type BoardTeam = { id: string; name: string; short: string; score: number
 export type BoardEvent = { id: string; date: string; neutral: boolean; state: "pre" | "in" | "post"; done: boolean; name: string; period: number; clock: number; odds: unknown; home: BoardTeam; away: BoardTeam };
 export function compactScoreboard(data: unknown): BoardEvent[];
 export const CLOB: string;
+export const GAMMA: string;
+export type PmLevel = [number, number];
+export type PmEvent = { slug: string; start: string; live: boolean; ended: boolean; closed: boolean; teams: string[]; tokens: string[]; prices: number[]; minShares: number; feeRate: number; accepting: boolean };
+export type PmBook = { bid: number | null; ask: number | null; bidUsd: number; askUsd: number; asks: PmLevel[]; bids: PmLevel[]; t: number | null };
+export function compactEvent(e: unknown): PmEvent | null;
+export function compactBook(b: unknown): PmBook;
+export function walkAsks(asks: PmLevel[] | null | undefined, usd: number): { shares: number; price: number } | null;
+export function walkBids(bids: PmLevel[] | null | undefined, shares: number): { usd: number; price: number } | null;
+export function payoutOf(g: PmEvent | null | undefined): [number, number] | null;

@@ -5,16 +5,19 @@
 // Since 2026-12-02 the snapshot also has `live` (bot/why.mjs): every open bet with its payout and why it was placed, shown
 // in the Live bets tab. While anything is open the bot publishes every 5 minutes; scores on that tab come live from ESPN.
 import Link from "next/link";
-import { useEffect, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import { usePolledJson } from "@sports/ui/polling";
 import { ErrorState, Loading } from "@sports/ui/states";
 import FocusTabs, { type FocusTab } from "@/components/focus-tabs";
-import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
-import { SPORTS, scoreboardUrls, type SportKey } from "../../../bot/sports.mjs";
+import { SPORTS, type SportKey } from "../../../bot/sports.mjs";
 import Games from "./games";
 import UpNext from "./up-next";
+import MyBets from "./my-bets";
+import BetSheet, { type SlipTarget } from "./bet-sheet";
+import { useSettler, useWallet } from "./wallet";
+import { summarize, type MyBet } from "@/lib/paper-wallet";
 import css from "./viz.module.css";
-import { STRATS, SportTag, ago, american, cents, money, pct, signedMoney, tone, when, type CalibRow, type Game, type HistoryRow, type Plan } from "./shared";
+import { STRATS, SportTag, ago, american, cents, gameLine, money, pct, signedMoney, tone, useScores, when, type CalibRow, type Game, type HistoryRow, type LiveState, type OnNow, type Plan } from "./shared";
 // Since 2026-12-07 the bot trades every sport in bot/sports.mjs and each sport has a learning model (bot/learner.mjs). The
 // What's working tab grades every strategy per sport against chance and every model against the price.
 
@@ -28,7 +31,6 @@ type Fill = { strat: string; team: string; price: number; cost: number; pnl: num
 type Trade = { sport?: SportKey; away: string; home: string; start: string; settledAt: number; result: "home" | "away" | "void"; spent: number; pnl: number; fills: Fill[] };
 type Graded = { text: string; american: number; start: string; result: string; profit: number };
 type Parlay = { day: string; dec: number; prob: number; result: string; profit: number; legs: { text: string; american: number; result: string | null }[] };
-type LiveState = { state: "pre" | "in" | "post"; period: number; clock: number; hs: number; as: number };
 type GameRef = { slug: string; sport?: SportKey; espnId: string | null; home: string; away: string; start: string; live: LiveState | null };
 type OpenFill = { t: number; strat: string; side: "home" | "away"; team: string; price: number; shares: number; cost: number; fee: number; payout: number; profit: number; value: number | null; why: string };
 type Position = GameRef & { spent: number; value: number | null; ifHome: { team: string; pays: number; profit: number }; ifAway: { team: string; pays: number; profit: number }; fills: OpenFill[] };
@@ -45,8 +47,22 @@ type Snap = {
   sports?: { key: SportKey; label: string; short: string; watched: number; board: Row[] }[];
   models?: Model[];
   upcoming?: Plan[]; games?: Game[]; history?: HistoryRow[]; calib?: CalibRow[];
+  onNow?: OnNow[];
 };
 type Model = { sport: SportKey; games: number; tested: number; weights: Record<string, number>; model: number | null; market: number | null; gain: number | null; range: [number, number] | null; proven: boolean; fitAt: number | null; words: string };
+
+/** Opens another tab of the page from code (FocusTabs reads ?tab= on hashchange), then brings it into view. */
+function goToTab(id: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("tab", id);
+  url.hash = "";
+  window.history.replaceState(window.history.state, "", url);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    const el = document.querySelector<HTMLElement>(`[data-focus-panel="${id}"]`);
+    if (el) window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - 140) });
+  });
+}
 
 const LIVE_STRATS = ["maker_join", "picks", "learner", "live_blend"];
 const VERDICT: Record<string, string> = { "too few games": "Too few games", "not proven": "No edge proven", "edge shown": "Edge shown", losing: "Losing" };
@@ -55,13 +71,21 @@ const VERDICT: Record<string, string> = { "too few games": "Too few games", "not
 export default function BotView() {
   const { data, error } = usePolledJson<Snap>(BOT_URL, 5 * 60e3);
   const [sport, setSport] = useState<SportKey | null>(null);
+  // Since 2026-12-07: your own paper wallet (my-bets.tsx). It settles from Polymarket whichever tab is showing.
+  const { wallet, update } = useWallet();
+  useSettler(wallet, update);
+  const [slip, setSlip] = useState<SlipTarget | null>(null);
+  const cash = wallet ? summarize(wallet).cash : 0;
+  const held = new Map<string, MyBet[]>();
+  for (const b of wallet?.bets ?? []) if (b.status === "open") held.set(b.slug, [...(held.get(b.slug) ?? []), b]);
   if (!data) return error ? <ErrorState message={`The bot's record could not be loaded (${error}).`} /> : <Loading label="Loading the bot's record" />;
   const all = data.board.find(r => r.name === "all");
   const live = data.live, openCount = live ? live.positions.length + live.waiting.length + live.shouts.length + (live.parlay ? 1 : 0) : 0;
   const tabs: FocusTab[] = [
     ...(live ? [{ id: "live", label: "Live bets", badge: openCount || null, content: <LiveBets live={live} at={data.at} sport={sport} /> }] : []),
     // Since 2026-12-07: the plan for every game still to start, and every finished game in depth (charts, forecasts, why).
-    ...(data.upcoming ? [{ id: "next", label: "Up next", badge: data.upcoming.filter(p => !sport || p.sport === sport).length || null, content: <UpNext plans={data.upcoming} sport={sport} at={data.lastPass ?? data.at} /> }] : []),
+    ...(data.upcoming ? [{ id: "next", label: "Up next", badge: data.upcoming.filter(p => !sport || p.sport === sport).length || null, content: <UpNext plans={data.upcoming} sport={sport} at={data.lastPass ?? data.at} onBet={setSlip} held={held} /> }] : []),
+    { id: "mine", label: "My bets", badge: wallet?.bets.filter(b => b.status === "open").length || null, content: <MyBets wallet={wallet} update={update} upcoming={data.upcoming ?? []} onNow={data.onNow ?? []} history={data.history ?? []} sport={sport} onBet={setSlip} /> },
     { id: "games", label: "Games", content: <Games games={data.games ?? []} history={data.history ?? []} calib={data.calib ?? []} sport={sport} watched={data.watched} skips={data.skips} /> },
     { id: "working", label: "What's working", content: <Working snap={data} /> },
     { id: "strategies", label: "Strategies", content: <Strategies board={data.board} /> },
@@ -87,6 +111,9 @@ export default function BotView() {
         </div>
       )}
       <FocusTabs tabs={tabs} />
+      <BetSheet target={slip} cash={cash}
+        onPlace={b => update(w => (summarize(w).cash >= b.cost - 1e-9 ? { ...w, bets: [...w.bets, b] } : w))}
+        onClose={go => { setSlip(null); if (go) goToTab(go); }} />
       <footer className="mt-10 max-w-3xl space-y-3 border-t border-line pt-6 text-[13px] text-mute">
         <p>How the fills stay honest: a bet fills at the next look at the order book (20 seconds or more later), at that look&apos;s prices, and only within a cent of the price it decided on. A resting bid fills only once sellers come down to it. Fees are Polymarket&apos;s own rate. Payouts come from Polymarket&apos;s settlement, not the final score.</p>
         <p>The bot runs on one computer, so it misses games while that computer is off. What it holds still settles when it comes back.</p>
@@ -317,37 +344,6 @@ function Shouts({ s, parlays }: { s: Snap["shouts"]; parlays: Parlay[] }) {
   );
 }
 
-const etDay = (t: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
-/** Live scores for the open games' days, straight from ESPN every minute, so the tab doesn't wait for the next snapshot. */
-function useScores(games: { start: string; sport?: SportKey }[]) {
-  // One scoreboard per sport and Eastern day the open bets fall on (at most three days), keyed "sport:espnId".
-  const key = [...new Set(games.map(g => `${g.sport ?? "cbb"}|${etDay(g.start)}`))].sort().slice(0, 8).join(",");
-  const [scores, setScores] = useState<Map<string, LiveState>>(new Map());
-  useEffect(() => {
-    if (!key) return;
-    const ctl = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = async () => {
-      try {
-        const boards = await Promise.all(key.split(",").flatMap(k => { const [sport, d] = k.split("|") as [SportKey, string]; return scoreboardUrls(sport, d).map(async url => compactScoreboard(await (await fetch(url, { signal: ctl.signal, cache: "no-store" })).json()).map(e => ({ ...e, sport }))); }));
-        setScores(new Map(boards.flat().map(e => [`${e.sport}:${e.id}`, { state: e.state as LiveState["state"], period: e.period, clock: e.clock, hs: e.home.score, as: e.away.score }])));
-      } catch { /* keep the snapshot's scores */ }
-      if (!ctl.signal.aborted) timer = setTimeout(tick, 60e3);
-    };
-    tick();
-    return () => { ctl.abort(); clearTimeout(timer); };
-  }, [key]);
-  return scores;
-}
-
-function gameLine(g: { home: string; away: string; start: string; sport?: SportKey }, s: LiveState | null) {
-  const football = g.sport === "nfl" || g.sport === "cfb";
-  if (!s || s.state === "pre") return `${when(g.start)} ${football ? "kickoff" : "tip-off"}`;
-  if (s.state === "post") return `Final ${g.away} ${s.as}, ${g.home} ${s.hs} · waiting for Polymarket to pay out`;
-  // Men's college basketball plays halves; the women's game and football play quarters.
-  const half = g.sport && g.sport !== "cbb" ? (s.period > 4 ? "OT" : `Q${s.period}`) : s.period > 2 ? "OT" : s.period === 2 ? "2nd half" : "1st half";
-  return `Live: ${g.away} ${s.as}, ${g.home} ${s.hs} · ${half} ${Math.floor(s.clock / 60)}:${String(Math.floor(s.clock % 60)).padStart(2, "0")}`;
-}
 const outcome = (o: { team: string; pays: number; profit: number }) => `If ${o.team} wins: pays ${money(o.pays)} (${signedMoney(o.profit)})`;
 
 function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: SportKey | null }) {

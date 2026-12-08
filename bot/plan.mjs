@@ -81,7 +81,7 @@ export function plan(state, g, now) {
 
   const committed = bets.filter(b => b.status !== "none" && b.status !== "missed" && b.status !== "maybe").reduce((s, b) => s + (b.usd ?? 0), 0);
   return {
-    slug: g.slug, sport, espnId: g.espnId ?? null, home: g.home, away: g.away, start: g.start, lookAt: L?.t ?? null,
+    slug: g.slug, sport, espnId: g.espnId ?? null, home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, lookAt: L?.t ?? null,
     fair: r4(fair), ask, skip: g.skip ?? null,
     sources: { pm: r4(fair), espn: f.espn, dhr: f.dhr, book: f.book, model },
     bets, committed: r2(committed), path: thinPath((g.path ?? []).filter(p => p[2] == null)),
@@ -94,4 +94,15 @@ export function plans(state, now, hours = 24) {
     .filter(g => g.status === "watch" && Date.parse(g.start) > now && Date.parse(g.start) - now < hours * 3600e3)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || a.slug.localeCompare(b.slug))
     .map(g => plan(state, g, now));
+}
+
+/**
+ * Watched games that have started but not settled, within `hours` of the start: the site's "On now" list, where a visitor
+ * can place paper bets of their own during the game. homeIdx says which of Polymarket's two outcomes is the home side.
+ */
+export function inPlay(state, now, hours = 5) {
+  return Object.values(state.games)
+    .filter(g => g.status === "watch" && Date.parse(g.start) <= now && now - Date.parse(g.start) < hours * 3600e3)
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || a.slug.localeCompare(b.slug))
+    .map(g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, fair: r4(g.path?.at(-1)?.[1] ?? null) }));
 }

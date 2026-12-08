@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import { allIn } from "../../scripts/lib/edge.mjs";
+import { payoutOf } from "../../scripts/lib/polymarket.mjs";
+import { buyQuote, depthUsd, freshWallet, makeBet, profitPoints, readWallet, sellBet, sellQuote, settleBet, summarize, type Wallet } from "./paper-wallet";
+
+const T = Date.parse("2026-12-07T23:00:00Z");
+const game = { slug: "cbb-ind-iowa-2026-12-07", sport: "cbb", espnId: "401", home: "Iowa", away: "Indiana", start: "2026-12-07T23:00:00Z", homeIdx: 1 };
+
+describe("buying", () => {
+  it("spends the stake on price plus fee, as the bot does, and walks the book when one level is not enough", () => {
+    const q = buyQuote([[0.53, 100]], 10, 0.05)!;
+    expect(q.price).toBe(0.53);
+    expect(q.shares * allIn(0.53, 0.05)).toBeCloseTo(10, 3);
+    expect(q.pays).toBeCloseTo(18.4, 1);
+    expect(q.profit).toBeCloseTo(q.pays - 10, 2);
+    const deep = buyQuote([[0.5, 10], [0.6, 100]], 20, 0)!;
+    expect(deep.price).toBeGreaterThan(0.5);
+    expect(deep.price).toBeLessThan(0.6);
+  });
+  it("refuses what the book can't fill, and says how much it can", () => {
+    expect(buyQuote([[0.5, 10]], 10, 0.05)).toBeNull();
+    expect(buyQuote([[0.5, 10]], 0, 0.05)).toBeNull();
+    expect(depthUsd([[0.5, 10], [0.6, 5]])).toBe(8);
+  });
+});
+
+describe("settling", () => {
+  const bet = (side: "home" | "away") => makeBet(game, side, buyQuote([[0.5, 1000]], 10, 0)!, 0.5, T, false);
+  it("pays $1 a share to the winning side, using which outcome is home", () => {
+    // homeIdx 1: outcome 1 is Iowa. Polymarket paid outcome 1.
+    const pay = payoutOf({ slug: "", start: "", live: false, ended: true, closed: true, teams: ["Indiana", "Iowa"], tokens: ["a", "b"], prices: [0, 1], minShares: 5, feeRate: 0, accepting: false })!;
+    expect(pay).toEqual([0, 1]);
+    expect(settleBet(bet("home"), pay, T + 1)).toMatchObject({ status: "won", payout: 20 });
+    expect(settleBet(bet("away"), pay, T + 1)).toMatchObject({ status: "lost", payout: 0 });
+  });
+  it("pays 50¢ a share when the game is called off, and never settles a bet twice", () => {
+    const b = settleBet(bet("home"), [0.5, 0.5], T + 1);
+    expect(b).toMatchObject({ status: "void", payout: 10 });
+    expect(settleBet(b, [0, 1], T + 2)).toBe(b);
+  });
+  it("waits while the market is open", () => {
+    expect(payoutOf({ slug: "", start: "", live: true, ended: false, closed: false, teams: [], tokens: [], prices: [0.6, 0.4], minShares: 5, feeRate: 0, accepting: true })).toBeNull();
+  });
+});
+
+describe("cashing out", () => {
+  it("sells every share into the bids, less the fee", () => {
+    const s = sellQuote([[0.7, 10], [0.6, 100]], 20, 0.05)!;
+    expect(s.price).toBeCloseTo(0.65, 4);
+    expect(s.net).toBeCloseTo(13 - 20 * 0.05 * 0.65 * 0.35, 2);
+    expect(sellQuote([[0.7, 10]], 20, 0.05)).toBeNull();
+  });
+});
+
+describe("the wallet", () => {
+  it("keeps cash, money riding, record and profit, and a profit line over time", () => {
+    const w: Wallet = freshWallet(T);
+    const q = buyQuote([[0.5, 1000]], 10, 0)!;
+    const a = settleBet(makeBet(game, "home", q, 0.5, T, false), [0, 1], T + 3e6);
+    const b = settleBet(makeBet(game, "away", q, 0.5, T, false), [0, 1], T + 2e6);
+    const c = makeBet(game, "home", q, 0.5, T, true);
+    const d = sellBet(makeBet(game, "away", q, 0.5, T, true), { price: 0.6, fee: 0, net: 12 }, T + 4e6);
+    w.bets = [a, b, c, d];
+    expect(summarize(w)).toMatchObject({ cash: 1000 - 40 + 20 + 12, riding: 10, open: 1, won: 1, lost: 1, sold: 1, staked: 30, pnl: 2 });
+    expect(profitPoints(w)).toEqual([[T + 2e6, -10], [T + 3e6, 0], [T + 4e6, 2]]);
+  });
+  it("reads back only what it wrote: junk gives a fresh wallet, a bad bet is dropped", () => {
+    expect(readWallet(null, T)).toEqual(freshWallet(T));
+    expect(readWallet({ v: 2 }, T).bets).toEqual([]);
+    const good = makeBet(game, "home", buyQuote([[0.5, 1000]], 10, 0)!, 0.5, T, false);
+    const back = readWallet(JSON.parse(JSON.stringify({ v: 1, start: 1000, startedAt: T, bets: [good, { ...good, cost: -5 }, { ...good, side: "middle" }, "x"] })), T + 1);
+    expect(back.bets).toEqual([good]);
+    expect(back.startedAt).toBe(T);
+  });
+});

@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
 import { liveBets, whyFill } from "./why.mjs";
-import { plans, thinPath } from "./plan.mjs";
+import { inPlay, plans, thinPath } from "./plan.mjs";
 import { SPORTS, sportOf } from "./sports.mjs";
 import { describe } from "./learner.mjs";
 
@@ -54,6 +54,8 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
     // not started yet (bot/plan.mjs), a breakdown of recent finished games (forecasts, bets with reasons, the price path and
     // the final score), and two compact tables the page charts from: every settled bet and every graded forecast.
     upcoming: plans(state, now),
+    // Since 2026-12-07: games under way, so a visitor can bet their own paper money during them (src/app/bot/my-bets.tsx).
+    onNow: inPlay(state, now),
     games: [...traded.slice(0, 120), ...settled.filter(g => !g.fills.length && g.forecast?.pm != null).slice(0, 60)].sort((a, b) => b.settledAt - a.settledAt).map(g => ({
       slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
       spent: r2(g.spent), pnl: r4(g.pnl), skip: g.fills.length ? null : g.skip ?? null, tip: r4(g.tipFair ?? null), lp: r4(g.learnerP ?? null),
