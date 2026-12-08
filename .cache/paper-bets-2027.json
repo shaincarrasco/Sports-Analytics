@@ -97251,7 +97251,7 @@
    "away": "Warren Wilson",
    "reason": "no-line",
    "espnEventId": "401911384",
-   "tries": 2
+   "tries": 3
   },
   "373084": {
    "day": "2026-12-07",
@@ -97259,7 +97259,7 @@
    "away": "York (NY)",
    "reason": "no-line",
    "espnEventId": "401912235",
-   "tries": 2
+   "tries": 3
   },
   "375029": {
    "day": "2026-11-16",
@@ -97995,7 +97995,7 @@
    "away": "Christendom",
    "reason": "no-line",
    "espnEventId": "401926204",
-   "tries": 2
+   "tries": 3
   },
   "375701": {
    "day": "2026-12-07",
@@ -98003,7 +98003,7 @@
    "away": "Welch",
    "reason": "no-line",
    "espnEventId": "401926220",
-   "tries": 2
+   "tries": 3
   },
   "375703": {
    "day": "2026-12-07",
@@ -98011,7 +98011,7 @@
    "away": "West Coast Baptist",
    "reason": "no-line",
    "espnEventId": "401925882",
-   "tries": 2
+   "tries": 3
   },
   "378037": {
    "day": "2026-11-16",
@@ -100069,5 +100069,5 @@
    }
   }
  },
- "updatedAt": "2026-12-08T16:06:54.742Z"
+ "updatedAt": "2026-12-08T16:42:28.731Z"
 }
