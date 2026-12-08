@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { newState, settle, step, watchGame } from "./engine.mjs";
-import { plan, plans, thinPath } from "./plan.mjs";
+import { inPlay, plan, plans, thinPath } from "./plan.mjs";
 
 const T0 = Date.parse("2026-12-08T00:00:00Z");
 const mk = (bid, ask) => ({ bid, ask, bidUsd: 5000, askUsd: 5000, asks: [[ask, 5000], [ask + 0.01, 5000]] });
@@ -54,6 +54,23 @@ describe("the plan for games not started yet", () => {
     expect(plans(s, T0 - 30 * 60e3).map(p => p.slug)).toEqual(["cbb-a"]);
     settle(s, a, [1, 0], T0 + 3 * 3600e3);
     expect(a.look).toBeUndefined();
+  });
+});
+
+describe("games under way, for a visitor's own bets", () => {
+  it("lists started, unsettled games from the last 5 hours with which outcome is home and the latest price", () => {
+    const s = newState(0), a = game(s, "cbb-a"), b = game(s, "cbb-b"), c = game(s, "cbb-c");
+    a.homeIdx = 1; b.homeIdx = 0;
+    step(s, a, pre(20, books(0.6, 0.61)));
+    step(s, a, { now: T0 + 10 * 60e3, phase: "live", books: books(0.7, 0.71), margin: 4, period: 1, clock: 900, rnd: () => 0.1 });
+    settle(s, c, [1, 0], T0 + 2 * 3600e3);
+    const now = T0 + 30 * 60e3;
+    expect(inPlay(s, now).map(g => g.slug)).toEqual(["cbb-a", "cbb-b"]);
+    expect(inPlay(s, now)[0]).toMatchObject({ slug: "cbb-a", homeIdx: 1, home: "Duke", away: "Army", fair: 0.705 });
+    expect(inPlay(s, now)[1].fair).toBeNull();
+    expect(inPlay(s, T0 - 60e3)).toEqual([]);
+    expect(inPlay(s, T0 + 6 * 3600e3)).toEqual([]);
+    expect(plan(s, a, T0 - 20 * 60e3).homeIdx).toBe(1);
   });
 });
 

@@ -63,7 +63,9 @@ last 120 traded and 60 untraded finished games: forecasts at the start, every be
 final score; `bot/story.mjs` turns one into "why it won or lost"), `history` (every settled bet) and `calib` (every graded
 forecast). The page's Up next and Games tabs chart them. The engine keeps each game's latest pregame look (`g.look`) and
 samples the home price into `g.path` every 15 minutes before the start and every 2 during it. GitHub's cache can hold an
-old copy for up to about 5 minutes.
+old copy for up to about 5 minutes. Each plan also carries `homeIdx` (which Polymarket outcome is the home side), and
+`onNow` lists the games under way: together they let a visitor bet $1,000 of their own pretend money in the page's My bets
+tab, priced from Polymarket's live order book in the browser and kept in that browser only (`src/lib/paper-wallet.ts`).
 The branch is one commit, amended and force-pushed each time; a clone lives in
 `~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
 check is over 75 minutes old.

@@ -4,6 +4,8 @@
 // only decides 2 hours to 3 minutes before each start. The plans come from bot/plan.mjs at the bot's latest look.
 import { useEffect, useState } from "react";
 import { type SportKey } from "../../../bot/sports.mjs";
+import type { MyBet } from "@/lib/paper-wallet";
+import type { SlipTarget } from "./bet-sheet";
 import { PathChart, Slate, SourceRows, SplitBar, type SlateGame } from "./charts";
 import { Chips, STRATS, SportTag, cents, chance, clock, football, money, type Bet, type Plan } from "./shared";
 
@@ -37,7 +39,11 @@ function betLine(b: Bet) {
   return `${name}: ${b.status === "missed" ? "missed" : "no bet at these numbers"}`;
 }
 
-export default function UpNext({ plans, sport, at }: { plans: Plan[]; sport: SportKey | null; at: number }) {
+/** The slip's view of a planned game: who plays, which outcome is home, and the forecasters for the slip to show. */
+export const betable = (p: Plan) => ({ slug: p.slug, sport: p.sport, espnId: p.espnId, home: p.home, away: p.away, start: p.start, homeIdx: p.homeIdx ?? null, fair: p.fair, sources: p.sources });
+
+// Since 2026-12-07 every card also opens the bet slip for your own pretend money (my-bets.tsx), and says what you hold.
+export default function UpNext({ plans, sport, at, onBet, held }: { plans: Plan[]; sport: SportKey | null; at: number; onBet?: (t: SlipTarget) => void; held?: Map<string, MyBet[]> }) {
   const now = useNow();
   const [show, setShow] = useState<"all" | "money" | "close">("all");
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -61,6 +67,7 @@ export default function UpNext({ plans, sport, at }: { plans: Plan[]; sport: Spo
       <div className="max-w-3xl space-y-2 text-[13px] text-mute">
         <p><b className="text-ink">{mine.length} game{mine.length === 1 ? "" : "s"} in the next 24 hours.</b> At the latest prices the bot plans <b className="text-ink tnum">{money0(Math.round(total * 100) / 100)}</b>: {picks.length} pick{picks.length === 1 ? "" : "s"} at $2{learner.length ? ` and ${learner.length} learning-model bet${learner.length === 1 ? "" : "s"}` : ", and no learning-model bets so far"}.</p>
         <p>Nothing is bought until close to the start: resting bids go up 2 hours out, your picks 30 to 10 minutes out, the learning model 12 to 3 minutes out. Until then this shows what each one would do at the bot&apos;s latest look ({clock(at)}), so a planned bet can still change if the price moves.</p>
+        {onBet && <p>Want in yourself? Tap <b className="text-ink">Bet</b> on any game to put your own pretend money on it at Polymarket&apos;s live price; it shows up in My bets.</p>}
       </div>
 
       <Slate games={slate} onPick={jump} />
@@ -72,6 +79,7 @@ export default function UpNext({ plans, sport, at }: { plans: Plan[]; sport: Spo
           const isOpen = open.has(p.slug), t = Date.parse(p.start);
           const rows = SOURCE_NAMES.filter(([k]) => p.sources[k] != null).map(([k, name]) => ({ name, home: p.sources[k]! }));
           const follow = p.bets.find(b => b.strat === "picks" && b.side)?.side ?? (p.fair != null && p.fair < 0.5 ? "away" : "home");
+          const mineHere = held?.get(p.slug);
           return (
             <li key={p.slug} id={`plan-${p.slug}`} className="deck scroll-mt-28 p-4" data-testid="plan">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -90,7 +98,11 @@ export default function UpNext({ plans, sport, at }: { plans: Plan[]; sport: Spo
                   </li>
                 ))}
               </ul>
-              <button type="button" className="link mt-3 text-[12.5px] font-semibold" aria-expanded={isOpen} aria-controls={`plan-more-${p.slug}`} onClick={() => toggle(p.slug)}>{isOpen ? "Hide details" : "Who wins, the price so far, and why"}</button>
+              {mineHere && <p className="mt-3 text-[12.5px] font-semibold tnum">You have {mineHere.map(b => `${money(b.cost)} on ${b.team} at ${cents(b.price)}`).join(", ")}</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                {onBet && <button type="button" className="btn min-h-[40px] px-4 text-[13px]" aria-haspopup="dialog" onClick={() => onBet({ game: betable(p) })} data-testid="plan-bet">Bet</button>}
+                <button type="button" className="link text-[12.5px] font-semibold" aria-expanded={isOpen} aria-controls={`plan-more-${p.slug}`} onClick={() => toggle(p.slug)}>{isOpen ? "Hide details" : "Who wins, the price so far, and why"}</button>
+              </div>
               {isOpen && (
                 <div id={`plan-more-${p.slug}`} className="mt-3 space-y-4 border-t border-line pt-3">
                   {rows.length > 0 && (

@@ -35,7 +35,7 @@ export function compactBook(b) {
   const lv = x => (x ?? []).map(l => [Number(l.price), Number(l.size)]).filter(l => l[1] > 0);
   const bids = lv(b.bids).sort((x, y) => y[0] - x[0]), asks = lv(b.asks).sort((x, y) => x[0] - y[0]);
   const usd = (levels, touch) => levels.filter(l => Math.abs(l[0] - touch) <= 0.03 + 1e-9).reduce((s, l) => s + l[0] * l[1], 0);
-  return { bid: bids[0]?.[0] ?? null, ask: asks[0]?.[0] ?? null, bidUsd: bids.length ? usd(bids, bids[0][0]) : 0, askUsd: asks.length ? usd(asks, asks[0][0]) : 0, asks: asks.slice(0, 12), t: Number(b.timestamp) || null };
+  return { bid: bids[0]?.[0] ?? null, ask: asks[0]?.[0] ?? null, bidUsd: bids.length ? usd(bids, bids[0][0]) : 0, askUsd: asks.length ? usd(asks, asks[0][0]) : 0, asks: asks.slice(0, 12), bids: bids.slice(0, 12), t: Number(b.timestamp) || null };
 }
 
 /** Walk the asks: average price and shares for spending up to `usd` (price only, fee added by the caller); null if too thin. */
@@ -43,6 +43,13 @@ export function walkAsks(asks, usd) {
   let left = usd, shares = 0;
   for (const [p, s] of asks ?? []) { const take = Math.min(left, p * s); shares += take / p; left -= take; if (left < 1e-9) break; }
   return left > 1e-9 || !shares ? null : { shares, price: usd / shares };
+}
+
+/** Walk the bids: dollars and average price for selling `shares` (price only, fee taken by the caller); null if too thin. */
+export function walkBids(bids, shares) {
+  let left = shares, usd = 0;
+  for (const [p, s] of bids ?? []) { const take = Math.min(left, s); usd += take * p; left -= take; if (left < 1e-9) break; }
+  return left > 1e-9 || !usd ? null : { usd, price: usd / shares };
 }
 
 export async function getJson(url, { body = null, timeout = 20000, tries = 3 } = {}) {
@@ -79,7 +86,11 @@ export async function books(tokens) {
 /** Final settlement of a closed event: 1/0 per moneyline outcome, 0.5 each for a cancelled game, null while open. */
 export async function settlement(slug) {
   const e = (await getJson(`${GAMMA}/events?slug=${encodeURIComponent(slug)}`))[0];
-  const g = e && compactEvent(e);
+  return payoutOf(e && compactEvent(e));
+}
+
+/** The same from an event already in hand (compactEvent's result), so the site can settle a visitor's bets in the browser. */
+export function payoutOf(g) {
   if (!g?.closed || g.prices.length !== 2) return null;
   const [a, b] = g.prices;
   if (Math.abs(a + b - 1) > 0.01) return null;

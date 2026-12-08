@@ -1,16 +1,22 @@
 // Pieces the /bot/ page's tabs share: number formats, strategy names and colours, the sport tag, and the types of the
 // snapshot sections added on 2026-12-07 (the Up next plans, finished-game breakdowns and the chart tables; bot/publish.mjs).
-import { SPORTS, type SportKey } from "../../../bot/sports.mjs";
+import { useEffect, useState } from "react";
+import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
+import { SPORTS, scoreboardUrls, type SportKey } from "../../../bot/sports.mjs";
 
 export type Side = "home" | "away";
 export type Path = [number, number, number | null][];
 export type Bet = { strat: string; status: "placed" | "waiting" | "planned" | "none" | "missed" | "maybe"; side?: Side | null; team?: string | null; price?: number; usd?: number | null; pays?: number; chance?: number; edge?: number; at: number; until?: number; why: string };
 export type Plan = {
-  slug: string; sport: SportKey; espnId: string | null; home: string; away: string; start: string; lookAt: number | null;
+  slug: string; sport: SportKey; espnId: string | null; home: string; away: string; start: string; homeIdx?: number | null; lookAt: number | null;
   fair: number | null; ask: { home: number | null; away: number | null }; skip: string | null;
   sources: { pm: number | null; espn: number | null; dhr: number | null; book: number | null; model: number | null };
   bets: Bet[]; committed: number; path: Path;
 };
+/** A game under way (bot/plan.mjs inPlay), for your own bets during it. */
+export type OnNow = { slug: string; sport: SportKey; espnId: string | null; home: string; away: string; start: string; homeIdx: number | null; fair: number | null };
+/** Anything you can open the bet slip on: a game still to start (with the forecasters) or one under way. */
+export type Betable = OnNow & { sources?: Plan["sources"] };
 export type GameFill = { strat: string; side: Side; team: string; price: number; cost: number; pnl: number | null; t: number; phase: string | null; left: number | null; score: number | null; why: string };
 export type Game = {
   slug: string; sport: SportKey; espnId: string | null; away: string; home: string; start: string; settledAt: number; result: Side | "void";
@@ -54,4 +60,38 @@ export function Chips<T extends string>({ label, value, options, onChange }: { l
       {options.map(o => <button key={o.id} type="button" className="chip" aria-pressed={value === o.id} onClick={() => onChange(o.id)}>{o.label}</button>)}
     </div>
   );
+}
+
+export type LiveState = { state: "pre" | "in" | "post"; period: number; clock: number; hs: number; as: number };
+
+export const etDay = (t: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(t));
+/** Live scores for the open games' days, straight from ESPN every minute, so the tab doesn't wait for the next snapshot. */
+export function useScores(games: { start: string; sport?: SportKey }[]) {
+  // One scoreboard per sport and Eastern day the open bets fall on (at most three days), keyed "sport:espnId".
+  const key = [...new Set(games.map(g => `${g.sport ?? "cbb"}|${etDay(g.start)}`))].sort().slice(0, 8).join(",");
+  const [scores, setScores] = useState<Map<string, LiveState>>(new Map());
+  useEffect(() => {
+    if (!key) return;
+    const ctl = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      try {
+        const boards = await Promise.all(key.split(",").flatMap(k => { const [sport, d] = k.split("|") as [SportKey, string]; return scoreboardUrls(sport, d).map(async url => compactScoreboard(await (await fetch(url, { signal: ctl.signal, cache: "no-store" })).json()).map(e => ({ ...e, sport }))); }));
+        setScores(new Map(boards.flat().map(e => [`${e.sport}:${e.id}`, { state: e.state as LiveState["state"], period: e.period, clock: e.clock, hs: e.home.score, as: e.away.score }])));
+      } catch { /* keep the snapshot's scores */ }
+      if (!ctl.signal.aborted) timer = setTimeout(tick, 60e3);
+    };
+    tick();
+    return () => { ctl.abort(); clearTimeout(timer); };
+  }, [key]);
+  return scores;
+}
+
+export function gameLine(g: { home: string; away: string; start: string; sport?: SportKey }, s: LiveState | null) {
+  const football = g.sport === "nfl" || g.sport === "cfb";
+  if (!s || s.state === "pre") return `${when(g.start)} ${football ? "kickoff" : "tip-off"}`;
+  if (s.state === "post") return `Final ${g.away} ${s.as}, ${g.home} ${s.hs} · waiting for Polymarket to pay out`;
+  // Men's college basketball plays halves; the women's game and football play quarters.
+  const half = g.sport && g.sport !== "cbb" ? (s.period > 4 ? "OT" : `Q${s.period}`) : s.period > 2 ? "OT" : s.period === 2 ? "2nd half" : "1st half";
+  return `Live: ${g.away} ${s.as}, ${g.home} ${s.hs} · ${half} ${Math.floor(s.clock / 60)}:${String(Math.floor(s.clock % 60)).padStart(2, "0")}`;
 }
