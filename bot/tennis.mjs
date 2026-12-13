@@ -9,13 +9,19 @@ import { GAMMA, compactEvent, getJson } from "../scripts/lib/polymarket.mjs";
 /** Polymarket's tennis series, by Deuce's tour names (verified 2026-12-13 via gamma-api /sports). */
 export const TOURS = { ATP: 10365, WTA: 10366 };
 export const PAIR_WINDOW_MS = 36 * 3600e3;
+/** Deuce's file is refreshed hourly by CI; older than 3 hours, its numbers are not used (no forecast, no bets). */
+export const STALE_MS = 3 * 3600e3;
+export const deuceGeneratedAt = file => { const t = Date.parse(file?.generated_at ?? ""); return Number.isFinite(t) ? t : null; };
+/** True when Deuce's file is too old to bet on, or doesn't say when it was made. */
+export const deuceStale = (generatedAt, now) => generatedAt == null || now - generatedAt > STALE_MS;
 export const COVERAGE_NOTE = "Challenger and ITF matches need the Live Tennis API and Tennis API keys in Deuce";
 
 /** Deuce's player key: lowercase, accents stripped, punctuation and hyphens to spaces, tokens sorted. */
 export const tokens = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 export const nameKey = s => tokens(s).sort().join(" ");
-/** Surname + first initial, both ways round ("Shuai Zhang" and "Zhang Shuai" share one): the fallback match. */
-const initials = s => { const t = tokens(s); return t.length < 2 ? [] : [`${t[0][0]} ${t.at(-1)}`, `${t.at(-1)[0]} ${t[0]}`]; };
+/** The fallback key: the full surname (last token) and the first name's initial, from the same name. Name order that differs
+ * between sources ("Zhang Shuai" / "Shuai Zhang") is already handled by nameKey's sorted tokens. */
+const initials = s => { const t = tokens(s); return t.length < 2 ? [] : [`${t[0][0]} ${t.at(-1)}`]; };
 
 /** One Gamma tennis event → compactEvent's parts plus tour, tournament and the two players, or null. */
 export function compactTennis(e, tour) {
@@ -50,7 +56,7 @@ export function deuceMatches(file) {
 
 /**
  * Pair Polymarket matches with Deuce's: same tour, starts within ±36 hours, and both players' keys equal (tokens sorted, so
- * name order doesn't matter). Failing that, a surname + first-initial match on both players, only when exactly one Deuce
+ * name order doesn't matter). Failing that, the full surname plus the first initial on both players, only when exactly one Deuce
  * match fits. Each Deuce match pairs once. Returns one row per Polymarket match:
  * { pm, deuce (or null), deuceHome (Deuce's chance for the home slot, outcome 0, or null), homeIdx: 0 }.
  */

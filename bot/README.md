@@ -86,7 +86,8 @@ Since 2026-12-13 the file is `v: 2` (docs/bot-v2.md): `history` holds one object
 won, fee, edge, phase, reason, rules version; newest first, up to 4,000), plus `strategies` (plain names), `rules` and
 `rulesLog`, tennis with `coverage: {pm, paired}`, and Deuce in `models`, `predictors` and a trailing tennis `calib` column.
 Unforecast tennis matches stay out of `upcoming`, `onNow`, `games` and `calib`. About 0.7 MB on 2026-12-13's ledger, about
-2.4 MB (0.24 MB gzipped) once `history` reaches 4,000 bets.
+2.4 MB (0.24 MB gzipped) once `history` reaches 4,000 bets. Each history row also has `placed`, the time the bet was made
+(ms; `t` is when it settled), so the site's what-if can apply a daily loss limit the way the bot does.
 
 ## Staying up
 On the Mac the bot holds a no-sleep assertion while the Mac is on its charger (`caffeinate -s`, tied to the bot's process, no

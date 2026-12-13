@@ -92,14 +92,16 @@ describe("plans follow the rules and cover tennis", () => {
   it("plans the Deuce bet when Deuce beats the price, and says why not when it doesn't", async () => {
     const { merge } = await import("./rules.mjs");
     const s = newState(0), g = tennis(s);
-    step(s, g, pre(120, books(0.4, 0.41), { deuce: 0.6 }));
+    step(s, g, pre(130, books(0.4, 0.41), { deuce: 0.6 }));
+    expect(bet(plan(s, g, T0 - 130 * 60e3), "deuce")).toMatchObject({ status: "none", why: expect.stringMatching(/more than 15¢ from the market/) });
+    step(s, g, pre(120, books(0.5, 0.51), { deuce: 0.6 }));
     const p = plan(s, g, T0 - 120 * 60e3);
     expect(p).toMatchObject({ game: "Emma Lene vs Maria Timofeeva", tour: "WTA", tournament: "Limoges", sources: { deuce: 0.6 } });
     expect(bet(p, "deuce")).toMatchObject({ status: "planned", side: "home", usd: 1, at: T0 - 60 * 60e3, until: T0 - 5 * 60e3 });
     expect(bet(p, "live_blend")).toBeUndefined();
     expect(bet(plan(s, g, T0 - 120 * 60e3, merge({ strategies: { deuce: { minEdge: 0.3 } } })), "deuce")).toMatchObject({ status: "none", why: expect.stringMatching(/needs a 30¢ edge/) });
     expect(bet(plan(s, g, T0 - 120 * 60e3, merge({ strategies: { picks: { on: false } } })), "picks")).toMatchObject({ status: "none", why: "Turned off in the rules." });
-    step(s, g, pre(110, books(0.4, 0.41), { deuce: 0.6, lowData: true }));
+    step(s, g, pre(110, books(0.5, 0.51), { deuce: 0.6, lowData: true }));
     expect(bet(plan(s, g, T0 - 110 * 60e3), "deuce").why).toMatch(/too few past matches/);
     const u = tennis(s); u.slug = "atp-b"; s.games["atp-b"] = u;
     step(s, u, pre(100, books(0.4, 0.41), { noTrade: "no Deuce forecast" }));

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as engine from "./engine.mjs";
-import { DEFAULT_RULES, FIELDS, diff, gate, merge, resolve, riding, settledToday, validate, version } from "./rules.mjs";
+import { DEFAULT_RULES, FIELDS, PER_BET_MAX, diff, gate, merge, resolve, riding, settledToday, validate, version } from "./rules.mjs";
 import { T0, replay } from "./fixtures/replay.mjs";
 
 const golden = readFileSync(new URL("./fixtures/golden-v1.json", import.meta.url), "utf8");
@@ -36,13 +36,17 @@ describe("rules: validation, merge, version, diff", () => {
     expect(validate({ paused: true, strategies: { learner: { minEdge: 0.05 } }, sports: { tennis: false } }).ok).toBe(true);
     expect(validate({ dailyLossLimit: 20, maxOpenUsd: null }).ok).toBe(true);
     const bad = [
-      { pause: true }, { strategies: { every_game: { on: true } } }, { strategies: { picks: { usd: 26 } } }, { strategies: { picks: { usd: "2" } } },
+      { pause: true }, { strategies: { every_game: { on: true } } }, { strategies: { picks: { usd: 26 } } }, { strategies: { picks: { usd: 10.01 } } }, { strategies: { learner: { maxUsd: 11 } } }, { strategies: { maker_join: { usd: 12 } } }, { strategies: { picks: { usd: "2" } } },
       { strategies: { learner: { minEdge: 0.6 } } }, { strategies: { picks: { minPrice: 0 } } }, { strategies: { picks: { maxPrice: 1 } } },
       { strategies: { live_blend: { maxTimes: 2.5 } } }, { paused: "yes" }, { strategies: { picks: { usd: null } } }, { sports: { golf: true } },
       { strategies: { picks: { minPrice: 0.8, maxPrice: 0.2 } } }, { strategies: { deuce: { usd: Infinity } } }, [], "x", { strategies: [] },
     ];
     for (const b of bad) expect(validate(b).ok, JSON.stringify(b)).toBe(false);
-    expect(validate({ strategies: { picks: { usd: 26 } } }).errors[0]).toMatch(/Market favourite: stake must be between \$0.50 and \$25/);
+    expect(validate({ strategies: { picks: { usd: 26 } } }).errors[0]).toMatch(/Market favourite: stake must be between \$0.50 and \$10\./);
+    expect(validate({ strategies: { picks: { usd: 10 }, deuce: { usd: 10 } } }).ok).toBe(true);
+    // Every stake the rules allow can be placed: the cap per bet is the engine's cap per game.
+    expect(PER_BET_MAX).toBe(engine.LIMITS.perGame);
+    expect(FIELDS.filter(f => f.kind === "usd" && f.path[0] === "strategies").every(f => f.max === engine.LIMITS.perGame)).toBe(true);
   });
   it("lays a subset over the defaults and keeps the defaults untouched", () => {
     const m = merge({ strategies: { learner: { minEdge: 0.05 } }, sports: { nfl: false } });
@@ -105,6 +109,31 @@ describe("the engine follows the rules", () => {
     for (let m = 59; m > 0; m -= 0.5) engine.step(s, g, pre(m, books(0.48, 0.52), { rules: paused, block }));
     expect(g.resting).toBeNull(); expect(g.fills).toHaveLength(1); expect(g.skip).toBe(block);
     expect(engine.settle(s, g, [1, 0], T0 + 3 * 3600e3)).toMatchObject({ pnl: 2 });
+  });
+  it("checks the switches before anything fills: a bid the market reaches and an order in both die when the rules say stop", () => {
+    const cases = [
+      ["paused", { rules: merge({ paused: true }), block: "paused in the rules" }],
+      ["waiting bids off", { rules: merge({ strategies: { maker_join: { on: false } } }) }],
+      ["sport off", { rules: merge({ sports: { cbb: false } }) }],
+      ["loss limit", { block: "daily loss limit reached" }],
+      ["over the cap", { rules: merge({ maxOpenUsd: 1 }) }],
+    ];
+    for (const [name, extra] of cases) {
+      const { s, g } = setup(); g.makerSide = "home";
+      engine.step(s, g, pre(60, books(0.48, 0.52)));
+      expect(g.resting, name).not.toBeNull();
+      const b = books(0.48, 0.52); b.home = mk(0.46, 0.48); // the ask comes down to the bid
+      engine.step(s, g, pre(59, b, extra));
+      expect(g.fills, name).toEqual([]); expect(g.resting, name).toBeNull();
+    }
+    for (const [name, extra] of [["paused", { rules: merge({ paused: true }), block: "paused" }], ["favourite off", { rules: merge({ strategies: { picks: { on: false } } }) }], ["loss limit", { block: "loss" }], ["over the cap", { rules: merge({ maxOpenUsd: 1 }) }]]) {
+      const { s, g } = setup(); g.makerSide = "home";
+      const off = merge({ strategies: { maker_join: { on: false } } });
+      engine.step(s, g, pre(20, books(0.3, 0.31), { rules: off }));
+      expect(g.pending, name).toMatchObject({ strat: "picks" });
+      engine.step(s, g, pre(19.5, books(0.3, 0.31), { ...extra, rules: merge({ ...extra.rules, strategies: { ...extra.rules?.strategies, maker_join: { on: false } } }) }));
+      expect(g.fills, name).toEqual([]); expect(g.pending, name).toBeNull();
+    }
   });
   it("stops for the rest of the Eastern day after the daily loss limit, counting settled losses only", () => {
     const s = engine.newState(0), now = Date.parse("2026-12-13T20:00:00Z");

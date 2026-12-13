@@ -1,9 +1,12 @@
 // The bot's rules: what Shain can change without touching code, from the local dashboard's Settings panel or by editing
 // `rules` in ~/.hoops-bot/config.json (the bot re-reads the file when it changes, no restart). Since 2026-12-13.
 // Every rule is optional; a missing rule is today's behaviour, so a config.json without `rules` trades exactly as before.
-// Hard bounds keep a typo from betting the bank: at most $25 a bet, edges 0 to 50 cents, prices 1 to 99 cents, and
+// Hard bounds keep a typo from betting the bank: at most $10 a bet (the engine's cap per game, so every allowed stake can
+// actually be placed), edges 0 to 50 cents, prices 1 to 99 cents, and
 // unknown keys are refused rather than ignored. Pure (no clock, no network, no Node APIs): the site can import it too.
 
+/** The most one bet may stake: the engine's limit per game (LIMITS.perGame), so a larger stake could never be placed. */
+export const PER_BET_MAX = 10;
 export const SPORT_KEYS = ["cbb", "cwbb", "cfb", "nfl", "tennis"];
 export const SPORT_NAMES = { cbb: "Men's college basketball", cwbb: "Women's college basketball", cfb: "College football", nfl: "NFL", tennis: "Tennis" };
 
@@ -45,26 +48,26 @@ export const FIELDS = [
   { path: ["maxOpenUsd"], group: "Overall", kind: "usd", label: "Most money riding at once: no new bets while this much is out", short: "Most money riding", nullable: true, nullText: "no limit", min: 1, max: 1000 },
   ...SPORT_KEYS.map(k => ({ path: ["sports", k], group: "Sports", kind: "bool", label: SPORT_NAMES[k], short: SPORT_NAMES[k] })),
   S("maker_join", "on", "bool", "On", { short: "on" }),
-  S("maker_join", "usd", "usd", "Dollars per bid", { short: "dollars per bid", nullable: true, nullText: "5 shares at the bid", min: 0.5, max: 25 }),
+  S("maker_join", "usd", "usd", "Dollars per bid", { short: "dollars per bid", nullable: true, nullText: "5 shares at the bid", min: 0.5, max: PER_BET_MAX }),
   S("maker_join", "maxPerGame", "int", "Bids filled per game", { short: "bids filled per game", nullable: true, nullText: "1", min: 1, max: 5 }),
   S("picks", "on", "bool", "On", { short: "on" }),
-  S("picks", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: 25 }),
+  S("picks", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: PER_BET_MAX }),
   S("picks", "minPrice", "price", "Skip favourites priced under", { short: "lowest price", nullable: true, nullText: "3¢" }),
   S("picks", "maxPrice", "price", "Skip favourites priced over", { short: "highest price", nullable: true, nullText: "97¢" }),
   S("learner", "on", "bool", "On", { short: "on" }),
   S("learner", "minEdge", "edge", "Minimum edge over the price plus fee", { short: "minimum edge" }),
-  S("learner", "usdUnproven", "usd", "Stake while the model is unproven", { short: "stake while unproven", min: 0.5, max: 25 }),
+  S("learner", "usdUnproven", "usd", "Stake while the model is unproven", { short: "stake while unproven", min: 0.5, max: PER_BET_MAX }),
   S("learner", "kelly", "frac", "Share of the Kelly stake once proven (a standard sizing rule)", { short: "share of Kelly", min: 0, max: 1 }),
-  S("learner", "maxUsd", "usd", "Largest stake once proven", { short: "largest stake", min: 0.5, max: 25 }),
+  S("learner", "maxUsd", "usd", "Largest stake once proven", { short: "largest stake", min: 0.5, max: PER_BET_MAX }),
   S("live_blend", "on", "bool", "On", { short: "on" }),
   S("live_blend", "minEdge", "edge", "Minimum edge over the asking price", { short: "minimum edge" }),
-  S("live_blend", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: 25 }),
+  S("live_blend", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: PER_BET_MAX }),
   S("live_blend", "maxTimes", "int", "Bets per game", { short: "bets per game", min: 1, max: 10 }),
   S("deuce", "on", "bool", "On", { short: "on" }),
   S("deuce", "minEdge", "edge", "Minimum edge over the price plus fee", { short: "minimum edge" }),
-  S("deuce", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: 25 }),
+  S("deuce", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: PER_BET_MAX }),
 ];
-const BOUNDS = { usd: [0.5, 25], edge: [0, 0.5], price: [0.01, 0.99], frac: [0, 1], int: [1, 10] };
+const BOUNDS = { usd: [0.5, PER_BET_MAX], edge: [0, 0.5], price: [0.01, 0.99], frac: [0, 1], int: [1, 10] };
 
 const get = (o, path) => path.reduce((v, k) => (v == null ? undefined : v[k]), o);
 const clone = o => JSON.parse(JSON.stringify(o));

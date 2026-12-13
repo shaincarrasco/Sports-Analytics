@@ -37,7 +37,7 @@ const visible = g => sportOf(g) !== "tennis" || g.fills.length > 0 || g.deuceId 
 /** One settled bet, in the shape the site's All bets tab sorts and filters (docs/bot-v2.md). */
 export function historyRow(g, f) {
   const payout = r2(f.pnl + f.cost), won = g.result === "void" ? null : g.result === f.side;
-  return { t: g.settledAt, strat: f.strat, sport: sportOf(g), slug: g.slug, game: gameName(g), team: g[f.side], opp: g[f.side === "home" ? "away" : "home"], side: f.side,
+  return { t: g.settledAt, placed: f.t ?? null, strat: f.strat, sport: sportOf(g), slug: g.slug, game: gameName(g), team: g[f.side], opp: g[f.side === "home" ? "away" : "home"], side: f.side,
     price: f.price, cost: r2(f.cost), pnl: r4(f.pnl), payout, won, fee: r4(f.fee ?? 0), edge: edgeOf(f), phase: f.phase === "live" ? "live" : "pre", start: g.start, why: whyLine(g, f), rules: f.rules ?? null };
 }
 const boardRow = r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict });

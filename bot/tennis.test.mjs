@@ -55,6 +55,10 @@ describe("pairing Polymarket with Deuce", () => {
     const d = [{ id: "1", date: "2026-12-14T10:00:00Z", tour: "ATP", status: "scheduled", p1: "Muhammad Rifqi Fitriadi", p2: "Daniil Sarksian", p1Prob: 0.6, lowData: false }];
     const g = { slug: "x", tour: "ATP", start: "2026-12-14T05:30:00Z", players: ["M Rifqi Fitriadi", "Daniil Sarksian"] };
     expect(pairTennis([g], d)[0]).toMatchObject({ deuce: { id: "1" }, deuceHome: 0.6 });
+    // Only the full surname with the first initial of the same name: no reversed or partial keys.
+    expect(pairTennis([{ ...g, players: ["Fitriadi Muhammad", "Daniil Sarksian"] }], d)[0].deuce).toBeNull();
+    expect(pairTennis([{ ...g, players: ["M Fitri", "Daniil Sarksian"] }], d)[0].deuce).toBeNull();
+    expect(pairTennis([{ ...g, players: ["R Fitriadi", "Daniil Sarksian"] }], d)[0].deuce).toBeNull();
     const twice = [...d, { ...d[0], id: "2", p1: "Mario Fitriadi" }];
     expect(pairTennis([g], twice)[0].deuce).toBeNull();
     // An exact match elsewhere is never taken by a fallback.
@@ -91,17 +95,26 @@ const deuceFills = g => g.fills.filter(f => f.strat === "deuce");
 describe("the Deuce strategy", () => {
   it("bets $1 once, 60 to 5 minutes out, when Deuce beats the price plus fee by 4 cents, with a random-side comparison", () => {
     const s = newState(0), g = match(s);
-    step(s, g, pre(70, books(0.4, 0.41), { deuce: 0.6 })); step(s, g, pre(69, books(0.4, 0.41), { deuce: 0.6 }));
+    step(s, g, pre(70, books(0.5, 0.51), { deuce: 0.6 })); step(s, g, pre(69, books(0.5, 0.51), { deuce: 0.6 }));
     expect(deuceFills(g)).toEqual([]); // too early
-    for (let m = 55; m > 40; m -= 0.5) step(s, g, pre(m, books(0.4, 0.41), { deuce: 0.6 }));
+    for (let m = 55; m > 40; m -= 0.5) step(s, g, pre(m, books(0.5, 0.51), { deuce: 0.6 }));
     expect(deuceFills(g)).toHaveLength(1);
-    expect(deuceFills(g)[0]).toMatchObject({ side: "home", cost: 1, price: 0.41, fair: 0.6, phase: "pre" });
+    expect(deuceFills(g)[0]).toMatchObject({ side: "home", cost: 1, price: 0.51, fair: 0.6, phase: "pre" });
     expect(deuceFills(g)[0].twin).toBeTruthy();
   });
   it("backs the away player when Deuce rates her above her price", () => {
     const s = newState(0), g = match(s);
-    step(s, g, pre(50, books(0.7, 0.71), { deuce: 0.55 })); step(s, g, pre(49.5, books(0.7, 0.71), { deuce: 0.55 }));
-    expect(deuceFills(g)[0]).toMatchObject({ side: "away", fair: 0.45 });
+    step(s, g, pre(50, books(0.6, 0.61), { deuce: 0.52 })); step(s, g, pre(49.5, books(0.6, 0.61), { deuce: 0.52 }));
+    expect(deuceFills(g)[0]).toMatchObject({ side: "away", fair: 0.48 });
+  });
+  it("stays out when the gap looks like an error: an edge over 20¢, a mid 15¢ from Deuce, or a match in play", () => {
+    const run = (b, deuce, extra = {}) => { const s = newState(0), g = match(s); for (let m = 55; m > 40; m -= 0.5) step(s, g, pre(m, b, { deuce, ...extra })); return { n: deuceFills(g).length, why: g.deuceSkip }; };
+    expect(run(books(0.5, 0.51), 0.6)).toEqual({ n: 1, why: null });
+    expect(run(books(0.4, 0.41), 0.6)).toEqual({ n: 0, why: "Deuce is more than 15¢ from the market" });
+    expect(run(books(0.5, 0.51), 0.6, { inPlay: true })).toEqual({ n: 0, why: "match already in play" });
+    // A wide market can leave the mid near Deuce while one side's ask is a far bigger gap.
+    const wide = { home: mk(0.6, 0.61), away: { ...mk(0.18, 0.19), asks: [[0.19, 5000]] } };
+    expect(run(wide, 0.6)).toEqual({ n: 0, why: "edge over 20¢ looks wrong" });
   });
   it("stays out under the minimum edge, on low-data matches, and when turned off; the minimum edge is a rule", () => {
     const run = (deuce, extra = {}) => { const s = newState(0), g = match(s); for (let m = 55; m > 6; m -= 0.5) step(s, g, pre(m, books(0.5, 0.51), { deuce, ...extra })); return deuceFills(g).length; };
@@ -129,15 +142,15 @@ describe("the Deuce strategy", () => {
   });
   it("grades Deuce against the price on the same matches, teaches the tennis learner, and settles on Polymarket's result", () => {
     const s = newState(0), g = match(s);
-    for (let m = 55; m > 4; m -= 0.5) step(s, g, pre(m, books(0.4, 0.41), { deuce: 0.6 }));
+    for (let m = 55; m > 4; m -= 0.5) step(s, g, pre(m, books(0.5, 0.51), { deuce: 0.6 }));
     expect(g.forecast).toMatchObject({ deuce: 0.6 });
-    expect(g.forecast.pm).toBeCloseTo(0.405);
+    expect(g.forecast.pm).toBeCloseTo(0.505);
     expect(settle(s, g, [1, 0], T0 + 3 * 3600e3)).toMatchObject({ type: "settled", result: "home" });
-    expect(deuceFills(g)[0].pnl).toBeCloseTo(1 / (0.41 + 0.05 * 0.41 * 0.59) - 1, 3);
+    expect(deuceFills(g)[0].pnl).toBeCloseTo(1 / (0.51 + 0.05 * 0.51 * 0.49) - 1, 3);
     const b = Object.fromEntries(predictorBoard(s).map(r => [r.name, r]));
     expect(Object.keys(b)).toEqual(["tennis Polymarket", "tennis Deuce"]);
-    expect(b["tennis Deuce"].gain).toBeCloseTo(-Math.log(0.405) + Math.log(0.6), 3);
-    expect(s.models.tennis.rows[0]).toMatchObject({ y: 1, f: { pm: 0.405, deuce: 0.6 } });
+    expect(b["tennis Deuce"].gain).toBeCloseTo(-Math.log(0.505) + Math.log(0.6), 3);
+    expect(s.models.tennis.rows[0]).toMatchObject({ y: 1, f: { pm: 0.505, deuce: 0.6 } });
     expect(Object.keys(s.models.tennis.rows[0].f)).toEqual(["pm", "deuce"]);
     expect(s.models.tennis.w).toHaveLength(3);
   });
@@ -146,5 +159,15 @@ describe("the Deuce strategy", () => {
     for (let m = 100; m > 4; m -= 1) step(s, g, pre(m, books(0.3, 0.31), { noTrade: "no Deuce forecast" }));
     settle(s, g, [0, 1], T0 + 3 * 3600e3);
     expect(g.path).toBeUndefined(); expect(g.status).toBe("settled");
+  });
+});
+
+describe("a stale Deuce file", () => {
+  it("stops the forecaster and every bet on the match, with the reason", () => {
+    // run.mjs passes deuce: null and noTrade "Deuce forecast is stale" when Deuce's generated_at is over 3 hours old.
+    const s = newState(0), g = match(s);
+    for (let m = 55; m > 4; m -= 0.5) step(s, g, pre(m, books(0.5, 0.51), { deuce: null, noTrade: "Deuce forecast is stale" }));
+    expect(g.fills).toEqual([]); expect(g.skip).toBe("Deuce forecast is stale");
+    expect(g.forecast.deuce).toBeNull();
   });
 });

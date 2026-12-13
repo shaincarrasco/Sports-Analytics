@@ -5,7 +5,7 @@
 // Since 2026-12-13 it follows the rules in force (bot/rules.mjs: stakes, edges, price bounds, switches) and plans the Deuce
 // tennis bet. Pure: no clock, no network.
 import { allIn } from "../scripts/lib/edge.mjs";
-import { LIMITS } from "./engine.mjs";
+import { DEUCE_SANITY, LIMITS } from "./engine.mjs";
 import { learnerBet, predict } from "./learner.mjs";
 import { DEFAULT_RULES, resolve } from "./rules.mjs";
 import { gameName, sportOf } from "./sports.mjs";
@@ -41,7 +41,7 @@ export function plan(state, g, now, rules = DEFAULT_RULES) {
   const noMarket = g.skip ?? "no two-sided market yet";
   const bets = [];
   // Stopped by the rules (a strategy or the sport off) or for this game (no Deuce forecast): said plainly, nothing planned.
-  const off = k => (R.on[k] === false ? "Turned off in the rules." : R.sports[sport] === false ? "This sport is turned off in the rules." : g.skip === "no Deuce forecast" ? "No bet: Deuce has no forecast for this match (most Challenger and ITF matches)." : null);
+  const off = k => (R.on[k] === false ? "Turned off in the rules." : R.sports[sport] === false ? "This sport is turned off in the rules." : g.skip === "no Deuce forecast" ? "No bet: Deuce has no forecast for this match (most Challenger and ITF matches)." : g.skip === "Deuce forecast is stale" ? "No bet: Deuce's forecasts are more than 3 hours old." : null);
 
   // Resting bid: a coin-flip side, 5 shares at the best bid, from 2 hours out until 5 minutes before the start.
   {
@@ -92,12 +92,15 @@ export function plan(state, g, now, rules = DEFAULT_RULES) {
     else if (g.pending?.strat === k) bets.push({ strat: k, status: "waiting", side: g.pending.side, team: g[g.pending.side], price: g.pending.limit, usd: g.pending.usd, at: g.pending.t, why: `Order in: Deuce has ${g[g.pending.side]} at ${pct(g.pending.fair)}.` });
     else if (now > close) bets.push({ strat: k, status: "missed", at: open, until: close, why: `No bet: Deuce didn't beat the price by ${need} at the time.` });
     else if (d == null) bets.push({ strat: k, status: "none", at: open, until: close, why: "No bet: Deuce has no forecast for this match." });
+    else if (g.deuceSkip) bets.push({ strat: k, status: "none", at: open, until: close, chance: r4(d), why: `No bet: ${g.deuceSkip}, which usually means a wrong start time, a mismatched pairing or a withdrawal.` });
     else if (L?.lowData) bets.push({ strat: k, status: "none", at: open, until: close, chance: r4(d), why: "No bet: Deuce has too few past matches on one of the players to trust its number." });
     else if (fair == null) bets.push({ strat: k, status: "none", at: open, until: close, why: `Not at these numbers: ${noMarket}.` });
     else {
       const opts = ["home", "away"].filter(s => ask[s] != null && ask[s] >= LIMITS.minPrice && ask[s] <= LIMITS.maxPrice).map(s => { const p = s === "home" ? d : 1 - d; return { side: s, p, ask: ask[s], edge: p - cost(ask[s]) }; }).sort((a, b) => b.edge - a.edge);
       const b = opts[0], fav = d >= 0.5 ? "home" : "away";
-      if (b && b.edge >= R.deuce.minEdge - 1e-9) bets.push({ strat: k, status: "planned", side: b.side, team: g[b.side], price: b.ask, usd, pays: r2(usd / cost(b.ask)), chance: r4(b.p), edge: r4(b.edge), at: open, until: close, why: `Deuce has ${g[b.side]} at ${pct(b.p)}, ${Math.round(b.edge * 100)}¢ above the ${cents(b.ask)} price plus fee. $${usd} would pay $${(usd / cost(b.ask)).toFixed(2)}.` });
+      const odd = Math.abs(fair - d) > DEUCE_SANITY.maxGap + 1e-9 ? `Deuce is more than ${Math.round(DEUCE_SANITY.maxGap * 100)}¢ from the market` : b && b.edge > DEUCE_SANITY.maxEdge + 1e-9 ? `an edge over ${Math.round(DEUCE_SANITY.maxEdge * 100)}¢ looks wrong` : null;
+      if (odd) bets.push({ strat: k, status: "none", at: open, until: close, chance: r4(d), why: `No bet at these numbers: ${odd}, which usually means a wrong start time, a mismatched pairing or a withdrawal.` });
+      else if (b && b.edge >= R.deuce.minEdge - 1e-9) bets.push({ strat: k, status: "planned", side: b.side, team: g[b.side], price: b.ask, usd, pays: r2(usd / cost(b.ask)), chance: r4(b.p), edge: r4(b.edge), at: open, until: close, why: `Deuce has ${g[b.side]} at ${pct(b.p)}, ${Math.round(b.edge * 100)}¢ above the ${cents(b.ask)} price plus fee. $${usd} would pay $${(usd / cost(b.ask)).toFixed(2)}.` });
       else bets.push({ strat: k, status: "none", side: fav, team: g[fav], chance: r4(fav === "home" ? d : 1 - d), at: open, until: close, why: `No bet at these numbers: Deuce has ${g[fav]} at ${pct(fav === "home" ? d : 1 - d)}, too close to the price (${pct(fav === "home" ? fair : 1 - fair)}). It needs a ${need} edge after the fee.` });
     }
   }

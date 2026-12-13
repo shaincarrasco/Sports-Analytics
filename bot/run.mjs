@@ -6,7 +6,7 @@
 // node bot/run.mjs            run forever          node bot/run.mjs --once     one pass, then exit
 // HOOPS_BOT_DIR / HOOPS_BOT_PORT override the data folder and port.
 import { execFile, spawn } from "node:child_process";
-import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,10 +20,11 @@ import { publish, snapshot } from "./publish.mjs";
 import { betText, whyShort } from "./why.mjs";
 import { SPORTS, bookHome, espnPredictor, gameName, scoreboardUrls, sportOf, summaryUrl } from "./sports.mjs";
 import { backfill } from "./learner.mjs";
-import { coverage, deuceMatches, openTennis, pairTennis, tennisState } from "./tennis.mjs";
+import { coverage, deuceGeneratedAt, deuceMatches, deuceStale, openTennis, pairTennis, tennisState } from "./tennis.mjs";
 import { watchConfig, writeRules } from "./config.mjs";
 import { DEFAULT_RULES, FIELDS, STRATEGY_INFO, gate, settledToday } from "./rules.mjs";
 import { startServer } from "./server.mjs";
+import { settleAction, settleQueue } from "./settling.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIR = process.env.HOOPS_BOT_DIR ?? join(homedir(), ".hoops-bot"), PORT = Number(process.env.HOOPS_BOT_PORT ?? 4790);
@@ -43,7 +44,18 @@ const state = (await readJson(STATE, null)) ?? newState(Date.now());
 const config = {};
 const ledger = row => { dirty = true; return appendFile(join(DIR, "ledger.jsonl"), JSON.stringify({ t: new Date().toISOString(), ...row }) + "\n"); };
 const settings = watchConfig({ dir: DIR, config, state, ledger, log });
-await settings.check();
+try { await settings.check(); }
+catch (e) {
+  if (e.code !== "CONFIG") throw e;
+  // A broken config.json at startup: refuse to run rather than guess, say so in the log and (on a Mac) once per edit as a banner.
+  log(`NOT STARTING: ${e.message}`);
+  const mark = join(DIR, ".config-error"), sig = String((await stat(join(DIR, "config.json")).catch(() => ({ mtimeMs: 0 }))).mtimeMs);
+  if (process.platform === "darwin" && (await readFile(mark, "utf8").catch(() => "")) !== sig) {
+    await writeFile(mark, sig).catch(() => {});
+    await new Promise(r => execFile("/usr/bin/osascript", ["-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", "Paper bot not started", e.message.slice(0, 220)], () => r()));
+  }
+  process.exit(1);
+}
 // Ledgers from before outages were recorded: find them once in the balance samples, while those are still 10 minutes apart.
 if (!state.offline) { state.offline = []; for (let i = 1; i < state.equity.length; i++) if (state.equity[i][0] - state.equity[i - 1][0] > OFFLINE_MS) state.offline.push([state.equity[i - 1][0], state.equity[i][0]]); }
 // Tapping a phone push opens the site's bot page, whose first tab lists every open bet with its payout and reason.
@@ -58,11 +70,11 @@ const SITE = config.site ?? "https://shaincarrasco.github.io/Sports-Analytics/d1
 // Deuce's tennis forecasts come from the same site's tennis app, at most every 20 minutes (CI refreshes it hourly). A failed
 // fetch keeps the last good copy; with none, every tennis match is watched but not bet ("no Deuce forecast").
 const ROOT = config.siteRoot ?? SITE.replace(/\/d1-hoops\/?$/, "");
-let deuce = [], deuceAt = 0, deuceError = null;
+let deuce = [], deuceAt = 0, deuceError = null, deuceMade = null;
 async function loadDeuce(now) {
   if (now - deuceAt < 20 * 60e3) return;
   deuceAt = now;
-  try { deuce = deuceMatches(await getJson(`${ROOT}/tennis/data/app/predictions.json`, { tries: 1 })); if (deuceError) log("Deuce feed back"); deuceError = null; }
+  try { const file = await getJson(`${ROOT}/tennis/data/app/predictions.json`, { tries: 1 }); deuce = deuceMatches(file); deuceMade = deuceGeneratedAt(file); if (deuceError) log("Deuce feed back"); deuceError = null; }
   catch (e) { if (e.message !== deuceError) log(`Deuce feed failed (${e.message}); keeping ${deuce.length} matches`); deuceError = e.message; }
 }
 let dhr = new Map(), dhrAt = 0;
@@ -127,8 +139,9 @@ async function pass() {
   }
   const events = eventsBy.get("cbb") ?? new Map();
   // Games the bot already holds stay paired even after Polymarket drops them from the open list.
-  // Polymarket leaves some finished tennis markets open for days without taking orders: those are left out.
-  const tennis = pairTennis(pm.filter(g => g.sport === "tennis" && !g.closed && !(g.accepting === false && now - Date.parse(g.start) > 6 * 3600e3)), deuce).map(p => ({ ...p, espn: null, sport: "tennis" }));
+  // Polymarket leaves some finished tennis markets open for days: a match 6 hours past its start that the bot doesn't hold
+  // is left out (bot/settling.mjs drops such untouched matches, so this keeps them from coming back).
+  const tennis = pairTennis(pm.filter(g => g.sport === "tennis" && !g.closed && !(now - Date.parse(g.start) > 6 * 3600e3 && !state.games[g.slug])), deuce).map(p => ({ ...p, espn: null, sport: "tennis" }));
   if (tennis.length || !state.tennisCoverage) state.tennisCoverage = { ...coverage(tennis.filter(p => tennisState(p, now) !== "post")), at: now };
   const pairs = [...[...eventsBy].flatMap(([sport, m]) => pairGames(pm.filter(g => g.sport === sport && !g.closed), [...m.values()]).map(p => ({ ...p, sport }))), ...tennis].filter(p => stateOf(p, now) !== "post" || state.games[p.pm.slug]);
   await loadEspnModel(pairs.filter(p => p.espn), now);
@@ -158,7 +171,12 @@ async function pass() {
     const books2 = { home: bookFor(p, "home"), away: bookFor(p, "away") };
     const ctx = espn
       ? { now: Date.now(), phase, period: espn.period, clock: espn.clock, margin: espn.home.score - espn.away.score, line: lines.get(p.pm.slug), dhr: p.sport === "cbb" ? dhr.get(espn.id) ?? null : null, espn: espnModel.get(`${p.sport}:${espn.id}`)?.p ?? null, book: bookHome(espn.odds), books: books2 }
-      : { now: Date.now(), phase, period: null, clock: null, margin: null, line: null, dhr: null, espn: null, book: null, deuce: p.deuceHome, lowData: p.deuce?.lowData ?? false, noTrade: p.deuce ? null : "no Deuce forecast", books: books2 };
+      : (() => {
+        // Deuce older than 3 hours (its generated_at) is neither a forecast nor a reason to bet. A match Polymarket or Deuce
+        // shows in play is not a pregame bet, whatever the listed start says.
+        const stale = !!p.deuce && deuceStale(deuceMade, now);
+        return { now: Date.now(), phase, period: null, clock: null, margin: null, line: null, dhr: null, espn: null, book: null, deuce: stale ? null : p.deuceHome, lowData: p.deuce?.lowData ?? false, inPlay: !!p.pm.live || p.deuce?.status === "live", noTrade: !p.deuce ? "no Deuce forecast" : stale ? "Deuce forecast is stale" : null, books: books2 };
+      })();
     Object.assign(ctx, { rules: rules.rules, rulesVersion: rules.version, block });
     for (const e of step(state, g, ctx)) {
       await ledger(e);
@@ -186,25 +204,29 @@ async function pass() {
     if (ev.done && ev.home.score !== ev.away.score) grade(state, ev.id, ev.home.score, ev.away.score);
     else if (/POSTPONED|CANCELED/.test(ev.name)) voidGame(state, ev.id);
   }
-  const tennisBy = new Map(tennis.map(p => [p.pm.slug, p]));
+  const tennisBy = new Map(tennis.map(p => [p.pm.slug, p])), due = [];
   for (const g of Object.values(state.games)) {
     if (g.status !== "watch") continue;
-    let over, every = 2 * 60e3;
+    let over, signal;
     if (sportOf(g) === "tennis") {
-      // No scoreboard: ask Polymarket once Deuce or Polymarket says the match is over, or it has dropped off the open list,
-      // or 3 hours after the listed start (then every 15 minutes: start times are only a guide in tennis).
-      const p = tennisBy.get(g.slug), done = p ? tennisState(p, now) === "post" : true;
-      over = done || now - Date.parse(g.start) > 3 * 3600e3;
-      if (!done) every = 15 * 60e3;
+      // No scoreboard: worth asking once Deuce or Polymarket says the match is over, or it has dropped off the open list,
+      // or 3 hours after the listed start (start times are only a guide in tennis).
+      const p = tennisBy.get(g.slug);
+      signal = p ? tennisState(p, now) === "post" : true;
+      over = signal || now - Date.parse(g.start) > 3 * 3600e3;
     } else {
       const ev = eventsBy.get(sportOf(g))?.get(g.espnId);
-      over = ev?.state === "post" || Date.now() - Date.parse(g.start) > 4 * 3600e3;
+      signal = ev?.state === "post";
+      over = signal || Date.now() - Date.parse(g.start) > 4 * 3600e3;
       if (ev?.state === "post" && ev.done) g.final ??= [ev.home.score, ev.away.score]; // home, away: for the site's game breakdowns
     }
-    if (!over || Date.now() - (g.askedAt ?? 0) < every) continue;
+    // bot/settling.mjs: how often to ask, at most 10 a pass, and when an untouched game is dropped.
+    const act = settleAction(g, { over, signal }, now);
+    if (act === "drop") delete state.games[g.slug];
+    else if (act === "ask") due.push(g);
+  }
+  for (const g of settleQueue(due)) {
     g.askedAt = Date.now();
-    // An untouched game Polymarket never settles (postponed, delisted) is dropped after three days; one with money in it is kept until it pays.
-    if (!g.fills.length && Date.now() - Date.parse(g.start) > 3 * 864e5) { delete state.games[g.slug]; continue; }
     const s = await settlement(g.slug);
     if (s) {
       const e = settle(state, g, [s[g.homeIdx], s[1 - g.homeIdx]], Date.now());
@@ -261,7 +283,7 @@ function view() {
   }).filter(Boolean);
   const sh = state.shouts, gr = sh.filter(s => s.result === "win" || s.result === "loss");
   const r = settings.current();
-  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, labels: Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label])), rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
+  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, labels: Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label])), rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, deuceMade, deuceStale: deuceStale(deuceMade, Date.now()), start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
     shouts: sh.slice(-60).reverse().map(s => ({ ...s, text: legText(s) })), shoutRecord: { graded: gr.length, units: gr.reduce((a, s) => a + s.profit, 0), closed: sh.filter(s => s.closeFair != null).length, clv: (() => { const c = sh.filter(s => s.closeFair != null); return c.length ? c.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / c.length : null; })() },
     parlays: state.parlays.slice(-20).reverse().map(p => ({ ...p, legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })) };
 }
@@ -304,7 +326,7 @@ while (!stop) {
     const tp = last.pairs.filter(p => p.sport === "tennis"), why = {};
     for (const p of tp) { const g = state.games[p.pm.slug], k = g?.skip ?? (g?.fills.length ? "bet" : stateOf(p) === "pre" ? "watching" : "started or over"); why[k] = (why[k] ?? 0) + 1; }
     log(`equity $${(last.equity ?? state.cash).toFixed(2)}, pairs ${last.pairs.length}, legs ${last.legs.length}, rules ${settings.current().version}${last.stop ? ` (${last.stop.reason})` : ""}`);
-    log(`tennis: ${tp.length} Polymarket matches watched, ${tp.filter(p => p.deuce).length} paired with Deuce (${deuce.length} Deuce matches loaded${deuceError ? `, feed error: ${deuceError}` : ""}); ${Object.entries(why).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+    log(`tennis: ${tp.length} Polymarket matches watched, ${tp.filter(p => p.deuce).length} paired with Deuce (${deuce.length} Deuce matches loaded, made ${deuceMade ? new Date(deuceMade).toISOString() : "?"}${deuceStale(deuceMade, Date.now()) ? ", STALE" : ""}${deuceError ? `, feed error: ${deuceError}` : ""}); ${Object.entries(why).map(([k, n]) => `${n} ${k}`).join(", ")}`);
     for (const p of tp.filter(p => p.deuce)) log(`  ${p.pm.tournament}: ${p.pm.players.join(" vs ")} ${p.pm.start} = Deuce ${p.deuce.id} (${p.deuce.p1} vs ${p.deuce.p2}, home ${Math.round(p.deuceHome * 100)}%${p.deuce.lowData ? ", low data" : ""})`);
     process.exit(0);
   }

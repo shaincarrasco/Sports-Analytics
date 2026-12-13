@@ -40,7 +40,7 @@ describe("config.json hot reload", () => {
     try {
       await write(dir, { rules: { paused: true } }, 1000);
       const w = watchConfig({ dir, config, state });
-      await w.check();
+      await w.check(); // a good first read; later bad edits keep it
       expect(w.current().rules.paused).toBe(true);
       await write(dir, "{ not json", 2000);
       expect((await w.check()).error).toMatch(/isn't valid JSON/);
@@ -49,6 +49,17 @@ describe("config.json hot reload", () => {
       expect((await w.check()).error).toMatch(/Rules in config.json not used: Market favourite: stake must be between/);
       expect(w.current().rules.strategies.picks.usd).toBe(2);
       expect(state.rulesLog).toHaveLength(1);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  });
+  it("refuses to start on a broken config.json or invalid rules at the first read", async () => {
+    const dir = await tmp();
+    try {
+      await write(dir, "{ \"ntfy\": ", 1000);
+      await expect(watchConfig({ dir, config: {}, state: newState(0) }).check()).rejects.toMatchObject({ code: "CONFIG", message: expect.stringMatching(/isn't valid JSON.*start the bot again/) });
+      await write(dir, { rules: { strategies: { picks: { usd: 50 } } } }, 2000);
+      await expect(watchConfig({ dir, config: {}, state: newState(0) }).check()).rejects.toMatchObject({ code: "CONFIG", message: expect.stringMatching(/can't be used: Market favourite: stake must be between/) });
+      await write(dir, [1, 2], 3000);
+      await expect(watchConfig({ dir, config: {}, state: newState(0) }).check()).rejects.toMatchObject({ code: "CONFIG" });
     } finally { await rm(dir, { recursive: true, force: true }); }
   });
   it("starts from an old ledger and config with no rules at all, unchanged", async () => {

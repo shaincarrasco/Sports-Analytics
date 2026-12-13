@@ -17,6 +17,7 @@ export type Rules = {
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object | null ? DeepPartial<NonNullable<T[K]>> | (null extends T[K] ? null : never) : T[K] };
 export type RulesInput = DeepPartial<Rules>;
 export type Field = { path: string[]; group: string; kind: "bool" | "usd" | "edge" | "price" | "frac" | "int"; label: string; short: string; nullable?: boolean; nullText?: string; min?: number; max?: number };
+export const PER_BET_MAX: number;
 export const SPORT_KEYS: SportKey[];
 export const SPORT_NAMES: Record<SportKey, string>;
 export const STRATEGY_INFO: Record<StrategyKey, { label: string; plain: string; sports: SportKey[] }>;

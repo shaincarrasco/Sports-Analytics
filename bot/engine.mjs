@@ -28,6 +28,8 @@ export const LIMITS = {
   maxFills: { live_blend: 3, every_game: 1, maker_join: 1, picks: 1, learner: 1, deuce: 1 }, sampleMs: 3 * 60e3, retired: ["every_game"],
   pathMs: { pre: 15 * 60e3, live: 2 * 60e3 }, pathMax: 240,
 };
+/** The Deuce strategy's sanity limits (since 2026-12-13): beyond these the gap is more likely an error than an edge. */
+export const DEUCE_SANITY = { maxEdge: 0.2, maxGap: 0.15 };
 export const STRATEGIES = ["maker_join", "live_blend", "picks", "learner", "deuce", "every_game"];
 export { riding };
 const r4 = v => Math.round(v * 1e4) / 1e4;
@@ -91,20 +93,27 @@ export function step(state, g, ctx) {
     if (path.length > LIMITS.pathMax) g.path = path.filter((p, i) => p[2] != null || i % 2 === 0 || i === path.length - 1).slice(-LIMITS.pathMax);
   }
 
+  // 0. The rules first: a switch turned off (paused, a loss limit, the sport, the strategy, no Deuce forecast) or money riding
+  // over the cap pulls the waiting bid and cancels the order in before anything can fill. Nothing fills after the switch.
+  const stopped = ctx.noTrade ?? ctx.block ?? (R.sports[sportKey(g)] === false ? "sport turned off in the rules" : null);
+  const overCap = R.maxOpenUsd != null && riding(state) > R.maxOpenUsd + 1e-9;
+  if (g.resting && (stopped || overCap || !R.on.maker_join)) g.resting = null;
+  if (g.pending && (stopped || overCap || R.on[g.pending.strat] === false)) g.pending = null;
+
   // 1. A resting bid fills only when the best ask has come down to it. Pulled 5 minutes before the tip, or if the game is live.
   if (g.resting) {
     const b = books[g.resting.side];
     if (b?.ask != null && b.ask <= g.resting.price + 1e-9 && now > g.resting.t) {
       const { side, price, shares, rules: v } = g.resting; g.resting = null;
       ev.push(recordFill(state, g, { t: now, strat: "maker_join", role: "maker", side, price, shares, fee: 0, cost: r4(price * shares), fair: fair != null ? r4(side === "home" ? fair : 1 - fair) : null, ...meta, ...(v != null ? { rules: v } : {}) }));
-    } else if (ctx.phase !== "pre" || toTip < 5 * 60e3 || ctx.block || ctx.noTrade || !R.on.maker_join || R.sports[sportKey(g)] === false) g.resting = null; // stopped by the rules: pulled
+    } else if (ctx.phase !== "pre" || toTip < 5 * 60e3) g.resting = null;
     else if (b?.bid != null && b.bid > g.resting.price + 1e-9) g.resting = null; // outbid: rejoin below. A bid that drops under ours leaves us exposed, as it would for real.
   }
 
   // 2. A taker order decided at an earlier look.
   if (g.pending) {
     const o = g.pending;
-    if (now - o.t > LIMITS.pendingMs || ctx.phase === "post" || ctx.block) g.pending = null;
+    if (now - o.t > LIMITS.pendingMs || ctx.phase === "post") g.pending = null;
     else if (now > o.t) {
       g.pending = null;
       const net = o.usd, b = books[o.side], w = b ? walkAsks(b.asks, net) : null;
@@ -124,7 +133,6 @@ export function step(state, g, ctx) {
   if (spread > LIMITS.maxSpread + 1e-9) { g.skip = `spread ${Math.round(spread * 100)}c`; return ev; }
   g.skip = null;
   // The rules can stop new bets everywhere (paused, a loss limit), in one sport, or in this game (no Deuce forecast).
-  const stopped = ctx.noTrade ?? ctx.block ?? (R.sports[sportKey(g)] === false ? "sport turned off in the rules" : null);
   if (stopped) g.skip = stopped; // still looks (prices, the live model's samples), but starts nothing
   const edgeOf = (side, fh) => { const f = side === "home" ? fh : 1 - fh, ask = books[side].ask; return { side, f, ask, edge: f - allIn(ask, g.feeRate) }; };
   const inRange = (x, lo = LIMITS.minPrice, hi = LIMITS.maxPrice) => x.ask >= lo && x.ask <= hi;
@@ -149,9 +157,12 @@ export function step(state, g, ctx) {
       if (bid >= 0.05 && bid <= 0.95 && room(state, g, bid * shares) && !capped(bid * shares)) g.resting = { side: g.makerSide, price: bid, shares, t: now, ...stamp };
     }
     // Deuce, the site's tennis model, 60 to 5 minutes out: its chance for a player beats the price plus fee by the minimum edge.
+    // An edge over 20 cents, a market already in play, or a mid more than 15 cents from Deuce usually means a wrong start
+    // time, a mis-pairing or a withdrawal, not a bargain: the bot stays out and says so (g.deuceSkip).
     if (tennis && ctx.deuce != null && !ctx.lowData && toTip < 60 * 60e3 && toTip > 5 * 60e3 && !count(g, "deuce")) {
       const x = ["home", "away"].map(s => edgeOf(s, ctx.deuce)).filter(y => inRange(y)).sort((a, b) => b.edge - a.edge)[0];
-      if (x && x.edge >= R.deuce.minEdge - 1e-9) order("deuce", x, R.deuce.usd);
+      g.deuceSkip = ctx.inPlay ? "match already in play" : Math.abs(fair - ctx.deuce) > DEUCE_SANITY.maxGap + 1e-9 ? `Deuce is more than ${Math.round(DEUCE_SANITY.maxGap * 100)}¢ from the market` : x && x.edge > DEUCE_SANITY.maxEdge + 1e-9 ? `edge over ${Math.round(DEUCE_SANITY.maxEdge * 100)}¢ looks wrong` : null;
+      if (x && !g.deuceSkip && x.edge >= R.deuce.minEdge - 1e-9) order("deuce", x, R.deuce.usd);
     }
     // The Picks page's pick is the market favourite: $2 on it, 30 to 10 minutes before the start.
     if (toTip < 30 * 60e3 && toTip > 10 * 60e3 && !count(g, "picks")) { const x = edgeOf(fair >= 0.5 ? "home" : "away", fair); if (inRange(x, R.picks.minPrice, R.picks.maxPrice)) order("picks", x, R.picks.usd); }
