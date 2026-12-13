@@ -127,8 +127,9 @@ async function pass() {
   }
   const events = eventsBy.get("cbb") ?? new Map();
   // Games the bot already holds stay paired even after Polymarket drops them from the open list.
-  const tennis = pairTennis(pm.filter(g => g.sport === "tennis" && !g.closed), deuce).map(p => ({ ...p, espn: null, sport: "tennis" }));
-  if (tennis.length || !state.tennisCoverage) state.tennisCoverage = { ...coverage(tennis), at: now };
+  // Polymarket leaves some finished tennis markets open for days without taking orders: those are left out.
+  const tennis = pairTennis(pm.filter(g => g.sport === "tennis" && !g.closed && !(g.accepting === false && now - Date.parse(g.start) > 6 * 3600e3)), deuce).map(p => ({ ...p, espn: null, sport: "tennis" }));
+  if (tennis.length || !state.tennisCoverage) state.tennisCoverage = { ...coverage(tennis.filter(p => tennisState(p, now) !== "post")), at: now };
   const pairs = [...[...eventsBy].flatMap(([sport, m]) => pairGames(pm.filter(g => g.sport === sport && !g.closed), [...m.values()]).map(p => ({ ...p, sport }))), ...tennis].filter(p => stateOf(p, now) !== "post" || state.games[p.pm.slug]);
   await loadEspnModel(pairs.filter(p => p.espn), now);
   const lines = new Map(pairs.map(p => [p.pm.slug, p.espn?.state === "pre" && p.sport === "cbb" ? parseEspnLine(p.espn.odds) : null]));
@@ -260,15 +261,14 @@ function view() {
   }).filter(Boolean);
   const sh = state.shouts, gr = sh.filter(s => s.result === "win" || s.result === "loss");
   const r = settings.current();
-  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
+  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, labels: Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label])), rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
     shouts: sh.slice(-60).reverse().map(s => ({ ...s, text: legText(s) })), shoutRecord: { graded: gr.length, units: gr.reduce((a, s) => a + s.profit, 0), closed: sh.filter(s => s.closeFair != null).length, clv: (() => { const c = sh.filter(s => s.closeFair != null); return c.length ? c.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / c.length : null; })() },
     parlays: state.parlays.slice(-20).reverse().map(p => ({ ...p, legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })) };
 }
 
 // The dashboard and its Settings door (bot/server.mjs): POST /api/rules writes config.json atomically, then the rules are
 // re-read at once, logged and in force from the next look.
-const labels = Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label]));
-const rulesView = () => ({ ...settings.current(), defaults: DEFAULT_RULES, fields: FIELDS, strategies: STRATEGY_INFO, log: (state.rulesLog ?? []).slice(-50).reverse(), stop: gate(state, settings.current().rules, Date.now()), today: settledToday(state, Date.now()), riding: Math.round(riding(state) * 100) / 100, labels });
+const rulesView = () => ({ ...settings.current(), defaults: DEFAULT_RULES, fields: FIELDS, strategies: STRATEGY_INFO, log: (state.rulesLog ?? []).slice(-50).reverse(), stop: gate(state, settings.current().rules, Date.now()), today: settledToday(state, Date.now()), riding: Math.round(riding(state) * 100) / 100 });
 async function saveRules(rules) {
   await writeRules(DIR, rules);
   const r = await settings.check(true);

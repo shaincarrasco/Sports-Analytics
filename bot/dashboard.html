@@ -11,18 +11,34 @@ main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;mar
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}th:first-child,td:first-child{text-align:left}
 .note{border-left:3px solid var(--line);padding-left:12px;color:var(--mute);margin:12px 0}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 7px;border-radius:5px;display:none}
 .wrap{position:relative}svg{display:block;width:100%;height:200px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.bar.on{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}.bar b{font-size:16px}
+button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}button.main{background:var(--accent);border-color:var(--accent);color:var(--card)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.set fieldset{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0;padding:10px 14px}
+.set legend{font-weight:600;padding:0 4px}.set .plain{margin:0 0 8px}.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.row label{font-size:14px}.row input[type=number]{width:92px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);text-align:right}
+.row .def{grid-column:1/-1;font-size:12px;color:var(--mute)}.row.changed .def{color:var(--accent)}.unit{color:var(--mute);font-size:13px;margin-left:4px}
+.msg{min-height:1.4em}ul.log{list-style:none;margin:0;padding:0}ul.log li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}ul.log li:first-child{border-top:0}
 </style></head><body><main>
 <h1>Hoops paper bot</h1><p class="mute small" id="status" role="status">Loading</p>
+<div class="bar" id="pausebar"><b id="pausetext">Betting on</b><span class="small mute" id="stoptext"></span><button type="button" id="pausebtn" aria-pressed="false" disabled>Pause new bets</button></div>
 <div class="tiles" id="tiles"></div>
 <p class="note small">Paper money on real Polymarket prices. No orders are placed. No rule here has a proven edge (docs/parlay-advisor.md), so sizes stay small until a strategy earns "edge shown".</p>
 <h2>Equity</h2><div class="card wrap"><svg id="eq" role="img" aria-label="Equity over time"></svg><div id="tip"></div></div>
 <h2>By strategy</h2><div class="card scroll"><table id="board"></table></div>
-<p class="mute small">Range and verdict use one result per game. Coin-flip twin: same dollars, same moment, random side (taker fills only). Verdict needs a betting score of 20, which stays honest however often you look.</p>
+<p class="mute small">Range and verdict use one result per game. "Same money on a random side": every bet that paid the asking price has a shadow bet of the same dollars at the same moment on a side picked at random, as a yardstick. Verdict needs a betting score of 20, which stays honest however often you look.</p>
 <h2>Who predicts best</h2><div class="card scroll"><table id="pred"></table></div>
 <p class="mute small">Log loss on games since the bot started, lower is better. 0.693 is a coin flip. Pregame rows share the same games; so do the two live rows. Gain is the combined model against Polymarket's live price, per game.</p>
 <h2>Games</h2><div class="card scroll"><table id="games"></table></div>
 <h2>Shouts: DraftKings above Polymarket</h2><p class="mute small" id="srec"></p><div class="card scroll"><table id="shouts"></table></div>
 <h2>Parlay of the day</h2><div class="card scroll"><table id="parlays"></table></div>
+<h2 id="settings">Settings</h2>
+<p class="mute small">What the bot is allowed to do. Saved here, written to <code>~/.hoops-bot/config.json</code> and used from the bot's next look, no restart. Leave a box empty for the default shown under it. The public site can't change these.</p>
+<form id="rules" class="set" novalidate></form>
+<p><button type="button" class="main" id="save" disabled>Save</button> <button type="button" id="reset" disabled>Reset to defaults</button> <button type="button" id="undo" disabled>Undo unsaved changes</button></p>
+<p class="small msg" id="rulesmsg" role="status" aria-live="polite"></p>
+<h2>Change log</h2><div class="card"><ul class="log" id="rulelog"></ul></div>
 </main><script>
 const $=id=>document.getElementById(id),usd=v=>v==null?"-":(v<0?"-$":"$")+Math.abs(v).toFixed(2),sg=v=>v==null?"-":(v>=0?"+$":"-$")+Math.abs(v).toFixed(2),pct=(v,d=1)=>v==null?"-":(v>=0?"+":"")+(100*v).toFixed(d)+"%",am=a=>a>0?"+"+a:""+a;
 const when=t=>new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
@@ -45,13 +61,61 @@ async function tick(){try{const d=await(await fetch("/api",{cache:"no-store"})).
  const all=d.board[0],open=d.games.filter(g=>g.status==="watch"),traded=open.filter(g=>g.spent>0);
  $("tiles").replaceChildren(...[["Equity",usd(d.equity),sg(d.equity-d.start),tone(d.equity-d.start)],["Cash",usd(d.cash),`${usd(traded.reduce((s,g)=>s+g.spent,0))} in open games`],["Games settled",all.games,`${all.fills} fills`],["Realised",sg(all.pnl),`${pct(all.roi)} on ${usd(all.cost)}`,tone(all.pnl)],["Live now",open.filter(g=>g.state==="in").length,`${open.length} games watched`]].map(([l,v,s,c])=>{const t=document.createElement("div");t.className="tile";const a=document.createElement("span"),b=document.createElement("b"),k=document.createElement("span");a.className="mute small";a.textContent=l;b.textContent=v;k.className="small "+(c||"mute");k.textContent=s;t.append(a,b,k);return t}));
  chart(d.curve,d.start);
- table($("board"),["Strategy","Games","Fills","Won","Staked","P&L","ROI","95% range","Fees","Coin-flip twin","Verdict"],d.board.map(r=>[r.name,r.games,r.fills,r.wins,usd(r.cost),{t:sg(r.pnl),c:tone(r.pnl)},pct(r.roi),r.range?`${pct(r.range[0],0)} to ${pct(r.range[1],0)}`:"-",usd(r.fees),sg(r.twinPnl),r.verdict]));
+ const lab=k=>(d.labels||{})[k]||(k==="all"?"All":k);
+ $("pausetext").textContent=d.paused?"Paused: no new bets":"Betting on";$("pausebar").className="bar"+(d.paused||d.stop?" on":"");
+ $("stoptext").textContent=[d.stop&&!d.paused?`Stopped: ${d.stop.reason}.`:"",d.paused?"Open bets still settle.":"",d.rulesError||"",d.tennis?d.tennis.note:""].filter(Boolean).join(" ");
+ table($("board"),["Strategy","Games","Fills","Won","Staked","P&L","ROI","95% range","Fees","Same money on a random side","Verdict"],d.board.map(r=>[lab(r.name),r.games,r.fills,r.wins,usd(r.cost),{t:sg(r.pnl),c:tone(r.pnl)},pct(r.roi),r.range?`${pct(r.range[0],0)} to ${pct(r.range[1],0)}`:"-",usd(r.fees),sg(r.twinPnl),r.verdict]));
  table($("pred"),["Predictor","Games","Log loss","Gain on the price","95% range"],d.predictors.map(r=>[r.name,r.games,r.logLoss.toFixed(4),r.gain==null?"-":(r.gain>=0?"+":"")+r.gain.toFixed(4),r.range?r.range.map(v=>(v>=0?"+":"")+v.toFixed(4)).join(" to "):"-"]));
  const rank=g=>g.state==="in"?0:g.status==="watch"?1:2;
- table($("games"),["Game","State","Market","Combined","In","Trades","Waiting","P&L"],d.games.sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).slice(0,150).map(g=>[`${g.away} at ${g.home}`,g.state==="in"?`${g.as}-${g.hs}, ${g.period>2?"OT":g.period===2?"2nd":"1st"} ${Math.floor(g.clock/60)}:${String(Math.floor(g.clock%60)).padStart(2,"0")}`:g.status==="watch"?(g.state==="post"?"final, waiting for payout":when(g.start)):g.status,g.fair==null?"-":`${g.home} ${(100*g.fair).toFixed(0)}%`,g.liveFair==null?"-":(100*g.liveFair).toFixed(0)+"%",usd(g.spent),g.fills.map(f=>`${f.strat} ${g[f.side]} $${f.cost.toFixed(2)} @ ${(100*f.price).toFixed(0)}c`).join("; ")||"-",g.resting?`bid ${g[g.resting.side]} ${(100*g.resting.price).toFixed(0)}c`:g.pending??g.skip??"-",g.pnl==null?"-":{t:sg(g.pnl),c:tone(g.pnl)}]));
+ table($("games"),["Game","State","Market","Combined","In","Trades","Waiting","P&L"],d.games.sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).slice(0,150).map(g=>[g.game||`${g.away} at ${g.home}`,g.state==="in"?`${g.as}-${g.hs}, ${g.period>2?"OT":g.period===2?"2nd":"1st"} ${Math.floor(g.clock/60)}:${String(Math.floor(g.clock%60)).padStart(2,"0")}`:g.status==="watch"?(g.state==="post"?"final, waiting for payout":when(g.start)):g.status,g.fair==null?"-":`${g.home} ${(100*g.fair).toFixed(0)}%`,g.liveFair==null?"-":(100*g.liveFair).toFixed(0)+"%",usd(g.spent),g.fills.map(f=>`${lab(f.strat)}: ${g[f.side]} $${f.cost.toFixed(2)} at ${(100*f.price).toFixed(0)}¢`).join("; ")||"-",g.resting?`bid ${g[g.resting.side]} ${(100*g.resting.price).toFixed(0)}¢`:(g.pending?lab(g.pending):null)??g.skip??"-",g.pnl==null?"-":{t:sg(g.pnl),c:tone(g.pnl)}]));
  const r=d.shoutRecord;$("srec").textContent=`${r.graded} graded, ${r.units>=0?"+":""}${r.units.toFixed(2)} units at 1 unit each. Value at Polymarket's closing price: ${r.clv==null?"none yet":pct(r.clv)+" on "+r.closed}. Closing value is the early sign of a real edge.`;
  table($("shouts"),["Pick","Game","Price","Fair","Claimed","Expect","Called","Closing value","Result"],d.shouts.map(s=>[s.text,`${s.away} at ${s.home}`,am(s.american),(100*s.fair).toFixed(1)+"%",pct(s.ev),pct(s.keep),when(s.t),s.closeFair==null?"-":pct(s.closeFair*s.dec-1),s.result??"open"]));
  table($("parlays"),["Day","Legs","Pays","Chance","Claimed","Result"],d.parlays.map(p=>[p.day,p.legs.map(l=>`${l.text} ${am(l.american)}`).join(" + "),p.dec.toFixed(2)+"x",(100*p.prob).toFixed(0)+"%",pct(p.ev),p.result??"open"]));
 }catch(e){$("status").textContent="The bot is not answering.";$("status").className="small bad"}}
 tick();setInterval(tick,10000);
+
+// ---------- Settings: every rule with its plain label, current value and default (GET/POST /api/rules) ----------
+let R=null,dirtyForm=false;
+const getp=(o,p)=>p.reduce((v,k)=>v==null?undefined:v[k],o),setp=(o,p,v)=>{let x=o;p.slice(0,-1).forEach(k=>x=(x[k]??={}));x[p.at(-1)]=v};
+const scale=f=>f.kind==="edge"||f.kind==="price"?100:f.kind==="frac"?100:1,unit=f=>({usd:"$",edge:"¢",price:"¢",frac:"%",int:""})[f.kind]||"";
+const show=(f,v)=>v==null?(f.nullText||"none"):f.kind==="bool"?(f.path[0]==="paused"?(v?"yes":"no"):(v?"on":"off")):f.kind==="usd"?"$"+(Number.isInteger(v)?v:v.toFixed(2)):f.kind==="int"?String(v):Math.round(v*scale(f)*10)/10+unit(f);
+function el(tag,attrs={},text){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function build(){const form=$("rules");form.replaceChildren();const groups=new Map();
+ for(const f of R.fields){if(f.path[0]==="paused")continue;if(!groups.has(f.group))groups.set(f.group,[]);groups.get(f.group).push(f)}
+ const plain=Object.fromEntries(Object.values(R.strategies).map(s=>[s.label,s.plain]));
+ for(const [g,fs] of groups){const fsEl=el("fieldset");fsEl.append(el("legend",{},g));if(plain[g])fsEl.append(el("p",{class:"small mute plain"},plain[g]));
+  for(const f of fs){const id="r-"+f.path.join("-"),row=el("div",{class:"row"}),lab=el("label",{for:id},f.label),cur=getp(R.rules,f.path),def=getp(R.defaults,f.path);let inp;
+   if(f.kind==="bool"){inp=el("input",{type:"checkbox",id});inp.checked=!!cur}
+   else{inp=el("input",{type:"number",id,step:f.kind==="int"?"1":f.kind==="usd"?"0.25":"0.5",inputmode:"decimal"});if(cur!=null)inp.value=String(Math.round(cur*scale(f)*100)/100);inp.placeholder=def==null?(f.nullText||""):String(Math.round(def*scale(f)*100)/100)}
+   inp.dataset.path=JSON.stringify(f.path);inp.addEventListener("input",()=>{dirtyForm=true;mark()});
+   const wrap=el("span");if(f.kind==="usd")wrap.append(el("span",{class:"unit"},"$ "));wrap.append(inp);if(f.kind!=="bool"&&f.kind!=="usd"&&unit(f))wrap.append(el("span",{class:"unit"},unit(f)));
+   row.append(lab,wrap,el("span",{class:"def"},`Now ${show(f,cur)} · default ${show(f,def)}`));row.dataset.path=inp.dataset.path;fsEl.append(row)}
+  form.append(fsEl)}
+ mark()}
+function readForm(){const out={},errs=[];for(const inp of $("rules").querySelectorAll("input")){const p=JSON.parse(inp.dataset.path),f=R.fields.find(x=>x.path.join()===p.join());let v;
+  if(f.kind==="bool")v=inp.checked;else if(inp.value.trim()===""){v=f.nullable?null:getp(R.defaults,p)}else{v=Number(inp.value)/scale(f);if(!Number.isFinite(v))errs.push(`${f.group}: ${f.label}`)}
+  if(f.kind!=="bool"&&v!=null)v=Math.round(v*1e4)/1e4;
+  if(JSON.stringify(v)!==JSON.stringify(getp(R.defaults,p)))setp(out,p,v)}
+ if(R.rules.paused)out.paused=true;return{rules:out,errs}}
+function mark(){for(const row of $("rules").querySelectorAll(".row")){const p=JSON.parse(row.dataset.path),inp=row.querySelector("input"),f=R.fields.find(x=>x.path.join()===p.join()),cur=getp(R.rules,p);
+  const v=f.kind==="bool"?inp.checked:inp.value.trim()===""?(f.nullable?null:getp(R.defaults,p)):Math.round(Number(inp.value)/scale(f)*1e4)/1e4;row.classList.toggle("changed",JSON.stringify(v)!==JSON.stringify(cur))}
+ $("save").disabled=!dirtyForm;$("undo").disabled=!dirtyForm}
+function showRules(){$("pausebtn").disabled=false;$("reset").disabled=false;$("pausebtn").textContent=R.rules.paused?"Resume betting":"Pause new bets";$("pausebtn").setAttribute("aria-pressed",String(!!R.rules.paused));
+ const log=$("rulelog");log.replaceChildren();if(!R.log.length)log.append(el("li",{class:"mute"},"No changes yet"));
+ for(const e of R.log){const li=el("li");li.append(el("span",{class:"mute small"},`${when(e.at)} · version ${e.version}: `),document.createTextNode(e.diff.length?e.diff.join("; "):"no change"));log.append(li)}
+ if(R.error)$("rulesmsg").textContent=R.error}
+async function loadRules(){try{R=await(await fetch("/api/rules",{cache:"no-store"})).json();showRules();if(!dirtyForm)build()}catch(e){$("rulesmsg").textContent="Couldn't load the settings."}}
+async function post(rules,what){$("rulesmsg").textContent="Saving";for(const b of ["save","reset","pausebtn"])$(b).disabled=true;
+ try{const r=await fetch("/api/rules",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rules}),cache:"no-store"}),d=await r.json();
+  if(!r.ok){$("rulesmsg").textContent=`${d.error||"Not saved."} ${(d.errors||[]).join(" ")}`;$("rulesmsg").className="small msg bad";return}
+  dirtyForm=false;$("rulesmsg").className="small msg good";$("rulesmsg").textContent=`${what}. ${d.diff.length?d.diff.join("; ")+".":"Nothing changed."}`;await loadRules();build();tick()}
+ catch(e){$("rulesmsg").className="small msg bad";$("rulesmsg").textContent="The bot is not answering; nothing was saved."}
+ finally{$("pausebtn").disabled=false;$("reset").disabled=false;mark()}}
+$("save").onclick=()=>{const {rules,errs}=readForm();if(errs.length){$("rulesmsg").className="small msg bad";$("rulesmsg").textContent="Check: "+errs.join("; ");return}post(rules,"Saved")};
+$("reset").onclick=()=>{if(confirm("Put every setting back to its default (paused off too)?"))post({},"Back to defaults")};
+$("undo").onclick=()=>{dirtyForm=false;build();$("rulesmsg").textContent=""};
+// The pause switch keeps every other saved setting as it is (unsaved edits in the form are dropped).
+$("pausebtn").onclick=()=>{const base=readSaved();if(R.rules.paused)delete base.paused;else base.paused=true;post(base,R.rules.paused?"Betting resumed":"Paused")};
+function readSaved(){const out={};for(const f of R.fields){const v=getp(R.rules,f.path);if(JSON.stringify(v)!==JSON.stringify(getp(R.defaults,f.path)))setp(out,f.path,v)}return out}
+loadRules();setInterval(()=>{if(!dirtyForm)loadRules()},30000);
 </script></body></html>
