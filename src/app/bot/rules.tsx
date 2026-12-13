@@ -180,7 +180,7 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
 
       <div className="space-y-2">
         <button type="button" className="btn btn-primary min-h-[40px] px-4 text-[13.5px]" onClick={copy} aria-describedby="copy-how">{copied ? "Copied" : "Copy as bot settings"}</button>
-        <p id="copy-how" className="text-[12.5px] text-mute">Paste it into the bot&apos;s own dashboard: on the Mac or Pi running the bot, open <code className="text-ink">{DASHBOARD}</code>, then Settings.{v2 ? "" : " The Settings panel comes with the bot update."} This site can&apos;t change the bot.</p>
+        <p id="copy-how" className="text-[12.5px] text-mute">On the Mac or Pi running the bot, set these in the dashboard&apos;s Settings (<code className="text-ink">{DASHBOARD}</code>), or paste them as the <code className="text-ink">rules</code> entry of <code className="text-ink">~/.hoops-bot/config.json</code>, which the bot reloads on save.{v2 ? "" : " Both come with the bot update."} This site can&apos;t change the bot.</p>
         {show && (
           <div className="space-y-2">
             {out.notes.length > 0 && <ul className="list-disc space-y-0.5 pl-5 text-[12.5px] text-mute">{out.notes.map(n => <li key={n}>{n}</li>)}</ul>}

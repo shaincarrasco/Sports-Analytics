@@ -20,7 +20,7 @@ export type OnNow = { slug: string; sport: SportKey; espnId: string | null; home
 export type Betable = OnNow & { sources?: Plan["sources"] };
 export type GameFill = { strat: string; side: Side; team: string; price: number; cost: number; pnl: number | null; t: number; phase: string | null; left: number | null; score: number | null; why: string };
 export type Game = {
-  slug: string; sport: SportKey; espnId: string | null; away: string; home: string; start: string; settledAt: number; result: Side | "void";
+  slug: string; sport: SportKey; espnId: string | null; game?: string; away: string; home: string; start: string; settledAt: number; result: Side | "void";
   final: [number, number] | null; spent: number; pnl: number; skip: string | null; tip: number | null; lp: number | null;
   f: { pm: number | null; espn: number | null; dhr: number | null; book: number | null } | null; fills: GameFill[]; path: Path;
 };
@@ -69,7 +69,7 @@ export const cents = (p: number) => `${Math.round(p * 100)}¢`;
 export const american = (a: number) => (a > 0 ? `+${a}` : `${a}`);
 export const football = (s?: string) => s === "nfl" || s === "cfb";
 /** "Alcorn St at FGCU"; a tennis match has no home court: "Emma Navarro vs Linda Noskova". */
-export const matchup = (g: { away: string; home: string; sport?: string | null }) => (g.sport === "tennis" ? `${g.away} vs ${g.home}` : `${g.away} at ${g.home}`);
+export const matchup = (g: { away: string; home: string; sport?: string | null; game?: string | null }) => g.game ?? (g.sport === "tennis" ? `${g.home} vs ${g.away}` : `${g.away} at ${g.home}`);
 /** What the start is called: kickoff, tip-off, or a tennis match's start. */
 export const startWord = (s?: string | null) => (football(s ?? undefined) ? "kickoff" : s === "tennis" ? "start" : "tip-off");
 

@@ -54,7 +54,7 @@ export const DEFAULT_RULES: Required<Pick<Rules, "paused" | "sports" | "dailyLos
   },
 };
 /** The bot's hard bounds on a rule (bot/rules.mjs validates the same). */
-export const BOUNDS = { usd: 25, edge: [0, 0.5] as const, price: [0.01, 0.99] as const };
+export const BOUNDS = { usd: 25, minUsd: 0.5, edge: [0, 0.5] as const, price: [0.01, 0.99] as const };
 
 /** Plain strategy names, used until the bot publishes its own list (v2 `strategies`). */
 export const STRAT_NAMES: Record<string, string> = {
@@ -280,7 +280,7 @@ export function replay(rows: BetRow[], w: WhatIf): Replay {
 }
 
 // ---------- "Copy as bot settings" ----------
-const clampUsd = (v: number) => Math.min(BOUNDS.usd, Math.max(0.01, r2(v)));
+const clampUsd = (v: number) => Math.min(BOUNDS.usd, Math.max(BOUNDS.minUsd, r2(v)));
 const clampPrice = (v: number) => Math.min(BOUNDS.price[1], Math.max(BOUNDS.price[0], Math.round(v * 100) / 100));
 const clampEdge = (v: number) => Math.min(BOUNDS.edge[1], Math.max(BOUNDS.edge[0], Math.round(v * 1000) / 1000));
 export const BOT_STRATS = ["maker_join", "picks", "learner", "live_blend", "deuce"];
@@ -316,7 +316,7 @@ export function rulesFromWhatIf(w: WhatIf, base?: Rules | null): { rules: Rules;
     strategies[k] = s;
   }
   if (w.stake.mode === "times") notes.push("Waiting bids buy 5 shares rather than a dollar amount, so “× the original stake” leaves them as they are.");
-  if (clamped) notes.push(`Stakes are capped at the bot's limit of $${BOUNDS.usd} a bet.`);
+  if (clamped) notes.push(`Stakes are kept within the bot's limits of 50¢ to $${BOUNDS.usd} a bet.`);
   if (w.minPrice != null || w.maxPrice != null) notes.push("The bot has a price range for Market favourite only; your range is carried there and nowhere else.");
   const rules: Rules = { sports, dailyLossLimit: w.dailyLossLimit == null ? null : Math.max(0, r2(w.dailyLossLimit)), strategies };
   return { rules, notes };

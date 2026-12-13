@@ -3,7 +3,8 @@
 //   bot-v2.json  the same record transformed to the v2 shape in docs/bot-v2.md: history objects with teams, payout,
 //                result, edge, phase and reason; strategies; rules and their change log; and a tennis sport block with a
 //                few Deuce bets, a planned match, an open position, a finished match and coverage.
-// Bets the v1 games list doesn't cover get stand-in team names (seeded, so the file is the same every run).
+// Bets the v1 games list doesn't cover get stand-in team names (seeded, so the file is the same every run). Tennis names
+// follow the bot's gameName: "Home vs Away".
 //   node src/app/bot/__fixtures__/make-fixtures.mjs /tmp/bot.json
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -63,9 +64,9 @@ const tennis = PLAYERS.flatMap(([a, b], i) => {
   const out = [];
   const dPrice = [0.42, 0.31, 0.55, 0.62, 0.28, 0.47, 0.36, 0.58][i], dEdge = [0.07, 0.09, 0.05, 0.04, 0.11, 0.06, 0.08, 0.05][i], dWon = [true, true, false, true, true, false, false, true][i];
   const shares = 1 / (dPrice * 1.002);
-  out.push({ t, strat: "deuce", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${a} vs ${b}`, team: a, opp: b, side: "away", price: dPrice, cost: 1, pnl: r4(dWon ? shares - 1 : -1), payout: dWon ? r2(shares) : 0, won: dWon, fee: 0.002, edge: dEdge, phase: "pre", start, why: whyFor("deuce", a, b, dPrice, dEdge) + ` ${TOURNEYS[i % 4]}, ${tour}.`, rules: V_NEW });
+  out.push({ t, strat: "deuce", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: a, opp: b, side: "away", price: dPrice, cost: 1, pnl: r4(dWon ? shares - 1 : -1), payout: dWon ? r2(shares) : 0, won: dWon, fee: 0.002, edge: dEdge, phase: "pre", start, why: whyFor("deuce", a, b, dPrice, dEdge) + ` ${TOURNEYS[i % 4]}, ${tour}.`, rules: V_NEW });
   const fav = dPrice < 0.5 ? b : a, favP = dPrice < 0.5 ? r2(1 - dPrice + 0.01) : dPrice, favWon = dPrice < 0.5 ? !dWon : dWon;
-  out.push({ t: t - 1000, strat: "picks", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${a} vs ${b}`, team: fav, opp: fav === a ? b : a, side: fav === a ? "away" : "home", price: favP, cost: 2, pnl: r4(favWon ? 2 / favP - 2 : -2), payout: favWon ? r2(2 / favP) : 0, won: favWon, fee: 0.004, edge: null, phase: "pre", start, why: whyFor("picks", fav, fav === a ? b : a, favP, 0), rules: V_NEW });
+  out.push({ t: t - 1000, strat: "picks", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: fav, opp: fav === a ? b : a, side: fav === a ? "away" : "home", price: favP, cost: 2, pnl: r4(favWon ? 2 / favP - 2 : -2), payout: favWon ? r2(2 / favP) : 0, won: favWon, fee: 0.004, edge: null, phase: "pre", start, why: whyFor("picks", fav, fav === a ? b : a, favP, 0), rules: V_NEW });
   return out;
 });
 const allHistory = [...history, ...tennis].sort((x, y) => y.t - x.t);
@@ -99,7 +100,7 @@ const tennisBoard = [
 ];
 const tStart = new Date(now + 3 * 3600e3).toISOString();
 const tennisPlan = {
-  slug: "atp-maia-fonseca-fils", sport: "tennis", espnId: null, away: "Joao Fonseca", home: "Arthur Fils", start: tStart, homeIdx: 1, lookAt: now,
+  slug: "atp-maia-fonseca-fils", sport: "tennis", game: "Arthur Fils vs Joao Fonseca", espnId: null, away: "Joao Fonseca", home: "Arthur Fils", start: tStart, homeIdx: 1, lookAt: now,
   fair: 0.46, ask: { home: 0.47, away: 0.55 }, skip: null, sources: { pm: 0.46, espn: null, dhr: null, book: null, model: null, deuce: 0.53 },
   bets: [
     { at: now + 2.5 * 3600e3, until: now + 2.83 * 3600e3, status: "planned", strat: "picks", side: "away", team: "Joao Fonseca", price: 0.55, usd: 2, pays: 3.63, why: "Joao Fonseca is the market favourite at 55¢; $2 on him 30 to 10 minutes before the start." },
@@ -108,12 +109,12 @@ const tennisPlan = {
   committed: 3, path: [],
 };
 const tennisPos = {
-  slug: "wta-angers-navarro-noskova", sport: "tennis", espnId: null, away: "Emma Navarro", home: "Linda Noskova", start: new Date(now - 3600e3).toISOString(), live: null,
+  slug: "wta-angers-navarro-noskova", sport: "tennis", game: "Linda Noskova vs Emma Navarro", espnId: null, away: "Emma Navarro", home: "Linda Noskova", start: new Date(now - 3600e3).toISOString(), live: null,
   spent: 1, value: 1.34, ifHome: { team: "Linda Noskova", pays: 0, profit: -1 }, ifAway: { team: "Emma Navarro", pays: 2.5, profit: 1.5 },
   fills: [{ t: now - 1.5 * 3600e3, strat: "deuce", side: "away", team: "Emma Navarro", price: 0.4, shares: 2.5, cost: 1, fee: 0.002, payout: 2.5, profit: 1.5, value: 1.34, why: "Deuce gave Emma Navarro 47% against an asking price of 40¢: 7¢ of edge. For comparison, a coin-flip twin bought Linda Noskova with the same money at 61¢." }],
 };
 const tennisGame = {
-  slug: "atp-maia-tien-mensik", sport: "tennis", espnId: null, away: "Learner Tien", home: "Jakub Mensik", start: tennis[0].start, settledAt: tennis[0].t, result: "away", final: null,
+  slug: "atp-maia-tien-mensik", sport: "tennis", game: "Jakub Mensik vs Learner Tien", espnId: null, away: "Learner Tien", home: "Jakub Mensik", start: tennis[0].start, settledAt: tennis[0].t, result: "away", final: null,
   spent: 3, pnl: r4(tennis[0].pnl + tennis[1].pnl), skip: null, tip: 0.42, lp: null, f: { pm: 0.58, espn: null, dhr: null, book: null, deuce: 0.51 },
   fills: [tennis[0], tennis[1]].map(h => ({ strat: h.strat, side: h.side, team: h.team, price: h.price, cost: h.cost, pnl: h.pnl, t: h.t - 2.2 * 3600e3, phase: "pre", left: null, score: null, why: h.why })),
   path: [],

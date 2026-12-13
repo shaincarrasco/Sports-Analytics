@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import v1 from "../app/bot/__fixtures__/bot-v1.json";
 import v2 from "../app/bot/__fixtures__/bot-v2.json";
+import { validate } from "../../bot/rules.mjs";
 import {
   BOUNDS, DEFAULT_RULES, NO_FILTERS, americanOf, americanText, betSentence, cleanWhy, defaultWhatIf, filterBets, normalizeBets,
   oddsText, replay, roundAmerican, rulesFromWhatIf, sortBets, toCsv, totals, type BetRow, type GameLike, type HistoryEntry,
@@ -186,7 +187,8 @@ describe("rulesFromWhatIf", () => {
     expect(rules.strategies!.deuce).toMatchObject({ minEdge: 0.06, usd: 25 });
     expect(rules.strategies!.every_game).toBeUndefined();
     expect(Object.keys(rules).sort()).toEqual(["dailyLossLimit", "sports", "strategies"]);
-    expect(notes.join(" ")).toMatch(/capped/);
+    expect(notes.join(" ")).toMatch(/within the bot's limits/);
+    expect(validate(rules)).toEqual({ ok: true, errors: [] });
     expect(notes.join(" ")).toMatch(/Market favourite only/);
   });
   it("scales today's stakes for × the original", () => {
@@ -196,5 +198,12 @@ describe("rulesFromWhatIf", () => {
     expect(rules.strategies!.learner).toMatchObject({ usdUnproven: 2, maxUsd: 10 });
     expect(rules.strategies!.maker_join.usd).toBeUndefined();
     expect(rules.strategies!.picks.minPrice).toBeUndefined();
+    expect(validate(rules).ok).toBe(true);
+  });
+  it("keeps tiny stakes inside the bot's floor", () => {
+    const { rules, notes } = rulesFromWhatIf({ ...defaultWhatIf(rows2), stake: { mode: "times", x: 0.1 } });
+    expect(rules.strategies!.live_blend.usd).toBe(0.5);
+    expect(notes.join(" ")).toMatch(/50¢/);
+    expect(validate(rules).ok).toBe(true);
   });
 });
