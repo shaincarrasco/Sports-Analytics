@@ -43,13 +43,13 @@ export function edgeOf(f) {
  * numbers come first and no betting jargon is used.
  */
 export function whyLine(g, f) {
-  const team = g[f.side], e = edgeOf(f), ec = e != null ? `${Math.round(e * 100)}¢` : null;
-  if (f.strat === "maker_join") return `Waited at the best bid instead of paying the asking price, so no fee; a coin flip picked ${team}, to test the waiting rather than the pick${f.fair != null ? ` (Polymarket's fair price was ${cents(f.fair)})` : ""}.`;
-  if (f.strat === "live_blend") return `The live model (price, score and clock) had ${team} at ${f.fair != null ? pct(f.fair) : "?"}, ${ec ?? "?"} above the price plus fee, on two looks in a row${when(g, f)}.`;
-  if (f.strat === "every_game") return `A $1 control bet on the side priced closest to fair, made because nothing else traded this game${when(g, f)}; expected to lose about the fee.`;
-  if (f.strat === "picks") return `${team} was the market favourite${f.fair != null ? `, ${pct(f.fair)} by Polymarket's price` : ""}: the Picks page's pick, played so it gets graded.`;
-  if (f.strat === "learner") return `The ${SPORT_WORDS[sportOf(g)] ?? sportOf(g)} learning model had ${team} at ${f.fair != null ? pct(f.fair) : "?"}, ${ec ?? "?"} above the price plus fee${when(g, f)}.`;
-  if (f.strat === "deuce") return `Deuce, the site's tennis model, had ${team} at ${f.fair != null ? pct(f.fair) : "?"}, ${ec ?? "?"} above the price plus fee${when(g, f)}.`;
+  const team = g[f.side], e = edgeOf(f), ec = e != null ? `${Math.round(e * 100)}¢` : "?", p = f.fair != null ? pct(f.fair) : "?", live = f.phase === "live" ? when(g, f) : "";
+  if (f.strat === "maker_join") return `Waited at the best bid (no fee) on a side picked by coin flip${f.fair != null ? `; fair price was ${cents(f.fair)}` : ""}.`;
+  if (f.strat === "live_blend") return `Live model (price, score, clock) had ${team} at ${p}, ${ec} above the price plus fee, twice in a row${live}.`;
+  if (f.strat === "every_game") return `$1 control bet on the side priced closest to fair, as nothing else traded the game${live}; expected to lose about the fee.`;
+  if (f.strat === "picks") return `Market favourite${f.fair != null ? `: ${p} by Polymarket's price` : ""} (the Picks page's pick).`;
+  if (f.strat === "learner") return `${(SPORT_WORDS[sportOf(g)] ?? sportOf(g)).replace(/^./, c => c.toUpperCase())} learning model had ${team} at ${p}, ${ec} above the price plus fee${live}.`;
+  if (f.strat === "deuce") return `Deuce (the site's tennis model) had ${team} at ${p}, ${ec} above the price plus fee.`;
   return `${f.strat}: ${team}.`;
 }
 

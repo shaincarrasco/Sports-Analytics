@@ -8,13 +8,13 @@ describe("why each bet was placed", () => {
   it("explains a resting-bid fill as a coin flip filled at the bid", () => {
     const s = newState(0), g = game(s, "a", "Duke", "Florida");
     const why = whyFill(g, { strat: "maker_join", side: "away", price: 0.41, shares: 5, fee: 0, cost: 2.05, fair: 0.43, phase: "pre" });
-    expect(why).toBe("Bought Florida at 41¢ (+144) for $2.05; pays $5.00 if Florida wins. Waited at the best bid instead of paying the asking price, so no fee; a coin flip picked Florida, to test the waiting rather than the pick (Polymarket's fair price was 43¢).");
+    expect(why).toBe("Bought Florida at 41¢ (+144) for $2.05; pays $5.00 if Florida wins. Waited at the best bid (no fee) on a side picked by coin flip; fair price was 43¢.");
   });
   it("explains a live-model fill with its edge, the score and the clock", () => {
     const s = newState(0), g = game(s, "a", "Duke", "Florida");
     const why = whyFill(g, { strat: "live_blend", side: "home", price: 0.6, shares: 1.6, fee: 0.0192, cost: 1, fair: 0.7, phase: "live", score: -3, left: 754, twin: { side: "away", price: 0.4 } });
     expect(why).toMatch(/^Bought Duke at 60¢ \(-150\) for \$1.00; pays \$1.60 if Duke wins\. /);
-    expect(why).toMatch(/The live model \(price, score and clock\) had Duke at 70%, 9¢ above the price plus fee, on two looks in a row during the game, Florida up 3, 12:34 left\./);
+    expect(why).toMatch(/Live model \(price, score, clock\) had Duke at 70%, 9¢ above the price plus fee, twice in a row during the game, Florida up 3, 12:34 left\./);
     expect(why).toMatch(/the same money on a side picked at random bought Florida at 40¢/);
     expect(why).not.toMatch(/maker|taker|twin/i);
   });
@@ -22,12 +22,12 @@ describe("why each bet was placed", () => {
     const s = newState(0), g = game(s, "a", "FGCU", "Alcorn St"), t = watchGame(s, { slug: "wta-x", sport: "tennis", start: "2026-12-14T12:00Z", home: "Emma Lene", away: "Maria Timofeeva", homeIdx: 0, feeRate: 0.05 });
     expect(americanOdds(0.96)).toBe("-2400"); expect(americanOdds(0.41)).toBe("+144"); expect(americanOdds(0.5)).toBe("+100"); expect(americanOdds(1)).toBeNull();
     const pick = { strat: "picks", side: "home", price: 0.96, shares: 2.0805, fee: 0.0038, cost: 2, fair: 0.955, phase: "pre" };
-    expect(whyFill(g, pick)).toBe("Bought FGCU at 96¢ (-2400) for $2.00; pays $2.08 if FGCU wins. FGCU was the market favourite, 96% by Polymarket's price: the Picks page's pick, played so it gets graded.");
+    expect(whyFill(g, pick)).toBe("Bought FGCU at 96¢ (-2400) for $2.00; pays $2.08 if FGCU wins. Market favourite: 96% by Polymarket's price (the Picks page's pick).");
     expect(edgeOf(pick)).toBeNull();
     const d = { strat: "deuce", side: "away", price: 0.41, shares: 2.3, fee: 0.0278, cost: 1, fair: 0.6, phase: "pre" };
-    expect(whyLine(t, d)).toBe("Deuce, the site's tennis model, had Maria Timofeeva at 60%, 18¢ above the price plus fee before the match.");
+    expect(whyLine(t, d)).toBe("Deuce (the site's tennis model) had Maria Timofeeva at 60%, 18¢ above the price plus fee.");
     expect(edgeOf(d)).toBeCloseTo(0.6 - 0.41 - 0.0278 / 2.3, 4);
-    expect(whyLine(g, { strat: "learner", side: "away", price: 0.3, shares: 3.2, fee: 0.03, cost: 1, fair: 0.36, phase: "pre" })).toBe("The men's college basketball learning model had Alcorn St at 36%, 5¢ above the price plus fee before the start.");
+    expect(whyLine(g, { strat: "learner", side: "away", price: 0.3, shares: 3.2, fee: 0.03, cost: 1, fair: 0.36, phase: "pre" })).toBe("Men's college basketball learning model had Alcorn St at 36%, 5¢ above the price plus fee.");
     for (const strat of ["maker_join", "live_blend", "every_game", "picks", "learner", "deuce"]) expect(whyFill(g, { strat, side: "home", price: 0.5, shares: 2, fee: 0.01, cost: 1, fair: 0.6, phase: "pre", twin: { side: "away", price: 0.5 } })).not.toMatch(/maker|taker|twin/i);
     t.pending = { t: 1, strat: "deuce", side: "home", usd: 1, fair: 0.62, limit: 0.52 };
     expect(whyOrder(t)).toBe("$1.00 on Emma Lene at up to 52¢ (-108), filling at the next look if the price holds. Deuce, the site's tennis model, has Emma Lene at 62%, above the price plus fee.");

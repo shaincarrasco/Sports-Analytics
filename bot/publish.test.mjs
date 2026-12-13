@@ -90,7 +90,7 @@ describe("bot.json v2 (docs/bot-v2.md)", () => {
     expect(snap.v).toBe(2);
     expect(snap.history.map(h => [h.t, h.strat])).toEqual([[2000, "maker_join"], [1000, "live_blend"], [1000, "picks"]]);
     const pick = snap.history[2];
-    expect(pick).toEqual({ t: 1000, strat: "picks", sport: "cbb", slug: "cbb-alcorn-fgcu", game: "Alcorn St at FGCU", team: "FGCU", opp: "Alcorn St", side: "home", price: 0.96, cost: 2, pnl: 0.0805, payout: 2.08, won: true, fee: 0.0038, edge: null, phase: "pre", start: "2026-12-10T23:00Z", why: expect.stringMatching(/market favourite/), rules: null });
+    expect(pick).toEqual({ t: 1000, strat: "picks", sport: "cbb", slug: "cbb-alcorn-fgcu", game: "Alcorn St at FGCU", team: "FGCU", opp: "Alcorn St", side: "home", price: 0.96, cost: 2, pnl: 0.0805, payout: 2.08, won: true, fee: 0.0038, edge: null, phase: "pre", start: "2026-12-10T23:00Z", why: expect.stringMatching(/Market favourite/), rules: null });
     expect(snap.history[1]).toMatchObject({ team: "Alcorn St", opp: "FGCU", won: false, payout: 0, pnl: -1, phase: "live", edge: 0.0917 });
     expect(snap.history[0]).toMatchObject({ won: null, payout: 2.5, pnl: 0.5, sport: "cwbb", game: "Duke at UConn" });
     for (const h of snap.history) expect(Object.keys(h)).toEqual(["t", "strat", "sport", "slug", "game", "team", "opp", "side", "price", "cost", "pnl", "payout", "won", "fee", "edge", "phase", "start", "why", "rules"]);
@@ -120,7 +120,7 @@ describe("bot.json v2 (docs/bot-v2.md)", () => {
     const snap = snapshot(s, { now: 200, lastPass: 199, equity: 1000 });
     expect(snap.sports.find(x => x.key === "tennis")).toMatchObject({ label: "Tennis", short: "TEN", watched: 2, coverage: { pm: 120, paired: 14 }, note: expect.stringMatching(/Challenger and ITF/) });
     expect(snap.calib).toEqual([[100, "tennis", 0.14, null, null, null, expect.any(Number), 0, 0.1335]]);
-    expect(snap.history[0]).toMatchObject({ game: "Emma Lene vs Maria Timofeeva", team: "Maria Timofeeva", strat: "deuce", won: true, rules: "r1", edge: expect.any(Number), why: expect.stringMatching(/^Deuce, the site's tennis model, had Maria Timofeeva at 87%/) });
+    expect(snap.history[0]).toMatchObject({ game: "Emma Lene vs Maria Timofeeva", team: "Maria Timofeeva", strat: "deuce", won: true, rules: "r1", edge: expect.any(Number), why: expect.stringMatching(/^Deuce \(the site's tennis model\) had Maria Timofeeva at 87%/) });
     expect(snap.games.map(g => g.slug)).toEqual(["wta-lene-timofee-2026-12-14"]);
     expect(snap.games[0].f.deuce).toBe(0.1335);
     expect(snap.skips).toEqual({ "no Deuce forecast": 1 });
