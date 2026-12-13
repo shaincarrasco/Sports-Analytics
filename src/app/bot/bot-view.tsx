@@ -18,7 +18,7 @@ import MyBets from "./my-bets";
 import BetSheet, { type SlipTarget } from "./bet-sheet";
 import { useSettler, useWallet } from "./wallet";
 import { summarize, type MyBet } from "@/lib/paper-wallet";
-import { STRAT_ORDER, cleanWhy, normalizeBets, type GameLike, type HistoryEntry, type Rules, type RulesLogEntry, type StrategyInfo } from "@/lib/bot-bets";
+import { STRAT_ORDER, cleanWhy, gainWords, groupForecasts, normalizeBets, type GameLike, type HistoryEntry, type Rules, type RulesLogEntry, type StrategyInfo } from "@/lib/bot-bets";
 import css from "./viz.module.css";
 import { COMPARISON_NOTE, SportTag, ago, american, gameLine, matchup, money, odds, pct, registerSnapshot, signedMoney, sportLabel, stratDesc, stratName, tone, useScores, when, type CalibRow, type Game, type HistoryRow, type LiveState, type OnNow, type Plan } from "./shared";
 // Since 2026-12-07 the bot trades every sport in bot/sports.mjs and each sport has a learning model (bot/learner.mjs). The
@@ -294,32 +294,37 @@ function Strategies({ board }: { board: Row[] }) {
 
 const PRED_LABEL: Record<string, string> = {
   "pregame Polymarket": "Polymarket price", "pregame DraftKings spread": "DraftKings spread", "pregame DHR": "DHR (our ratings)",
-  "live Polymarket price": "Polymarket live price", "pregame Deuce": "Deuce (tennis)", "live combined model": "Live model (price, tip-off price, score, clock)",
+  "live Polymarket price": "Polymarket live price", "live combined model": "Live model (price, tip-off price, score, clock)",
+  "tennis Polymarket": "Polymarket price", "tennis Deuce": "Deuce (the site's tennis model)",
+};
+const GROUP_NOTE: Record<string, string> = {
+  "pregame ": "In last season's 5,584 games, nothing we tried beat Polymarket's own price before tip-off. This keeps checking.",
+  "live ": "The live model is graded against the price alone on the same games.",
+  "tennis ": "Deuce is graded against Polymarket's price on the same matches, the ones Deuce has a forecast for.",
 };
 
 function Forecasts({ preds }: { preds: Pred[] }) {
-  const group = (prefix: string) => preds.filter(p => p.name.startsWith(prefix)).sort((a, b) => a.logLoss - b.logLoss);
-  const blend = preds.find(p => p.name === "live combined model");
-  const table = (title: string, rows: Pred[], note: string) => rows.length > 0 && (
-    <section>
-      <h3 className="label mb-2">{title}</h3>
-      <ul className="deck overflow-hidden">
-        {rows.map((p, i) => (
-          <li key={p.name} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
-            <p className="min-w-0 flex-1 text-[15px]">{PRED_LABEL[p.name] ?? p.name}{i === 0 && rows.length > 1 && <span className="ml-2 text-[12px] font-semibold text-win">Best so far</span>}</p>
-            <p className="shrink-0 text-right tnum"><b>{p.logLoss.toFixed(3)}</b> <span className="text-[12.5px] text-mute">over {p.games} games</span></p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-[12.5px] text-mute">{note}</p>
-    </section>
-  );
   if (!preds.length) return <p className="text-sm text-mute">Forecasts are graded as games finish. None have finished yet.</p>;
   return (
     <div className="max-w-3xl space-y-8">
       <p className="text-[13px] text-mute">Each forecast&apos;s win chance is graded on the same games with log loss: lower is better, and a coin flip scores 0.693. A forecast that beats the market price is the only kind worth betting on.</p>
-      {table("Before tip-off", group("pregame "), "In last season's 5,584 games, nothing we tried beat Polymarket's own price before tip-off. This keeps checking.")}
-      {table("During the game", group("live "), blend?.range ? `The live model's lead over the price alone is ${blend.gain?.toFixed(4)}, with a range of ${blend.range[0].toFixed(4)} to ${blend.range[1].toFixed(4)}. ${blend.range[0] > 0 ? "The whole range is above zero, so the lead looks real." : "The range still includes zero, so the lead isn't proven yet."}` : "Graded once a few games have finished.")}
+      {groupForecasts(preds).map(g => (
+        <section key={g.prefix}>
+          <h3 className="label mb-2">{g.title}</h3>
+          <ul className="deck overflow-hidden">
+            {g.rows.map((p, i) => (
+              <li key={p.name} className="border-b border-line px-4 py-3 last:border-0">
+                <div className="flex items-center gap-3">
+                  <p className="min-w-0 flex-1 text-[15px]">{PRED_LABEL[p.name] ?? p.name}{i === 0 && g.rows.length > 1 && <span className="ml-2 text-[12px] font-semibold text-win">Best so far</span>}</p>
+                  <p className="shrink-0 text-right tnum"><b>{p.logLoss.toFixed(3)}</b> <span className="text-[12.5px] text-mute">over {p.games} games</span></p>
+                </div>
+                {gainWords(p) && <p className={`mt-1 text-[12.5px] tnum ${p.range && p.range[0] > 0 ? "text-win" : p.range && p.range[1] < 0 ? "text-loss" : "text-mute"}`}>{gainWords(p)}</p>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12.5px] text-mute">{GROUP_NOTE[g.prefix]}</p>
+        </section>
+      ))}
     </div>
   );
 }

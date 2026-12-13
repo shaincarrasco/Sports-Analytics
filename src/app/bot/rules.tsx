@@ -5,29 +5,14 @@
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import {
-  DEFAULT_RULES, EDGE_STRATS, STRAT_ORDER, defaultWhatIf, replay, rulesFromWhatIf,
-  type BetRow, type Rules, type RulesLogEntry, type Stake, type StratRule, type WhatIf,
+  BOUNDS, DEFAULT_RULES, EDGE_STRATS, STRAT_ORDER, defaultWhatIf, replay, ruleWords, rulesFromWhatIf,
+  type BetRow, type Rules, type RulesLogEntry, type Stake, type WhatIf,
 } from "@/lib/bot-bets";
 import { ProfitLines } from "./charts";
 import { money, signedMoney, sportShort, stratColor, stratName, tone, when } from "./shared";
 
 const DASHBOARD = "http://127.0.0.1:4790";
-const c = (p: number | null | undefined) => (p == null ? null : `${Math.round(p * 100)}¢`);
 const usd = (v: number | null | undefined) => (v == null ? null : Number.isInteger(v) ? `$${v}` : money(v));
-
-/** One strategy's rule in plain words: "$2 a bet · prices 30¢ to 90¢". */
-function ruleWords(key: string, r: StratRule) {
-  const out: (string | null)[] = [];
-  if (key === "learner") out.push(`${usd(r.usdUnproven ?? 1)} a bet until proven, then up to ${usd(r.maxUsd ?? 5)}`);
-  else if (key === "maker_join") out.push(r.usd != null ? `${usd(r.usd)} a bid` : "5 shares a bid");
-  else if (r.usd != null) out.push(`${usd(r.usd)} a bet`);
-  if (r.minEdge != null) out.push(`needs a ${c(r.minEdge)} edge`);
-  if (r.minPrice != null || r.maxPrice != null) out.push(`prices ${c(r.minPrice) ?? "1¢"} to ${c(r.maxPrice) ?? "99¢"}`);
-  if (r.maxTimes != null) out.push(`${r.maxTimes} times a game at most`);
-  if (r.maxPerGame != null) out.push(`${usd(r.maxPerGame)} a game at most`);
-  return out.filter(Boolean).join(" · ");
-}
-
 export function RulesInForce({ rules, log }: { rules: Rules | null | undefined; log: RulesLogEntry[] | null | undefined }) {
   const [all, setAll] = useState(false);
   if (!rules) {
@@ -114,7 +99,7 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
   const [show, setShow] = useState(false);
   const set = (p: Partial<WhatIf>) => { setW(x => ({ ...x, ...p })); setCopied(false); };
   const r = useMemo(() => replay(rows, w), [rows, w]);
-  const out = useMemo(() => rulesFromWhatIf(w, current), [w, current]);
+  const out = useMemo(() => rulesFromWhatIf(w, current, start), [w, current, start]);
   const hasEdge = useMemo(() => rows.some(x => x.edge != null), [rows]);
   const order = (k: string) => { const i = STRAT_ORDER.indexOf(k); return i < 0 ? 99 : i; };
   const strats = Object.keys(start.strats).sort((a, b) => order(a) - order(b));
@@ -129,7 +114,7 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
   if (!rows.length) return null;
   const stakeMode = w.stake.mode;
   const setStake = (s: Stake) => set({ stake: s });
-  const d = r.dropped, skipped = [d.strategy && `${d.strategy} by strategy`, d.sport && `${d.sport} by sport`, d.price && `${d.price} by price`, d.edge && `${d.edge} by edge`, d.limit && `${d.limit} by the daily loss limit (on ${r.limitDays} day${r.limitDays === 1 ? "" : "s"})`].filter(Boolean);
+  const d = r.dropped, skipped = [d.strategy && `${d.strategy} by strategy`, d.sport && `${d.sport} by sport`, d.price && `${d.price} by price`, d.edge && `${d.edge} by edge`, d.limit && `${d.limit} by the daily loss limit (on ${r.limitDays} day${r.limitDays === 1 ? "" : "s"}${r.approximate ? ", approximate" : ""})`].filter(Boolean);
   const diff = r.mine.profit - r.actual.profit;
 
   return (
@@ -146,7 +131,7 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
           <NumberBox label="Lowest price" unit="¢" min={1} max={99} value={w.minPrice == null ? null : Math.round(w.minPrice * 100)} onChange={v => set({ minPrice: v == null ? null : v / 100 })} />
           <NumberBox label="Highest price" unit="¢" min={1} max={99} value={w.maxPrice == null ? null : Math.round(w.maxPrice * 100)} onChange={v => set({ maxPrice: v == null ? null : v / 100 })} />
           <NumberBox label="Minimum edge" unit="¢" min={0} max={50} disabled={!hasEdge} placeholder={hasEdge ? "Off" : "—"} value={w.minEdge == null ? null : Math.round(w.minEdge * 100)} onChange={v => set({ minEdge: v == null ? null : v / 100 })} />
-          <NumberBox label="Daily loss limit" unit="$" min={1} max={500} placeholder="None" value={w.dailyLossLimit} onChange={v => set({ dailyLossLimit: v })} />
+          <NumberBox label="Daily loss limit" unit="$" min={BOUNDS.loss[0]} max={BOUNDS.loss[1]} placeholder="None" value={w.dailyLossLimit} onChange={v => set({ dailyLossLimit: v })} />
         </div>
         <p className="-mt-2 text-[12px] text-mute">Skip longshots with a lowest price (20¢ skips anything paying more than 5 to 1); skip heavy favourites with a highest price. {hasEdge ? `Minimum edge applies to ${EDGE_STRATS.map(stratName).join(", ")}, the strategies that bet on an edge.` : "Minimum edge needs bets that recorded their edge; the bot starts recording it when it's updated."}</p>
         <fieldset>
@@ -157,8 +142,8 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
               <button type="button" aria-pressed={stakeMode === "flat"} onClick={() => setStake({ mode: "flat", usd: w.stake.mode === "flat" ? w.stake.usd : 1 })}>Flat $</button>
               <button type="button" aria-pressed={stakeMode === "times"} onClick={() => setStake({ mode: "times", x: w.stake.mode === "times" ? w.stake.x : 2 })}>× original</button>
             </div>
-            {w.stake.mode === "flat" && <div className="w-32"><NumberBox label="Dollars a bet" unit="$" min={0.5} max={25} step={0.5} placeholder="1" value={w.stake.usd} onChange={v => setStake({ mode: "flat", usd: v ?? 1 })} /></div>}
-            {w.stake.mode === "times" && <div className="w-32"><NumberBox label="Times the stake" unit="×" min={0.1} max={10} step={0.5} placeholder="2" value={w.stake.x} onChange={v => setStake({ mode: "times", x: v ?? 1 })} /></div>}
+            {w.stake.mode === "flat" && <div className="w-32"><NumberBox label="Dollars a bet" unit="$" min={BOUNDS.minUsd} max={BOUNDS.usd} step={0.5} placeholder="1" value={w.stake.usd} onChange={v => setStake({ mode: "flat", usd: v ?? 1 })} /></div>}
+            {w.stake.mode === "times" && <div className="w-32"><NumberBox label="Times the stake" unit="×" min={0.5} max={10} step={0.5} placeholder="2" value={w.stake.x} onChange={v => setStake({ mode: "times", x: v ?? 1 })} /></div>}
           </div>
         </fieldset>
         {changed && <button type="button" className="link text-[12.5px] font-semibold" onClick={() => { setW(start); setCopied(false); }}>Back to what the bot did</button>}
@@ -171,6 +156,7 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
       <p className="text-[13px] tnum" aria-live="polite">
         {changed ? <>Your rules would have made <b className={tone(diff)}>{money(Math.abs(Math.round(diff * 100) / 100))}</b> {diff >= 0 ? "more" : "less"} than the bot did{skipped.length ? `, skipping ${skipped.join(", ")}` : ""}.</> : <span className="text-mute">Change a rule above to see how the same bets would have gone.</span>}
       </p>
+      {w.dailyLossLimit != null && r.approximate && <p className="-mt-3 text-[12.5px] text-mute">The daily loss limit is approximate here: these bets don&apos;t record when they were placed, so it goes by when they settled. It becomes exact once the bot is updated.</p>}
       <div className="deck p-4 sm:p-5">
         <ProfitLines series={[
           { key: "mine", label: "Your rules", color: "rgb(var(--bulb-rgb))", points: r.mine.curve },
@@ -180,9 +166,14 @@ export function TryRules({ rows, current, v2 }: { rows: BetRow[]; current: Rules
 
       <div className="space-y-2">
         <button type="button" className="btn btn-primary min-h-[40px] px-4 text-[13.5px]" onClick={copy} aria-describedby="copy-how">{copied ? "Copied" : "Copy as bot settings"}</button>
-        <p id="copy-how" className="text-[12.5px] text-mute">On the Mac or Pi running the bot, set these in the dashboard&apos;s Settings (<code className="text-ink">{DASHBOARD}</code>), or paste them as the <code className="text-ink">rules</code> entry of <code className="text-ink">~/.hoops-bot/config.json</code>, which the bot reloads on save.{v2 ? "" : " Both come with the bot update."} This site can&apos;t change the bot.</p>
+        <p id="copy-how" className="text-[12.5px] text-mute">On the Mac or Pi running the bot, open <code className="text-ink">{DASHBOARD}</code> and paste it into Import settings: it previews the changes before saving.{v2 ? "" : " The Import box comes with the bot update."} This site can&apos;t change the bot.</p>
         {show && (
           <div className="space-y-2">
+            <div className="text-[13px]">
+              <p className="font-semibold">{out.changes.length ? `What changes from the ${out.fromDefaults ? "bot's defaults" : "rules in force"}:` : `Nothing changes from the ${out.fromDefaults ? "bot's defaults" : "rules in force"}.`}</p>
+              {out.changes.length > 0 && <ul className="mt-1 list-disc space-y-0.5 pl-5 tnum">{out.changes.map(c => <li key={c}>{c}</li>)}</ul>}
+              {!out.fromDefaults && <p className="mt-1 text-[12.5px] text-mute">Everything else, pause and limits included, stays as it is.</p>}
+            </div>
             {out.notes.length > 0 && <ul className="list-disc space-y-0.5 pl-5 text-[12.5px] text-mute">{out.notes.map(n => <li key={n}>{n}</li>)}</ul>}
             <pre className="deck max-h-72 overflow-auto p-3 text-[12px] leading-snug"><code>{json}</code></pre>
           </div>

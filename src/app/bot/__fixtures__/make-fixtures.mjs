@@ -44,7 +44,7 @@ const history = v1.history.map(([t, strat, sport, price, cost, pnl]) => {
   const payout = r2(cost + pnl);
   if (hit) {
     const { g, f } = hit, opp = f.side === "home" ? g.away : g.home;
-    return { t, strat, sport, slug: g.slug, game: `${g.away} at ${g.home}`, team: f.team, opp, side: f.side, price, cost, pnl, payout, won: g.result === "void" ? null : g.result === f.side, fee: strat === "maker_join" ? 0 : r4(cost * 0.002), edge: edgeIn(f.why), phase: f.phase ?? "pre", start: g.start, why: f.why, rules: t >= CHANGED ? V_NEW : V_OLD };
+    return { t, strat, sport, slug: g.slug, game: `${g.away} at ${g.home}`, team: f.team, opp, side: f.side, price, cost, pnl, payout, won: g.result === "void" ? null : g.result === f.side, fee: strat === "maker_join" ? 0 : r4(cost * 0.002), edge: edgeIn(f.why), phase: f.phase ?? "pre", start: g.start, why: f.why, rules: t >= CHANGED ? V_NEW : V_OLD, placed: f.t };
   }
   const names = FOOTBALL[sport] ?? teams;
   const home = pick(names); let away = pick(names); while (away === home) away = pick(names);
@@ -52,7 +52,7 @@ const history = v1.history.map(([t, strat, sport, price, cost, pnl]) => {
   const edge = strat === "learner" || strat === "live_blend" ? r4(0.04 + rand() * 0.12) : null;
   const phase = strat === "live_blend" ? "live" : strat === "maker_join" || strat === "every_game" ? (rand() < 0.3 ? "live" : "pre") : "pre";
   const won = payout <= 0.005 ? false : pnl > 0 ? true : null;
-  return { t, strat, sport, slug: `${sport}-${away}-${home}`.toLowerCase().replace(/[^a-z0-9-]+/g, ""), game: `${away} at ${home}`, team, opp, side, price, cost, pnl, payout, won, fee: strat === "maker_join" ? 0 : r4(cost * 0.002), edge, phase, start: new Date(t - 2.5 * 3600e3).toISOString(), why: whyFor(strat, team, opp, price, edge ?? 0), rules: t >= CHANGED ? V_NEW : V_OLD };
+  return { t, strat, sport, slug: `${sport}-${away}-${home}`.toLowerCase().replace(/[^a-z0-9-]+/g, ""), game: `${away} at ${home}`, team, opp, side, price, cost, pnl, payout, won, fee: strat === "maker_join" ? 0 : r4(cost * 0.002), edge, phase, start: new Date(t - 2.5 * 3600e3).toISOString(), why: whyFor(strat, team, opp, price, edge ?? 0), rules: t >= CHANGED ? V_NEW : V_OLD, placed: Math.round(t - (phase === "live" ? 1 : 2.6) * 3600e3) };
 });
 
 // A few finished tennis bets, the newest days of the record.
@@ -64,9 +64,9 @@ const tennis = PLAYERS.flatMap(([a, b], i) => {
   const out = [];
   const dPrice = [0.42, 0.31, 0.55, 0.62, 0.28, 0.47, 0.36, 0.58][i], dEdge = [0.07, 0.09, 0.05, 0.04, 0.11, 0.06, 0.08, 0.05][i], dWon = [true, true, false, true, true, false, false, true][i];
   const shares = 1 / (dPrice * 1.002);
-  out.push({ t, strat: "deuce", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: a, opp: b, side: "away", price: dPrice, cost: 1, pnl: r4(dWon ? shares - 1 : -1), payout: dWon ? r2(shares) : 0, won: dWon, fee: 0.002, edge: dEdge, phase: "pre", start, why: whyFor("deuce", a, b, dPrice, dEdge) + ` ${TOURNEYS[i % 4]}, ${tour}.`, rules: V_NEW });
+  out.push({ t, strat: "deuce", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: a, opp: b, side: "away", price: dPrice, cost: 1, pnl: r4(dWon ? shares - 1 : -1), payout: dWon ? r2(shares) : 0, won: dWon, fee: 0.002, edge: dEdge, phase: "pre", start, why: whyFor("deuce", a, b, dPrice, dEdge) + ` ${TOURNEYS[i % 4]}, ${tour}.`, rules: V_NEW, placed: t - 2.2 * 3600e3 });
   const fav = dPrice < 0.5 ? b : a, favP = dPrice < 0.5 ? r2(1 - dPrice + 0.01) : dPrice, favWon = dPrice < 0.5 ? !dWon : dWon;
-  out.push({ t: t - 1000, strat: "picks", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: fav, opp: fav === a ? b : a, side: fav === a ? "away" : "home", price: favP, cost: 2, pnl: r4(favWon ? 2 / favP - 2 : -2), payout: favWon ? r2(2 / favP) : 0, won: favWon, fee: 0.004, edge: null, phase: "pre", start, why: whyFor("picks", fav, fav === a ? b : a, favP, 0), rules: V_NEW });
+  out.push({ t: t - 1000, strat: "picks", sport: "tennis", slug: `${tour.toLowerCase()}-${i}`, game: `${b} vs ${a}`, team: fav, opp: fav === a ? b : a, side: fav === a ? "away" : "home", price: favP, cost: 2, pnl: r4(favWon ? 2 / favP - 2 : -2), payout: favWon ? r2(2 / favP) : 0, won: favWon, fee: 0.004, edge: null, phase: "pre", start, why: whyFor("picks", fav, fav === a ? b : a, favP, 0), rules: V_NEW, placed: t - 2.3 * 3600e3 });
   return out;
 });
 const allHistory = [...history, ...tennis].sort((x, y) => y.t - x.t);
@@ -127,7 +127,7 @@ const v2 = {
   sports: [...v1.sports, { key: "tennis", label: "Tennis", short: "TEN", watched: 46, board: tennisBoard, coverage: { pm: 46, paired: 19 } }],
   board: v1.board.concat(v1.board.some(r => r.name === "deuce") ? [] : [{ ...tennisBoard[1] }]),
   models: [...v1.models, { sport: "tennis", games: 61, tested: 61, weights: { price: 0.91, deuce: 0.12 }, model: 0.611, market: 0.618, gain: 0.0021, range: [-0.004, 0.0082], proven: false, fitAt: now, words: "Deuce adds a little when it disagrees with the price" }],
-  predictors: [...v1.predictors, { name: "pregame Deuce", games: 61, logLoss: 0.641, gain: null, range: null }],
+  predictors: [...v1.predictors, { name: "tennis Polymarket", games: 61, logLoss: 0.643, gain: null, range: null }, { name: "tennis Deuce", games: 61, logLoss: 0.641, gain: 0.0021, range: [-0.004, 0.0082] }],
   upcoming: [tennisPlan, ...v1.upcoming.map(p => ({ ...p, path: thinPath(p.path, 24) }))],
   games: [tennisGame, ...v1.games.map(g => ({ ...g, path: thinPath(g.path, 30) }))],
   live: { ...v1.live, positions: [tennisPos, ...v1.live.positions] },

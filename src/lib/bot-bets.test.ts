@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 import v1 from "../app/bot/__fixtures__/bot-v1.json";
 import v2 from "../app/bot/__fixtures__/bot-v2.json";
-import { validate } from "../../bot/rules.mjs";
+import { FIELDS, validate } from "../../bot/rules.mjs";
 import {
-  BOUNDS, DEFAULT_RULES, NO_FILTERS, americanOf, americanText, betSentence, cleanWhy, defaultWhatIf, filterBets, normalizeBets,
-  oddsText, replay, roundAmerican, rulesFromWhatIf, sortBets, toCsv, totals, type BetRow, type GameLike, type HistoryEntry,
+  BOUNDS, DEFAULT_RULES, NO_FILTERS, americanOf, americanText, betSentence, cleanWhy, csvCell, defaultWhatIf, filterBets, gainWords, groupForecasts, normalizeBets,
+  oddsText, replay, roundAmerican, ruleWords, rulesFromWhatIf, sortBets, toCsv, totals, type BetRow, type GameLike, type HistoryEntry, type Rules,
 } from "./bot-bets";
 
 const rows1 = normalizeBets(v1.history as HistoryEntry[], v1.games as GameLike[]);
 const rows2 = normalizeBets(v2.history as HistoryEntry[], v2.games as GameLike[]);
 const row = (o: Partial<BetRow>): BetRow => ({
   id: "x", t: 0, day: "2026-12-01", strat: "picks", sport: "cbb", price: 0.5, cost: 1, pnl: 0, payout: 1, won: true, edge: null, fee: null, phase: "pre",
-  game: null, team: null, opp: null, slug: null, start: null, why: null, rules: null, detailed: false, ...o,
+  game: null, team: null, opp: null, slug: null, start: null, why: null, rules: null, placed: null, detailed: false, ...o,
 });
 
 describe("odds", () => {
@@ -125,6 +125,20 @@ describe("views, filters, sorting, totals", () => {
     expect(csv[1]).toContain('"He said ""go"""');
     expect(csv[1]).toContain(",+150,");
   });
+  it("neutralises cells a spreadsheet would run as formulas, but not real numbers", () => {
+    expect(csvCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)");
+    expect(csvCell("@SUM(A1)")).toBe("'@SUM(A1)");
+    expect(csvCell("+cmd")).toBe("'+cmd");
+    expect(csvCell("-2+3")).toBe("'-2+3");
+    expect(csvCell("\tx")).toBe("'\tx");
+    expect(csvCell("-2400")).toBe("-2400");
+    expect(csvCell("-2.55")).toBe("-2.55");
+    expect(csvCell(-3)).toBe("-3");
+    expect(csvCell("a\rb")).toBe('"a\rb"');
+    expect(csvCell("\rx")).toBe(`"'\rx"`);
+    expect(csvCell(null)).toBe("");
+    expect(toCsv([row({ team: "=cmd()", price: 0.96, cost: 2, payout: 2.08, pnl: 0.08 })]).split("\n")[1]).toMatch(/,'=cmd\(\),/);
+  });
 });
 
 describe("replay", () => {
@@ -164,6 +178,31 @@ describe("replay", () => {
     expect(r.limitDays).toBe(1);
     expect(r.mine.bets).toBe(3);
   });
+  it("gates the loss limit by when each bet was placed against bets settled before it, like the bot", () => {
+    const day = "2026-12-01", at = (h: number) => Date.parse("2026-12-01T00:00:00-05:00") + h * 3600e3;
+    const rs2 = [
+      row({ id: "a", t: at(12), day, placed: at(9), cost: 5, pnl: -5, payout: 0, won: false }),
+      // Placed before the loss above settled: it still goes through, even though it settles later.
+      row({ id: "b", t: at(14), day, placed: at(11), cost: 2, pnl: 1, payout: 3, won: true }),
+      // Placed after a $5 loss had settled (and the +$1 hadn't yet): skipped at a $5 limit.
+      row({ id: "c", t: at(15), day, placed: at(13), cost: 2, pnl: 2, payout: 4, won: true }),
+      // Placed after +$1 settled too: down $4, under the limit, so it goes through.
+      row({ id: "d", t: at(16), day, placed: at(14.5), cost: 1, pnl: -1, payout: 0, won: false }),
+    ];
+    const r = replay(rs2, { ...defaultWhatIf(rs2), dailyLossLimit: 5 });
+    expect(r.approximate).toBe(false);
+    expect(r.dropped.limit).toBe(1);
+    expect(r.mine.profit).toBe(-5);
+    // Without fill times it falls back to settle order and says so.
+    const noPlaced = rs2.map(x => ({ ...x, placed: null }));
+    expect(replay(noPlaced, { ...defaultWhatIf(rs2), dailyLossLimit: 5 }).approximate).toBe(true);
+    expect(replay(noPlaced, defaultWhatIf(rs2)).approximate).toBe(false);
+  });
+  it("reads fill times from v2 rows and from matched v1 fills", () => {
+    expect(rows2.every(r => r.placed != null && r.placed <= r.t)).toBe(true);
+    const g: GameLike = { slug: "s", away: "A", home: "B", start: "x", settledAt: 9, result: "away", fills: [{ strat: "picks", side: "away", team: "A", price: 0.6, cost: 2, pnl: 1.3, phase: "pre", why: "w", t: 4 }] };
+    expect(normalizeBets([[9, "picks", "cbb", 0.6, 2, 1.3]], [g])[0].placed).toBe(4);
+  });
   it("runs fast on 4,000 bets", () => {
     const many = Array.from({ length: 4000 }, (_, i) => rows2[i % rows2.length]);
     const t0 = performance.now();
@@ -174,36 +213,85 @@ describe("replay", () => {
 });
 
 describe("rulesFromWhatIf", () => {
-  it("carries only what maps, within the bot's bounds", () => {
-    const w = { ...defaultWhatIf(rows2), minPrice: 0.25, maxPrice: 0.92, minEdge: 0.06, stake: { mode: "flat" as const, usd: 40 }, dailyLossLimit: 20 };
-    w.strats.maker_join = false;
-    w.sports.cfb = false;
-    const { rules, notes } = rulesFromWhatIf(w);
-    expect(rules.dailyLossLimit).toBe(20);
-    expect(rules.sports).toMatchObject({ cbb: true, cfb: false, tennis: true });
-    expect(rules.strategies!.maker_join).toMatchObject({ on: false, usd: BOUNDS.usd });
-    expect(rules.strategies!.picks).toMatchObject({ on: true, usd: 25, minPrice: 0.25, maxPrice: 0.92 });
-    expect(rules.strategies!.learner).toMatchObject({ minEdge: 0.06, usdUnproven: 25, maxUsd: 25 });
-    expect(rules.strategies!.deuce).toMatchObject({ minEdge: 0.06, usd: 25 });
-    expect(rules.strategies!.every_game).toBeUndefined();
-    expect(Object.keys(rules).sort()).toEqual(["dailyLossLimit", "sports", "strategies"]);
-    expect(notes.join(" ")).toMatch(/within the bot's limits/);
-    expect(validate(rules)).toEqual({ ok: true, errors: [] });
-    expect(notes.join(" ")).toMatch(/Market favourite only/);
+  const start = defaultWhatIf(rows2);
+  const published = { ...(v2.rules as unknown as Rules) };
+  it("starts from the published rules and carries every untouched knob, pause and limits included", () => {
+    const paused = { ...published, paused: true, maxOpenUsd: 80, strategies: { ...published.strategies, live_blend: { ...published.strategies!.live_blend, maxTimes: 2 } } };
+    const w = { ...start, strats: { ...start.strats, learner: false } };
+    const { rules, changes, fromDefaults } = rulesFromWhatIf(w, paused, start);
+    expect(fromDefaults).toBe(false);
+    expect(rules).not.toHaveProperty("version");
+    expect(rules).not.toHaveProperty("updatedAt");
+    expect(rules.paused).toBe(true);
+    expect(rules.maxOpenUsd).toBe(80);
+    expect(rules.dailyLossLimit).toBe(published.dailyLossLimit);
+    expect(rules.strategies!.live_blend.maxTimes).toBe(2);
+    expect(rules.strategies!.maker_join.on).toBe(false); // off in the published rules, untouched in the what-if
+    expect(rules.strategies!.picks).toMatchObject({ minPrice: 0.3, maxPrice: 0.9 });
+    expect(rules.sports).toMatchObject({ cfb: false, nfl: false });
+    expect(rules.strategies!.learner.on).toBe(false);
+    expect(changes).toEqual(["Learning model: on → off"]);
+    expect(validate(rules).ok).toBe(true);
   });
-  it("scales today's stakes for × the original", () => {
-    const { rules } = rulesFromWhatIf({ ...defaultWhatIf(rows2), stake: { mode: "times", x: 2 } }, { strategies: { picks: { usd: 3 } } });
-    expect(rules.strategies!.picks.usd).toBe(6);
-    expect(rules.strategies!.live_blend.usd).toBe(DEFAULT_RULES.strategies.live_blend.usd! * 2);
+  it("changes nothing when the what-if is where it started", () => {
+    const { rules, changes } = rulesFromWhatIf(start, published, start);
+    expect(changes).toEqual([]);
+    expect(rules.strategies).toEqual(published.strategies);
+  });
+  it("overlays the what-if choices that map, within the bot's bounds", () => {
+    const w = { ...start, minPrice: 0.25, maxPrice: 0.92, minEdge: 0.06, stake: { mode: "flat" as const, usd: 40 }, dailyLossLimit: 20, sports: { ...start.sports, cbb: false } };
+    const { rules, notes, changes } = rulesFromWhatIf(w, published, start);
+    expect(rules.dailyLossLimit).toBe(20);
+    expect(rules.sports!.cbb).toBe(false);
+    expect(rules.strategies!.picks).toMatchObject({ usd: BOUNDS.usd, minPrice: 0.25, maxPrice: 0.92 });
+    expect(rules.strategies!.learner).toMatchObject({ minEdge: 0.06, usdUnproven: BOUNDS.usd, maxUsd: BOUNDS.usd });
+    expect(rules.strategies!.deuce).toMatchObject({ minEdge: 0.06, usd: BOUNDS.usd });
+    expect(rules.strategies!.every_game).toBeUndefined();
+    expect(notes.join(" ")).toMatch(/within the bot's limits/);
+    expect(changes.some(c => /Daily loss limit/.test(c))).toBe(true);
+    expect(validate(rules)).toEqual({ ok: true, errors: [] });
+  });
+  it("starts from the defaults without published rules, and says so", () => {
+    const { rules, notes, fromDefaults, changes } = rulesFromWhatIf({ ...start, stake: { mode: "times", x: 2 } }, null, start);
+    expect(fromDefaults).toBe(true);
+    expect(notes[0]).toMatch(/defaults/);
+    expect(rules.paused).toBe(false);
+    expect(rules.strategies!.picks.usd).toBe(DEFAULT_RULES.strategies.picks.usd! * 2);
     expect(rules.strategies!.learner).toMatchObject({ usdUnproven: 2, maxUsd: 10 });
-    expect(rules.strategies!.maker_join.usd).toBeUndefined();
-    expect(rules.strategies!.picks.minPrice).toBeUndefined();
+    expect(rules.strategies!.maker_join.usd).toBeNull();
+    expect(changes.length).toBeGreaterThan(0);
     expect(validate(rules).ok).toBe(true);
   });
   it("keeps tiny stakes inside the bot's floor", () => {
-    const { rules, notes } = rulesFromWhatIf({ ...defaultWhatIf(rows2), stake: { mode: "times", x: 0.1 } });
-    expect(rules.strategies!.live_blend.usd).toBe(0.5);
-    expect(notes.join(" ")).toMatch(/50¢/);
+    const { rules, notes } = rulesFromWhatIf({ ...start, stake: { mode: "times", x: 0.1 } }, null, start);
+    expect(rules.strategies!.live_blend.usd).toBe(BOUNDS.minUsd);
+    expect(notes.join(" ")).toMatch(/limits/);
     expect(validate(rules).ok).toBe(true);
+  });
+  it("takes its stake bounds from bot/rules.mjs", () => {
+    const stakes = FIELDS.filter(f => f.kind === "usd" && f.path[0] === "strategies");
+    expect(BOUNDS.usd).toBe(Math.min(...stakes.map(f => f.max!)));
+    expect(BOUNDS.minUsd).toBe(Math.max(...stakes.map(f => f.min!)));
+  });
+});
+
+describe("plain words", () => {
+  it("counts waiting-bid fills per game, not dollars", () => {
+    expect(ruleWords("maker_join", { usd: null, maxPerGame: 1 })).toBe("5 shares a bid · 1 bid a game at most");
+    expect(ruleWords("maker_join", { usd: 2, maxPerGame: 3 })).toBe("$2 a bid · 3 bids a game at most");
+    expect(ruleWords("picks", { usd: 2, minPrice: 0.3, maxPrice: 0.9 })).toBe("$2 a bet · prices 30¢ to 90¢");
+  });
+  it("groups forecasters, tennis included, and words their gain", () => {
+    const g = groupForecasts([
+      { name: "tennis Deuce", games: 61, logLoss: 0.641, gain: 0.0021, range: [-0.004, 0.0082] },
+      { name: "tennis Polymarket", games: 61, logLoss: 0.643, gain: null, range: null },
+      { name: "pregame Polymarket", games: 9, logLoss: 0.5, gain: null, range: null },
+      { name: "fallback Polymarket", games: 9, logLoss: 0.3, gain: null, range: null },
+    ]);
+    expect(g.map(x => x.title)).toEqual(["Before tip-off", "Tennis"]);
+    expect(g[1].rows.map(r => r.name)).toEqual(["tennis Deuce", "tennis Polymarket"]);
+    expect(gainWords(g[1].rows[0])).toBe("0.0021 better than the price a game in log loss (plausibly −0.0040 to +0.0082): the range includes zero, so it isn't proven yet");
+    expect(gainWords({ gain: -0.01, range: [-0.02, -0.001] })).toMatch(/worse.*below zero/);
+    expect(gainWords({ gain: null, range: null })).toBeNull();
   });
 });
