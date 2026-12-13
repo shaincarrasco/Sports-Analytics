@@ -203,6 +203,8 @@ export function settle(state, g, payoff, now) {
   }
   Object.assign(g, { status: "settled", resting: null, pending: null, result: payoff[0] === 0.5 ? "void" : payoff[0] ? "home" : "away", pnl: r4(pnl), settledAt: now });
   delete g.look; delete g.pathAt;
+  // Tennis brings a hundred or more Challenger and ITF matches a day that nothing can bet: keep the ledger small.
+  if (sportKey(g) === "tennis" && !g.fills.length && g.forecast?.deuce == null) delete g.path;
   return g.fills.length ? { type: "settled", slug: g.slug, pnl: g.pnl, spent: g.spent, result: g.result } : null;
 }
 
@@ -219,7 +221,11 @@ const nll = (p, y) => -Math.log(Math.min(0.995, Math.max(0.005, y ? p : 1 - p)))
 export function gradeForecasts(state, g, homeWon) {
   const P = (state.predictors ??= {}), add = (k, v) => { const r = (P[k] ??= { n: 0, sum: 0, d: 0, d2: 0 }); r.n++; r.sum = r4(r.sum + v); return r; };
   const f = g.forecast;
-  if (f && f.pm != null && f.spread != null && f.dhr != null) {
+  // Tennis (since 2026-12-13): Polymarket's price and Deuce on the same matches; Deuce's gain over the price per match.
+  if (f && f.pm != null && f.deuce != null) {
+    const a = nll(f.pm, homeWon), b = nll(f.deuce, homeWon);
+    add("tennis Polymarket", a); const r = add("tennis Deuce", b); r.d = r4(r.d + (a - b)); r.d2 += (a - b) ** 2;
+  } else if (f && f.pm != null && f.spread != null && f.dhr != null) {
     const sp = bestPregame({ spread: f.spread }).p;
     add("pregame Polymarket", nll(f.pm, homeWon)); add("pregame DraftKings spread", nll(sp, homeWon)); add("pregame DHR", nll(f.dhr, homeWon));
   } else if (f) { const b = bestPregame(f); if (b) add(`fallback ${b.from}`, nll(b.p, homeWon)); }
@@ -229,10 +235,11 @@ export function gradeForecasts(state, g, homeWon) {
   }
   delete g.samples;
 }
+const GAINS = ["live combined model", "tennis Deuce"]; // graded against the price on the same games
 export function predictorBoard(state) {
   return Object.entries(state.predictors ?? {}).map(([name, r]) => {
-    const m = r.d / r.n, sd = r.n > 1 ? Math.sqrt(Math.max(0, r.d2 / r.n - m * m)) : 0;
-    return { name, games: r.n, logLoss: r4(r.sum / r.n), gain: name === "live combined model" ? r4(m) : null, range: name === "live combined model" && r.n > 1 ? [r4(m - (1.96 * sd) / Math.sqrt(r.n)), r4(m + (1.96 * sd) / Math.sqrt(r.n))] : null };
+    const m = r.d / r.n, sd = r.n > 1 ? Math.sqrt(Math.max(0, r.d2 / r.n - m * m)) : 0, g = GAINS.includes(name);
+    return { name, games: r.n, logLoss: r4(r.sum / r.n), gain: g ? r4(m) : null, range: g && r.n > 1 ? [r4(m - (1.96 * sd) / Math.sqrt(r.n)), r4(m + (1.96 * sd) / Math.sqrt(r.n))] : null };
   });
 }
 

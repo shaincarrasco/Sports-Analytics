@@ -1,17 +1,22 @@
 // The sports the bot trades: Polymarket's series for each, ESPN's scoreboard for scores and start times, and ESPN's
-// own model (BPI for basketball, FPI for football) as a forecaster for the learner. Tennis waits: Polymarket's tennis
-// markets are mostly Challenger and ITF matches that ESPN doesn't cover, so there is no score feed to pair them with yet.
+// own model (BPI for basketball, FPI for football) as a forecaster for the learner.
+// Tennis (since 2026-12-13) has no ESPN scoreboard: Polymarket's ATP and WTA series (tours) are paired with Deuce, the
+// site's tennis model, in bot/tennis.mjs, and settle on Polymarket's own result. espn is null and it has no scoreboard URLs.
 export const SPORTS = {
   cbb: { label: "Men's college basketball", short: "CBB", series: 10470, espn: "basketball/mens-college-basketball", queries: ["groups=50&limit=400"] },
   cwbb: { label: "Women's college basketball", short: "WCBB", series: 10471, espn: "basketball/womens-college-basketball", queries: ["groups=50&limit=400"] },
   cfb: { label: "College football", short: "CFB", series: 12756, espn: "football/college-football", queries: ["groups=80&limit=300", "groups=81&limit=300"] },
   nfl: { label: "NFL", short: "NFL", series: 12185, espn: "football/nfl", queries: [""] },
+  tennis: { label: "Tennis", short: "TEN", series: 10365, tours: { ATP: 10365, WTA: 10366 }, espn: null, queries: [] },
 };
 /** A game's sport: stored on games watched since 2026-12-07; older ones were all men's college basketball. */
 export const sportOf = g => g.sport ?? (String(g.slug ?? "").split("-")[0] in SPORTS ? String(g.slug).split("-")[0] : "cbb");
 
-export const scoreboardUrls = (sport, day) => SPORTS[sport].queries.map(q => `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/scoreboard?dates=${day.replaceAll("-", "")}${q ? `&${q}` : ""}`);
-export const summaryUrl = (sport, id) => `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/summary?event=${id}`;
+/** ESPN scoreboard URLs for one sport and day: none for a sport ESPN doesn't cover (tennis) or one the bot doesn't know. */
+export const scoreboardUrls = (sport, day) => (SPORTS[sport]?.espn ? SPORTS[sport].queries.map(q => `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/scoreboard?dates=${day.replaceAll("-", "")}${q ? `&${q}` : ""}`) : []);
+export const summaryUrl = (sport, id) => (SPORTS[sport]?.espn && id != null ? `https://site.api.espn.com/apis/site/v2/sports/${SPORTS[sport].espn}/summary?event=${id}` : null);
+/** "Duke at UConn", or for tennis "Player A vs Player B" (home slot first: Polymarket's own order). */
+export const gameName = g => (sportOf(g) === "tennis" ? `${g.home} vs ${g.away}` : `${g.away} at ${g.home}`);
 
 /** ESPN's model's chance for the home side from a game summary, or null. */
 export function espnPredictor(summary) {
