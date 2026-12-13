@@ -6,7 +6,8 @@ import { useMemo, useState } from "react";
 import { type SportKey } from "../../../bot/sports.mjs";
 import { sourcesOf, story } from "../../../bot/story.mjs";
 import { Calibration, PathChart, ProfitBars, ProfitLines, SourceRows, fillMarker, type Bucket, type CalBin } from "./charts";
-import { Chips, STRATS, SportTag, cents, chance, money, signedMoney, tone, when, type CalibRow, type Game, type HistoryRow } from "./shared";
+import { cleanWhy } from "@/lib/bot-bets";
+import { COMPARISON_NOTE, Chips, matchup, STRATS, SportTag, chance, money, odds, signedMoney, stratColor, stratName, tone, when, type CalibRow, type Game, type HistoryRow } from "./shared";
 
 const BUCKETS = [
   { lo: 0, hi: 0.2, label: "Under 20¢" }, { lo: 0.2, hi: 0.4, label: "20–40¢" }, { lo: 0.4, hi: 0.6, label: "40–60¢" },
@@ -42,7 +43,7 @@ export default function Games({ games, history, calib, sport, watched, skips }: 
     return keys.map(k => {
       let cum = 0;
       const pts = hist.filter(h => h[1] === k).sort((a, b) => a[0] - b[0]).map(h => [h[0], Math.round((cum += h[5]) * 100) / 100] as [number, number]);
-      return { key: k, label: STRATS[k]?.label ?? k, color: STRATS[k]?.color ?? "rgb(var(--ink-rgb))", points: pts };
+      return { key: k, label: stratName(k), color: stratColor(k), points: pts };
     });
   }, [hist, strat, strats]);
 
@@ -69,7 +70,7 @@ export default function Games({ games, history, calib, sport, watched, skips }: 
     <div className="space-y-10">
       <div className="space-y-3">
         <Chips label="Result" value={result} onChange={v => { setResult(v); setShown(20); }} options={[{ id: "all", label: "All games" }, { id: "won", label: "Won" }, { id: "lost", label: "Lost" }, { id: "none", label: "No bet" }]} />
-        <Chips label="Strategy" value={strat} onChange={v => { setStrat(v); setShown(20); }} options={[{ id: "all", label: "Every strategy" }, ...strats.map(k => ({ id: k, label: STRATS[k]?.label ?? k }))]} />
+        <Chips label="Strategy" value={strat} onChange={v => { setStrat(v); setShown(20); }} options={[{ id: "all", label: "Every strategy" }, ...strats.map(k => ({ id: k, label: stratName(k) }))]} />
         <p className="text-[12.5px] text-mute">These filters, and the sport above, apply to every chart and the game list on this tab.</p>
       </div>
 
@@ -111,7 +112,7 @@ export default function Games({ games, history, calib, sport, watched, skips }: 
                 <li key={g.slug} className="border-b border-line last:border-0">
                   <button type="button" className="flex w-full gap-3 px-4 py-3 text-left hover:bg-deck2" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : g.slug)}>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-semibold"><SportTag sport={g.sport} />{g.away} at {g.home}</span>
+                      <span className="block truncate text-[15px] font-semibold"><SportTag sport={g.sport} />{matchup(g)}</span>
                       <span className="block text-[12.5px] text-mute tnum">{when(g.start, false)} · {g.final ? `${g.away} ${g.final[1]}, ${g.home} ${g.final[0]}` : winner ? `${winner} won` : "Voided"} · <span className={`font-semibold ${TAG_CLS[s.tone]}`}>{s.tag}</span></span>
                     </span>
                     <span className="shrink-0 text-right tnum">
@@ -138,10 +139,10 @@ export default function Games({ games, history, calib, sport, watched, skips }: 
                           <ul className="space-y-2.5">
                             {g.fills.map((f, i) => (
                               <li key={i} className="flex gap-2.5 text-[13px]">
-                                <span className="mt-[5px] inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: STRATS[f.strat]?.color }} aria-hidden />
+                                <span className="mt-[5px] inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: stratColor(f.strat) }} aria-hidden />
                                 <span>
-                                  <span className="tnum"><b>{STRATS[f.strat]?.label ?? f.strat}</b>: {money(f.cost)} on {f.team} at {cents(f.price)} · <b className={tone(f.pnl)}>{signedMoney(f.pnl)}</b></span>
-                                  <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">{f.why}</span>
+                                  <span className="tnum"><b>{money(f.cost)} on {f.team}</b> at {odds(f.price)} → {g.result === "void" ? `refunded ${money(f.cost + (f.pnl ?? 0))}` : g.result === f.side ? `won ${money(f.cost + (f.pnl ?? 0))}` : "lost"}, <b className={tone(f.pnl)}>{signedMoney(f.pnl)}</b></span>
+                                  <span className="mt-0.5 block text-[12.5px] leading-snug text-mute"><b className="font-semibold text-ink">{stratName(f.strat)}{f.phase === "live" ? ", during the game" : ""}.</b> {cleanWhy(f.why)}</span>
                                 </span>
                               </li>
                             ))}
@@ -156,6 +157,7 @@ export default function Games({ games, history, calib, sport, watched, skips }: 
           </ul>
         ) : <p className="text-sm text-mute">No games match these filters.</p>}
         {list.length > shown && <button type="button" className="chip mt-3" onClick={() => setShown(n => n + 30)}>Show more ({list.length - shown} left)</button>}
+        <p className="mt-3 max-w-3xl text-[12.5px] text-mute">{COMPARISON_NOTE} Every settled bet, sortable, is in the All bets tab.</p>
       </section>
     </div>
   );
