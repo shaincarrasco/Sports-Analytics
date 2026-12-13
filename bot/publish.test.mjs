@@ -71,3 +71,60 @@ describe("publishing to the bot-data branch", () => {
     } finally { await rm(root, { recursive: true, force: true }); }
   }, 30000); // real git runs: slow when the machine is busy
 });
+
+describe("bot.json v2 (docs/bot-v2.md)", () => {
+  // A ledger from before rules and tennis (2026-12-07 era): no sport on one game, no rules version on any fill.
+  const v1State = () => {
+    const s = newState(0);
+    const a = watchGame(s, { slug: "cbb-alcorn-fgcu", espnId: "1", start: "2026-12-10T23:00Z", home: "FGCU", away: "Alcorn St", homeIdx: 0, feeRate: 0.05, accepting: true });
+    a.fills = [{ t: 10, strat: "picks", role: "taker", side: "home", price: 0.96, shares: 2.0805, fee: 0.0038, cost: 2, fair: 0.955, phase: "pre" }, { t: 20, strat: "live_blend", role: "taker", side: "away", price: 0.2, shares: 4.8, fee: 0.04, cost: 1, fair: 0.3, phase: "live", left: 600, score: -3 }];
+    a.spent = 3; s.cash = 997; a.forecast = { pm: 0.955, spread: -20, dhr: 0.97, espn: 0.96, book: 0.95 };
+    settle(s, a, [1, 0], 1000);
+    const b = watchGame(s, { slug: "cwbb-x", sport: "cwbb", espnId: "2", start: "2026-12-11T23:00Z", home: "UConn", away: "Duke", homeIdx: 1, feeRate: 0.05 });
+    b.fills = [{ t: 30, strat: "maker_join", role: "maker", side: "away", price: 0.4, shares: 5, fee: 0, cost: 2, fair: 0.41, phase: "pre" }]; b.spent = 2; s.cash -= 2;
+    settle(s, b, [0.5, 0.5], 2000);
+    return s;
+  };
+  it("lists every settled bet as a plain object, newest first, with what was bought, the payout, the edge and the reason", () => {
+    const snap = snapshot(v1State(), { now: 3000, lastPass: 2990, equity: 1000 });
+    expect(snap.v).toBe(2);
+    expect(snap.history.map(h => [h.t, h.strat])).toEqual([[2000, "maker_join"], [1000, "live_blend"], [1000, "picks"]]);
+    const pick = snap.history[2];
+    expect(pick).toEqual({ t: 1000, strat: "picks", sport: "cbb", slug: "cbb-alcorn-fgcu", game: "Alcorn St at FGCU", team: "FGCU", opp: "Alcorn St", side: "home", price: 0.96, cost: 2, pnl: 0.0805, payout: 2.08, won: true, fee: 0.0038, edge: null, phase: "pre", start: "2026-12-10T23:00Z", why: expect.stringMatching(/market favourite/), rules: null });
+    expect(snap.history[1]).toMatchObject({ team: "Alcorn St", opp: "FGCU", won: false, payout: 0, pnl: -1, phase: "live", edge: 0.0917 });
+    expect(snap.history[0]).toMatchObject({ won: null, payout: 2.5, pnl: 0.5, sport: "cwbb", game: "Duke at UConn" });
+    for (const h of snap.history) expect(Object.keys(h)).toEqual(["t", "strat", "sport", "slug", "game", "team", "opp", "side", "price", "cost", "pnl", "payout", "won", "fee", "edge", "phase", "start", "why", "rules"]);
+  });
+  it("names the strategies plainly, carries the rules in force and their log, and keeps every v1 key", () => {
+    const s = v1State();
+    s.rulesActive = { paused: true }; s.rulesVersion = "abc"; s.rulesAt = 5; s.rulesLog = Array.from({ length: 60 }, (_, i) => ({ at: i, version: `v${i}`, diff: [] }));
+    const snap = snapshot(s, { now: 3000, lastPass: 2990, equity: 1000 });
+    for (const k of ["at", "lastPass", "startedAt", "start", "cash", "equity", "open", "watched", "skips", "board", "sports", "models", "predictors", "curve", "offline", "live", "upcoming", "onNow", "games", "history", "calib", "trades", "shouts", "parlays"]) expect(snap).toHaveProperty(k);
+    expect(Object.fromEntries(snap.strategies.map(x => [x.key, x.label]))).toEqual({ maker_join: "Waiting bids", picks: "Market favourite", learner: "Learning model", live_blend: "Live model", deuce: "Deuce tennis model", every_game: "Every game (retired)" });
+    expect(snap.strategies.find(x => x.key === "every_game").on).toBe(false);
+    expect(snap.strategies.find(x => x.key === "deuce")).toMatchObject({ on: true, sports: ["tennis"], plain: expect.stringMatching(/tennis/) });
+    expect(snap.rules).toMatchObject({ paused: true, version: "abc", updatedAt: 5, strategies: { learner: { minEdge: 0.03 } } });
+    expect(snap.rulesLog).toHaveLength(50); expect(snap.rulesLog[0].version).toBe("v59");
+    expect(snap.board.map(r => r.name)).toContain("deuce");
+  });
+  it("adds tennis with its Deuce coverage once a match is watched, Deuce in the calibration rows, and leaves unforecast matches out", () => {
+    const s = newState(0);
+    s.tennisCoverage = { pm: 120, paired: 14, note: "Deuce covers 14 of 120 Polymarket tennis matches. Challenger and ITF matches need the Live Tennis API and Tennis API keys in Deuce.", at: 1 };
+    const t = watchGame(s, { slug: "wta-lene-timofee-2026-12-14", sport: "tennis", espnId: null, start: "2026-12-14T12:00Z", home: "Emma Lene", away: "Maria Timofeeva", homeIdx: 0, feeRate: 0.05, tour: "WTA", tournament: "Limoges" });
+    t.deuceId = "187600"; t.forecast = { pm: 0.14, spread: null, dhr: null, espn: null, book: null, deuce: 0.1335 };
+    t.fills = [{ t: 5, strat: "deuce", role: "taker", side: "away", price: 0.84, shares: 1.18, fee: 0.0079, cost: 1, fair: 0.8665, phase: "pre", rules: "r1" }]; t.spent = 1; s.cash = 999;
+    settle(s, t, [0, 1], 100);
+    const u = watchGame(s, { slug: "atp-ilkel-perego-2026-12-13", sport: "tennis", espnId: null, start: "2026-12-13T17:25Z", home: "Cem Ilkel", away: "Giulio Perego", homeIdx: 0, feeRate: 0.05 });
+    u.forecast = { pm: 0.6, spread: null, dhr: null, espn: null, book: null, deuce: null }; u.skip = "no Deuce forecast";
+    settle(s, u, [1, 0], 90);
+    const snap = snapshot(s, { now: 200, lastPass: 199, equity: 1000 });
+    expect(snap.sports.find(x => x.key === "tennis")).toMatchObject({ label: "Tennis", short: "TEN", watched: 2, coverage: { pm: 120, paired: 14 }, note: expect.stringMatching(/Challenger and ITF/) });
+    expect(snap.calib).toEqual([[100, "tennis", 0.14, null, null, null, expect.any(Number), 0, 0.1335]]);
+    expect(snap.history[0]).toMatchObject({ game: "Emma Lene vs Maria Timofeeva", team: "Maria Timofeeva", strat: "deuce", won: true, rules: "r1", edge: expect.any(Number), why: expect.stringMatching(/^Deuce, the site's tennis model, had Maria Timofeeva at 87%/) });
+    expect(snap.games.map(g => g.slug)).toEqual(["wta-lene-timofee-2026-12-14"]);
+    expect(snap.games[0].f.deuce).toBe(0.1335);
+    expect(snap.skips).toEqual({ "no Deuce forecast": 1 });
+    expect(snap.predictors.map(p => p.name)).toEqual(["tennis Polymarket", "tennis Deuce"]);
+    expect(snap.models.find(m => m.sport === "tennis").weights).toHaveProperty("deuce");
+  });
+});

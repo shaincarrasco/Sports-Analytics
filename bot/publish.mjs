@@ -8,10 +8,11 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
-import { liveBets, whyFill } from "./why.mjs";
+import { edgeOf, liveBets, whyFill, whyLine } from "./why.mjs";
 import { inPlay, plans, thinPath } from "./plan.mjs";
-import { SPORTS, sportOf } from "./sports.mjs";
+import { SPORTS, gameName, sportOf } from "./sports.mjs";
 import { describe } from "./learner.mjs";
+import { STRATEGY_INFO, merge, version } from "./rules.mjs";
 
 const run = promisify(execFile);
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
@@ -27,9 +28,22 @@ export function thin(curve, max = 400) {
 
 // Since 2026-12-02 (Shain asked to see every live bet, its payout and why it was placed) the snapshot also carries `live`:
 // the open positions, waiting bids, open shouts and the open parlay, built by bot/why.mjs. markOf and liveOf come from run.mjs.
+// Since 2026-12-13 (v: 2, docs/bot-v2.md): every settled bet as a plain object for the site's All bets tab, the strategies'
+// plain names, the rules in force and their change log, tennis with its Deuce coverage, and Deuce in models/predictors/calib.
+// Unpaired tennis matches (Challenger and ITF, which Deuce can't see yet) stay out of upcoming, onNow, games and calib: they
+// are a hundred a day and nothing bets them.
+export const HISTORY_MAX = 4000;
+const visible = g => sportOf(g) !== "tennis" || g.fills.length > 0 || g.deuceId != null || g.forecast?.deuce != null;
+/** One settled bet, in the shape the site's All bets tab sorts and filters (docs/bot-v2.md). */
+export function historyRow(g, f) {
+  const payout = r2(f.pnl + f.cost), won = g.result === "void" ? null : g.result === f.side;
+  return { t: g.settledAt, strat: f.strat, sport: sportOf(g), slug: g.slug, game: gameName(g), team: g[f.side], opp: g[f.side === "home" ? "away" : "home"], side: f.side,
+    price: f.price, cost: r2(f.cost), pnl: r4(f.pnl), payout, won, fee: r4(f.fee ?? 0), edge: edgeOf(f), phase: f.phase === "live" ? "live" : "pre", start: g.start, why: whyLine(g, f), rules: f.rules ?? null };
+}
 const boardRow = r => ({ name: r.name, games: r.games, wins: r.wins, cost: r2(r.cost), pnl: r4(r.pnl), roi: r4(r.roi), range: r.range, fees: r4(r.fees), twinPnl: r4(r.twinPnl), verdict: r.verdict });
-export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
+export function snapshot(state, { now, lastPass, equity, markOf, liveOf, rules = null }) {
   const games = Object.values(state.games);
+  const R = rules?.rules ?? merge(state.rulesActive ?? {}), rv = rules?.version ?? state.rulesVersion ?? version(R);
   const open = games.filter(g => g.status === "watch" && g.fills.length);
   const settled = games.filter(g => g.status === "settled").sort((a, b) => b.settledAt - a.settledAt);
   const traded = settled.filter(g => g.fills.length);
@@ -38,14 +52,18 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
   const graded = state.shouts.filter(s => s.result === "win" || s.result === "loss");
   const closed = state.shouts.filter(s => s.closeFair != null && s.result != null);
   return {
-    v: 1, at: now, lastPass, startedAt: state.startedAt, start: state.start,
+    v: 2, at: now, lastPass, startedAt: state.startedAt, start: state.start,
     cash: r2(state.cash), equity: r2(equity),
     open: { games: open.length, spent: r2(open.reduce((s, g) => s + g.spent, 0)) },
     watched: settled.length, skips,
     board: scoreboard(state).map(boardRow),
     // Since 2026-12-07 the bot trades every sport in bot/sports.mjs: the same record per sport, and what each sport's
     // learning model has learned and how it has done against the price on games it had not seen.
-    sports: Object.entries(SPORTS).filter(([k]) => games.some(g => sportOf(g) === k)).map(([key, s]) => ({ key, label: s.label, short: s.short, watched: settled.filter(g => sportOf(g) === key).length, board: scoreboard(state, key).map(boardRow) })),
+    sports: Object.entries(SPORTS).filter(([k]) => games.some(g => sportOf(g) === k)).map(([key, s]) => ({ key, label: s.label, short: s.short, watched: settled.filter(g => sportOf(g) === key).length, board: scoreboard(state, key).map(boardRow),
+      ...(key === "tennis" ? { coverage: state.tennisCoverage ? { pm: state.tennisCoverage.pm, paired: state.tennisCoverage.paired } : null, note: state.tennisCoverage?.note ?? null } : {}) })),
+    strategies: Object.entries(STRATEGY_INFO).map(([key, s]) => ({ key, label: s.label, plain: s.plain, on: key === "every_game" ? false : R.strategies[key]?.on !== false, sports: s.sports })),
+    rules: { ...R, version: rv, updatedAt: rules?.updatedAt ?? state.rulesAt ?? null },
+    rulesLog: (state.rulesLog ?? []).slice(-50).reverse(),
     models: Object.keys(state.models ?? {}).map(k => describe(k, state.models[k])).filter(Boolean),
     predictors: predictorBoard(state),
     curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
@@ -53,20 +71,21 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf }) {
     // Since 2026-12-07 (Shain wanted charts of who's going to win, past games and why bets lost): the plan for every game
     // not started yet (bot/plan.mjs), a breakdown of recent finished games (forecasts, bets with reasons, the price path and
     // the final score), and two compact tables the page charts from: every settled bet and every graded forecast.
-    upcoming: plans(state, now),
+    upcoming: plans(state, now, 24, R).filter(p => p.sport !== "tennis" || visible(state.games[p.slug])),
     // Since 2026-12-07: games under way, so a visitor can bet their own paper money during them (src/app/bot/my-bets.tsx).
-    onNow: inPlay(state, now),
-    games: [...traded.slice(0, 120), ...settled.filter(g => !g.fills.length && g.forecast?.pm != null).slice(0, 60)].sort((a, b) => b.settledAt - a.settledAt).map(g => ({
-      slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
+    onNow: inPlay(state, now).filter(p => p.sport !== "tennis" || visible(state.games[p.slug])),
+    games: [...traded.slice(0, 120), ...settled.filter(g => !g.fills.length && g.forecast?.pm != null && visible(g)).slice(0, 60)].sort((a, b) => b.settledAt - a.settledAt).map(g => ({
+      slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
       spent: r2(g.spent), pnl: r4(g.pnl), skip: g.fills.length ? null : g.skip ?? null, tip: r4(g.tipFair ?? null), lp: r4(g.learnerP ?? null),
-      f: g.forecast ? { pm: r4(g.forecast.pm), espn: r4(g.forecast.espn ?? null), dhr: r4(g.forecast.dhr ?? null), book: r4(g.forecast.book ?? null) } : null,
+      f: g.forecast ? { pm: r4(g.forecast.pm), espn: r4(g.forecast.espn ?? null), dhr: r4(g.forecast.dhr ?? null), book: r4(g.forecast.book ?? null), ...(sportOf(g) === "tennis" ? { deuce: r4(g.forecast.deuce ?? null) } : {}) } : null,
       fills: g.fills.map(f => ({ strat: f.strat, side: f.side, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl), t: f.t, phase: f.phase ?? null, left: f.left ?? null, score: f.score ?? null, why: whyFill(g, f) })),
       path: thinPath(g.path, 60),
     })),
-    history: settled.filter(g => g.fills.length).flatMap(g => g.fills.map(f => [g.settledAt, f.strat, sportOf(g), f.price, r2(f.cost), r4(f.pnl)])).slice(0, 4000),
-    calib: settled.filter(g => g.result !== "void" && g.forecast?.pm != null).slice(0, 4000).map(g => [g.settledAt, sportOf(g), r4(g.forecast.pm), r4(g.forecast.espn ?? null), r4(g.forecast.dhr ?? null), r4(g.forecast.book ?? null), r4(g.learnerP ?? null), g.result === "home" ? 1 : 0]),
+    history: traded.flatMap(g => [...g.fills].sort((a, b) => b.t - a.t).map(f => historyRow(g, f))).slice(0, HISTORY_MAX),
+    // Tuple order kept from v1; tennis rows add Deuce's chance as a ninth, trailing column.
+    calib: settled.filter(g => g.result !== "void" && g.forecast?.pm != null && visible(g)).slice(0, 4000).map(g => [g.settledAt, sportOf(g), r4(g.forecast.pm), r4(g.forecast.espn ?? null), r4(g.forecast.dhr ?? null), r4(g.forecast.book ?? null), r4(g.learnerP ?? null), g.result === "home" ? 1 : 0, ...(sportOf(g) === "tennis" ? [r4(g.forecast.deuce ?? null)] : [])]),
     trades: traded.slice(0, 100).map(g => ({
-      sport: sportOf(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
+      sport: sportOf(g), game: gameName(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, spent: r2(g.spent), pnl: r4(g.pnl),
       fills: g.fills.map(f => ({ strat: f.strat, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl) })),
     })),
     shouts: {

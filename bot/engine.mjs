@@ -225,7 +225,7 @@ export function gradeForecasts(state, g, homeWon) {
   if (f && f.pm != null && f.deuce != null) {
     const a = nll(f.pm, homeWon), b = nll(f.deuce, homeWon);
     add("tennis Polymarket", a); const r = add("tennis Deuce", b); r.d = r4(r.d + (a - b)); r.d2 += (a - b) ** 2;
-  } else if (f && f.pm != null && f.spread != null && f.dhr != null) {
+  } else if ((g.sport ?? "cbb") === "tennis") { /* a match Deuce had no number for: nothing to compare */ } else if (f && f.pm != null && f.spread != null && f.dhr != null) {
     const sp = bestPregame({ spread: f.spread }).p;
     add("pregame Polymarket", nll(f.pm, homeWon)); add("pregame DraftKings spread", nll(sp, homeWon)); add("pregame DHR", nll(f.dhr, homeWon));
   } else if (f) { const b = bestPregame(f); if (b) add(`fallback ${b.from}`, nll(b.p, homeWon)); }

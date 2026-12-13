@@ -86,3 +86,30 @@ describe("the price path", () => {
     expect(thinPath(g.path, 20)).toHaveLength(20);
   });
 });
+
+describe("plans follow the rules and cover tennis", () => {
+  const tennis = s => watchGame(s, { slug: "wta-a", sport: "tennis", start: new Date(T0).toISOString(), home: "Emma Lene", away: "Maria Timofeeva", homeIdx: 0, feeRate: 0.05, accepting: true, tour: "WTA", tournament: "Limoges" });
+  it("plans the Deuce bet when Deuce beats the price, and says why not when it doesn't", async () => {
+    const { merge } = await import("./rules.mjs");
+    const s = newState(0), g = tennis(s);
+    step(s, g, pre(120, books(0.4, 0.41), { deuce: 0.6 }));
+    const p = plan(s, g, T0 - 120 * 60e3);
+    expect(p).toMatchObject({ game: "Emma Lene vs Maria Timofeeva", tour: "WTA", tournament: "Limoges", sources: { deuce: 0.6 } });
+    expect(bet(p, "deuce")).toMatchObject({ status: "planned", side: "home", usd: 1, at: T0 - 60 * 60e3, until: T0 - 5 * 60e3 });
+    expect(bet(p, "live_blend")).toBeUndefined();
+    expect(bet(plan(s, g, T0 - 120 * 60e3, merge({ strategies: { deuce: { minEdge: 0.3 } } })), "deuce")).toMatchObject({ status: "none", why: expect.stringMatching(/needs a 30¢ edge/) });
+    expect(bet(plan(s, g, T0 - 120 * 60e3, merge({ strategies: { picks: { on: false } } })), "picks")).toMatchObject({ status: "none", why: "Turned off in the rules." });
+    step(s, g, pre(110, books(0.4, 0.41), { deuce: 0.6, lowData: true }));
+    expect(bet(plan(s, g, T0 - 110 * 60e3), "deuce").why).toMatch(/too few past matches/);
+    const u = tennis(s); u.slug = "atp-b"; s.games["atp-b"] = u;
+    step(s, u, pre(100, books(0.4, 0.41), { noTrade: "no Deuce forecast" }));
+    expect(plan(s, u, T0 - 100 * 60e3).bets.every(b => b.status === "none")).toBe(true);
+  });
+  it("uses the rules' stakes in the plan", async () => {
+    const { merge } = await import("./rules.mjs");
+    const s = newState(0), g = game(s);
+    step(s, g, pre(300, books(0.71, 0.72)));
+    expect(bet(plan(s, g, T0 - 300 * 60e3, merge({ strategies: { picks: { usd: 4 } } })), "picks")).toMatchObject({ status: "planned", usd: 4 });
+    expect(bet(plan(s, g, T0 - 300 * 60e3, merge({ strategies: { live_blend: { usd: 2, maxTimes: 1 } } })), "live_blend").why).toMatch(/\$2 when .* up to 1 times/);
+  });
+});
