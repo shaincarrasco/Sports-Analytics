@@ -98,7 +98,7 @@ describe("the dashboard's Settings door", () => {
     w = watchConfig({ dir, config: {}, state });
     await w.check();
     const saveRules = async rules => { await writeRules(dir, rules); const r = await w.check(true); return { ...w.current(), diff: r.diff }; };
-    server = startServer({ html: async () => "<!doctype html><p>dashboard</p>", view: () => ({ ok: true }), rulesView: () => w.current(), saveRules }, 0);
+    server = startServer({ html: async () => "<!doctype html><p>dashboard</p>", rulesJs: async () => "export const x = 1;", view: () => ({ ok: true }), rulesView: () => w.current(), saveRules }, 0);
     await new Promise(r => server.once("listening", r));
     port = server.address().port;
   });
@@ -138,6 +138,9 @@ describe("the dashboard's Settings door", () => {
     const page = await call(port, { method: "GET", path: "/" });
     expect(page.status).toBe(200); expect(page.headers["content-security-policy"]).toBe(CSP);
     expect(CSP).toMatch(/default-src 'none'/); expect(CSP).toMatch(/connect-src 'self'/);
+    const js = await call(port, { method: "GET", path: "/rules.mjs" });
+    expect(js.status).toBe(200); expect(js.headers["content-type"]).toMatch(/^text\/javascript/);
+    expect(CSP).toMatch(/script-src 'self' 'unsafe-inline'/);
     const r = await call(port, { method: "GET", path: "/api/rules" });
     expect(r.body).toMatchObject({ version: expect.any(String), rules: { paused: false } });
   });

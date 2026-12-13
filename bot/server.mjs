@@ -8,7 +8,7 @@ import { validate } from "./rules.mjs";
 
 export const MAX_BODY = 16 * 1024;
 const HOST = /^(127\.0\.0\.1|localhost)(:\d+)?$/;
-export const CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
+export const CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
 
 const json = (res, code, body) => res.writeHead(code, { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }).end(JSON.stringify(body));
 
@@ -22,10 +22,11 @@ function readBody(req, max) {
 }
 
 /**
- * The request handler. deps: html() → the dashboard page, view() → /api, rulesView() → GET /api/rules,
+ * The request handler. deps: html() → the dashboard page, rulesJs() → bot/rules.mjs (the Settings panel's import box checks
+ * pasted rules with the very same code before sending them), view() → /api, rulesView() → GET /api/rules,
  * saveRules(rules) → { rules, version, updatedAt, diff } after writing config.json (throws on failure).
  */
-export function makeHandler({ html, view, rulesView, saveRules }) {
+export function makeHandler({ html, rulesJs, view, rulesView, saveRules }) {
   return async (req, res) => {
     const host = req.headers.host ?? "";
     if (!HOST.test(host)) { res.writeHead(403).end(); return; }
@@ -33,6 +34,7 @@ export function makeHandler({ html, view, rulesView, saveRules }) {
     if (req.method === "GET") {
       if (path === "/api") return json(res, 200, view());
       if (path === "/api/rules") return json(res, 200, rulesView());
+      if (path === "/rules.mjs" && rulesJs) { res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }).end(await rulesJs()); return; }
       if (path === "/") { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": CSP, "X-Frame-Options": "DENY", "Cache-Control": "no-store" }).end(await html()); return; }
       res.writeHead(404).end(); return;
     }

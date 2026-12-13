@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <p class="note small">Paper money on real Polymarket prices. No orders are placed. No rule here has a proven edge (docs/parlay-advisor.md), so sizes stay small until a strategy earns "edge shown".</p>
 <h2>Equity</h2><div class="card wrap"><svg id="eq" role="img" aria-label="Equity over time"></svg><div id="tip"></div></div>
 <h2>By strategy</h2><div class="card scroll"><table id="board"></table></div>
-<p class="mute small">Range and verdict use one result per game. "Same money on a random side": every bet that paid the asking price has a shadow bet of the same dollars at the same moment on a side picked at random, as a yardstick. Verdict needs a betting score of 20, which stays honest however often you look.</p>
+<p class="mute small">Range and verdict use one result per game. Comparison bets: every bet that paid the asking price is matched by a pretend bet of the same dollars at the same moment on a side picked at random, as a yardstick. Verdict needs a betting score of 20, which stays honest however often you look.</p>
 <h2>Who predicts best</h2><div class="card scroll"><table id="pred"></table></div>
 <p class="mute small">Log loss on games since the bot started, lower is better. 0.693 is a coin flip. Pregame rows share the same games; so do the two live rows. Gain is the combined model against Polymarket's live price, per game.</p>
 <h2>Games</h2><div class="card scroll"><table id="games"></table></div>
@@ -38,6 +38,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <form id="rules" class="set" novalidate></form>
 <p><button type="button" class="main" id="save" disabled>Save</button> <button type="button" id="reset" disabled>Reset to defaults</button> <button type="button" id="undo" disabled>Undo unsaved changes</button></p>
 <p class="small msg" id="rulesmsg" role="status" aria-live="polite"></p>
+<h2>Import settings</h2>
+<p class="mute small">Paste what the site's "Try your own rules" → "Copy as bot settings" gave you (<code>{"rules": {...}}</code> or just the rules). Preview shows what would change; Apply saves it. The pasted rules replace the saved ones, and anything they leave out goes back to its default.</p>
+<div class="card"><label for="imp" class="small">Settings to import</label>
+<textarea id="imp" rows="6" spellcheck="false" style="display:block;width:100%;margin:6px 0 10px;font:13px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"></textarea>
+<button type="button" id="impcheck">Preview</button> <button type="button" class="main" id="impapply" disabled>Apply</button>
+<p class="small msg" id="impmsg" role="status" aria-live="polite"></p><ul class="log" id="impdiff"></ul></div>
 <h2>Change log</h2><div class="card"><ul class="log" id="rulelog"></ul></div>
 </main><script>
 const $=id=>document.getElementById(id),usd=v=>v==null?"-":(v<0?"-$":"$")+Math.abs(v).toFixed(2),sg=v=>v==null?"-":(v>=0?"+$":"-$")+Math.abs(v).toFixed(2),pct=(v,d=1)=>v==null?"-":(v>=0?"+":"")+(100*v).toFixed(d)+"%",am=a=>a>0?"+"+a:""+a;
@@ -64,7 +70,7 @@ async function tick(){try{const d=await(await fetch("/api",{cache:"no-store"})).
  const lab=k=>(d.labels||{})[k]||(k==="all"?"All":k);
  $("pausetext").textContent=d.paused?"Paused: no new bets":"Betting on";$("pausebar").className="bar"+(d.paused||d.stop?" on":"");
  $("stoptext").textContent=[d.stop&&!d.paused?`Stopped: ${d.stop.reason}.`:"",d.paused?"Open bets still settle.":"",d.rulesError||"",d.tennis?d.tennis.note:""].filter(Boolean).join(" ");
- table($("board"),["Strategy","Games","Fills","Won","Staked","P&L","ROI","95% range","Fees","Same money on a random side","Verdict"],d.board.map(r=>[lab(r.name),r.games,r.fills,r.wins,usd(r.cost),{t:sg(r.pnl),c:tone(r.pnl)},pct(r.roi),r.range?`${pct(r.range[0],0)} to ${pct(r.range[1],0)}`:"-",usd(r.fees),sg(r.twinPnl),r.verdict]));
+ table($("board"),["Strategy","Games","Fills","Won","Staked","P&L","ROI","95% range","Fees","Comparison bets","Verdict"],d.board.map(r=>[lab(r.name),r.games,r.fills,r.wins,usd(r.cost),{t:sg(r.pnl),c:tone(r.pnl)},pct(r.roi),r.range?`${pct(r.range[0],0)} to ${pct(r.range[1],0)}`:"-",usd(r.fees),sg(r.twinPnl),r.verdict]));
  table($("pred"),["Predictor","Games","Log loss","Gain on the price","95% range"],d.predictors.map(r=>[r.name,r.games,r.logLoss.toFixed(4),r.gain==null?"-":(r.gain>=0?"+":"")+r.gain.toFixed(4),r.range?r.range.map(v=>(v>=0?"+":"")+v.toFixed(4)).join(" to "):"-"]));
  const rank=g=>g.state==="in"?0:g.status==="watch"?1:2;
  table($("games"),["Game","State","Market","Combined","In","Trades","Waiting","P&L"],d.games.sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).slice(0,150).map(g=>[g.game||`${g.away} at ${g.home}`,g.state==="in"?`${g.as}-${g.hs}, ${g.period>2?"OT":g.period===2?"2nd":"1st"} ${Math.floor(g.clock/60)}:${String(Math.floor(g.clock%60)).padStart(2,"0")}`:g.status==="watch"?(g.state==="post"?"final, waiting for payout":when(g.start)):g.status,g.fair==null?"-":`${g.home} ${(100*g.fair).toFixed(0)}%`,g.liveFair==null?"-":(100*g.liveFair).toFixed(0)+"%",usd(g.spent),g.fills.map(f=>`${lab(f.strat)}: ${g[f.side]} $${f.cost.toFixed(2)} at ${(100*f.price).toFixed(0)}¢`).join("; ")||"-",g.resting?`bid ${g[g.resting.side]} ${(100*g.resting.price).toFixed(0)}¢`:(g.pending?lab(g.pending):null)??g.skip??"-",g.pnl==null?"-":{t:sg(g.pnl),c:tone(g.pnl)}]));
@@ -118,4 +124,23 @@ $("undo").onclick=()=>{dirtyForm=false;build();$("rulesmsg").textContent=""};
 $("pausebtn").onclick=()=>{const base=readSaved();if(R.rules.paused)delete base.paused;else base.paused=true;post(base,R.rules.paused?"Betting resumed":"Paused")};
 function readSaved(){const out={};for(const f of R.fields){const v=getp(R.rules,f.path);if(JSON.stringify(v)!==JSON.stringify(getp(R.defaults,f.path)))setp(out,f.path,v)}return out}
 loadRules();setInterval(()=>{if(!dirtyForm)loadRules()},30000);
+window.botSettings={current:()=>R,post};
+</script>
+<script type="module">
+// Import box: the same checks the bot runs (bot/rules.mjs, served by the dashboard itself), then the bot checks again on save.
+import { diff, merge, validate } from "/rules.mjs";
+const $=id=>document.getElementById(id);let pending=null;
+function say(text,tone){$("impmsg").textContent=text;$("impmsg").className="small msg "+(tone||"")}
+function check(){pending=null;$("impapply").disabled=true;$("impdiff").replaceChildren();const raw=$("imp").value.trim();
+ if(!raw){say("Paste the settings first.","bad");return}
+ let body;try{body=JSON.parse(raw)}catch(e){say(`That isn't valid JSON (${e.message}). Copy it again from the site and paste the whole thing.`,"bad");return}
+ const rules=body&&typeof body==="object"&&!Array.isArray(body)&&"rules" in body&&Object.keys(body).length===1?body.rules:body;
+ const v=validate(rules);if(!v.ok){say("Can't use these settings:","bad");for(const e of v.errors){const li=document.createElement("li");li.textContent=e;$("impdiff").append(li)}return}
+ const cur=window.botSettings.current();if(!cur){say("The bot's current settings haven't loaded yet; try again in a moment.","bad");return}
+ const lines=diff(cur.rules,merge(rules??{}));
+ if(!lines.length){say("These are the settings already in force. Nothing to change.","");return}
+ say(`Applying would make ${lines.length} change${lines.length>1?"s":""}:`,"");for(const l of lines){const li=document.createElement("li");li.textContent=l;$("impdiff").append(li)}
+ pending=rules??{};$("impapply").disabled=false}
+$("impcheck").onclick=check;$("imp").addEventListener("input",()=>{pending=null;$("impapply").disabled=true});
+$("impapply").onclick=async()=>{if(!pending)return;$("impapply").disabled=true;await window.botSettings.post(pending,"Imported");say($("rulesmsg").textContent,$("rulesmsg").classList.contains("bad")?"bad":"good");$("impdiff").replaceChildren();pending=null};
 </script></body></html>

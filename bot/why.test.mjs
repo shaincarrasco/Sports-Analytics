@@ -15,7 +15,7 @@ describe("why each bet was placed", () => {
     const why = whyFill(g, { strat: "live_blend", side: "home", price: 0.6, shares: 1.6, fee: 0.0192, cost: 1, fair: 0.7, phase: "live", score: -3, left: 754, twin: { side: "away", price: 0.4 } });
     expect(why).toMatch(/^Bought Duke at 60¢ \(-150\) for \$1.00; pays \$1.60 if Duke wins\. /);
     expect(why).toMatch(/Live model \(price, score, clock\) had Duke at 70%, 9¢ above the price plus fee, twice in a row during the game, Florida up 3, 12:34 left\./);
-    expect(why).toMatch(/the same money on a side picked at random bought Florida at 40¢/);
+    expect(why).toMatch(/Comparison bet \(the same money at the same moment on a side picked at random, as a yardstick\): Florida at 40¢\./);
     expect(why).not.toMatch(/maker|taker|twin/i);
   });
   it("says it plainly for every strategy, numbers first, with odds in cents and American style", () => {

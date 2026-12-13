@@ -57,7 +57,7 @@ export function whyLine(g, f) {
 export function whyFill(g, f) {
   const team = g[f.side];
   let why = `Bought ${team} at ${priceOdds(f.price)} for ${usd(f.cost)}; pays ${usd(f.shares)} if ${team} wins. ${whyLine(g, f)}`;
-  if (f.twin) why += ` For comparison, the same money on a side picked at random bought ${g[f.twin.side]} at ${cents(f.twin.price)}.`;
+  if (f.twin) why += ` Comparison bet (the same money at the same moment on a side picked at random, as a yardstick): ${g[f.twin.side]} at ${cents(f.twin.price)}.`;
   return why;
 }
 

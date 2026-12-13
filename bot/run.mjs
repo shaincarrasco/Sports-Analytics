@@ -275,7 +275,7 @@ async function saveRules(rules) {
   dirty = true; await saveIfNeeded().catch(() => {});
   return { ...settings.current(), diff: r.diff };
 }
-if (!ONCE) startServer({ html: () => readFile(join(HERE, "dashboard.html")), view, rulesView, saveRules }, PORT, e => { log(`dashboard: ${e.message}`); if (e.code === "EADDRINUSE") process.exit(1); }, () => log(`dashboard http://127.0.0.1:${PORT}`));
+if (!ONCE) startServer({ html: () => readFile(join(HERE, "dashboard.html")), rulesJs: () => readFile(join(HERE, "rules.mjs")), view, rulesView, saveRules }, PORT, e => { log(`dashboard: ${e.message}`); if (e.code === "EADDRINUSE") process.exit(1); }, () => log(`dashboard http://127.0.0.1:${PORT}`));
 
 // Staying up on a Mac: hold a no-sleep assertion while on the charger (caffeinate -s, released when this process exits; no
 // sudo, and on battery the Mac sleeps as usual), and warn when the battery is low, since a dead battery stops the bot.
