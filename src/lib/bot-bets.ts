@@ -38,7 +38,7 @@ export type BetRow = {
 
 // ---------- v2 extras (rules, strategies) ----------
 export type StrategyInfo = { key: string; label: string; plain?: string; on?: boolean; sports?: string[] };
-export type StratRule = { on?: boolean; usd?: number | null; maxPerGame?: number | null; minPrice?: number | null; maxPrice?: number | null; minEdge?: number | null; usdUnproven?: number | null; kelly?: number | null; maxUsd?: number | null; maxTimes?: number | null };
+export type StratRule = { on?: boolean; usd?: number | null; maxPerGame?: number | null; minPrice?: number | null; maxPrice?: number | null; minEdge?: number | null; usdUnproven?: number | null; kelly?: number | null; maxUsd?: number | null; maxTimes?: number | null; maxAgeHours?: number | null };
 export type Rules = {
   paused?: boolean; sports?: Record<string, boolean>; dailyLossLimit?: number | null; maxOpenUsd?: number | null;
   strategies?: Record<string, StratRule>; version?: string; updatedAt?: number | null;
@@ -371,6 +371,7 @@ export function ruleWords(key: string, r: StratRule) {
   if (r.maxTimes != null) out.push(`${r.maxTimes} times a game at most`);
   // maxPerGame counts bids filled, not dollars.
   if (r.maxPerGame != null) out.push(`${r.maxPerGame} bid${r.maxPerGame === 1 ? "" : "s"} a game at most`);
+  if (r.maxAgeHours != null) out.push(`ignores Deuce forecasts older than ${r.maxAgeHours} hour${r.maxAgeHours === 1 ? "" : "s"}`);
   return out.filter(Boolean).join(" · ");
 }
 

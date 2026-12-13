@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { merge } from "../../../../bot/rules.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = process.argv[2] ?? "/tmp/bot.json";
@@ -79,13 +80,16 @@ const strategies = [
   { key: "maker_join", label: "Waiting bids", plain: "Before the start it bids at the best price on a coin-flip side and pays no fee; it only fills if the price comes down to it.", on: false, sports: ["cbb", "cwbb", "cfb", "nfl"] },
   { key: "every_game", label: "Every game (retired)", plain: "$1 on any game nothing else touched. Retired Dec 7 after losing $19.84 on 179 games.", on: false, sports: [] },
 ];
+// Laid over the bot's own defaults (bot/rules.mjs merge), so every knob the bot has is present, as in a real snapshot.
 const rules = {
+  ...merge({
   paused: false, sports: { cbb: true, cwbb: true, cfb: false, nfl: false, tennis: true }, dailyLossLimit: 15, maxOpenUsd: 150,
   strategies: {
     maker_join: { on: false, usd: null, maxPerGame: null }, picks: { on: true, usd: 2, minPrice: 0.3, maxPrice: 0.9 },
     learner: { on: true, minEdge: 0.03, usdUnproven: 1, kelly: 0.25, maxUsd: 5 }, live_blend: { on: true, minEdge: 0.06, usd: 1, maxTimes: 3 },
     deuce: { on: true, minEdge: 0.04, usd: 1 },
   },
+  }),
   version: V_NEW, updatedAt: CHANGED + 3 * 86400e3,
 };
 const rulesLog = [

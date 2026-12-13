@@ -233,6 +233,9 @@ describe("rulesFromWhatIf", () => {
     expect(changes).toEqual(["Learning model: on → off"]);
     expect(validate(rules).ok).toBe(true);
   });
+  it("publishes every knob the bot has in the fixture", () => {
+    expect(published.strategies!.deuce.maxAgeHours).toBe(DEFAULT_RULES.strategies.deuce.maxAgeHours);
+  });
   it("changes nothing when the what-if is where it started", () => {
     const { rules, changes } = rulesFromWhatIf(start, published, start);
     expect(changes).toEqual([]);
@@ -280,6 +283,7 @@ describe("plain words", () => {
     expect(ruleWords("maker_join", { usd: null, maxPerGame: 1 })).toBe("5 shares a bid · 1 bid a game at most");
     expect(ruleWords("maker_join", { usd: 2, maxPerGame: 3 })).toBe("$2 a bid · 3 bids a game at most");
     expect(ruleWords("picks", { usd: 2, minPrice: 0.3, maxPrice: 0.9 })).toBe("$2 a bet · prices 30¢ to 90¢");
+    expect(ruleWords("deuce", { usd: 1, minEdge: 0.04, maxAgeHours: 18 })).toBe("$1 a bet · needs a 4¢ edge · ignores Deuce forecasts older than 18 hours");
   });
   it("groups forecasters, tennis included, and words their gain", () => {
     const g = groupForecasts([
