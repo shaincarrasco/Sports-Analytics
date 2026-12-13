@@ -11,7 +11,7 @@ export type Rules = {
     picks: { on: boolean; usd: number; minPrice: number | null; maxPrice: number | null };
     learner: { on: boolean; minEdge: number; usdUnproven: number; kelly: number; maxUsd: number };
     live_blend: { on: boolean; minEdge: number; usd: number; maxTimes: number };
-    deuce: { on: boolean; minEdge: number; usd: number };
+    deuce: { on: boolean; minEdge: number; usd: number; maxAgeHours: number };
   };
 };
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object | null ? DeepPartial<NonNullable<T[K]>> | (null extends T[K] ? null : never) : T[K] };

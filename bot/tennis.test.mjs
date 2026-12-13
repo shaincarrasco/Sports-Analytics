@@ -65,6 +65,13 @@ describe("pairing Polymarket with Deuce", () => {
     const exact = { slug: "y", tour: "ATP", start: "2026-12-14T05:30:00Z", players: ["Mario Fitriadi", "Daniil Sarksian"] };
     expect(pairTennis([g, exact], twice).map(p => p.deuce?.id ?? null)).toEqual(["1", "2"]);
   });
+  it("pairs only with a Deuce match that hasn't started", () => {
+    const d = deuceMatches(deuceFile), g = pm.find(x => x.slug === "wta-lene-timofee-2026-12-14");
+    const live = d.map(m => (m.id === "187600" ? { ...m, status: "live" } : m)), done = d.map(m => (m.id === "187600" ? { ...m, status: "final" } : m));
+    expect(pairTennis([g], d)[0].deuce?.id).toBe("187600");
+    expect(pairTennis([g], live)[0].deuce).toBeNull();
+    expect(pairTennis([g], done)[0].deuce).toBeNull();
+  });
   it("tells a match not started from one under way or over", () => {
     const now = Date.parse("2026-12-13T12:00:00Z"), p = by("wta-lene-timofee-2026-12-14");
     expect(tennisState(p, now)).toBe("pre");

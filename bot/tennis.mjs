@@ -9,11 +9,25 @@ import { GAMMA, compactEvent, getJson } from "../scripts/lib/polymarket.mjs";
 /** Polymarket's tennis series, by Deuce's tour names (verified 2026-12-13 via gamma-api /sports). */
 export const TOURS = { ATP: 10365, WTA: 10366 };
 export const PAIR_WINDOW_MS = 36 * 3600e3;
-/** Deuce's file is refreshed hourly by CI; older than 3 hours, its numbers are not used (no forecast, no bets). */
-export const STALE_MS = 3 * 3600e3;
+/**
+ * How old Deuce's numbers are: from the later of the file's generated_at (which only moves when a prediction changes: the
+ * export skips rewriting an unchanged file) and the response's Last-Modified (GitHub Pages sets it to the deploy time, and
+ * deploys run a few times a day). Older than the rule strategies.deuce.maxAgeHours (default 18), the numbers aren't used:
+ * no forecast, no bets, "Deuce forecast is stale".
+ */
 export const deuceGeneratedAt = file => { const t = Date.parse(file?.generated_at ?? ""); return Number.isFinite(t) ? t : null; };
-/** True when Deuce's file is too old to bet on, or doesn't say when it was made. */
-export const deuceStale = (generatedAt, now) => generatedAt == null || now - generatedAt > STALE_MS;
+export function deuceAsOf(generatedAt, lastModified) {
+  const lm = Date.parse(lastModified ?? ""), ts = [generatedAt, Number.isFinite(lm) ? lm : null].filter(t => t != null);
+  return ts.length ? Math.max(...ts) : null;
+}
+/** True when Deuce's numbers are older than maxAgeHours, or nothing says when they were made. */
+export const deuceStale = (asOf, now, maxAgeHours = 18) => asOf == null || now - asOf > maxAgeHours * 3600e3;
+/** Fetch Deuce's predictions.json with its Last-Modified header: { file, lastModified }. */
+export async function fetchDeuce(url, { timeout = 20000, fetcher = fetch } = {}) {
+  const r = await fetcher(url, { signal: AbortSignal.timeout(timeout), headers: { Accept: "application/json", "User-Agent": "d1-hoops-analytics" } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return { file: await r.json(), lastModified: r.headers.get("last-modified") };
+}
 export const COVERAGE_NOTE = "Challenger and ITF matches need the Live Tennis API and Tennis API keys in Deuce";
 
 /** Deuce's player key: lowercase, accents stripped, punctuation and hyphens to spaces, tokens sorted. */
@@ -56,14 +70,17 @@ export function deuceMatches(file) {
 
 /**
  * Pair Polymarket matches with Deuce's: same tour, starts within ±36 hours, and both players' keys equal (tokens sorted, so
- * name order doesn't matter). Failing that, the full surname plus the first initial on both players, only when exactly one Deuce
+ * name order doesn't matter), and the Deuce match not started yet. Failing that, the full surname plus the first initial on both players, only when exactly one Deuce
  * match fits. Each Deuce match pairs once. Returns one row per Polymarket match:
  * { pm, deuce (or null), deuceHome (Deuce's chance for the home slot, outcome 0, or null), homeIdx: 0 }.
  */
 export function pairTennis(pmGames, deuce) {
   const used = new Set();
   const near = (m, g) => Math.abs(Date.parse(m.date) - Date.parse(g.start)) <= PAIR_WINDOW_MS;
-  const rows = pmGames.map(g => ({ g, cands: deuce.filter(m => m.tour === g.tour && near(m, g)) }));
+  // Only a Deuce match that hasn't started pairs: its pre-match number is the forecast (a live or finished one is either
+  // the same match under way, already past betting, or a different meeting of the same players).
+  const notStarted = m => !m.status || m.status === "scheduled";
+  const rows = pmGames.map(g => ({ g, cands: deuce.filter(m => m.tour === g.tour && near(m, g) && notStarted(m)) }));
   const orient = (m, g, same) => ({ pm: g, deuce: m, deuceHome: Math.round((same ? m.p1Prob : 1 - m.p1Prob) * 1e4) / 1e4, homeIdx: 0 });
   const out = new Map();
   // Exact names first, for every match, so a fallback never takes a Deuce match another event names exactly.

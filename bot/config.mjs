@@ -29,7 +29,8 @@ export function watchConfig({ dir, config, state, ledger = async () => {}, log =
   /** Put rules in force; logs the change if there is one. Returns the diff (empty when nothing changed). */
   async function apply(input) {
     const next = merge(input), v = version(next), before = state.rulesActive ? merge(state.rulesActive) : null;
-    if (before && version(before) === v) return [];
+    // Same rules (perhaps a new default appeared in the code): nothing to log, but keep the stored copy and id current.
+    if (before && version(before) === v) { if (state.rulesVersion !== v) { state.rulesActive = next; state.rulesVersion = v; } return []; }
     const lines = before ? diff(before, next) : diff({}, next);
     const entry = { at: now(), version: v, diff: before ? lines : lines.length ? ["Rules on record from here on:", ...lines] : ["Rules on record from here on: the defaults"] };
     state.rulesActive = next; state.rulesVersion = v; state.rulesAt = entry.at;

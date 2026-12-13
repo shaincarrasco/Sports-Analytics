@@ -16,7 +16,7 @@ export const STRATEGY_INFO = {
   picks: { label: "Market favourite", plain: "30 to 10 minutes before the start, backs the side Polymarket's price makes the favourite (the Picks page's pick).", sports: ["cbb", "cwbb", "cfb", "nfl", "tennis"] },
   learner: { label: "Learning model", plain: "12 to 3 minutes before the start, backs its own chance when it beats the price plus fee; each sport's model learns from every finished game.", sports: ["cbb", "cwbb", "cfb", "nfl", "tennis"] },
   live_blend: { label: "Live model", plain: "During men's college basketball games, backs a side when the live model (price, score, clock) beats the asking price on two looks in a row.", sports: ["cbb"] },
-  deuce: { label: "Deuce tennis model", plain: "60 to 5 minutes before a tennis match, backs a player when Deuce, the site's tennis model, beats the price plus fee.", sports: ["tennis"] },
+  deuce: { label: "Deuce tennis model", plain: "60 to 5 minutes before a tennis match, backs a player when Deuce, the site's tennis model, beats the price plus fee (not on matches where Deuce has few past results, or forecasts older than the limit below).", sports: ["tennis"] },
   every_game: { label: "Every game (retired)", plain: "Retired on 2026-12-07: a $1 control bet on games nothing else traded.", sports: ["cbb", "cwbb", "cfb", "nfl"] },
 };
 
@@ -30,7 +30,7 @@ export const DEFAULT_RULES = Object.freeze({
     picks: { on: true, usd: 2, minPrice: null, maxPrice: null },
     learner: { on: true, minEdge: 0.03, usdUnproven: 1, kelly: 0.25, maxUsd: 5 },
     live_blend: { on: true, minEdge: 0.05, usd: 1, maxTimes: 3 },
-    deuce: { on: true, minEdge: 0.04, usd: 1 },
+    deuce: { on: true, minEdge: 0.04, usd: 1, maxAgeHours: 18 },
   },
 });
 
@@ -66,6 +66,7 @@ export const FIELDS = [
   S("deuce", "on", "bool", "On", { short: "on" }),
   S("deuce", "minEdge", "edge", "Minimum edge over the price plus fee", { short: "minimum edge" }),
   S("deuce", "usd", "usd", "Stake per bet", { short: "stake", min: 0.5, max: PER_BET_MAX }),
+  S("deuce", "maxAgeHours", "int", "Ignore Deuce forecasts older than this many hours", { short: "ignore forecasts older than (hours)", min: 1, max: 48 }),
 ];
 const BOUNDS = { usd: [0.5, PER_BET_MAX], edge: [0, 0.5], price: [0.01, 0.99], frac: [0, 1], int: [1, 10] };
 
@@ -156,7 +157,7 @@ export function resolve(rules = DEFAULT_RULES) {
     picks: { usd: s.picks.usd, minPrice: s.picks.minPrice ?? NULL_MEANS.minPrice, maxPrice: s.picks.maxPrice ?? NULL_MEANS.maxPrice },
     learner: { minEdge: s.learner.minEdge, unprovenUsd: s.learner.usdUnproven, kelly: s.learner.kelly, maxUsd: s.learner.maxUsd },
     live_blend: { minEdge: s.live_blend.minEdge, usd: s.live_blend.usd, maxTimes: s.live_blend.maxTimes },
-    deuce: { minEdge: s.deuce.minEdge, usd: s.deuce.usd },
+    deuce: { minEdge: s.deuce.minEdge, usd: s.deuce.usd, maxAgeHours: s.deuce.maxAgeHours },
   };
   cache.set(rules, out);
   return out;

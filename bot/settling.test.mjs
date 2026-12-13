@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SETTLE, settleAction, settleQueue } from "./settling.mjs";
-import { deuceGeneratedAt, deuceStale } from "./tennis.mjs";
+import { deuceAsOf, deuceGeneratedAt, deuceStale, fetchDeuce } from "./tennis.mjs";
+import { diff, merge, validate } from "./rules.mjs";
 
 const T0 = Date.parse("2026-12-14T12:00:00Z"), H = 3600e3;
 const game = (o = {}) => ({ slug: "atp-a", sport: "tennis", start: new Date(T0).toISOString(), fills: [], status: "watch", ...o });
@@ -39,11 +40,31 @@ describe("asking Polymarket for results", () => {
 });
 
 describe("Deuce's file gets old", () => {
-  it("is stale after 3 hours, or when it doesn't say when it was made", () => {
-    const made = deuceGeneratedAt({ generated_at: "2026-12-13T13:27:33Z" });
-    expect(made).toBe(Date.parse("2026-12-13T13:27:33Z"));
-    expect(deuceStale(made, made + 2.9 * H)).toBe(false);
-    expect(deuceStale(made, made + 3.1 * H)).toBe(true);
-    expect(deuceStale(deuceGeneratedAt({}), made)).toBe(true);
+  it("dates the numbers from the later of generated_at and the deploy's Last-Modified", () => {
+    const made = deuceGeneratedAt({ generated_at: "2026-12-13T03:00:00Z" });
+    expect(made).toBe(Date.parse("2026-12-13T03:00:00Z"));
+    // generated_at only moves when a prediction changes; the 13:30 deploy still vouches for the file.
+    expect(deuceAsOf(made, "Sun, 13 Dec 2026 13:30:28 GMT")).toBe(Date.parse("2026-12-13T13:30:28Z"));
+    expect(deuceAsOf(Date.parse("2026-12-13T14:00:00Z"), "Sun, 13 Dec 2026 13:30:28 GMT")).toBe(Date.parse("2026-12-13T14:00:00Z"));
+    expect(deuceAsOf(made, null)).toBe(made);
+    expect(deuceAsOf(null, "garbage")).toBeNull();
+  });
+  it("is stale past the rule's hours (18 by default), or when nothing says when it was made", () => {
+    const asOf = Date.parse("2026-12-13T13:30:28Z");
+    expect(deuceStale(asOf, asOf + 17.9 * H)).toBe(false);
+    expect(deuceStale(asOf, asOf + 18.1 * H)).toBe(true);
+    expect(deuceStale(asOf, asOf + 5 * H, 4)).toBe(true);
+    expect(deuceStale(null, asOf)).toBe(true);
+  });
+  it("reads the Last-Modified header with the file", async () => {
+    const r = await fetchDeuce("https://x/predictions.json", { fetcher: async () => ({ ok: true, json: async () => ({ matches: [] }), headers: new Headers({ "last-modified": "Sun, 13 Dec 2026 13:30:28 GMT" }) }) });
+    expect(r).toEqual({ file: { matches: [] }, lastModified: "Sun, 13 Dec 2026 13:30:28 GMT" });
+    await expect(fetchDeuce("https://x", { fetcher: async () => ({ ok: false, status: 404 }) })).rejects.toThrow("HTTP 404");
+  });
+  it("makes the age limit a rule with a plain label and bounds 1 to 48 hours", () => {
+    expect(merge({}).strategies.deuce.maxAgeHours).toBe(18);
+    expect(validate({ strategies: { deuce: { maxAgeHours: 6 } } }).ok).toBe(true);
+    for (const v of [0, 49, 2.5]) expect(validate({ strategies: { deuce: { maxAgeHours: v } } }).ok).toBe(false);
+    expect(diff({}, { strategies: { deuce: { maxAgeHours: 6 } } })).toEqual(["Deuce tennis model: ignore forecasts older than (hours) 18 → 6"]);
   });
 });

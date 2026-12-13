@@ -20,7 +20,7 @@ import { publish, snapshot } from "./publish.mjs";
 import { betText, whyShort } from "./why.mjs";
 import { SPORTS, bookHome, espnPredictor, gameName, scoreboardUrls, sportOf, summaryUrl } from "./sports.mjs";
 import { backfill } from "./learner.mjs";
-import { coverage, deuceGeneratedAt, deuceMatches, deuceStale, openTennis, pairTennis, tennisState } from "./tennis.mjs";
+import { coverage, deuceAsOf, deuceGeneratedAt, deuceMatches, deuceStale, fetchDeuce, openTennis, pairTennis, tennisState } from "./tennis.mjs";
 import { watchConfig, writeRules } from "./config.mjs";
 import { DEFAULT_RULES, FIELDS, STRATEGY_INFO, gate, settledToday } from "./rules.mjs";
 import { startServer } from "./server.mjs";
@@ -74,7 +74,7 @@ let deuce = [], deuceAt = 0, deuceError = null, deuceMade = null;
 async function loadDeuce(now) {
   if (now - deuceAt < 20 * 60e3) return;
   deuceAt = now;
-  try { const file = await getJson(`${ROOT}/tennis/data/app/predictions.json`, { tries: 1 }); deuce = deuceMatches(file); deuceMade = deuceGeneratedAt(file); if (deuceError) log("Deuce feed back"); deuceError = null; }
+  try { const { file, lastModified } = await fetchDeuce(`${ROOT}/tennis/data/app/predictions.json`); deuce = deuceMatches(file); deuceMade = deuceAsOf(deuceGeneratedAt(file), lastModified); if (deuceError) log("Deuce feed back"); deuceError = null; }
   catch (e) { if (e.message !== deuceError) log(`Deuce feed failed (${e.message}); keeping ${deuce.length} matches`); deuceError = e.message; }
 }
 let dhr = new Map(), dhrAt = 0;
@@ -174,7 +174,7 @@ async function pass() {
       : (() => {
         // Deuce older than 3 hours (its generated_at) is neither a forecast nor a reason to bet. A match Polymarket or Deuce
         // shows in play is not a pregame bet, whatever the listed start says.
-        const stale = !!p.deuce && deuceStale(deuceMade, now);
+        const stale = !!p.deuce && deuceStale(deuceMade, now, rules.rules.strategies.deuce.maxAgeHours);
         return { now: Date.now(), phase, period: null, clock: null, margin: null, line: null, dhr: null, espn: null, book: null, deuce: stale ? null : p.deuceHome, lowData: p.deuce?.lowData ?? false, inPlay: !!p.pm.live || p.deuce?.status === "live", noTrade: !p.deuce ? "no Deuce forecast" : stale ? "Deuce forecast is stale" : null, books: books2 };
       })();
     Object.assign(ctx, { rules: rules.rules, rulesVersion: rules.version, block });
@@ -283,7 +283,7 @@ function view() {
   }).filter(Boolean);
   const sh = state.shouts, gr = sh.filter(s => s.result === "win" || s.result === "loss");
   const r = settings.current();
-  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, labels: Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label])), rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, deuceMade, deuceStale: deuceStale(deuceMade, Date.now()), start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
+  return { at: last.at, error: last.error, startedAt: state.startedAt, stop: last.stop ?? null, labels: Object.fromEntries(Object.entries(STRATEGY_INFO).map(([k, v]) => [k, v.label])), rulesError: r.error, rulesVersion: r.version, paused: r.rules.paused, tennis: state.tennisCoverage ?? null, deuceError, deuceMade, deuceStale: deuceStale(deuceMade, Date.now(), r.rules.strategies.deuce.maxAgeHours), start: state.start, cash: state.cash, equity: last.equity ?? state.cash, twin: state.twinCash, curve: state.equity.slice(-600), board: scoreboard(state), predictors: predictorBoard(state), dhrGames: dhr.size, games,
     shouts: sh.slice(-60).reverse().map(s => ({ ...s, text: legText(s) })), shoutRecord: { graded: gr.length, units: gr.reduce((a, s) => a + s.profit, 0), closed: sh.filter(s => s.closeFair != null).length, clv: (() => { const c = sh.filter(s => s.closeFair != null); return c.length ? c.reduce((a, s) => a + s.closeFair * s.dec - 1, 0) / c.length : null; })() },
     parlays: state.parlays.slice(-20).reverse().map(p => ({ ...p, legs: p.legs.map(l => ({ text: legText(l), american: l.american, result: l.result ?? null })) })) };
 }
@@ -326,7 +326,9 @@ while (!stop) {
     const tp = last.pairs.filter(p => p.sport === "tennis"), why = {};
     for (const p of tp) { const g = state.games[p.pm.slug], k = g?.skip ?? (g?.fills.length ? "bet" : stateOf(p) === "pre" ? "watching" : "started or over"); why[k] = (why[k] ?? 0) + 1; }
     log(`equity $${(last.equity ?? state.cash).toFixed(2)}, pairs ${last.pairs.length}, legs ${last.legs.length}, rules ${settings.current().version}${last.stop ? ` (${last.stop.reason})` : ""}`);
-    log(`tennis: ${tp.length} Polymarket matches watched, ${tp.filter(p => p.deuce).length} paired with Deuce (${deuce.length} Deuce matches loaded, made ${deuceMade ? new Date(deuceMade).toISOString() : "?"}${deuceStale(deuceMade, Date.now()) ? ", STALE" : ""}${deuceError ? `, feed error: ${deuceError}` : ""}); ${Object.entries(why).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+    log(`tennis: ${tp.length} Polymarket matches watched, ${tp.filter(p => p.deuce).length} paired with Deuce (${deuce.length} Deuce matches loaded, as of ${deuceMade ? new Date(deuceMade).toISOString() : "?"}${deuceStale(deuceMade, Date.now(), settings.current().rules.strategies.deuce.maxAgeHours) ? ", STALE" : ""}${deuceError ? `, feed error: ${deuceError}` : ""}); ${Object.entries(why).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+    const eligible = tp.filter(p => p.deuce && !p.deuce.lowData && stateOf(p) === "pre" && !deuceStale(deuceMade, Date.now(), settings.current().rules.strategies.deuce.maxAgeHours));
+    log(`tennis: ${eligible.length} paired matches the Deuce strategy may bet (fresh forecast, enough past matches, not started)`);
     for (const p of tp.filter(p => p.deuce)) log(`  ${p.pm.tournament}: ${p.pm.players.join(" vs ")} ${p.pm.start} = Deuce ${p.deuce.id} (${p.deuce.p1} vs ${p.deuce.p2}, home ${Math.round(p.deuceHome * 100)}%${p.deuce.lowData ? ", low data" : ""})`);
     process.exit(0);
   }

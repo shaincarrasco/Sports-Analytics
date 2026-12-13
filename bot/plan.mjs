@@ -41,7 +41,7 @@ export function plan(state, g, now, rules = DEFAULT_RULES) {
   const noMarket = g.skip ?? "no two-sided market yet";
   const bets = [];
   // Stopped by the rules (a strategy or the sport off) or for this game (no Deuce forecast): said plainly, nothing planned.
-  const off = k => (R.on[k] === false ? "Turned off in the rules." : R.sports[sport] === false ? "This sport is turned off in the rules." : g.skip === "no Deuce forecast" ? "No bet: Deuce has no forecast for this match (most Challenger and ITF matches)." : g.skip === "Deuce forecast is stale" ? "No bet: Deuce's forecasts are more than 3 hours old." : null);
+  const off = k => (R.on[k] === false ? "Turned off in the rules." : R.sports[sport] === false ? "This sport is turned off in the rules." : g.skip === "no Deuce forecast" ? "No bet: Deuce has no forecast for this match (most Challenger and ITF matches)." : g.skip === "Deuce forecast is stale" ? `No bet: Deuce's forecasts are older than ${R.deuce.maxAgeHours} hours.` : null);
 
   // Resting bid: a coin-flip side, 5 shares at the best bid, from 2 hours out until 5 minutes before the start.
   {
