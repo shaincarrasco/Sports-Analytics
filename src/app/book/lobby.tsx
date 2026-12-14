@@ -134,7 +134,10 @@ export default function Lobby() {
   );
 }
 
-/** Your balance and the bot's, with what each has riding, and the way to the record and the bot. */
+/**
+ * Your balance and the bot's, counted the way the Record page counts them: cash plus open bets (yours at cost, the
+ * bot's at their bid), with what each has riding, and the way to the record and the bot.
+ */
 function Strip({ snap, wallet }: { snap: Snap; wallet: ReturnType<typeof useWallet>["wallet"] }) {
   const me = wallet ? summarize(wallet) : null;
   const t = snap.live?.totals;
@@ -144,8 +147,8 @@ function Strip({ snap, wallet }: { snap: Snap; wallet: ReturnType<typeof useWall
     <section aria-label="Balances" className="deck mb-5 grid grid-cols-2 divide-line overflow-hidden p-0 sm:grid-cols-[1fr_1fr_auto] sm:divide-x">
       <div className="border-b border-r border-line p-3.5 sm:border-b-0 sm:border-r-0">
         <p className="label">Your balance</p>
-        <p className="mt-0.5 font-display text-[30px] font-bold leading-none tnum">{me ? money(me.cash) : "—"}</p>
-        <p className="mt-1 text-[12px] text-mute tnum">{me ? <>{me.open} open · {money(me.riding)} riding{myPnl != null && myPnl !== 0 ? <> · <span className={tone(myPnl)}>{signedMoney(myPnl)}</span></> : null}</> : "Opening your wallet…"}</p>
+        <p className="mt-0.5 font-display text-[30px] font-bold leading-none tnum">{me ? money(me.cash + me.riding) : "—"}</p>
+        <p className="mt-1 text-[12px] text-mute tnum">{me ? <>{money(me.cash)} cash · {money(me.riding)} on {me.open} open{myPnl != null && myPnl !== 0 ? <> · <span className={tone(myPnl)}>{signedMoney(myPnl)}</span></> : null}</> : "Opening your wallet…"}</p>
       </div>
       <div className="border-b border-line p-3.5 sm:border-b-0">
         <p className="label">The bot&apos;s balance</p>

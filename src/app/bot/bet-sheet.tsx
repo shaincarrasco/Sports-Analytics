@@ -171,7 +171,7 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
     : !side ? "Pick a side."
     : !askOk ? (ask == null ? `Nobody is selling ${team} right now.` : `${team} costs ${cents(ask)}: you can bet at 1¢ to 99¢.`)
     : !(usd >= MIN_STAKE) ? `Bet at least ${money(MIN_STAKE)}.`
-    : usd > cash ? `That's more than your ${money(cash)} balance.`
+    : usd > cash ? `That's more than your ${money(cash)} cash.`
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
   const forecasts = game.sources ? ([["pm", "Polymarket (bot's look)"], ["espn", "ESPN's model"], ["book", "DraftKings"], ["dhr", "DHR"], ["model", "Learning model"]] as const)
@@ -238,7 +238,7 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
                 <>
                   <p className="text-[13px] text-mute tnum">{quote.shares.toFixed(2)} shares at {(quote.price * 100).toFixed(1)}¢ each, plus a {money(quote.fee)} Polymarket fee</p>
                   <p className="mt-1 text-[17px] font-semibold tnum">Pays {money(quote.pays)} if {team} wins <span className="text-[14px] text-win">({signedMoney(quote.profit)})</span></p>
-                  <p className="mt-1 text-[12.5px] text-mute tnum">Balance after: {money(cash - quote.cost)}{side && midOf(m.books[side]) != null ? ` · the market gives ${team} ${chance(midOf(m.books[side])!)}` : ""}</p>
+                  <p className="mt-1 text-[12.5px] text-mute tnum">Cash after: {money(cash - quote.cost)}{side && midOf(m.books[side]) != null ? ` · the market gives ${team} ${chance(midOf(m.books[side])!)}` : ""}</p>
                 </>
               ) : (
                 <p className="text-[13.5px] text-mute">{problem ?? "Pick a side and a stake."}</p>

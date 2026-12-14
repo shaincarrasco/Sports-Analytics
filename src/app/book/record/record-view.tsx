@@ -63,9 +63,9 @@ export default function RecordView() {
       <section aria-labelledby="vs-h">
         <h2 id="vs-h" className="h-section mb-3">You vs the bot</h2>
         <div className="grid grid-cols-2 gap-3">
-          <Balance who="You" color={YOU} value={yourBalance} start={wallet?.start ?? 1000}
-            note={!wallet ? "Opening your wallet…" : !wallet.bets.length ? <>No bets yet. <Link href="/book/" className="link font-semibold">Pick a game</Link></> : <>{you.open ? `${money(you.riding)} riding on ${you.open} open bet${you.open === 1 ? "" : "s"}, counted at cost` : "Nothing riding"}</>} />
-          <Balance who="The bot" color={BOT} value={snap?.equity ?? null} start={snap?.start ?? 1000}
+          <Balance who="Your balance" color={YOU} value={yourBalance} start={wallet?.start ?? 1000}
+            note={!wallet ? "Opening your wallet…" : !wallet.bets.length ? <>No bets yet. <Link href="/book/" className="link font-semibold">Pick a game</Link></> : <>{you.open ? `${money(wallet.start + you.profit - you.riding)} cash + ${money(you.riding)} on ${you.open} open bet${you.open === 1 ? "" : "s"}, at cost` : "All cash: nothing riding"}</>} />
+          <Balance who={"The bot's balance"} color={BOT} value={snap?.equity ?? null} start={snap?.start ?? 1000}
             note={error ? "Couldn't load" : !snap ? "Loading…" : <>{snap.open?.games ? `${money(snap.open.spent)} riding on ${snap.open.games} game${snap.open.games === 1 ? "" : "s"}, at their bid` : "Nothing riding"}</>} />
         </div>
 

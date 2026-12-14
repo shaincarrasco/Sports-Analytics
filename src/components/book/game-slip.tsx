@@ -45,7 +45,7 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
   const head = (
     <div className="flex items-baseline justify-between gap-2">
       <h2 id={id} className="h-section">Bet slip</h2>
-      {cash != null && <span className="text-[12.5px] text-mute tnum">Balance <b className="text-ink">{money(cash)}</b></span>}
+      {cash != null && <span className="text-[12.5px] text-mute tnum">Cash <b className="text-ink">{money(cash)}</b></span>}
     </div>
   );
   const shell = (body: ReactNode) => (
@@ -85,7 +85,7 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
     : !side ? "Pick a side."
     : !askOk ? (ask == null ? `Nobody is selling ${team} right now.` : `${team} costs ${cents(ask)}: you can bet at 1¢ to 99¢.`)
     : !(usd >= MIN_STAKE) ? `Bet at least ${money(MIN_STAKE)}.`
-    : usd > wallet ? `That's more than your ${money(wallet)} balance.`
+    : usd > wallet ? `That's more than your ${money(wallet)} cash.`
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
 
@@ -142,7 +142,7 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
           <>
             <p className="text-[12.5px] text-mute tnum">{quote.shares.toFixed(2)} shares at {(quote.price * 100).toFixed(1)}¢, plus a {money(quote.fee)} Polymarket fee</p>
             <p className="mt-1 text-[17px] font-semibold tnum">Pays {money(quote.pays)} <span className="text-[14px] text-win">({signedMoney(quote.profit)})</span></p>
-            <p className="mt-0.5 text-[12.5px] text-mute tnum">if {team} wins · balance after {money(wallet - quote.cost)}</p>
+            <p className="mt-0.5 text-[12.5px] text-mute tnum">if {team} wins · cash after {money(wallet - quote.cost)}</p>
           </>
         ) : <p className="text-[13.5px] text-mute">{problem ?? "Pick a side and a stake."}</p>}
         {note && <p className="mt-2 text-[12.5px] text-loss">{note}</p>}

@@ -66,7 +66,7 @@ export function SlipPanel({ pick, setSide, onClear, wallet, update, onClose }: S
       </div>
       {tab === "slip"
         ? pick ? <Slip key={pick.game.slug} pick={pick} setSide={setSide} onClear={onClear} wallet={wallet} update={update} onSeeOpen={() => setTab("open")} />
-          : <p className="px-4 py-6 text-[13.5px] text-mute">Tap a price on any game to start a bet. You have <b className="text-ink tnum">{wallet ? money(summarize(wallet).cash) : "—"}</b> of pretend money.</p>
+          : <p className="px-4 py-6 text-[13.5px] text-mute">Tap a price on any game to start a bet. You have <b className="text-ink tnum">{wallet ? money(summarize(wallet).cash) : "—"}</b> of pretend cash to bet.</p>
         : <OpenBets wallet={wallet} />}
     </div>
   );
@@ -128,7 +128,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
       <div className="px-4 py-4" aria-live="polite">
         <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-win/15 text-win"><Check size={15} aria-hidden /></span>Bet placed</p>
         <p className="mt-2 text-[14px] tnum">{money(placed.cost)} on {placed.team} at {cents(placed.price)}. Pays <b>{money(placed.shares)}</b> if {placed.team} wins.</p>
-        <p className="mt-1.5 text-[12.5px] text-mute">It settles when Polymarket pays out, usually within a few hours of the end. Your balance: {money(cash)}.</p>
+        <p className="mt-1.5 text-[12.5px] text-mute">It settles when Polymarket pays out, usually within a few hours of the end. Cash left: {money(cash)}.</p>
         <div className="mt-4 flex gap-2">
           <button type="button" className="btn min-h-[44px] flex-1" onClick={onSeeOpen}>Open bets</button>
           <button type="button" className="btn btn-primary min-h-[44px] flex-1" onClick={onClear}>Done</button>
@@ -148,7 +148,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
     : !wallet ? "Opening your wallet…"
     : !askOk ? (ask == null ? `Nobody is selling ${team} right now.` : `${team} costs ${cents(ask)}: you can bet at 1¢ to 99¢.`)
     : !(usd >= MIN_STAKE) ? `Bet at least ${money(MIN_STAKE)}.`
-    : usd > cash ? `That's more than your ${money(cash)} balance.`
+    : usd > cash ? `That's more than your ${money(cash)} cash.`
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
   const fair = g.fair == null ? null : side === "home" ? g.fair : 1 - g.fair;
@@ -230,7 +230,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
               <p className="mt-2 text-[12px] text-mute tnum">
                 {midOf(m.books[side]) != null && <>The market gives {team} <b className="text-ink">{chance(midOf(m.books[side])!)}</b>. </>}
                 {fair != null && <>The bot&apos;s fair chance: <b className="text-ink">{chance(fair)}</b>. </>}
-                Balance after: {money(quote && !problem ? cash - quote.cost : cash)}.
+                Cash after: {money(quote && !problem ? cash - quote.cost : cash)}.
               </p>
               <p className="mt-2 flex items-center gap-2 text-[11.5px] text-dim">
                 <span>Polymarket&apos;s order book, {Math.max(0, Math.round((Date.now() - m.at) / 1000))} s ago.</span>
