@@ -52,7 +52,7 @@ export default function Backtests() {
 function Card({ title, line, children }: { title: string; line: string; children: ReactNode }) {
   return (
     <article className="deck p-4 sm:p-5" aria-label={title}>
-      <h3 className="font-display text-[22px] font-extrabold uppercase leading-tight">{title}</h3>
+      <h3 className="font-display text-[22px] font-extrabold leading-tight">{title}</h3>
       <p className="mt-1 text-[13px] leading-snug text-mute">{line}</p>
       <div className="mt-4 space-y-5">{children}</div>
     </article>

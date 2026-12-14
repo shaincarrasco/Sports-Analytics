@@ -307,7 +307,10 @@ function OpenBets({ wallet }: { wallet: Wallet | null }) {
   );
 }
 
-/** Desktop: a sticky side panel. Phones: a bar above the tab bar and a drawer. Renders the slip in one place only. */
+/**
+ * Desktop: a sticky side panel. Phones: a bar above the tab bar (and above the site's pinned live-score bar when a
+ * followed team is live: --pinned-live-h, src/components/pinned-live.tsx) and a drawer. Renders the slip in one place only.
+ */
 export function SlipDock(props: SlipProps & { drawer: boolean; setDrawer: (v: boolean) => void }) {
   const { pick, wallet, drawer, setDrawer } = props;
   const [wide, setWide] = useState<boolean | null>(null);
@@ -330,7 +333,7 @@ export function SlipDock(props: SlipProps & { drawer: boolean; setDrawer: (v: bo
   }
   return (
     <>
-      <div className="fixed inset-x-0 z-30 px-3 lg:hidden" style={{ bottom: "calc(72px + env(safe-area-inset-bottom))" }}>
+      <div className="fixed inset-x-0 z-30 px-3 lg:hidden" style={{ bottom: "calc(72px + env(safe-area-inset-bottom) + var(--pinned-live-h, 0px))" }}>
         <button type="button" onClick={() => setDrawer(true)} aria-haspopup="dialog" data-testid="slip-bar"
           className="mx-auto flex h-[52px] w-full max-w-[560px] items-center gap-3 rounded-2xl border border-line2 bg-deck/95 px-4 text-left shadow-[0_12px_32px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl">
           <span className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-[13px] font-bold tnum ${pick ? "bg-bulb text-scoreboard" : "bg-deck2 text-mute"}`}>{pick ? 1 : open.length}</span>
