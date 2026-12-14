@@ -134,7 +134,7 @@ export default function Profile() {
               <ul className="divide-y divide-line">
                 {[...e.matches].reverse().map((m, i) => (
                   <li key={i} className="grid grid-cols-[1.25rem_1fr_auto] items-baseline gap-x-3 py-1.5 text-[14px] sm:grid-cols-[1.25rem_1fr_auto_8rem]">
-                    <span className={`font-display font-extrabold ${m.w ? "text-good" : "text-bad"}`}>{m.w ? "W" : "L"}</span>
+                    <span className={`font-display font-extrabold ${m.w ? "text-win" : "text-loss"}`}>{m.w ? "W" : "L"}</span>
                     <span className="min-w-0 truncate">{m.rd}: <Link className="link font-semibold" href={`/player/?id=${m.oid}`}>{m.opp}</Link>{m.ork ? <span className="text-dim"> (#{m.ork})</span> : null}</span>
                     <span className="font-display font-extrabold tnum">{m.sc}</span>
                     <span className="hidden text-right text-xs text-dim sm:block">serve {pct(spw(m.s))}, return {pct(rpw(m.s))}</span>

@@ -45,7 +45,7 @@ export default function Schedule() {
           {list.map(m => (
             <li key={`${m.tour}-${m.id}`} className="deck relative grid grid-cols-[4.5rem_1fr] items-center gap-x-4 overflow-hidden py-3 pl-5 pr-4 sm:grid-cols-[4.5rem_1fr_14rem]">
               <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: surfaceColor(m.ev.surface) }} />
-              <span className="font-display text-xl font-extrabold tnum">{m.status === "in_progress" ? <span className="text-bad">LIVE</span> : localTime(m.date)}</span>
+              <span className="font-display text-xl font-extrabold tnum">{m.status === "in_progress" ? <span className="text-loss">LIVE</span> : localTime(m.date)}</span>
               <span className="min-w-0">
                 <span className="block truncate font-semibold">{[m.a, m.b].map((s, i) => <span key={i}>{i ? <span className="text-dim"> vs </span> : null}{s.id && s.name !== "TBD" ? <Link className="link" href={`/player/?id=${s.id}`}>{s.name}</Link> : s.name}{s.seed ? <span className="text-dim"> ({s.seed})</span> : null}</span>)}</span>
                 <span className="block truncate text-[12.5px] text-mute sm:hidden">{m.ev.name}, {m.round}</span>

@@ -19,7 +19,7 @@ function verdict(b: Bucket, nm: Record<Side, string>) {
 
 function Agreement({ a, pickName }: { a: Brief["agreement"]; pickName: string }) {
   const score = a?.score ?? null;
-  const tone = score === null ? "text-mute" : score < 40 ? "text-bad" : score > 65 ? "text-good" : "text-ink";
+  const tone = score === null ? "text-mute" : score < 40 ? "text-loss" : score > 65 ? "text-win" : "text-ink";
   return (
     <div className="flex items-center gap-4">
       <div className="text-center">

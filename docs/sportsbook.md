@@ -37,7 +37,7 @@ Build on the D1 Hoops site (root Next app, base path `/Sports-Analytics/d1-hoops
 - Bot additions (v2, `bot/**`): every game in `upcoming`, `onNow`, `games` and `live` positions carries
   `pm: {slug, tokens: [homeToken, awayToken], outcomes: [homeName, awayName]}` and, for tennis, `deuceId` (the Deuce match id
   the bot paired to). With v1, the page resolves tokens from Gamma by slug.
-- Summaries for the Backtests section: `public/data/app/paper-bets-summary.json` (D1 Hoops model vs sportsbook lines: bets,
+- Summaries for the Backtests section: `public/data/paper-bets-summary.json` (not `public/data/app/`, which the prebuild deletes; D1 Hoops model vs sportsbook lines: bets,
   record, units, ROI with range, CLV, last 20) written by `scripts/paper-bets.mjs`; Deuce's tennis backtest summary at
   `apps/tennis/public/data/app/paper-bets-summary.json` written by `engine/paper_bets.py`. Add both to the deploy snapshot.
 

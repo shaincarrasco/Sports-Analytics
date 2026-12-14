@@ -38,8 +38,8 @@ const dateLabel = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateStrin
 function Verdict({ right }: { right: boolean | null }) {
   if (right === null) return null;
   return right
-    ? <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-good"><Check size={13} strokeWidth={3} aria-hidden />Pick right</span>
-    : <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-bad"><X size={13} strokeWidth={3} aria-hidden />Pick wrong</span>;
+    ? <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-win"><Check size={13} strokeWidth={3} aria-hidden />Pick right</span>
+    : <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-loss"><X size={13} strokeWidth={3} aria-hidden />Pick wrong</span>;
 }
 
 function Row({ m, onOpen, bot }: { m: DMatch; onOpen: () => void; bot: BotSnap | null }) {
@@ -61,7 +61,7 @@ function Row({ m, onOpen, bot }: { m: DMatch; onOpen: () => void; bot: BotSnap |
       <button type="button" onClick={onOpen} className="absolute inset-0 z-0 rounded-lg hover:bg-[rgb(var(--ink-rgb)/0.03)]"
         aria-label={`Open Match Brief: ${m.p1.name} vs ${m.p2.name}`} />
       <div className="pointer-events-none relative pt-0.5 leading-tight">
-        <span className={`block font-display text-[17px] font-extrabold tnum ${st === "live" ? "text-bad" : ""}`}>{st === "live" ? "LIVE" : st === "done" ? "Final" : time(m.date)}</span>
+        <span className={`block font-display text-[17px] font-extrabold tnum ${st === "live" ? "text-loss" : ""}`}>{st === "live" ? "LIVE" : st === "done" ? "Final" : time(m.date)}</span>
         <span className="block truncate text-[11.5px] text-dim">{m.round ?? ""}</span>
       </div>
       <div className="pointer-events-none relative flex min-w-0 flex-col gap-1 [&_a]:pointer-events-auto">

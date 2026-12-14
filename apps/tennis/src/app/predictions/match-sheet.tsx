@@ -59,9 +59,9 @@ function Head({ m }: { m: DMatch }) {
       <WinSplit p1={probOf(m, "p1")} p2={probOf(m, "p2")} labels={labels} p1Name={m.p1.name} p2Name={m.p2.name} quiet={m.low_data} thick />
       {st !== "pre" && (
         <p className="text-[14px] text-mute">
-          {st === "live" ? <><b className="text-bad">Live</b>{m.score ? <>, <span className="tnum text-ink">{m.score}</span></> : null}. The numbers are from before the match.</>
+          {st === "live" ? <><b className="text-loss">Live</b>{m.score ? <>, <span className="tnum text-ink">{m.score}</span></> : null}. The numbers are from before the match.</>
             : <>{w ? <><b className="text-ink">{m[w].name}</b> won</> : "Finished"}{m.score ? <> <span className="tnum text-ink">{m.score}</span></> : null}.{" "}
-              {right === true && <b className="text-good">The pick was right.</b>}{right === false && <b className="text-bad">The pick was wrong.</b>}{" "}
+              {right === true && <b className="text-win">The pick was right.</b>}{right === false && <b className="text-loss">The pick was wrong.</b>}{" "}
               The numbers are from before the match.</>}
         </p>
       )}
