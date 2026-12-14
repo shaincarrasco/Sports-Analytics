@@ -201,7 +201,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package-lock.json public/data/ .cache/ apps/tennis/public/data/app/ apps/tennis/data-cache/ apps/football/data-cache/ docs/paper-bets.md apps/tennis/deuce/data-cache/ docs/tennis-paper-bets.md public/data/paper-bets-summary.json apps/tennis/public/data/app/paper-bets-summary.json
+          git add package-lock.json public/data/ .cache/ apps/tennis/public/data/app/ apps/tennis/data-cache/ apps/football/data-cache/ docs/paper-bets.md apps/tennis/deuce/data-cache/ docs/tennis-paper-bets.md
           if ! git diff --cached --quiet; then
             git commit -m 'Update 2026-27 basketball data snapshots'
             # main may have moved during the run (a merge or an overlapping refresh): replay on top, ours wins.
