@@ -38,7 +38,7 @@ export default function Forecasters({ rows, home, away, fair, winner, sport, whe
               return (
                 <tr key={r.key} className={`border-t border-line align-top ${r.blend ? "bg-deck2/50" : ""}`}>
                   <th scope="row" className="py-2 pr-3 text-left font-normal">
-                    <span className="block font-semibold">{r.name}{right != null && r.home !== 0.5 && <span className={`ml-1.5 text-[11px] font-semibold ${right ? "text-win" : "text-loss"}`}>{right ? "had the winner" : "missed"}</span>}</span>
+                    <span className="block font-semibold">{r.name}{right != null && r.home !== 0.5 && <span className={`ml-1.5 inline-block whitespace-nowrap text-[11px] font-semibold ${right ? "text-win" : "text-loss"}`}>{right ? "had the winner" : "missed"}</span>}</span>
                     <span className="mt-0.5 block max-w-[30rem] text-[11.5px] leading-snug text-mute">{r.what}</span>
                     {diffText(r.diff, home, away) && <span className="mt-0.5 block text-[11.5px] font-semibold text-mute tnum sm:hidden">{diffText(r.diff, home, away)} vs the market</span>}
                   </th>

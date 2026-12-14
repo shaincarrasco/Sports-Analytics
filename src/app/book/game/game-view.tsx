@@ -187,7 +187,7 @@ function Game({ slug }: { slug: string }) {
               ? <section className="deck p-4" aria-labelledby="g-closed"><h2 id="g-closed" className="h-section">Bet slip</h2><p className="mt-2 text-[13px] text-mute">This game is over. Betting is closed.</p></section>
               : <GameSlip id="g-slip" game={{ slug: d.slug, sport: d.sport, espnId: d.espnId, home: d.home, away: d.away, start: d.start, homeIdx }} market={market} side={side} onSide={setSide} cash={cash} started={started} onPlace={place} onRefresh={market.refresh} order={d.sport === "tennis" ? ["home", "away"] : ["away", "home"]} />}
           </div>
-          <YourBets bets={mine} />
+          <YourBets bets={mine} closed={settled} />
         </aside>
 
         <div className="min-w-0 space-y-10 lg:col-start-1">
@@ -326,12 +326,12 @@ const RESULT: Record<MyBet["status"], { word: string; cls: string }> = {
   open: { word: "Open", cls: "border border-line2" }, won: { word: "Won", cls: "bg-win/15 text-win" }, lost: { word: "Lost", cls: "bg-loss/15 text-loss" },
   void: { word: "Called off", cls: "border border-line text-mute" }, sold: { word: "Cashed out", cls: "border border-line2" },
 };
-function YourBets({ bets }: { bets: MyBet[] }) {
+function YourBets({ bets, closed }: { bets: MyBet[]; closed: boolean }) {
   const s = summarize({ v: 1, start: 0, startedAt: 0, bets });
   return (
     <section aria-labelledby="g-mine" className="deck p-4">
       <h2 id="g-mine" className="h-section">Your bets here</h2>
-      {!bets.length ? <p className="mt-2 text-[13px] text-mute">None yet. Tap a price to bet pretend money on this game.</p> : (
+      {!bets.length ? <p className="mt-2 text-[13px] text-mute">{closed ? "You had no bets on this game." : "None yet. Tap a price to bet pretend money on this game."}</p> : (
         <>
           <ul className="mt-2 divide-y divide-line">
             {bets.map(b => {

@@ -61,7 +61,7 @@ export default function PriceChart({ points, home, away, start, markers = [], so
     <figure className="m-0 text-[12px]">
       <div className="mb-3 flex flex-wrap items-center gap-2 [&>.seg]:max-w-full [&>.seg]:shrink-0">
         <div className="seg" role="group" aria-label="Whose chance the line follows">
-          {order.map(s => <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className="max-w-[13rem] truncate">{s === "home" ? home : away}</button>)}
+          {order.map(s => <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className="max-w-[13rem] truncate !flex-auto">{s === "home" ? home : away}</button>)}
         </div>
         {canZoom && (
           <div className="seg" role="group" aria-label="Time range">
