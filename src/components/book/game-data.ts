@@ -43,6 +43,13 @@ export function sourceRows(sources: Partial<Record<SourceKey, number | null>>): 
   });
 }
 
+/** Both sides' chances as whole percents that add up to 100 ("52%", "48%"), with <1% and >99% at the ends. */
+export function pctPair(home: number): [string, string] {
+  const h = Math.round(home * 100);
+  const f = (p: number, raw: number) => (raw > 0 && p === 0 ? "<1%" : raw < 1 && p === 100 ? ">99%" : `${p}%`);
+  return [f(h, home), f(100 - h, 1 - home)];
+}
+
 // ---------- the game in bot.json ----------
 
 export type PlanBet = {
