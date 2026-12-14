@@ -104,20 +104,22 @@ export default function Lobby() {
         </div>
         <PriceLine at={live.at} error={live.error} v={book.v} sport={sport} />
 
-        {total === 0 ? <EmptyBoard sport={sport} v={book.v} anyGames={onBoard.length > 0} /> : SECTIONS.filter(s => sections[s.key].length || (s.key !== "later" && s.key !== "live")).map(s => (
+        {total === 0 ? <EmptyBoard sport={sport} v={book.v} anyGames={onBoard.length > 0} /> : SECTIONS.filter(s => sections[s.key].length || (s.key !== "later" && s.key !== "live")).map(s => !sections[s.key].length ? (
+          <p key={s.key} className="mb-6 text-[13px] text-mute"><b className="font-semibold text-ink">{s.title}</b> · {s.empty}</p>
+        ) : (
           <section key={s.key} aria-labelledby={`sec-${s.key}`} className="mb-8">
             <h2 id={`sec-${s.key}`} className="h-section mb-3 flex items-baseline gap-2">
               {s.key === "live" && <span className="live-dot self-center" aria-hidden />}{s.title}<span className="text-[15px] font-semibold text-mute tnum">{sections[s.key].length || ""}</span>
             </h2>
-            {sections[s.key].length ? (
+            {(
               <div className="grid gap-3 md:grid-cols-2">
                 {sections[s.key].map(g => (
-                  <LobbyCard key={g.slug} g={g} live={s.key === "live"} now={now} prices={live.prices.get(g.slug)} prev={live.prev.get(g.slug)} market={live.markets.get(g.slug)}
+                  <LobbyCard key={g.slug} g={g} live={s.key === "live"} now={now} dated={s.key === "later"} prices={live.prices.get(g.slug)} prev={live.prev.get(g.slug)} market={live.markets.get(g.slug)}
                     score={s.key === "live" ? scoreFor(g) : null} mine={mineBySlug.get(g.slug) ?? []} picked={pick?.game.slug === g.slug ? pick.side : null}
                     onPick={side => onPick(g, side)} observe={observe} />
                 ))}
               </div>
-            ) : <p className="text-[13.5px] text-mute">{s.empty}</p>}
+            )}
           </section>
         ))}
 

@@ -4,14 +4,14 @@
 // tournament. The names open the game page; a price opens the bet slip on that side.
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ChevronRight } from "lucide-react";
-import type { MyBet } from "@/lib/paper-wallet";
+import { MAX_PRICE, MIN_PRICE, type MyBet } from "@/lib/paper-wallet";
 import { americanText } from "@/lib/bot-bets";
 import { botHolding, gameHref, type BookGame, type BookSide, type Prices } from "@/lib/book-data";
 import { SportTag, chance, clock, money, when } from "@/app/bot/shared";
 import type { Market } from "./lobby-prices";
 
 export type CardProps = {
-  g: BookGame; live: boolean; now: number;
+  g: BookGame; live: boolean; now: number; dated: boolean;
   prices: Prices | undefined; prev: Prices | undefined; market: Market | undefined;
   score: { home: number; away: number; text: string } | null;
   mine: MyBet[]; picked: BookSide | null; onPick: (s: BookSide) => void;
@@ -20,15 +20,16 @@ export type CardProps = {
 
 const SOURCE_NAMES: [keyof BookGame["sources"], string][] = [["pm", "Polymarket"], ["espn", "ESPN"], ["dhr", "DHR"], ["book", "DraftKings"], ["model", "Learning model"], ["deuce", "Deuce"]];
 
-function startText(g: BookGame, live: boolean, now: number) {
+/** "In 25 min", a clock time under the Today and Tomorrow headings, a date and time further out. */
+function startText(g: BookGame, live: boolean, now: number, dated: boolean) {
   if (live) return null;
   const mins = Math.round((Date.parse(g.start) - now) / 60e3);
   if (mins <= 0) return "Starting";
   if (mins < 60) return `In ${mins} min`;
-  return mins < 18 * 60 ? clock(g.start) : when(g.start);
+  return dated ? when(g.start) : clock(g.start);
 }
 
-export default function LobbyCard({ g, live, now, prices, prev, market, score, mine, picked, onPick, observe }: CardProps) {
+export default function LobbyCard({ g, live, now, dated, prices, prev, market, score, mine, picked, onPick, observe }: CardProps) {
   const hold = botHolding(g);
   const tennis = g.sport === "tennis";
   // "Away at Home" reads top to bottom; a tennis match has no home side and reads in the bot's order ("A vs B").
@@ -37,30 +38,30 @@ export default function LobbyCard({ g, live, now, prices, prev, market, score, m
   const mySides = [...new Set(mine.map(b => b.side))];
   const botText = hold.placed > 0 ? `Bot ${money(hold.placed)}${hold.sides.length === 1 ? ` on ${g[hold.sides[0]]}` : " both sides"}` : hold.waiting > 0 ? `Bot bid ${money(hold.waiting)} waiting` : null;
   const fairOf = (s: BookSide) => (g.fair == null ? null : s === "home" ? g.fair : 1 - g.fair);
-  const st = startText(g, live, now);
+  const st = startText(g, live, now, dated);
   const srcs = SOURCE_NAMES.filter(([k]) => g.sources[k] != null && k !== "pm");
   return (
-    <article ref={observe} data-slug={g.slug} data-testid="book-card" className="deck flex flex-col p-0" aria-label={g.label}>
+    <article ref={observe} data-slug={g.slug} data-testid="book-card" className="deck flex min-w-0 flex-col p-0" aria-label={g.label}>
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3.5 pt-3 text-[12px] text-mute">
         <SportTag sport={g.sport} />
         {live ? <span className="flex items-center gap-1.5 font-semibold text-hot"><span className="live-dot" aria-hidden />LIVE{score?.text ? <span className="font-normal text-mute">· {score.text}</span> : null}</span>
           : <span className="font-semibold text-ink tnum">{st}</span>}
         {tennis && (g.tournament || g.level || g.tour) && <span className="truncate">{[g.tournament, g.level, g.tour].filter(Boolean).join(" · ")}</span>}
-        <span className="ml-auto flex flex-wrap justify-end gap-1.5">
-          {botText && <span className="rounded-full border border-line2 px-2 py-px text-[11px] font-semibold text-ink tnum" title="The paper bot's money on this game">{botText}</span>}
-          {mine.length > 0 && <span className="rounded-full bg-bulb/15 px-2 py-px text-[11px] font-semibold text-bulb-ink tnum" title="Your paper bets on this game">You {money(myUsd)}{mySides.length === 1 ? ` on ${g[mySides[0]]}` : ""}</span>}
+        <span className="ml-auto flex min-w-0 flex-wrap justify-end gap-1.5">
+          {botText && <span className="max-w-full truncate rounded-full border border-line2 px-2 py-px text-[11px] font-semibold text-ink tnum" title="The paper bot's money on this game">{botText}</span>}
+          {mine.length > 0 && <span className="max-w-full truncate rounded-full bg-bulb/15 px-2 py-px text-[11px] font-semibold text-bulb-ink tnum" title="Your paper bets on this game">You {money(myUsd)}{mySides.length === 1 ? ` on ${g[mySides[0]]}` : ""}</span>}
         </span>
       </header>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2.5 gap-y-1.5 px-3.5 pb-3 pt-2">
-        <span className="sr-only">Team</span><span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span><span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
+        <span aria-hidden /><span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span><span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
         {sides.map((s, i) => {
           const cur = prices?.[s].ask ?? null, fallback = g.ask?.[s] ?? null, p = cur ?? fallback, stale = cur == null && fallback != null;
           const was = prev?.[s].ask ?? null, move = cur != null && was != null && cur !== was ? (cur > was ? "up" : "down") : null;
-          const fair = fairOf(s), off = market === null || p == null || p >= 1 || p <= 0;
+          const fair = fairOf(s), off = market === null || p == null || p < MIN_PRICE || p > MAX_PRICE;
           const sc = score ? (s === "home" ? score.home : score.away) : null;
           return [
             <Link key={`${s}n`} href={gameHref(g.slug)} className="link flex min-w-0 items-center gap-2 py-1" tabIndex={i ? -1 : 0} aria-label={i ? undefined : `${g.label}: game page`}>
-              <span className="truncate text-[15px] font-semibold">{g[s]}</span>
+              <span className="truncate font-display text-[18px] font-bold leading-tight tracking-[0.01em]">{g[s]}</span>
               {sc != null && <span className="dots ml-auto text-[17px]" aria-label={`${sc} points`}>{sc}</span>}
             </Link>,
             <span key={`${s}f`} className="w-10 text-right text-[12.5px] text-mute tnum" title="The bot's fair chance">{fair == null ? "—" : chance(fair)}</span>,
@@ -70,7 +71,7 @@ export default function LobbyCard({ g, live, now, prices, prev, market, score, m
               title={stale ? "The bot's last look; the live price is loading" : undefined}>
               {off ? <span className="w-full text-center text-[13px] text-mute">—</span> : (
                 <>
-                  <span className={`flex items-center text-[16px] font-semibold ${stale ? "text-mute" : ""}`}>{Math.round(p! * 100)}¢{move && <span className={move === "up" ? "text-win" : "text-loss"} aria-hidden>{move === "up" ? <ArrowUp size={12} strokeWidth={2.6} /> : <ArrowDown size={12} strokeWidth={2.6} />}</span>}</span>
+                  <span className={`flex items-center font-display text-[19px] font-bold ${stale ? "text-mute" : ""}`}>{Math.round(p! * 100)}¢{move && <span className={move === "up" ? "text-win" : "text-loss"} aria-hidden>{move === "up" ? <ArrowUp size={12} strokeWidth={2.6} /> : <ArrowDown size={12} strokeWidth={2.6} />}</span>}</span>
                   <span className="text-[12px] text-mute">{americanText(p!)}</span>
                 </>
               )}
