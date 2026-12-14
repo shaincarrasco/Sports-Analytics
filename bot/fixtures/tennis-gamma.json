@@ -1,0 +1,1184 @@
+{
+"atp": [
+{
+"id": "1545626",
+"slug": "atp-villanu-gomez-2026-12-12",
+"title": "Rio de Janeiro: Gonzalo Villanueva vs Federico Agustin Gomez",
+"startTime": "2026-12-12T14:10:00Z",
+"live": false,
+"ended": true,
+"closed": false,
+"finishedTimestamp": "2026-12-12T15:07:46.016966Z",
+"eventDate": "2026-12-12",
+"seriesSlug": "atp",
+"teams": [
+{
+"name": "Gonzalo Villanueva",
+"ordering": "home",
+"abbreviation": "villanu"
+},
+{
+"name": "Federico Agustin Gomez",
+"ordering": "away",
+"abbreviation": "gomez"
+}
+],
+"markets": [
+{
+"question": "Rio de Janeiro: Gonzalo Villanueva vs Federico Agustin Gomez",
+"slug": "atp-villanu-gomez-2026-12-12",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Gonzalo Villanueva\", \"Federico Agustin Gomez\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"520604255828533520956177144294023868594999594285328752756407229714968608768\", \"520604255828533520956177144294023868594999594285328752756407229714968608769\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-12 14:10:00+00"
+},
+{
+"question": "Set 1 Winner: Gonzalo Villanueva vs Federico Agustin Gomez",
+"slug": "atp-villanu-gomez-2026-12-12-first-set-winner-Villanueva-vs-Gomez",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Gonzalo Villanueva\", \"Federico Agustin Gomez\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"893110753689209044168003063581653663080146374489312284677462862520110809088\", \"893110753689209044168003063581653663080146374489312284677462862520110809089\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-12 14:10:00+00"
+}
+]
+},
+{
+"id": "1550684",
+"slug": "atp-ilkel-perego-2026-12-13",
+"title": "Guanzate: Cem Ilkel vs Giulio Perego",
+"startTime": "2026-12-13T17:25:00Z",
+"live": false,
+"ended": true,
+"closed": false,
+"finishedTimestamp": "2026-12-13T20:02:00.929803Z",
+"eventDate": "2026-12-13",
+"seriesSlug": "atp",
+"teams": [
+{
+"name": "Cem Ilkel",
+"ordering": "home",
+"abbreviation": "ilkel"
+},
+{
+"name": "Giulio Perego",
+"ordering": "away",
+"abbreviation": "perego"
+}
+],
+"markets": [
+{
+"question": "Guanzate: Cem Ilkel vs Giulio Perego",
+"slug": "atp-ilkel-perego-2026-12-13",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Cem Ilkel\", \"Giulio Perego\"]",
+"outcomePrices": "[\"0.0005\", \"0.9995\"]",
+"clobTokenIds": "[\"638160225840470159593679422223760461664577377190093771049094830290395725824\", \"638160225840470159593679422223760461664577377190093771049094830290395725825\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 17:25:00+00"
+},
+{
+"question": "Set 1 Winner: Cem Ilkel vs Giulio Perego",
+"slug": "atp-ilkel-perego-2026-12-13-first-set-winner-Ilkel-vs-Perego",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Cem Ilkel\", \"Giulio Perego\"]",
+"outcomePrices": "[\"0\", \"1\"]",
+"clobTokenIds": "[\"488778925619325376757641676299270093543438162126504180119209374248316436480\", \"488778925619325376757641676299270093543438162126504180119209374248316436481\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 17:25:00+00"
+}
+]
+},
+{
+"id": "1551810",
+"slug": "atp-lor-liborio-2026-12-14",
+"title": "La Paz 2: Santiago Lora vs Pedro Liborio",
+"startTime": "2026-12-13T17:40:00Z",
+"live": true,
+"ended": false,
+"closed": false,
+"eventDate": "2026-12-13",
+"seriesSlug": "atp",
+"teams": [
+{
+"name": "Santiago Lora",
+"ordering": "home",
+"abbreviation": "lor"
+},
+{
+"name": "Pedro Liborio",
+"ordering": "away",
+"abbreviation": "liborio"
+}
+],
+"markets": [
+{
+"question": "La Paz 2: Santiago Lora vs Pedro Liborio",
+"slug": "atp-lor-liborio-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Santiago Lora\", \"Pedro Liborio\"]",
+"outcomePrices": "[\"0.115\", \"0.885\"]",
+"clobTokenIds": "[\"799282667867519681850606463665105761716236743319534975638558442777217073152\", \"799282667867519681850606463665105761716236743319534975638558442777217073153\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 17:40:00+00"
+},
+{
+"question": "Set 1 Winner: Santiago Lora vs Pedro Liborio",
+"slug": "atp-lor-liborio-2026-12-14-first-set-winner-Lora-vs-Liborio",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Santiago Lora\", \"Pedro Liborio\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"515894559082922210986475776854731656560783856342378924616741087793716920320\", \"515894559082922210986475776854731656560783856342378924616741087793716920321\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 17:40:00+00"
+}
+]
+},
+{
+"id": "1552414",
+"slug": "atp-velasc-hollend-2026-12-13",
+"title": "La Paz 2: Iker Mateo Dellien Velasco vs Nicolas Hollender",
+"startTime": "2026-12-13T18:00:00Z",
+"live": false,
+"ended": true,
+"closed": false,
+"finishedTimestamp": "2026-12-13T20:12:26.761039Z",
+"eventDate": "2026-12-13",
+"seriesSlug": "atp",
+"teams": [
+{
+"name": "Iker Mateo Dellien Velasco",
+"ordering": "home",
+"abbreviation": "velasc"
+},
+{
+"name": "Nicolas Hollender",
+"ordering": "away",
+"abbreviation": "hollend"
+}
+],
+"markets": [
+{
+"question": "La Paz 2: Iker Mateo Dellien Velasco vs Nicolas Hollender",
+"slug": "atp-velasc-hollend-2026-12-13",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Iker Mateo Dellien Velasco\", \"Nicolas Hollender\"]",
+"outcomePrices": "[\"0.005\", \"0.995\"]",
+"clobTokenIds": "[\"581241756520113619084107218504523415846011179857302045953805955889002184704\", \"581241756520113619084107218504523415846011179857302045953805955889002184705\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 18:00:00+00"
+},
+{
+"question": "Set 1 Winner: Iker Mateo Dellien Velasco vs Nicolas Hollender",
+"slug": "atp-velasc-hollend-2026-12-13-first-set-winner-Velasco-vs-Hollender",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Iker Mateo Dellien Velasco\", \"Nicolas Hollender\"]",
+"outcomePrices": "[\"0\", \"1\"]",
+"clobTokenIds": "[\"532924737524025881633137424457788957906994512788928523929174326993011867648\", \"532924737524025881633137424457788957906994512788928523929174326993011867649\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-13 18:00:00+00"
+}
+]
+},
+{
+"id": "1549420",
+"slug": "atp-purcell-prihodk-2026-12-13",
+"title": "Nonthaburi 4: Max Purcell vs Oleg Prihodko",
+"startTime": "2026-12-15T04:00:00Z",
+"closed": false,
+"eventDate": "2026-12-14",
+"seriesSlug": "atp",
+"teams": [
+{
+"name": "Max Purcell",
+"ordering": "home",
+"abbreviation": "purcell"
+},
+{
+"name": "Oleg Prihodko",
+"ordering": "away",
+"abbreviation": "prihodk"
+}
+],
+"markets": [
+{
+"question": "Nonthaburi 4: Max Purcell vs Oleg Prihodko",
+"slug": "atp-purcell-prihodk-2026-12-13",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Max Purcell\", \"Oleg Prihodko\"]",
+"outcomePrices": "[\"0.7\", \"0.3\"]",
+"clobTokenIds": "[\"501606376754663420174975071753730907937715404808883062659405559341875462144\", \"501606376754663420174975071753730907937715404808883062659405559341875462145\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 04:00:00+00"
+},
+{
+"question": "Set 1 Winner: Max Purcell vs Oleg Prihodko",
+"slug": "atp-purcell-prihodk-2026-12-13-first-set-winner-Purcell-vs-Prihodko",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Max Purcell\", \"Oleg Prihodko\"]",
+"outcomePrices": "[\"0.5\", \"0.5\"]",
+"clobTokenIds": "[\"819380372662586880090296379277372134992975798743426911234402500596717322240\", \"819380372662586880090296379277372134992975798743426911234402500596717322241\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 04:00:00+00"
+}
+]
+}
+],
+"wta": [
+{
+"id": "1443223",
+"slug": "wta-sierra-kasints-2026-11-24",
+"title": "Buenos Aires: Solana Sierra vs Victoria Jimenez Kasintseva",
+"startTime": "2026-11-24T18:05:00Z",
+"live": false,
+"ended": true,
+"closed": false,
+"finishedTimestamp": "2026-11-24T20:12:37.011291Z",
+"eventDate": "2026-11-24",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Solana Sierra",
+"ordering": "home",
+"abbreviation": "sierra"
+},
+{
+"name": "Victoria Jimenez Kasintseva",
+"ordering": "away",
+"abbreviation": "kasints"
+}
+],
+"markets": [
+{
+"question": "Buenos Aires: Solana Sierra vs Victoria Jimenez Kasintseva",
+"slug": "wta-sierra-kasints-2026-11-24",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Solana Sierra\", \"Victoria Jimenez Kasintseva\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"100420723321227042273647606178934120620673173324245511254078535808971095220776\", \"53399204109770501139406170265285782832809339369531766216482582101386022762992\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-11-24 18:05:00+00"
+},
+{
+"question": "Set 1 Winner: Solana Sierra vs Victoria Jimenez Kasintseva",
+"slug": "wta-sierra-kasints-2026-11-24-first-set-winner-Sierra-vs-Kasintseva",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Solana Sierra\", \"Victoria Jimenez Kasintseva\"]",
+"outcomePrices": "[\"0\", \"1\"]",
+"clobTokenIds": "[\"67535055355677381213206325610335699341915206686886622807314374713241897029120\", \"33137761137956995734704734809502286364848958785704068708538948580889854226713\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-11-24 18:05:00+00"
+}
+]
+},
+{
+"id": "1551539",
+"slug": "wta-lene-timofee-2026-12-14",
+"title": "Limoges: Emma Lene vs Maria Timofeeva",
+"startTime": "2026-12-14T12:00:00Z",
+"closed": false,
+"eventDate": "2026-12-14",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Emma Lene",
+"ordering": "home",
+"abbreviation": "lene"
+},
+{
+"name": "Maria Timofeeva",
+"ordering": "away",
+"abbreviation": "timofee"
+}
+],
+"markets": [
+{
+"question": "Limoges: Emma Lene vs Maria Timofeeva",
+"slug": "wta-lene-timofee-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Emma Lene\", \"Maria Timofeeva\"]",
+"outcomePrices": "[\"0.14\", \"0.86\"]",
+"clobTokenIds": "[\"543952556615965928867843981232815591562873842904889701088670797698923757568\", \"543952556615965928867843981232815591562873842904889701088670797698923757569\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 12:00:00+00"
+},
+{
+"question": "Set 1 Winner: Emma Lene vs Maria Timofeeva",
+"slug": "wta-lene-timofee-2026-12-14-first-set-winner-Lene-vs-Timofeeva",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Emma Lene\", \"Maria Timofeeva\"]",
+"outcomePrices": "[\"0.5\", \"0.5\"]",
+"clobTokenIds": "[\"694305358296976991611441514589980301255594692739568720851516679619996549120\", \"694305358296976991611441514589980301255594692739568720851516679619996549121\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 12:00:00+00"
+}
+]
+},
+{
+"id": "1550874",
+"slug": "wta-garland-ta-2026-12-14",
+"title": "Limoges: Joanna Garland vs Lucie Nguyen Tan",
+"startTime": "2026-12-14T13:30:00Z",
+"closed": false,
+"eventDate": "2026-12-14",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Joanna Garland",
+"ordering": "home",
+"abbreviation": "garland"
+},
+{
+"name": "Lucie Nguyen Tan",
+"ordering": "away",
+"abbreviation": "ta"
+}
+],
+"markets": [
+{
+"question": "Limoges: Joanna Garland vs Lucie Nguyen Tan",
+"slug": "wta-garland-ta-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Joanna Garland\", \"Lucie Nguyen Tan\"]",
+"outcomePrices": "[\"0.91\", \"0.09\"]",
+"clobTokenIds": "[\"662297532394344433360253660632727460059359623416904435093378043578108870656\", \"662297532394344433360253660632727460059359623416904435093378043578108870657\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 13:30:00+00"
+},
+{
+"question": "Set 1 Winner: Joanna Garland vs Lucie Nguyen Tan",
+"slug": "wta-garland-ta-2026-12-14-first-set-winner-Garland-vs-Tan",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Joanna Garland\", \"Lucie Nguyen Tan\"]",
+"outcomePrices": "[\"0.745\", \"0.255\"]",
+"clobTokenIds": "[\"889069150689433734561039314274781105816490128390528026862966754739503497216\", \"889069150689433734561039314274781105816490128390528026862966754739503497217\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 13:30:00+00"
+}
+]
+},
+{
+"id": "1550873",
+"slug": "wta-lim-stefani-2026-12-14",
+"title": "Limoges: Jenny Lim vs Lucrezia Stefanini",
+"startTime": "2026-12-14T15:00:00Z",
+"closed": false,
+"eventDate": "2026-12-14",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Jenny Lim",
+"ordering": "home",
+"abbreviation": "lim"
+},
+{
+"name": "Lucrezia Stefanini",
+"ordering": "away",
+"abbreviation": "stefani"
+}
+],
+"markets": [
+{
+"question": "Limoges: Jenny Lim vs Lucrezia Stefanini",
+"slug": "wta-lim-stefani-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Jenny Lim\", \"Lucrezia Stefanini\"]",
+"outcomePrices": "[\"0.19\", \"0.81\"]",
+"clobTokenIds": "[\"468800282982288705588310324636421449581334062717758396223179450901162098688\", \"468800282982288705588310324636421449581334062717758396223179450901162098689\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 15:00:00+00"
+},
+{
+"question": "Set 1 Winner: Jenny Lim vs Lucrezia Stefanini",
+"slug": "wta-lim-stefani-2026-12-14-first-set-winner-Lim-vs-Stefanini",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Jenny Lim\", \"Lucrezia Stefanini\"]",
+"outcomePrices": "[\"0.5\", \"0.5\"]",
+"clobTokenIds": "[\"882347005938054931348769769647047856027263458591884970652772686727428964352\", \"882347005938054931348769769647047856027263458591884970652772686727428964353\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-14 15:00:00+00"
+}
+]
+},
+{
+"id": "1550863",
+"slug": "wta-alexand-falkows-2026-12-14",
+"title": "Limoges: Ekaterina Alexandrova vs Weronika Falkowska",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Ekaterina Alexandrova",
+"ordering": "home",
+"abbreviation": "alexand"
+},
+{
+"name": "Weronika Falkowska",
+"ordering": "away",
+"abbreviation": "falkows"
+}
+],
+"markets": [
+{
+"question": "Limoges: Ekaterina Alexandrova vs Weronika Falkowska",
+"slug": "wta-alexand-falkows-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Ekaterina Alexandrova\", \"Weronika Falkowska\"]",
+"outcomePrices": "[\"0.875\", \"0.125\"]",
+"clobTokenIds": "[\"900661603851844553469108789912702214450081728563863206918978308168824651776\", \"900661603851844553469108789912702214450081728563863206918978308168824651777\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Ekaterina Alexandrova vs Weronika Falkowska",
+"slug": "wta-alexand-falkows-2026-12-14-first-set-winner-Alexandrova-vs-Falkowska",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Ekaterina Alexandrova\", \"Weronika Falkowska\"]",
+"outcomePrices": "[\"0.5\", \"0.5\"]",
+"clobTokenIds": "[\"506367514456899858263456175291490696054853099761044861792601380660677967872\", \"506367514456899858263456175291490696054853099761044861792601380660677967873\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550869",
+"slug": "wta-ristic-iatcenk-2026-12-14",
+"title": "Limoges: Mia Ristic vs Polina Iatcenko",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Mia Ristic",
+"ordering": "home",
+"abbreviation": "ristic"
+},
+{
+"name": "Polina Iatcenko",
+"ordering": "away",
+"abbreviation": "iatcenk"
+}
+],
+"markets": [
+{
+"question": "Limoges: Mia Ristic vs Polina Iatcenko",
+"slug": "wta-ristic-iatcenk-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Mia Ristic\", \"Polina Iatcenko\"]",
+"outcomePrices": "[\"0.39\", \"0.61\"]",
+"clobTokenIds": "[\"592068779776915600683858937876083135048648299153664821475020928020341850112\", \"592068779776915600683858937876083135048648299153664821475020928020341850113\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Mia Ristic vs Polina Iatcenko",
+"slug": "wta-ristic-iatcenk-2026-12-14-first-set-winner-Ristic-vs-Iatcenko",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Mia Ristic\", \"Polina Iatcenko\"]",
+"outcomePrices": "[\"0.63\", \"0.37\"]",
+"clobTokenIds": "[\"653023711823017665423512141061380993579479487113753580107162627381577908224\", \"653023711823017665423512141061380993579479487113753580107162627381577908225\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550870",
+"slug": "wta-tubello-teichma-2026-12-14",
+"title": "Limoges: Alice Tubello vs Jil Teichmann",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Alice Tubello",
+"ordering": "home",
+"abbreviation": "tubello"
+},
+{
+"name": "Jil Teichmann",
+"ordering": "away",
+"abbreviation": "teichma"
+}
+],
+"markets": [
+{
+"question": "Limoges: Alice Tubello vs Jil Teichmann",
+"slug": "wta-tubello-teichma-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Alice Tubello\", \"Jil Teichmann\"]",
+"outcomePrices": "[\"0.395\", \"0.605\"]",
+"clobTokenIds": "[\"738746485641570890074228557254540452149024210011079377972324809068297322496\", \"738746485641570890074228557254540452149024210011079377972324809068297322497\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Alice Tubello vs Jil Teichmann",
+"slug": "wta-tubello-teichma-2026-12-14-first-set-winner-Tubello-vs-Teichmann",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Alice Tubello\", \"Jil Teichmann\"]",
+"outcomePrices": "[\"0.405\", \"0.595\"]",
+"clobTokenIds": "[\"695258053586084796912795711270805689499219510809828029221015795063859445760\", \"695258053586084796912795711270805689499219510809828029221015795063859445761\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550871",
+"slug": "wta-tormo-jacquem-2026-12-14",
+"title": "Limoges: Sara Sorribes Tormo vs Elsa Jacquemot",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Sara Sorribes Tormo",
+"ordering": "home",
+"abbreviation": "tormo"
+},
+{
+"name": "Elsa Jacquemot",
+"ordering": "away",
+"abbreviation": "jacquem"
+}
+],
+"markets": [
+{
+"question": "Limoges: Sara Sorribes Tormo vs Elsa Jacquemot",
+"slug": "wta-tormo-jacquem-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Sara Sorribes Tormo\", \"Elsa Jacquemot\"]",
+"outcomePrices": "[\"0.36\", \"0.64\"]",
+"clobTokenIds": "[\"542590325733380452056042526005738394264264537160298483695311851265479147520\", \"542590325733380452056042526005738394264264537160298483695311851265479147521\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Sara Sorribes Tormo vs Elsa Jacquemot",
+"slug": "wta-tormo-jacquem-2026-12-14-first-set-winner-Tormo-vs-Jacquemot",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Sara Sorribes Tormo\", \"Elsa Jacquemot\"]",
+"outcomePrices": "[\"0.635\", \"0.365\"]",
+"clobTokenIds": "[\"718179311542799284090154182110750882037335605928960985777772195259770470400\", \"718179311542799284090154182110750882037335605928960985777772195259770470401\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550872",
+"slug": "wta-zhang-avdeeva-2026-12-14",
+"title": "Limoges: Shuai Zhang vs Julia Avdeeva",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Shuai Zhang",
+"ordering": "home",
+"abbreviation": "zhang"
+},
+{
+"name": "Julia Avdeeva",
+"ordering": "away",
+"abbreviation": "avdeeva"
+}
+],
+"markets": [
+{
+"question": "Limoges: Shuai Zhang vs Julia Avdeeva",
+"slug": "wta-zhang-avdeeva-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Shuai Zhang\", \"Julia Avdeeva\"]",
+"outcomePrices": "[\"0.835\", \"0.165\"]",
+"clobTokenIds": "[\"803674588374144472077907913822579025844236234771366868704306384736647905280\", \"803674588374144472077907913822579025844236234771366868704306384736647905281\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Shuai Zhang vs Julia Avdeeva",
+"slug": "wta-zhang-avdeeva-2026-12-14-first-set-winner-Zhang-vs-Avdeeva",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Shuai Zhang\", \"Julia Avdeeva\"]",
+"outcomePrices": "[\"0.49\", \"0.51\"]",
+"clobTokenIds": "[\"851750296284725279341786863233412419774054304859289324545452242677364948992\", \"851750296284725279341786863233412419774054304859289324545452242677364948993\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550875",
+"slug": "wta-stefano-gorgodz-2026-12-14",
+"title": "Limoges: Samira De Stefano vs Ekaterine Gorgodze",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Samira De Stefano",
+"ordering": "home",
+"abbreviation": "stefano"
+},
+{
+"name": "Ekaterine Gorgodze",
+"ordering": "away",
+"abbreviation": "gorgodz"
+}
+],
+"markets": [
+{
+"question": "Limoges: Samira De Stefano vs Ekaterine Gorgodze",
+"slug": "wta-stefano-gorgodz-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Samira De Stefano\", \"Ekaterine Gorgodze\"]",
+"outcomePrices": "[\"0.78\", \"0.22\"]",
+"clobTokenIds": "[\"760876420851473379399271099018023313288155319928424401210157239919047606272\", \"760876420851473379399271099018023313288155319928424401210157239919047606273\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Samira De Stefano vs Ekaterine Gorgodze",
+"slug": "wta-stefano-gorgodz-2026-12-14-first-set-winner-Stefano-vs-Gorgodze",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Samira De Stefano\", \"Ekaterine Gorgodze\"]",
+"outcomePrices": "[\"0.745\", \"0.255\"]",
+"clobTokenIds": "[\"821584283868651490717731327659547471780284600268956460414850142825072295936\", \"821584283868651490717731327659547471780284600268956460414850142825072295937\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550876",
+"slug": "wta-monnot-ponchet-2026-12-14",
+"title": "Limoges: Amandine Monnot vs Jessika Ponchet",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Amandine Monnot",
+"ordering": "home",
+"abbreviation": "monnot"
+},
+{
+"name": "Jessika Ponchet",
+"ordering": "away",
+"abbreviation": "ponchet"
+}
+],
+"markets": [
+{
+"question": "Limoges: Amandine Monnot vs Jessika Ponchet",
+"slug": "wta-monnot-ponchet-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Amandine Monnot\", \"Jessika Ponchet\"]",
+"outcomePrices": "[\"0.245\", \"0.755\"]",
+"clobTokenIds": "[\"483788415588250642264272882311638687860164232688978516769412468656910106624\", \"483788415588250642264272882311638687860164232688978516769412468656910106625\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Amandine Monnot vs Jessika Ponchet",
+"slug": "wta-monnot-ponchet-2026-12-14-first-set-winner-Monnot-vs-Ponchet",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Amandine Monnot\", \"Jessika Ponchet\"]",
+"outcomePrices": "[\"0.31\", \"0.69\"]",
+"clobTokenIds": "[\"487345885367979960218939898373124131889951161278576995648925986537642917888\", \"487345885367979960218939898373124131889951161278576995648925986537642917889\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550877",
+"slug": "wta-friedsa-korpats-2026-12-14",
+"title": "Limoges: Anna-Lena Friedsam vs Tamara Korpatsch",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Anna-Lena Friedsam",
+"ordering": "home",
+"abbreviation": "friedsa"
+},
+{
+"name": "Tamara Korpatsch",
+"ordering": "away",
+"abbreviation": "korpats"
+}
+],
+"markets": [
+{
+"question": "Limoges: Anna-Lena Friedsam vs Tamara Korpatsch",
+"slug": "wta-friedsa-korpats-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Anna-Lena Friedsam\", \"Tamara Korpatsch\"]",
+"outcomePrices": "[\"0.48\", \"0.52\"]",
+"clobTokenIds": "[\"784534541369324059896525016133885465945538980837769449474217402089552740352\", \"784534541369324059896525016133885465945538980837769449474217402089552740353\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Anna-Lena Friedsam vs Tamara Korpatsch",
+"slug": "wta-friedsa-korpats-2026-12-14-first-set-winner-Friedsam-vs-Korpatsch",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Anna-Lena Friedsam\", \"Tamara Korpatsch\"]",
+"outcomePrices": "[\"0.48\", \"0.52\"]",
+"clobTokenIds": "[\"563984309385390570813825480390934688378010283183327467310538133370124107776\", \"563984309385390570813825480390934688378010283183327467310538133370124107777\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+},
+{
+"id": "1550878",
+"slug": "wta-minnen-feistel-2026-12-14",
+"title": "Limoges: Greet Minnen vs Gina Feistel",
+"startTime": "2026-12-15T09:00:00Z",
+"closed": false,
+"eventDate": "2026-12-15",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Greet Minnen",
+"ordering": "home",
+"abbreviation": "minnen"
+},
+{
+"name": "Gina Feistel",
+"ordering": "away",
+"abbreviation": "feistel"
+}
+],
+"markets": [
+{
+"question": "Limoges: Greet Minnen vs Gina Feistel",
+"slug": "wta-minnen-feistel-2026-12-14",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Greet Minnen\", \"Gina Feistel\"]",
+"outcomePrices": "[\"0.875\", \"0.125\"]",
+"clobTokenIds": "[\"504744915767325274943983585306664658503064180917596129378718796908213567488\", \"504744915767325274943983585306664658503064180917596129378718796908213567489\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+},
+{
+"question": "Set 1 Winner: Greet Minnen vs Gina Feistel",
+"slug": "wta-minnen-feistel-2026-12-14-first-set-winner-Minnen-vs-Feistel",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Greet Minnen\", \"Gina Feistel\"]",
+"outcomePrices": "[\"0.505\", \"0.495\"]",
+"clobTokenIds": "[\"808646044727747691174989729791875872013137296449581597414788153994461052928\", \"808646044727747691174989729791875872013137296449581597414788153994461052929\"]",
+"acceptingOrders": true,
+"closed": false,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-15 09:00:00+00"
+}
+]
+}
+],
+"wtaClosed": [
+{
+"id": "1513072",
+"slug": "wta-oz-semenis-2026-12-06",
+"title": "Quito: Ipek Oz vs Darja Semenistaja",
+"startTime": "2026-12-06T16:10:00Z",
+"live": false,
+"ended": true,
+"closed": true,
+"finishedTimestamp": "2026-12-06T17:02:53.431039Z",
+"eventDate": "2026-12-06",
+"seriesSlug": "wta",
+"teams": [
+{
+"name": "Ipek Oz",
+"ordering": "home",
+"abbreviation": "oz"
+},
+{
+"name": "Darja Semenistaja",
+"ordering": "away",
+"abbreviation": "semenis"
+}
+],
+"markets": [
+{
+"question": "Quito: Ipek Oz vs Darja Semenistaja",
+"slug": "wta-oz-semenis-2026-12-06",
+"sportsMarketType": "moneyline",
+"outcomes": "[\"Ipek Oz\", \"Darja Semenistaja\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"844773080558134374407079251752935359856704784795710112372994174335204720640\", \"844773080558134374407079251752935359856704784795710112372994174335204720641\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-06 16:10:00+00"
+},
+{
+"question": "Set 1 Winner: Ipek Oz vs Darja Semenistaja",
+"slug": "wta-oz-semenis-2026-12-06-first-set-winner-Oz-vs-Semenistaja",
+"sportsMarketType": "tennis_first_set_winner",
+"outcomes": "[\"Ipek Oz\", \"Darja Semenistaja\"]",
+"outcomePrices": "[\"1\", \"0\"]",
+"clobTokenIds": "[\"645374386687546517900864134597806643372359596242762299884450080134541606912\", \"645374386687546517900864134597806643372359596242762299884450080134541606913\"]",
+"acceptingOrders": false,
+"closed": true,
+"feesEnabled": true,
+"feeSchedule": {
+"exponent": 1,
+"rate": 0.05,
+"takerOnly": true,
+"rebateRate": 0.15
+},
+"orderMinSize": 5,
+"gameStartTime": "2026-12-06 16:10:00+00"
+}
+]
+}
+]
+}

@@ -3,7 +3,7 @@
 // time with the bot's bets on it, profit over time by strategy, profit by the price paid, how well each forecaster's
 // chances came true, and tonight's slate. Every value a hover shows is also printed somewhere without hovering.
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { STRATS, cents, chance, clock, money, signedMoney, when, type Path, type Side } from "./shared";
+import { chance, clock, money, odds, signedMoney, stratColor, stratName, when, type Path, type Side } from "./shared";
 
 const clamp = (v: number, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, v));
 /** Round tick values for a range: 3 to 5 of them. */
@@ -324,5 +324,5 @@ export function SourceRows({ rows, away, home, winner }: { rows: { name: string;
 
 /** A fill as a chart marker: where the bot bought, on the line of the team the chart follows. */
 export function fillMarker(f: { t: number; side: Side; price: number; strat: string; team: string; cost: number }, side: Side): Marker {
-  return { t: f.t, p: f.side === side ? f.price : 1 - f.price, color: STRATS[f.strat]?.color ?? "rgb(var(--ink-rgb))", label: `${STRATS[f.strat]?.label ?? f.strat}: ${money(f.cost)} on ${f.team} at ${cents(f.price)}` };
+  return { t: f.t, p: f.side === side ? f.price : 1 - f.price, color: stratColor(f.strat), label: `${stratName(f.strat)}: ${money(f.cost)} on ${f.team} at ${odds(f.price)}` };
 }

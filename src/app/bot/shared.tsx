@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
 import { SPORTS, scoreboardUrls, type SportKey } from "../../../bot/sports.mjs";
+import { americanText } from "@/lib/bot-bets";
 
 export type Side = "home" | "away";
 export type Path = [number, number, number | null][];
@@ -10,7 +11,7 @@ export type Bet = { strat: string; status: "placed" | "waiting" | "planned" | "n
 export type Plan = {
   slug: string; sport: SportKey; espnId: string | null; home: string; away: string; start: string; homeIdx?: number | null; lookAt: number | null;
   fair: number | null; ask: { home: number | null; away: number | null }; skip: string | null;
-  sources: { pm: number | null; espn: number | null; dhr: number | null; book: number | null; model: number | null };
+  sources: { pm: number | null; espn: number | null; dhr: number | null; book: number | null; model: number | null; deuce?: number | null };
   bets: Bet[]; committed: number; path: Path;
 };
 /** A game under way (bot/plan.mjs inPlay), for your own bets during it. */
@@ -19,7 +20,7 @@ export type OnNow = { slug: string; sport: SportKey; espnId: string | null; home
 export type Betable = OnNow & { sources?: Plan["sources"] };
 export type GameFill = { strat: string; side: Side; team: string; price: number; cost: number; pnl: number | null; t: number; phase: string | null; left: number | null; score: number | null; why: string };
 export type Game = {
-  slug: string; sport: SportKey; espnId: string | null; away: string; home: string; start: string; settledAt: number; result: Side | "void";
+  slug: string; sport: SportKey; espnId: string | null; game?: string; away: string; home: string; start: string; settledAt: number; result: Side | "void";
   final: [number, number] | null; spent: number; pnl: number; skip: string | null; tip: number | null; lp: number | null;
   f: { pm: number | null; espn: number | null; dhr: number | null; book: number | null } | null; fills: GameFill[]; path: Path;
 };
@@ -29,12 +30,32 @@ export type HistoryRow = [number, string, SportKey, number, number, number];
 export type CalibRow = [number, SportKey, number, number | null, number | null, number | null, number | null, 0 | 1];
 
 export const STRATS: Record<string, { label: string; desc: string; color: string }> = {
-  maker_join: { label: "Resting bids", color: "var(--s1)", desc: "Before tip-off it waits at the best bid on a coin-flip side and pays no fee. Fills only if the market trades down to it." },
-  picks: { label: "Your picks", color: "var(--s2)", desc: "Before the start it puts $2 on the Picks page's pick, the market favourite, in every game of every sport, so the picks you see are played and graded." },
-  learner: { label: "Learning model", color: "var(--s3)", desc: "Each sport's model learns from every finished game how much to trust ESPN's model, DHR and DraftKings when they disagree with the price. It bets $1 when it beats the price by 3 cents, more once it has proven itself." },
-  live_blend: { label: "Live model", color: "var(--s4)", desc: "During the game it buys when a blend of price, tip-off price, score and clock beats the asking price by 5 cents, twice in a row." },
-  every_game: { label: "Every game (retired)", color: "var(--s5)", desc: "$1 on any game nothing else touched. Retired Dec 7 after losing $19.84 on 179 games, mostly on longshots; Your picks now trades every game." },
+  picks: { label: "Market favourite", color: "var(--s2)", desc: "30 to 10 minutes before the start it puts $2 on the market favourite (the Picks page's pick) in every game of every sport, so the picks you see are played and graded." },
+  learner: { label: "Learning model", color: "var(--s3)", desc: "Each sport's model learns from every finished game how much to trust ESPN's model, DHR and DraftKings when they disagree with the price. $1 when it beats the price by 3¢, more once it has proven itself." },
+  deuce: { label: "Deuce tennis model", color: "var(--s6)", desc: "60 to 5 minutes before a tennis match, $1 when Deuce's chance beats the asking price by 4¢ and the match has enough data." },
+  live_blend: { label: "Live model", color: "var(--s4)", desc: "During men's college basketball games, $1 when price, tip-off price, score and clock together beat the asking price by 5¢ twice in a row, three times a game at most." },
+  maker_join: { label: "Waiting bids", color: "var(--s1)", desc: "Before the start it bids at the best price on a coin-flip side and pays no fee. It only fills if the price comes down to it." },
+  every_game: { label: "Every game (retired)", color: "var(--s5)", desc: "$1 on any game nothing else touched. Retired Dec 7 after losing $19.84 on 179 games, mostly on longshots; Market favourite now bets every game." },
 };
+/** Said once wherever reasons are shown, instead of in every bet's reason. */
+export const COMPARISON_NOTE = "Every bet that pays the asking price has a pretend comparison bet: the same dollars at the same moment on a random side. A strategy has to beat those, not just zero.";
+
+// Since 2026-12-13 (docs/bot-v2.md) a v2 snapshot carries the bot's own strategy names and its sports (tennis among
+// them). BotView registers them on load so every tab says the same names; v1 snapshots fall back to the names above.
+const names = new Map<string, string>(), descs = new Map<string, string>(), shorts = new Map<string, string>(), sportLabels = new Map<string, string>();
+export function registerSnapshot(s: { strategies?: { key: string; label: string; plain?: string }[] | null; sports?: { key: string; label: string; short: string }[] | null }) {
+  for (const x of s.strategies ?? []) { names.set(x.key, x.label); if (x.plain) descs.set(x.key, x.plain); }
+  for (const x of s.sports ?? []) { shorts.set(x.key, x.short); sportLabels.set(x.key, x.label); }
+}
+export const stratName = (k: string) => names.get(k) ?? STRATS[k]?.label ?? k;
+export const stratDesc = (k: string) => descs.get(k) ?? STRATS[k]?.desc ?? "";
+export const stratColor = (k: string) => STRATS[k]?.color ?? "rgb(var(--ink-rgb))";
+const SHORT_FALLBACK: Record<string, string> = { tennis: "TEN" };
+export const sportShort = (k: string) => shorts.get(k) ?? SPORTS[k as SportKey]?.short ?? SHORT_FALLBACK[k] ?? k.toUpperCase();
+export const sportLabel = (k: string) => sportLabels.get(k) ?? SPORTS[k as SportKey]?.label ?? (k === "tennis" ? "Tennis" : k);
+/** "96¢ (−2400)": the price and its American odds, rounded the way a book quotes them. */
+export const odds = (p: number) => `${cents(p)} (${americanText(p)})`;
+export { americanText };
 
 export const money = (v: number, digits = 2) => `$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 export const signedMoney = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${money(v)}`);
@@ -46,11 +67,15 @@ export const clock = (t: number | string) => new Date(t).toLocaleTimeString("en-
 export const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} hr ago` : when(t, false); };
 export const cents = (p: number) => `${Math.round(p * 100)}¢`;
 export const american = (a: number) => (a > 0 ? `+${a}` : `${a}`);
-export const football = (s?: SportKey) => s === "nfl" || s === "cfb";
+export const football = (s?: string) => s === "nfl" || s === "cfb";
+/** "Alcorn St at FGCU"; a tennis match has no home court: "Emma Navarro vs Linda Noskova". */
+export const matchup = (g: { away: string; home: string; sport?: string | null; game?: string | null }) => g.game ?? (g.sport === "tennis" ? `${g.home} vs ${g.away}` : `${g.away} at ${g.home}`);
+/** What the start is called: kickoff, tip-off, or a tennis match's start. */
+export const startWord = (s?: string | null) => (football(s ?? undefined) ? "kickoff" : s === "tennis" ? "start" : "tip-off");
 
-export function SportTag({ sport }: { sport?: SportKey }) {
+export function SportTag({ sport }: { sport?: string | null }) {
   if (!sport) return null;
-  return <span className="mr-2 inline-block rounded border border-line px-1.5 py-px align-[2px] text-[10.5px] font-semibold tracking-wide text-mute">{SPORTS[sport]?.short ?? sport}</span>;
+  return <span className="mr-2 inline-block rounded border border-line px-1.5 py-px align-[2px] text-[10.5px] font-semibold tracking-wide text-mute">{sportShort(sport)}</span>;
 }
 
 /** A row of chips that picks one value: the filter row above a tab's charts. */
@@ -87,9 +112,8 @@ export function useScores(games: { start: string; sport?: SportKey }[]) {
   return scores;
 }
 
-export function gameLine(g: { home: string; away: string; start: string; sport?: SportKey }, s: LiveState | null) {
-  const football = g.sport === "nfl" || g.sport === "cfb";
-  if (!s || s.state === "pre") return `${when(g.start)} ${football ? "kickoff" : "tip-off"}`;
+export function gameLine(g: { home: string; away: string; start: string; sport?: SportKey | string }, s: LiveState | null) {
+  if (!s || s.state === "pre") return `${when(g.start)} ${startWord(g.sport)}`;
   if (s.state === "post") return `Final ${g.away} ${s.as}, ${g.home} ${s.hs} · waiting for Polymarket to pay out`;
   // Men's college basketball plays halves; the women's game and football play quarters.
   const half = g.sport && g.sport !== "cbb" ? (s.period > 4 ? "OT" : `Q${s.period}`) : s.period > 2 ? "OT" : s.period === 2 ? "2nd half" : "1st half";

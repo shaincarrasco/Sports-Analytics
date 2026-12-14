@@ -5,19 +5,22 @@
 // Since 2026-12-02 the snapshot also has `live` (bot/why.mjs): every open bet with its payout and why it was placed, shown
 // in the Live bets tab. While anything is open the bot publishes every 5 minutes; scores on that tab come live from ESPN.
 import Link from "next/link";
-import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { usePolledJson } from "@sports/ui/polling";
 import { ErrorState, Loading } from "@sports/ui/states";
 import FocusTabs, { type FocusTab } from "@/components/focus-tabs";
-import { SPORTS, type SportKey } from "../../../bot/sports.mjs";
+import { type SportKey } from "../../../bot/sports.mjs";
 import Games from "./games";
+import AllBets from "./all-bets";
+import { RulesInForce, TryRules } from "./rules";
 import UpNext from "./up-next";
 import MyBets from "./my-bets";
 import BetSheet, { type SlipTarget } from "./bet-sheet";
 import { useSettler, useWallet } from "./wallet";
 import { summarize, type MyBet } from "@/lib/paper-wallet";
+import { STRAT_ORDER, cleanWhy, gainWords, groupForecasts, normalizeBets, type GameLike, type HistoryEntry, type Rules, type RulesLogEntry, type StrategyInfo } from "@/lib/bot-bets";
 import css from "./viz.module.css";
-import { STRATS, SportTag, ago, american, cents, gameLine, money, pct, signedMoney, tone, useScores, when, type CalibRow, type Game, type HistoryRow, type LiveState, type OnNow, type Plan } from "./shared";
+import { COMPARISON_NOTE, SportTag, ago, american, gameLine, matchup, money, odds, pct, registerSnapshot, signedMoney, sportLabel, stratDesc, stratName, tone, useScores, when, type CalibRow, type Game, type HistoryRow, type LiveState, type OnNow, type Plan } from "./shared";
 // Since 2026-12-07 the bot trades every sport in bot/sports.mjs and each sport has a learning model (bot/learner.mjs). The
 // What's working tab grades every strategy per sport against chance and every model against the price.
 
@@ -44,10 +47,12 @@ type Snap = {
   board: Row[]; predictors: Pred[]; curve: [number, number][]; offline?: [number, number][]; trades: Trade[];
   shouts: { graded: number; wins: number; units: number; clv: number | null; closed: number; recent: Graded[] };
   parlays: Parlay[]; live?: Live;
-  sports?: { key: SportKey; label: string; short: string; watched: number; board: Row[] }[];
+  sports?: { key: SportKey; label: string; short: string; watched: number; board: Row[]; coverage?: { pm: number; paired: number } }[];
   models?: Model[];
-  upcoming?: Plan[]; games?: Game[]; history?: HistoryRow[]; calib?: CalibRow[];
+  upcoming?: Plan[]; games?: Game[]; history?: HistoryEntry[]; calib?: CalibRow[];
   onNow?: OnNow[];
+  // Since v2 (docs/bot-v2.md): the bot's own strategy names, the rules it is betting under and their change log.
+  strategies?: StrategyInfo[]; rules?: Rules; rulesLog?: RulesLogEntry[];
 };
 type Model = { sport: SportKey; games: number; tested: number; weights: Record<string, number>; model: number | null; market: number | null; gain: number | null; range: [number, number] | null; proven: boolean; fitAt: number | null; words: string };
 
@@ -64,7 +69,6 @@ function goToTab(id: string) {
   });
 }
 
-const LIVE_STRATS = ["maker_join", "picks", "learner", "live_blend"];
 const VERDICT: Record<string, string> = { "too few games": "Too few games", "not proven": "No edge proven", "edge shown": "Edge shown", losing: "Losing" };
 
 
@@ -76,17 +80,28 @@ export default function BotView() {
   useSettler(wallet, update);
   const [slip, setSlip] = useState<SlipTarget | null>(null);
   const cash = wallet ? summarize(wallet).cash : 0;
+  // Every settled bet as a plain row (src/lib/bot-bets.ts reads both the v1 tuples and the v2 objects), and the compact
+  // tuple view the Games and My bets charts were written for.
+  const rows = useMemo(() => (data ? normalizeBets(data.history, data.games as GameLike[] | undefined) : []), [data]);
+  const tuples = useMemo(() => rows.map(r => [r.t, r.strat, r.sport, r.price, r.cost, r.pnl] as HistoryRow), [rows]);
   const held = new Map<string, MyBet[]>();
   for (const b of wallet?.bets ?? []) if (b.status === "open") held.set(b.slug, [...(held.get(b.slug) ?? []), b]);
   if (!data) return error ? <ErrorState message={`The bot's record could not be loaded (${error}).`} /> : <Loading label="Loading the bot's record" />;
+  registerSnapshot(data);
+  const v2 = data.v >= 2;
   const all = data.board.find(r => r.name === "all");
+  const cover = data.sports?.find(s => s.key === sport)?.coverage;
   const live = data.live, openCount = live ? live.positions.length + live.waiting.length + live.shouts.length + (live.parlay ? 1 : 0) : 0;
   const tabs: FocusTab[] = [
     ...(live ? [{ id: "live", label: "Live bets", badge: openCount || null, content: <LiveBets live={live} at={data.at} sport={sport} /> }] : []),
+    // Since 2026-12-13: every settled bet, sortable and filterable (all-bets.tsx).
+    { id: "bets", label: "All bets", content: <AllBets rows={rows} sport={sport} total={rows.length} /> },
     // Since 2026-12-07: the plan for every game still to start, and every finished game in depth (charts, forecasts, why).
     ...(data.upcoming ? [{ id: "next", label: "Up next", badge: data.upcoming.filter(p => !sport || p.sport === sport).length || null, content: <UpNext plans={data.upcoming} sport={sport} at={data.lastPass ?? data.at} onBet={setSlip} held={held} /> }] : []),
-    { id: "mine", label: "My bets", badge: wallet?.bets.filter(b => b.status === "open").length || null, content: <MyBets wallet={wallet} update={update} upcoming={data.upcoming ?? []} onNow={data.onNow ?? []} history={data.history ?? []} sport={sport} onBet={setSlip} /> },
-    { id: "games", label: "Games", content: <Games games={data.games ?? []} history={data.history ?? []} calib={data.calib ?? []} sport={sport} watched={data.watched} skips={data.skips} /> },
+    { id: "mine", label: "My bets", badge: wallet?.bets.filter(b => b.status === "open").length || null, content: <MyBets wallet={wallet} update={update} upcoming={data.upcoming ?? []} onNow={data.onNow ?? []} history={tuples} sport={sport} onBet={setSlip} /> },
+    { id: "games", label: "Games", content: <Games games={data.games ?? []} history={tuples} calib={data.calib ?? []} sport={sport} watched={data.watched} skips={data.skips} /> },
+    // Since 2026-12-13: the rules the bot bets under (v2) and a hindsight replay of its bets under your own (rules.tsx).
+    { id: "rules", label: "Rules", content: <div className="max-w-4xl space-y-10"><RulesInForce rules={data.rules} log={data.rulesLog} /><TryRules rows={rows} current={data.rules} v2={v2} /></div> },
     { id: "working", label: "What's working", content: <Working snap={data} /> },
     { id: "strategies", label: "Strategies", content: <Strategies board={data.board} /> },
     { id: "forecasts", label: "Forecasts", content: <Forecasts preds={data.predictors} /> },
@@ -105,17 +120,20 @@ export default function BotView() {
         <div className="deck mt-6 p-4 sm:p-5"><EquityCurve curve={data.curve} offline={data.offline ?? []} start={data.start} /></div>
       </section>
       {(data.sports?.length ?? 0) > 1 && (
-        <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Show bets for one sport">
+        <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Show bets for one sport">
           <button type="button" className="chip" aria-pressed={sport == null} onClick={() => setSport(null)}>All sports</button>
           {data.sports!.map(s => <button key={s.key} type="button" className="chip" aria-pressed={sport === s.key} onClick={() => setSport(s.key)}>{s.short}</button>)}
         </div>
+      )}
+      {sport === "tennis" && cover && (
+        <p className="mb-4 max-w-3xl text-[12.5px] text-mute tnum">Deuce has a forecast for {cover.paired} of the {cover.pm} tennis matches Polymarket lists, and the bot only bets those. Most of the rest are Challenger and ITF matches, which need two more data feeds.</p>
       )}
       <FocusTabs tabs={tabs} />
       <BetSheet target={slip} cash={cash}
         onPlace={b => update(w => (summarize(w).cash >= b.cost - 1e-9 ? { ...w, bets: [...w.bets, b] } : w))}
         onClose={go => { setSlip(null); if (go) goToTab(go); }} />
       <footer className="mt-10 max-w-3xl space-y-3 border-t border-line pt-6 text-[13px] text-mute">
-        <p>How the fills stay honest: a bet fills at the next look at the order book (20 seconds or more later), at that look&apos;s prices, and only within a cent of the price it decided on. A resting bid fills only once sellers come down to it. Fees are Polymarket&apos;s own rate. Payouts come from Polymarket&apos;s settlement, not the final score.</p>
+        <p>How the fills stay honest: a bet fills at the next look at the order book (20 seconds or more later), at that look&apos;s prices, and only within a cent of the price it decided on. A waiting bid fills only once sellers come down to it. Fees are Polymarket&apos;s own rate. Payouts come from Polymarket&apos;s settlement, not the final score.</p>
         <p>The bot runs on one computer, so it misses games while that computer is off. What it holds still settles when it comes back.</p>
         <p>Paper money, for information, not advice. Follow the law where you are, 21 and over. If betting stops being fun, call or text 1-800-GAMBLER. See also the <Link href="/parlays/" className="link underline">parlay advisor</Link> and <Link href="/receipts/" className="link underline">the model&apos;s receipts</Link>.</p>
       </footer>
@@ -201,7 +219,8 @@ const WORD: Record<string, string> = { "edge shown": "Working", losing: "Losing"
 /** Every strategy in every sport, and every sport's learning model against the price: what's working and what isn't. */
 function Working({ snap }: { snap: Snap }) {
   const cols = [{ key: "all", short: "All sports", board: snap.board }, ...(snap.sports ?? []).map(s => ({ key: s.key, short: s.short, board: s.board }))];
-  const names = [...LIVE_STRATS, ...snap.board.map(r => r.name).filter(n => n !== "all" && !LIVE_STRATS.includes(n))];
+  const seen = new Set(cols.flatMap(c => c.board.filter(r => r.games).map(r => r.name)));
+  const names = [...STRAT_ORDER.filter(n => seen.has(n)), ...[...seen].filter(n => n !== "all" && !STRAT_ORDER.includes(n))];
   const cell = (board: Row[], name: string) => board.find(r => r.name === name);
   return (
     <div className="space-y-8">
@@ -212,7 +231,7 @@ function Working({ snap }: { snap: Snap }) {
           <tbody>
             {names.map(n => (
               <tr key={n} className="border-b border-line last:border-0">
-                <th scope="row" className="px-4 py-3 text-left font-semibold">{STRATS[n]?.label ?? n}</th>
+                <th scope="row" className="px-4 py-3 text-left font-semibold">{stratName(n)}</th>
                 {cols.map(c => {
                   const r = cell(c.board, n);
                   if (!r || !r.games) return <td key={c.key} className="px-3 py-3 text-right text-mute">—</td>;
@@ -236,7 +255,7 @@ function Working({ snap }: { snap: Snap }) {
           <ul className="grid gap-3 md:grid-cols-2">
             {snap.models.map(m => (
               <li key={m.sport} className="deck p-4">
-                <p className="flex items-baseline justify-between gap-3"><b className="text-[15px]">{SPORTS[m.sport]?.label ?? m.sport}</b><span className={`text-[12.5px] ${m.proven ? "text-win" : "text-mute"}`}>{m.proven ? "Proven: bets up to $5" : "Learning: bets $1"}</span></p>
+                <p className="flex items-baseline justify-between gap-3"><b className="text-[15px]">{sportLabel(m.sport)}</b><span className={`text-[12.5px] ${m.proven ? "text-win" : "text-mute"}`}>{m.proven ? "Proven: bets up to $5" : "Learning: bets $1"}</span></p>
                 <p className="mt-2 text-[13.5px]">Learned from {m.games} game{m.games === 1 ? "" : "s"}. {m.words}.</p>
                 <p className="mt-1 text-[12.5px] text-mute tnum">
                   {m.gain == null ? "Not graded yet." : <>Against the price on {m.tested} games it hadn&apos;t seen: <b className={tone(m.gain)}>{m.gain > 0 ? "better" : m.gain < 0 ? "worse" : "even"}</b>, {pct(m.gain)} a game in log loss{m.range ? ` (plausibly ${pct(m.range[0])} to ${pct(m.range[1])})` : ""}. {m.proven ? "That's enough to call it proven." : m.range && m.range[0] <= 0 && m.range[1] >= 0 ? "Too close to call." : ""}</>}
@@ -257,17 +276,17 @@ function Strategies({ board }: { board: Row[] }) {
       <ul className="grid gap-4 md:grid-cols-3">
         {rows.map(r => (
           <li key={r.name} className="deck flex flex-col p-4">
-            <p className="flex items-baseline justify-between gap-3"><b className="text-[15px]">{STRATS[r.name]?.label ?? r.name}</b><span className="text-[12.5px] text-mute">{VERDICT[r.verdict] ?? r.verdict}</span></p>
+            <p className="flex items-baseline justify-between gap-3"><b className="text-[15px]">{stratName(r.name)}</b><span className="text-[12.5px] text-mute">{VERDICT[r.verdict] ?? r.verdict}</span></p>
             <p className={`mt-2 font-display text-4xl font-bold leading-none tnum ${tone(r.pnl)}`}>{signedMoney(r.pnl)}</p>
             <p className="mt-2 text-[13px] tnum">{r.games} game{r.games === 1 ? "" : "s"}, {r.wins} won · {money(r.cost)} staked</p>
             <p className="text-[13px] text-mute tnum">Return {pct(r.roi)}{r.range ? `, plausibly ${pct(r.range[0], 0)} to ${pct(r.range[1], 0)}` : ""}</p>
-            <p className="mt-3 border-t border-line pt-3 text-[12.5px] leading-snug text-mute">{STRATS[r.name]?.desc}</p>
+            <p className="mt-3 border-t border-line pt-3 text-[12.5px] leading-snug text-mute">{stratDesc(r.name)}</p>
           </li>
         ))}
       </ul>
       <div className="max-w-3xl space-y-2 text-[13px] text-mute">
         <p>Return is profit over money staked; the small range under it is where the true return per game plausibly sits, given how few games there are. A strategy needs 20 games before it gets a verdict, and &ldquo;edge shown&rdquo; only when a running betting test against chance reaches 20 to 1.</p>
-        {all?.twinPnl != null && <p>Every bet the bot pays the asking price for has a coin-flip twin: the same dollars at the same moment on a random side. The twins are at <b className={`tnum ${tone(all.twinPnl)}`}>{signedMoney(all.twinPnl)}</b>. Beating them is the bar, not beating zero.</p>}
+        <p>{COMPARISON_NOTE}{all?.twinPnl != null && <> Those comparison bets are at <b className={`tnum ${tone(all.twinPnl)}`}>{signedMoney(all.twinPnl)}</b>.</>}</p>
       </div>
     </div>
   );
@@ -276,31 +295,36 @@ function Strategies({ board }: { board: Row[] }) {
 const PRED_LABEL: Record<string, string> = {
   "pregame Polymarket": "Polymarket price", "pregame DraftKings spread": "DraftKings spread", "pregame DHR": "DHR (our ratings)",
   "live Polymarket price": "Polymarket live price", "live combined model": "Live model (price, tip-off price, score, clock)",
+  "tennis Polymarket": "Polymarket price", "tennis Deuce": "Deuce (the site's tennis model)",
+};
+const GROUP_NOTE: Record<string, string> = {
+  "pregame ": "In last season's 5,584 games, nothing we tried beat Polymarket's own price before tip-off. This keeps checking.",
+  "live ": "The live model is graded against the price alone on the same games.",
+  "tennis ": "Deuce is graded against Polymarket's price on the same matches, the ones Deuce has a forecast for.",
 };
 
 function Forecasts({ preds }: { preds: Pred[] }) {
-  const group = (prefix: string) => preds.filter(p => p.name.startsWith(prefix)).sort((a, b) => a.logLoss - b.logLoss);
-  const blend = preds.find(p => p.name === "live combined model");
-  const table = (title: string, rows: Pred[], note: string) => rows.length > 0 && (
-    <section>
-      <h3 className="label mb-2">{title}</h3>
-      <ul className="deck overflow-hidden">
-        {rows.map((p, i) => (
-          <li key={p.name} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
-            <p className="min-w-0 flex-1 text-[15px]">{PRED_LABEL[p.name] ?? p.name}{i === 0 && rows.length > 1 && <span className="ml-2 text-[12px] font-semibold text-win">Best so far</span>}</p>
-            <p className="shrink-0 text-right tnum"><b>{p.logLoss.toFixed(3)}</b> <span className="text-[12.5px] text-mute">over {p.games} games</span></p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-[12.5px] text-mute">{note}</p>
-    </section>
-  );
   if (!preds.length) return <p className="text-sm text-mute">Forecasts are graded as games finish. None have finished yet.</p>;
   return (
     <div className="max-w-3xl space-y-8">
       <p className="text-[13px] text-mute">Each forecast&apos;s win chance is graded on the same games with log loss: lower is better, and a coin flip scores 0.693. A forecast that beats the market price is the only kind worth betting on.</p>
-      {table("Before tip-off", group("pregame "), "In last season's 5,584 games, nothing we tried beat Polymarket's own price before tip-off. This keeps checking.")}
-      {table("During the game", group("live "), blend?.range ? `The live model's lead over the price alone is ${blend.gain?.toFixed(4)}, with a range of ${blend.range[0].toFixed(4)} to ${blend.range[1].toFixed(4)}. ${blend.range[0] > 0 ? "The whole range is above zero, so the lead looks real." : "The range still includes zero, so the lead isn't proven yet."}` : "Graded once a few games have finished.")}
+      {groupForecasts(preds).map(g => (
+        <section key={g.prefix}>
+          <h3 className="label mb-2">{g.title}</h3>
+          <ul className="deck overflow-hidden">
+            {g.rows.map((p, i) => (
+              <li key={p.name} className="border-b border-line px-4 py-3 last:border-0">
+                <div className="flex items-center gap-3">
+                  <p className="min-w-0 flex-1 text-[15px]">{PRED_LABEL[p.name] ?? p.name}{i === 0 && g.rows.length > 1 && <span className="ml-2 text-[12px] font-semibold text-win">Best so far</span>}</p>
+                  <p className="shrink-0 text-right tnum"><b>{p.logLoss.toFixed(3)}</b> <span className="text-[12.5px] text-mute">over {p.games} games</span></p>
+                </div>
+                {gainWords(p) && <p className={`mt-1 text-[12.5px] tnum ${p.range && p.range[0] > 0 ? "text-win" : p.range && p.range[1] < 0 ? "text-loss" : "text-mute"}`}>{gainWords(p)}</p>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[12.5px] text-mute">{GROUP_NOTE[g.prefix]}</p>
+        </section>
+      ))}
     </div>
   );
 }
@@ -344,7 +368,8 @@ function Shouts({ s, parlays }: { s: Snap["shouts"]; parlays: Parlay[] }) {
   );
 }
 
-const outcome = (o: { team: string; pays: number; profit: number }) => `If ${o.team} wins: pays ${money(o.pays)} (${signedMoney(o.profit)})`;
+/** "FGCU wins → $2.08 (+$0.08)" */
+const outcome = (o: { team: string; pays: number; profit: number }) => <>{o.team} wins → <b>{money(o.pays)}</b> <span className={tone(o.profit)}>({signedMoney(o.profit)})</span></>;
 
 function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: SportKey | null }) {
   // The sport filter narrows the bot's own bets; shouts and the parlay are men's college basketball only.
@@ -353,7 +378,7 @@ function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: Spo
   const scores = useScores([...live.positions, ...live.waiting]);
   const scoreOf = (g: GameRef) => (g.espnId ? scores.get(`${g.sport ?? "cbb"}:${g.espnId}`) : null) ?? g.live;
   const t = live.totals, empty = !live.positions.length && !live.waiting.length && !live.shouts.length && !live.parlay;
-  if (empty) return <p className="text-sm text-mute">No open bets right now. Bids go up about 2 hours before tip-off and picks 30 minutes before; the Up next tab shows what&apos;s planned for every game. This updates every 5 minutes while anything is open.</p>;
+  if (empty) return <p className="text-sm text-mute">No open bets right now. Waiting bids go up about 2 hours before the start and market-favourite bets 30 minutes before; the Up next tab shows what&apos;s planned for every game. This updates every 5 minutes while anything is open.</p>;
   return (
     <div className="max-w-3xl space-y-8">
       <p className="text-[13px] text-mute tnum">
@@ -367,14 +392,14 @@ function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: Spo
           <ul className="space-y-3">
             {live.positions.map(p => (
               <li key={p.slug} className="deck p-4" data-testid="live-position">
-                <p className="flex flex-wrap items-baseline justify-between gap-x-3"><b className="text-[15px]"><SportTag sport={p.sport} />{p.away} at {p.home}</b><span className="text-[13px] text-mute tnum">{money(p.spent)} in{p.value != null ? `, worth ${money(p.value)} now` : ""}</span></p>
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3"><b className="text-[15px]"><SportTag sport={p.sport} />{matchup(p)}</b><span className="text-[13px] text-mute tnum">{money(p.spent)} in{p.value != null ? `, worth ${money(p.value)} now` : ""}</span></p>
                 <p className="text-[12.5px] text-mute tnum">{gameLine(p, scoreOf(p))}</p>
-                <p className="mt-2 text-[13.5px] tnum">{outcome(p.ifAway)}. {outcome(p.ifHome)}.</p>
+                {p.fills.length > 1 && <p className="mt-2 flex flex-wrap gap-x-4 text-[13.5px] tnum"><span>{outcome(p.ifHome.profit >= p.ifAway.profit ? p.ifHome : p.ifAway)}</span><span>{outcome(p.ifHome.profit >= p.ifAway.profit ? p.ifAway : p.ifHome)}</span></p>}
                 <ul className="mt-3 space-y-3 border-t border-line pt-3">
                   {p.fills.map((f, i) => (
                     <li key={i} className="text-[13.5px]">
-                      <p className="tnum"><b>{STRATS[f.strat]?.label ?? f.strat}</b>: {f.team}, {f.shares} shares at {cents(f.price)} for {money(f.cost)}. Pays {money(f.payout)} if {f.team} wins ({signedMoney(f.profit)}).</p>
-                      <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{f.why}</p>
+                      <p className="tnum"><b>{money(f.cost)} on {f.team}</b> at {odds(f.price)} → pays {money(f.payout)} if {f.team} wins, <span className={tone(f.profit)}>{signedMoney(f.profit)}</span></p>
+                      <p className="mt-0.5 text-[12.5px] leading-snug text-mute"><b className="font-semibold text-ink">{stratName(f.strat)}.</b> {cleanWhy(f.why)}</p>
                     </li>
                   ))}
                 </ul>
@@ -386,13 +411,14 @@ function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: Spo
 
       {live.waiting.length > 0 && (
         <section aria-labelledby="wait-h">
-          <h3 id="wait-h" className="label mb-2">Waiting to fill</h3>
+          <h3 id="wait-h" className="label mb-1">Waiting to fill</h3>
+          <p className="mb-2 text-[12.5px] text-mute">Bids at a set price: no money moves unless someone sells at that price before the start.</p>
           <ul className="deck overflow-hidden">
             {live.waiting.map(w => (
               <li key={w.slug} className="border-b border-line px-4 py-3 last:border-0">
-                <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]"><b><SportTag sport={w.sport} />{w.team}</b><span className="text-[12.5px] text-mute">{w.away} at {w.home} · {gameLine(w, scoreOf(w))}</span></p>
-                <p className="text-[13px] tnum">{w.kind === "bid" ? "Bid" : "Order"}: {w.shares} shares at {cents(w.price)}, costs {money(w.cost)} if filled, pays {money(w.payout)} if {w.team} wins.</p>
-                <p className="mt-0.5 text-[12.5px] leading-snug text-mute">{w.why}</p>
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]"><span className="font-semibold"><SportTag sport={w.sport} />{matchup(w)}</span><span className="text-[12.5px] text-mute">{gameLine(w, scoreOf(w))}</span></p>
+                <p className="text-[13px] tnum"><b>{money(w.cost)} on {w.team}</b> at {odds(w.price)} → pays {money(w.payout)} if {w.team} wins{w.kind === "bid" ? `, only if the price comes down to ${Math.round(w.price * 100)}¢` : ""}</p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-mute"><b className="font-semibold text-ink">{stratName(w.strat)}.</b> {cleanWhy(w.why)}</p>
               </li>
             ))}
           </ul>
@@ -425,6 +451,8 @@ function LiveBets({ live: all, at, sport }: { live: Live; at: number; sport: Spo
           </div>
         </section>
       )}
+
+      {live.positions.length > 0 && <p className="text-[12.5px] text-mute">{COMPARISON_NOTE}</p>}
     </div>
   );
 }

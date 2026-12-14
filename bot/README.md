@@ -37,6 +37,17 @@ The dashboard also grades every predictor on the same games as they finish: Poly
 
 A game with no two-sided Polymarket market, or a spread over 6 cents, can't be traded; the dashboard says why.
 
+Since 2026-12-13 (docs/bot-v2.md): **tennis** (`bot/tennis.mjs`) lists Polymarket's ATP (series 10365) and WTA (10366) matches and
+pairs each with Deuce's published `tennis/data/app/predictions.json` (fetched at most every 20 minutes) by tour, normalised names and
+a start within 36 hours. A strategy `deuce` ($1, once per match, 60 to 5 minutes out, when Deuce beats the price plus fee by 4 cents
+and the match isn't `low_data`) joins `picks`, `maker_join` and the tennis learner (price + Deuce). Unpaired matches (most
+Challenger and ITF) are watched but not bet ("no Deuce forecast"); tennis has no ESPN feed, so it never goes live in the bot and
+settles on Polymarket's result. **Rules** (`bot/rules.mjs`): `rules` in `config.json` (all optional, defaults = the behaviour
+above, checked against hard bounds) sets every stake, edge, price bound and switch, plus `paused`, `dailyLossLimit` (settled
+losses since midnight Eastern) and `maxOpenUsd`. The bot re-reads `config.json` when it changes (`bot/config.mjs`), logs each
+change with a version id to `state.rulesLog` and the ledger, and stamps that id on every new fill. The dashboard's Settings
+panel edits them (POST `/api/rules`, loopback and same-origin only, `bot/server.mjs`).
+
 ## Honest fills
 - A taker order fills at the next look (20 s or more later), at that look's asks, and only within 1 cent of the decision price.
 - A resting bid fills only once the best ask has come down to it. Fees are Polymarket's own rate for that market.
@@ -50,6 +61,8 @@ editing). Alerts: shouts (DraftKings above Polymarket), parlay of the day, game 
 upsets, payouts of $3 or more, and a 4 a.m. Eastern summary. Twelve an hour at most, apart from the summary and outages.
 "Game on" names the side the bot holds, its price and what it pays; a bet made during a game gets its own alert with a one-line
 reason. Tapping a phone push opens the site's bot page, whose Live bets tab has every open bet in full.
+Since 2026-12-13 also one alert a day when the daily loss limit or the money-riding cap stops new bets, and `config.json` changes
+(ntfy included) apply without a restart. `node bot/run.mjs --once` sends no alerts (it logs them) and reports tennis pairing.
 
 ## Public page
 The bot writes its record to `bot.json` on the repo's data-only `bot-data` branch (`bot/publish.mjs`), and the site's `/bot/`
@@ -69,6 +82,12 @@ tab, priced from Polymarket's live order book in the browser and kept in that br
 The branch is one commit, amended and force-pushed each time; a clone lives in
 `~/.hoops-bot/publish`. `{"publish": false}` in `config.json` turns it off. The page says the bot is offline when the last
 check is over 75 minutes old.
+Since 2026-12-13 the file is `v: 2` (docs/bot-v2.md): `history` holds one object per settled bet (team, opponent, price, payout,
+won, fee, edge, phase, reason, rules version; newest first, up to 4,000), plus `strategies` (plain names), `rules` and
+`rulesLog`, tennis with `coverage: {pm, paired}`, and Deuce in `models`, `predictors` and a trailing tennis `calib` column.
+Unforecast tennis matches stay out of `upcoming`, `onNow`, `games` and `calib`. About 0.7 MB on 2026-12-13's ledger, about
+2.4 MB (0.24 MB gzipped) once `history` reaches 4,000 bets. Each history row also has `placed`, the time the bet was made
+(ms; `t` is when it settled), so the site's what-if can apply a daily loss limit the way the bot does.
 
 ## Staying up
 On the Mac the bot holds a no-sleep assertion while the Mac is on its charger (`caffeinate -s`, tied to the bot's process, no

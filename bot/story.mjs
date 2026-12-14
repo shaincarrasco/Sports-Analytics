@@ -57,7 +57,7 @@ export function story(game) {
 
   lines.unshift(`The bot backed ${team} at ${cents(price)}: the market was saying ${team} wins ${pct(price)} of the time.`);
   if (by(other(side)).length) lines.push(`It also had ${usd(money(other(side)))} on ${game[other(side)]}.`);
-  if (fs.every(f => f.strat === "maker_join")) lines.push(`${team} was picked by a coin flip on purpose: resting bids test the price, not the pick.`);
+  if (fs.every(f => f.strat === "maker_join")) lines.push(`${team} was picked by a coin flip on purpose: waiting bids test the price, not the pick.`);
   if (won) lines.push(price >= 0.5 ? `Favourites at that price win about ${pct(price)} of the time, so this was the expected result.` : `At ${cents(price)} a bet like this wins about ${pct(price)} of the time; this one did.`);
   else lines.push(price >= 0.5 ? `Favourites at that price still lose about ${pct(1 - price)} of the time; this was one of those.` : `At ${cents(price)} a bet like this loses about ${pct(1 - price)} of the time. It pays off only if bets like it win more often than ${pct(price)}.`);
 
