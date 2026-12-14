@@ -11,6 +11,8 @@ import WinSplit, { P1, P2 } from "@/components/win-split";
 import MatchBrief from "@/components/match-brief";
 import { lastName, levelLabel, pctPair, pickOf, pickRight, probOf, stateOf, winnerOf, type Brief, type DMatch, type Side } from "@/lib/deuce";
 import PlayerName from "@/components/player-name";
+import { PaperBotPanel } from "@/components/paper-bot";
+import type { BotSnap } from "@/lib/paper-bot";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
@@ -68,7 +70,7 @@ function Head({ m }: { m: DMatch }) {
   );
 }
 
-export default function MatchSheet({ m, onClose }: { m: DMatch; onClose: () => void }) {
+export default function MatchSheet({ m, onClose, bot = null }: { m: DMatch; onClose: () => void; bot?: BotSnap | null }) {
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -120,6 +122,7 @@ export default function MatchSheet({ m, onClose }: { m: DMatch; onClose: () => v
           <div className="flex flex-col gap-6">
             <Head m={m} />
             <SetScores m={m} />
+            <PaperBotPanel snap={bot} id={m.id} />
             <hr className="border-line" />
             <h3 className="h-section font-display -mb-2">Match Brief</h3>
             {!m.brief ? <p className="text-[14.5px] text-mute">No Match Brief for this match yet. Briefs are written for upcoming matches once both players are known.</p>
