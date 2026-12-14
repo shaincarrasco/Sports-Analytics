@@ -194,11 +194,11 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
           )}
           {m && (
             <>
-              <label htmlFor="slip-usd" className="label mb-1.5 mt-4 block">Stake</label>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {CHIPS.map(c => <button key={c} type="button" className="chip px-3" aria-pressed={usd === c} disabled={c > cash} onClick={() => { setAmount(String(c)); setPhase("edit"); }}>${c}</button>)}
-                <button type="button" className="chip px-3" aria-pressed={usd === Math.floor(max * 100) / 100 && !CHIPS.includes(usd)} disabled={max < MIN_STAKE} onClick={() => { setAmount(String(Math.floor(max * 100) / 100)); setPhase("edit"); }}>Max</button>
-                <div className="relative mt-1 basis-full">
+              <label htmlFor="slip-usd" className="label mb-1.5 mt-3 block">Stake</label>
+              <div className="grid grid-cols-6 gap-1">
+                {CHIPS.map(c => <button key={c} type="button" className="chip justify-center px-0 tnum" aria-pressed={usd === c} disabled={c > cash} onClick={() => { setAmount(String(c)); setPhase("edit"); }}>${c}</button>)}
+                <button type="button" className="chip justify-center px-0" aria-pressed={usd === Math.floor(max * 100) / 100 && !CHIPS.includes(usd)} disabled={max < MIN_STAKE} onClick={() => { setAmount(String(Math.floor(max * 100) / 100)); setPhase("edit"); }}>Max</button>
+                <div className="relative col-span-6 mt-1">
                   <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute">$</span>
                   <input id="slip-usd" className="field w-full pl-6 tnum" inputMode="decimal" autoComplete="off" value={amount} onChange={e => { setAmount(e.target.value); setPhase("edit"); }} aria-describedby="slip-quote" />
                 </div>
@@ -314,7 +314,7 @@ export function SlipDock(props: SlipProps & { drawer: boolean; setDrawer: (v: bo
   if (wide == null) return null;
   if (wide) {
     return (
-      <aside aria-label="Bet slip" className="deck sticky top-[72px] flex max-h-[calc(100dvh-88px)] flex-col overflow-hidden p-0">
+      <aside aria-label="Bet slip" className="deck sticky top-[72px] flex max-h-[calc(100dvh-88px)] flex-col overflow-hidden p-0 [&_.field]:!bg-deck2">
         <SlipPanel {...props} />
       </aside>
     );
