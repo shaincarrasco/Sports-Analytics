@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { CLOB, GAMMA, compactBook, compactEvent, payoutOf, type PmBook, type PmEvent } from "../../../scripts/lib/polymarket.mjs";
 import { addBet, readWallet, settleBet, type MyBet, type Wallet } from "@/lib/paper-wallet";
+import { paced } from "@/lib/pm-pace";
 
 const KEY = "d1h-paper-wallet";
 const EVENT = "d1h-paper-wallet-change";
@@ -64,8 +65,49 @@ export async function fetchBook(token: string, signal?: AbortSignal): Promise<Pm
 }
 
 /**
+ * Many games' markets from Gamma, up to 20 slugs a request (Gamma takes repeated slug parameters), each request through
+ * the page's Polymarket pacer (src/lib/pm-pace.ts). Slugs Polymarket doesn't list come back null. Throws on an error.
+ */
+export async function fetchMarkets(slugs: string[], signal?: AbortSignal): Promise<Map<string, PmEvent | null>> {
+  const out = new Map<string, PmEvent | null>(), list = [...new Set(slugs)];
+  for (let i = 0; i < list.length; i += 20) {
+    const part = list.slice(i, i + 20);
+    const found = await paced(async () => {
+      const r = await fetch(`${GAMMA}/events?${part.map(s => `slug=${encodeURIComponent(s)}`).join("&")}`, { signal, cache: "no-store" });
+      if (!r.ok) throw new Error(`Polymarket answered ${r.status}`);
+      return (await r.json()) as unknown;
+    }, signal);
+    const bySlug = new Map<string, PmEvent>();
+    for (const e of Array.isArray(found) ? found : []) { const c = compactEvent(e); if (c) bySlug.set(c.slug, c); }
+    for (const s of part) out.set(s, bySlug.get(s) ?? null);
+  }
+  return out;
+}
+
+/**
+ * Polymarket's payout for each game among these open bets that is due (started more than SETTLE_AFTER ago) and paid:
+ * at most 25 games a look, read in batches of 20 through the pacer. A batch that fails is simply tried next time.
+ */
+export async function duePayouts(bets: MyBet[], now: number, signal?: AbortSignal): Promise<Map<string, [number, number]>> {
+  const pays = new Map<string, [number, number]>();
+  const slugs = [...new Set(bets.filter(b => b.status === "open" && now - Date.parse(b.start) > SETTLE_AFTER).map(b => b.slug))].slice(0, 25);
+  for (let i = 0; i < slugs.length; i += 20) {
+    try {
+      const m = await fetchMarkets(slugs.slice(i, i + 20), signal);
+      for (const [slug, ev] of m) { const p = payoutOf(ev); if (p) pays.set(slug, p); }
+    } catch (e) { if ((e as Error)?.name === "AbortError") throw e; /* try again next time */ }
+  }
+  return pays;
+}
+
+// One settler per page: several components may mount useSettler; only the first one mounted does the work, and the
+// next takes over if it unmounts.
+const settlers: symbol[] = [];
+let settling = false;
+
+/**
  * Pays out your open bets once Polymarket settles their games, the same source the bot is paid from. Checks every
- * 2 minutes while the page is showing and a game you hold should be over; one request per game.
+ * 2 minutes while the page is showing and a game you hold should be over; one paced Gamma request per 20 games.
  */
 export function useSettler(wallet: Wallet | null, update: (f: (w: Wallet) => Wallet) => void) {
   const due = (wallet?.bets ?? []).filter(b => b.status === "open" && Date.now() - Date.parse(b.start) > SETTLE_AFTER);
@@ -73,24 +115,29 @@ export function useSettler(wallet: Wallet | null, update: (f: (w: Wallet) => Wal
   const waiting = (wallet?.bets ?? []).some(b => b.status === "open");
   useEffect(() => {
     if (!waiting) return;
+    const me = Symbol("settler");
+    settlers.push(me);
     const ctl = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
       clearTimeout(timer);
-      // The open bets due now, read fresh: a game may have come due since the last render.
-      const now = Date.now(), open = readStored().bets.filter(b => b.status === "open" && now - Date.parse(b.start) > SETTLE_AFTER);
-      if (!document.hidden && open.length) {
-        const pays = new Map<string, [number, number]>();
-        await Promise.all([...new Set(open.map(b => b.slug))].slice(0, 25).map(async slug => {
-          try { const p = payoutOf(await fetchMarket(slug, ctl.signal)); if (p) pays.set(slug, p); } catch { /* try again next time */ }
-        }));
-        if (pays.size && !ctl.signal.aborted) update(w => ({ ...w, bets: w.bets.map(b => (b.status === "open" && pays.has(b.slug) ? settleBet(b, pays.get(b.slug)!, Date.now()) : b)) }));
+      if (settlers[0] === me && !settling && !document.hidden) {
+        settling = true;
+        try {
+          // The open bets due now, read fresh: a game may have come due since the last render.
+          const pays = await duePayouts(readStored().bets, Date.now(), ctl.signal);
+          if (pays.size && !ctl.signal.aborted) update(w => ({ ...w, bets: w.bets.map(b => (b.status === "open" && pays.has(b.slug) ? settleBet(b, pays.get(b.slug)!, Date.now()) : b)) }));
+        } catch { /* aborted: the page moved on */ } finally { settling = false; }
       }
       if (!ctl.signal.aborted) timer = setTimeout(tick, SETTLE_MS);
     };
     const onVis = () => { if (!document.hidden) tick(); };
     document.addEventListener("visibilitychange", onVis);
     tick();
-    return () => { ctl.abort(); clearTimeout(timer); document.removeEventListener("visibilitychange", onVis); };
+    return () => {
+      ctl.abort(); clearTimeout(timer); document.removeEventListener("visibilitychange", onVis);
+      const i = settlers.indexOf(me);
+      if (i >= 0) settlers.splice(i, 1);
+    };
   }, [slugs, waiting, update]);
 }

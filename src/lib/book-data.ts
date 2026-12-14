@@ -8,9 +8,10 @@
 // - livePrices / livePricesMany read the best bid and ask straight from Polymarket's public CLOB books.
 // Every Polymarket request goes through one pacer: at most about one request a second for the whole page, with a growing
 // pause after errors. Nothing is ever sent to Polymarket but slugs and token ids; no orders exist anywhere in this repo.
-import { CLOB, GAMMA, compactBook, compactEvent, type PmBook, type PmEvent } from "../../scripts/lib/polymarket.mjs";
-import { fetchMarket } from "@/app/bot/wallet";
+import { CLOB, compactBook, type PmBook, type PmEvent } from "../../scripts/lib/polymarket.mjs";
+import { fetchMarket, fetchMarkets } from "@/app/bot/wallet";
 import { homeIdxByNames } from "./team-match";
+import { paced } from "./pm-pace";
 
 export type BookSide = "home" | "away";
 export type BotEntry = { status: "none" | "waiting" | "placed"; side: BookSide | null; usd: number | null; price: number | null; strat: string | null; why: string | null };
@@ -168,33 +169,8 @@ export async function loadBook(signal?: AbortSignal): Promise<Book> {
 
 // ---------- pacing every Polymarket request ----------
 
-const GAP_MS = 1000, MAX_BACKOFF_MS = 60e3;
-let nextAt = 0, backoff = 0;
-const sleep = (ms: number, signal?: AbortSignal) => new Promise<void>((res, rej) => {
-  if (signal?.aborted) { rej(signal.reason ?? new DOMException("Aborted", "AbortError")); return; }
-  const id = setTimeout(() => { signal?.removeEventListener("abort", stop); res(); }, ms);
-  const stop = () => { clearTimeout(id); rej(signal?.reason ?? new DOMException("Aborted", "AbortError")); };
-  signal?.addEventListener("abort", stop, { once: true });
-});
-/**
- * Runs one Polymarket request in turn: one start a second at most for the whole page, and after an error a pause that
- * doubles (2 s, 4 s … up to a minute) until a request succeeds again.
- */
-export async function paced<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-  const now = Date.now(), at = Math.max(now, nextAt);
-  nextAt = at + GAP_MS;
-  if (at > now) await sleep(at - now, signal);
-  try {
-    const out = await fn();
-    backoff = 0;
-    return out;
-  } catch (e) {
-    if ((e as Error)?.name !== "AbortError") { backoff = Math.min(MAX_BACKOFF_MS, backoff ? backoff * 2 : 2000); nextAt = Math.max(nextAt, Date.now() + backoff); }
-    throw e;
-  }
-}
-/** For tests: forget the pacer's state. */
-export const resetPacer = () => { nextAt = 0; backoff = 0; };
+// The pacer lives in pm-pace.ts so the wallet's settler (src/app/bot/wallet.ts) can share it without an import cycle.
+export { paced, resetPacer } from "./pm-pace";
 
 // ---------- tokens ----------
 
@@ -215,15 +191,8 @@ export async function resolveMany(slugs: string[], signal?: AbortSignal): Promis
   const out = new Map<string, Resolved | null>();
   const todo = [...new Set(slugs)].filter(s => { if (tokenCache.has(s)) { out.set(s, tokenCache.get(s)!); return false; } return true; });
   for (let i = 0; i < todo.length; i += 20) {
-    const part = todo.slice(i, i + 20);
-    const list = await paced(async () => {
-      const r = await fetch(`${GAMMA}/events?${part.map(s => `slug=${encodeURIComponent(s)}`).join("&")}`, { signal, cache: "no-store" });
-      if (!r.ok) throw new Error(`Polymarket answered ${r.status}`);
-      return (await r.json()) as unknown;
-    }, signal);
-    const found = new Map<string, Resolved | null>();
-    for (const e of Array.isArray(list) ? list : []) { const c = compactEvent(e); if (c) found.set(c.slug, resolvedOf(c)); }
-    for (const s of part) { const r = found.get(s) ?? null; tokenCache.set(s, r); out.set(s, r); }
+    const found = await fetchMarkets(todo.slice(i, i + 20), signal);
+    for (const [s, e] of found) { const r = resolvedOf(e); tokenCache.set(s, r); out.set(s, r); }
   }
   return out;
 }
