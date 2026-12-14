@@ -17,7 +17,7 @@ import { payoutOf } from "../../../../scripts/lib/polymarket.mjs";
 import { story } from "../../../../bot/story.mjs";
 import { loadBook, type BookGame } from "@/lib/book-data";
 import { summarize, type MyBet } from "@/lib/paper-wallet";
-import { useSettler, useWallet } from "@/app/bot/wallet";
+import { placeBet, useSettler, useWallet } from "@/app/bot/wallet";
 import { SportTag, americanText, cents, chance, money, registerSnapshot, signedMoney, sportLabel, startWord, stratColor, stratName, tone, when } from "@/app/bot/shared";
 import { Dots } from "@/components/dots";
 import type { GameDay } from "@/lib/types";
@@ -155,7 +155,7 @@ function Game({ slug }: { slug: string }) {
       el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
   };
-  const place = (b: MyBet) => update(w => ({ ...w, bets: [...w.bets, b] }));
+  const place = (b: MyBet) => placeBet(update, b);
   const cash = wallet ? summarize(wallet).cash : null;
   const started = Date.parse(d.start) <= now;
 

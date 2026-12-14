@@ -12,7 +12,7 @@ import type { PmBook, PmEvent } from "../../../scripts/lib/polymarket.mjs";
 import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, summarize, type MyBet, type Quote, type Wallet } from "@/lib/paper-wallet";
 import { americanText } from "@/lib/bot-bets";
 import { gameHref, isUnderWay, livePricesMany, orderTokens, paced, type BookGame, type BookSide } from "@/lib/book-data";
-import { fetchMarket } from "@/app/bot/wallet";
+import { fetchMarket, placeBet } from "@/app/bot/wallet";
 import { SportTag, cents, chance, clock, money, signedMoney, startWord, tone, when } from "@/app/bot/shared";
 
 export type Pick = { game: BookGame; side: BookSide };
@@ -78,13 +78,18 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
   const [amount, setAmount] = useState("10");
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [phase, setPhase] = useState<"edit" | "placing" | "moved" | "done">("edit");
-  const [moved, setMoved] = useState<Quote | null>(null);
+  const [moved, setMoved] = useState<{ q: Quote; side: BookSide } | null>(null);
   const [placed, setPlaced] = useState<MyBet | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [, tickNow] = useState(0);
   const ctl = useRef<AbortController | null>(null);
   const loadRef = useRef(load);
   loadRef.current = load;
+  // A new side is a new bet: nothing priced, moved or placed for the other side carries over, and a price check still
+  // running for the other side is dropped when it answers.
+  const sideRef = useRef(side);
+  sideRef.current = side;
+  useEffect(() => { setPhase("edit"); setMoved(null); setPlaced(null); setNote(null); }, [side]);
 
   const refresh = useCallback(async () => {
     ctl.current?.abort();
@@ -150,21 +155,25 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
 
   const place = async () => {
     if (!quote || !m) return;
+    const s = side;
     setPhase("placing"); setNote(null);
     try {
       const books = await booksFor(m.ev, m.homeIdx);
+      if (sideRef.current !== s) return;
       setLoad({ state: "ready", m: { ...m, books, at: Date.now() } });
-      const fresh = books[side];
+      const fresh = books[s];
       const q = fresh ? buyQuote(fresh.asks, usd, m.ev.feeRate) : null;
       if (!q || fresh?.ask == null || fresh.ask > MAX_PRICE || fresh.ask < MIN_PRICE) { setNote("The price moved and the book can't take that bet now. Check the new price."); setPhase("edit"); return; }
-      if (q.price > quote.price + 0.01) { setMoved(q); setPhase("moved"); return; }
-      commit(q, fresh);
-    } catch { setNote("Couldn't reach Polymarket to confirm the price. Try again."); setPhase("edit"); }
+      if (q.price > quote.price + 0.01) { setMoved({ q, side: s }); setPhase("moved"); return; }
+      commit(s, q, fresh);
+    } catch { if (sideRef.current === s) { setNote("Couldn't reach Polymarket to confirm the price. Try again."); setPhase("edit"); } }
   };
-  const commit = (q: Quote, b: PmBook | null) => {
-    if (!m) return;
-    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, side, q, midOf(b), Date.now(), started || m.ev.live);
-    update(w => (summarize(w).cash >= bet.cost - 1e-9 ? { ...w, bets: [...w.bets, bet] } : w));
+  /** Records the bet on side `s` at quote `q`, only if `s` is still the side shown and the wallet still has the cash. */
+  const commit = (s: BookSide, q: Quote, b: PmBook | null) => {
+    if (!m || s !== sideRef.current) return;
+    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, s, q, midOf(b), Date.now(), started || m.ev.live);
+    const error = placeBet(update, bet);
+    if (error) { setNote(error); setMoved(null); setPhase("edit"); return; }
     setPlaced(bet); setPhase("done");
   };
 
@@ -204,8 +213,8 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
                 </div>
               </div>
               <div id="slip-quote" className="mt-3 rounded-[12px] border border-line bg-deck2/60 p-3" aria-live="polite">
-                {phase === "moved" && moved ? (
-                  <p className="text-[13.5px]"><b>The price moved.</b> {team} is now about {cents(moved.price)} (it was {cents(quote?.price ?? moved.price)}), so {money(usd)} pays {money(moved.pays)}.</p>
+                {phase === "moved" && moved && moved.side === side ? (
+                  <p className="text-[13.5px]"><b>The price moved.</b> {team} is now about {cents(moved.q.price)} (it was {cents(quote?.price ?? moved.q.price)}), so {money(usd)} pays {money(moved.q.pays)}.</p>
                 ) : quote && !problem ? (
                   <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-[13px] tnum">
                     <dt className="text-mute">Shares</dt><dd className="text-right">{quote.shares.toFixed(2)} at {(quote.price * 100).toFixed(1)}¢</dd>
@@ -232,9 +241,9 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
         </div>
       </div>
       <div className="shrink-0 border-t border-line px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 lg:pb-3">
-        {phase === "moved" && moved ? (
+        {phase === "moved" && moved && moved.side === side ? (
           <div className="flex gap-2">
-            <button type="button" className="btn btn-primary min-h-[48px] flex-1 tnum" onClick={() => m && commit(moved, m.books[side])}>Bet at {cents(moved.price)}</button>
+            <button type="button" className="btn btn-primary min-h-[48px] flex-1 tnum" onClick={() => m && commit(moved.side, moved.q, m.books[moved.side])}>Bet at {cents(moved.q.price)}</button>
             <button type="button" className="btn min-h-[48px]" onClick={() => setPhase("edit")}>Back</button>
           </div>
         ) : (

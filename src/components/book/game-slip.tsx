@@ -5,7 +5,7 @@
 // cent against you. It sits in the page (a side panel on wide screens, a section on phones) rather than a sheet, since
 // the whole page is about this one game. Nothing is ever sent to Polymarket.
 import { Check, RefreshCw } from "lucide-react";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { PmBook } from "../../../scripts/lib/polymarket.mjs";
 import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, outcomeIdx, type MyBet, type Quote } from "@/lib/paper-wallet";
 import { fetchBook } from "@/app/bot/wallet";
@@ -24,19 +24,23 @@ export const bookFor = (m: Market, side: Side, homeIdx: number | null) => (m.sta
 
 export default function GameSlip({ game, market, side, onSide, cash, started, onPlace, onRefresh, id, order = ["away", "home"] }: {
   game: SlipGame; market: Market; side: Side | null; onSide: (s: Side) => void; cash: number | null; started: boolean;
-  onPlace: (b: MyBet) => void; onRefresh: () => void; id?: string;
+  /** Records the bet; returns null when it went in, else why not (e.g. another tab spent the cash). */
+  onPlace: (b: MyBet) => string | null; onRefresh: () => void; id?: string;
   /** The order the sides are named in on this page (tennis: Polymarket's, home slot first). */
   order?: [Side, Side];
 }) {
   const [amount, setAmount] = useState("10");
   const [phase, setPhase] = useState<"edit" | "placing" | "moved" | "done">("edit");
-  const [moved, setMoved] = useState<Quote | null>(null);
+  const [moved, setMoved] = useState<{ q: Quote; side: Side } | null>(null);
   const [placed, setPlaced] = useState<MyBet | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [, tick] = useState(0);
   const inputId = useId();
   useEffect(() => { const t = setInterval(() => tick(n => n + 1), 5e3); return () => clearInterval(t); }, []);
-  useEffect(() => { setPhase(p => (p === "done" ? p : "edit")); setNote(null); }, [side]);
+  // A new side is a new bet: a moved price or a price check still running for the other side never carries over.
+  const sideRef = useRef(side);
+  sideRef.current = side;
+  useEffect(() => { setPhase(p => (p === "done" ? p : "edit")); setMoved(null); setNote(null); }, [side]);
 
   const head = (
     <div className="flex items-baseline justify-between gap-2">
@@ -85,20 +89,26 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
 
-  const commit = (q: Quote, b: PmBook) => {
-    const bet = makeBet({ ...game, homeIdx: game.homeIdx! }, side!, q, midOf(b), Date.now(), started || market.event.live);
-    onPlace(bet); setPlaced(bet); setPhase("done");
+  /** Records the bet on side `s`, only if `s` is still the side picked; the wallet is re-read and must still cover it. */
+  const commit = (s: Side, q: Quote, b: PmBook) => {
+    if (s !== sideRef.current) return;
+    const bet = makeBet({ ...game, homeIdx: game.homeIdx! }, s, q, midOf(b), Date.now(), started || market.event.live);
+    const error = onPlace(bet);
+    if (error) { setNote(error); setMoved(null); setPhase("edit"); return; }
+    setPlaced(bet); setPhase("done");
   };
   const place = async () => {
     if (!side || !quote) return;
+    const s = side;
     setPhase("placing"); setNote(null);
     try {
-      const fresh = await fetchBook(market.event.tokens[outcomeIdx(side, game.homeIdx!)]);
+      const fresh = await fetchBook(market.event.tokens[outcomeIdx(s, game.homeIdx!)]);
+      if (sideRef.current !== s) return;
       const q = buyQuote(fresh.asks, usd, market.event.feeRate);
       if (!q || fresh.ask == null || fresh.ask > MAX_PRICE || fresh.ask < MIN_PRICE) { setNote("The price moved and the book can't take that bet now. Check the new price."); setPhase("edit"); onRefresh(); return; }
-      if (q.price > quote.price + 0.01) { setMoved(q); setPhase("moved"); return; }
-      commit(q, fresh);
-    } catch { setNote("Couldn't reach Polymarket to confirm the price. Try again."); setPhase("edit"); }
+      if (q.price > quote.price + 0.01) { setMoved({ q, side: s }); setPhase("moved"); return; }
+      commit(s, q, fresh);
+    } catch { if (sideRef.current === s) { setNote("Couldn't reach Polymarket to confirm the price. Try again."); setPhase("edit"); } }
   };
 
   return shell(
@@ -126,8 +136,8 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
         </div>
       </div>
       <div id={`${inputId}-q`} className="mt-3 rounded-[12px] border border-line bg-deck2/60 p-3" aria-live="polite">
-        {phase === "moved" && moved ? (
-          <p className="text-[13.5px]"><b>The price moved.</b> {team} is now about {cents(moved.price)} (it was {cents(quote?.price ?? moved.price)}), so {money(usd)} pays {money(moved.pays)}.</p>
+        {phase === "moved" && moved && moved.side === side ? (
+          <p className="text-[13.5px]"><b>The price moved.</b> {team} is now about {cents(moved.q.price)} (it was {cents(quote?.price ?? moved.q.price)}), so {money(usd)} pays {money(moved.q.pays)}.</p>
         ) : quote && !problem ? (
           <>
             <p className="text-[12.5px] text-mute tnum">{quote.shares.toFixed(2)} shares at {(quote.price * 100).toFixed(1)}¢, plus a {money(quote.fee)} Polymarket fee</p>
@@ -137,9 +147,9 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
         ) : <p className="text-[13.5px] text-mute">{problem ?? "Pick a side and a stake."}</p>}
         {note && <p className="mt-2 text-[12.5px] text-loss">{note}</p>}
       </div>
-      {phase === "moved" && moved ? (
+      {phase === "moved" && moved && moved.side === side ? (
         <div className="mt-3 flex gap-2">
-          <button type="button" className="btn btn-primary min-h-[48px] flex-1 tnum" onClick={() => { const b = side ? bookFor(market, side, game.homeIdx) : null; if (b) commit(moved, b); }}>Bet at {cents(moved.price)}</button>
+          <button type="button" className="btn btn-primary min-h-[48px] flex-1 tnum" onClick={() => { const b = bookFor(market, moved.side, game.homeIdx); if (b) commit(moved.side, moved.q, b); }}>Bet at {cents(moved.q.price)}</button>
           <button type="button" className="btn min-h-[48px]" onClick={() => setPhase("edit")}>Back</button>
         </div>
       ) : (

@@ -5,7 +5,7 @@
 // the game's id. The wallet syncs between tabs through the storage event.
 import { useCallback, useEffect, useState } from "react";
 import { CLOB, GAMMA, compactBook, compactEvent, payoutOf, type PmBook, type PmEvent } from "../../../scripts/lib/polymarket.mjs";
-import { readWallet, settleBet, type Wallet } from "@/lib/paper-wallet";
+import { addBet, readWallet, settleBet, type MyBet, type Wallet } from "@/lib/paper-wallet";
 
 const KEY = "d1h-paper-wallet";
 const EVENT = "d1h-paper-wallet-change";
@@ -37,6 +37,16 @@ export function useWallet(): { wallet: Wallet | null; update: (f: (w: Wallet) =>
     setWallet(next);
   }, []);
   return { wallet, update };
+}
+
+/**
+ * Places a bet through `update` (which reads the stored wallet afresh, so two tabs can't overdraw it): null when it went
+ * in, else the plain reason it didn't. `update` runs its function at once, so the answer is known on return.
+ */
+export function placeBet(update: (f: (w: Wallet) => Wallet) => void, bet: MyBet): string | null {
+  let error: string | null = "Your wallet couldn't be read. Try again.";
+  update(w => { const r = addBet(w, bet); error = r.error; return r.wallet; });
+  return error;
 }
 
 /** One game's moneyline market from Gamma, or null when Polymarket doesn't list it as a single game. */
