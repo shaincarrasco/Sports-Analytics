@@ -36,7 +36,7 @@ const parseUsd = (s: string) => { const v = Number(s.replace(/[$,\s]/g, "")); re
 
 export type SlipTarget = { game: Betable; side?: Side };
 
-export default function BetSheet({ target, cash, onPlace, onClose }: { target: SlipTarget | null; cash: number; onPlace: (b: MyBet) => void; onClose: (go?: "mine") => void }) {
+export default function BetSheet({ target, cash, onPlace, onClose }: { target: SlipTarget | null; cash: number; onPlace: (b: MyBet) => string | null; onClose: (go?: "mine") => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
@@ -46,7 +46,7 @@ export default function BetSheet({ target, cash, onPlace, onClose }: { target: S
   );
 }
 
-function Panel({ target, cash, onPlace, onClose }: { target: SlipTarget; cash: number; onPlace: (b: MyBet) => void; onClose: (go?: "mine") => void }) {
+function Panel({ target, cash, onPlace, onClose }: { target: SlipTarget; cash: number; onPlace: (b: MyBet) => string | null; onClose: (go?: "mine") => void }) {
   const reduce = useReducedMotion() ?? false;
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -118,7 +118,7 @@ function useTick(ms: number) {
   useEffect(() => { const id = setInterval(() => set(n => n + 1), ms); return () => clearInterval(id); }, [ms]);
 }
 
-function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; cash: number; started: boolean; onPlace: (b: MyBet) => void; onDone: (go?: "mine") => void }) {
+function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; cash: number; started: boolean; onPlace: (b: MyBet) => string | null; onDone: (go?: "mine") => void }) {
   const game = target.game;
   const [side, setSide] = useState<Side | null>(target.side ?? null);
   const [amount, setAmount] = useState("10");
@@ -192,7 +192,9 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
   };
   const commit = (q: Quote, b: PmBook) => {
     const bet = makeBet({ ...game, homeIdx: game.homeIdx! }, side!, q, midOf(b), Date.now(), started || !!m?.g.live);
-    onPlace(bet); setPlaced(bet); setPhase("done");
+    const error = onPlace(bet);
+    if (error) { setNote(error); setPhase("edit"); return; }
+    setPlaced(bet); setPhase("done");
   };
 
   return (

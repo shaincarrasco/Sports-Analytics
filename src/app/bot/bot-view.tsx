@@ -16,7 +16,7 @@ import { RulesInForce, TryRules } from "./rules";
 import UpNext from "./up-next";
 import MyBets from "./my-bets";
 import BetSheet, { type SlipTarget } from "./bet-sheet";
-import { useSettler, useWallet } from "./wallet";
+import { placeBet, useSettler, useWallet } from "./wallet";
 import { summarize, type MyBet } from "@/lib/paper-wallet";
 import { STRAT_ORDER, cleanWhy, gainWords, groupForecasts, normalizeBets, type GameLike, type HistoryEntry, type Rules, type RulesLogEntry, type StrategyInfo } from "@/lib/bot-bets";
 import css from "./viz.module.css";
@@ -130,7 +130,7 @@ export default function BotView() {
       )}
       <FocusTabs tabs={tabs} />
       <BetSheet target={slip} cash={cash}
-        onPlace={b => update(w => (summarize(w).cash >= b.cost - 1e-9 ? { ...w, bets: [...w.bets, b] } : w))}
+        onPlace={b => placeBet(update, b)}
         onClose={go => { setSlip(null); if (go) goToTab(go); }} />
       <footer className="mt-10 max-w-3xl space-y-3 border-t border-line pt-6 text-[13px] text-mute">
         <p>How the fills stay honest: a bet fills at the next look at the order book (20 seconds or more later), at that look&apos;s prices, and only within a cent of the price it decided on. A waiting bid fills only once sellers come down to it. Fees are Polymarket&apos;s own rate. Payouts come from Polymarket&apos;s settlement, not the final score.</p>
