@@ -13,6 +13,8 @@ import WinSplit, { P1, P2 } from "@/components/win-split";
 import { dayKey, defaultDay, levelLabel, pctPair, pickOf, pickRight, probOf, shiftDay, stateOf, surfaceVar, winnerOf, type DMatch, type Predictions as Data, type Side } from "@/lib/deuce";
 import PlayerName from "@/components/player-name";
 import MatchSheet from "./match-sheet";
+import { PaperBotLine, usePaperBot } from "@/components/paper-bot";
+import type { BotSnap } from "@/lib/paper-bot";
 
 type Tour = "all" | "ATP" | "WTA";
 
@@ -40,7 +42,7 @@ function Verdict({ right }: { right: boolean | null }) {
     : <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-bad"><X size={13} strokeWidth={3} aria-hidden />Pick wrong</span>;
 }
 
-function Row({ m, onOpen }: { m: DMatch; onOpen: () => void }) {
+function Row({ m, onOpen, bot }: { m: DMatch; onOpen: () => void; bot: BotSnap | null }) {
   const st = stateOf(m), pick = pickOf(m), w = winnerOf(m), right = pickRight(m);
   const quiet = m.low_data, labels = pctPair(m);
   const side = (s: Side) => {
@@ -74,6 +76,8 @@ function Row({ m, onOpen }: { m: DMatch; onOpen: () => void }) {
             {m.brief && !quiet && st === "pre" && <span className="text-dim">Match Brief</span>}
           </div>
         ) : null}
+        {/* Since 2026-12-13: what the D1 Hoops paper bot did on this match, when it paired one (bot.json v2). */}
+        <PaperBotLine snap={bot} id={m.id} className="pl-4" />
       </div>
     </li>
   );
@@ -82,6 +86,7 @@ function Row({ m, onOpen }: { m: DMatch; onOpen: () => void }) {
 export default function Predictions() {
   const params = useSearchParams();
   const q = useJson<Data>("predictions.json");
+  const bot = usePaperBot();
   const [tour, setTour] = useState<Tour>("all");
   const [day, setDay] = useState<string | null>(null);
   const today = useMemo(() => dayKey(new Date().toISOString()), []);
@@ -156,7 +161,7 @@ export default function Predictions() {
                   <span className="text-[12.5px] text-mute">{[levelLabel(f.level, f.tour), f.surface ?? "Surface unknown", f.tour === "ATP" ? "Men" : f.tour === "WTA" ? "Women" : null].filter(Boolean).join(", ")}</span>
                 </header>
                 <ul className="grid lg:grid-cols-2 lg:gap-x-10 [&>li]:border-t [&>li]:border-line">
-                  {ms.map(m => <Row key={m.id} m={m} onOpen={() => setUrl(m.id, "push")} />)}
+                  {ms.map(m => <Row key={m.id} m={m} bot={bot} onOpen={() => setUrl(m.id, "push")} />)}
                 </ul>
               </article>
             );
@@ -164,7 +169,7 @@ export default function Predictions() {
         </div>
         <p className="mt-4 text-xs text-dim">Probabilities come from Elo ratings, surface form, workload and head-to-head, calibrated on past matches. Finished matches show the pre-match number. <Link className="link underline" href="/model/">How accurate it has been</Link>.</p>
       </>}
-      {open && <MatchSheet m={open} onClose={() => setUrl(null, "replace")} />}
+      {open && <MatchSheet m={open} bot={bot} onClose={() => setUrl(null, "replace")} />}
     </section>
   );
 }

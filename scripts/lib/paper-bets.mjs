@@ -1,5 +1,5 @@
 // Paper-betting maths: a private simulation of how the rating model's picks would have done
-// against real sportsbook lines. No real money, nothing here is shown on the site, and a good
+// against real sportsbook lines. No real money, only siteSummary() reaches the site, and a good
 // stretch proves nothing about the future. Pure functions only; scripts/paper-bets.mjs does the I/O.
 //
 // Conventions:
@@ -246,4 +246,69 @@ export function buildSummary(bets) {
     };
   }
   return { overall: summarize(bets), markets };
+}
+
+// ---------- site summary ----------
+// Since 2026-12-13 (docs/sportsbook.md): the Sportsbook's Record page (/book/record/) shows this backtest next to the
+// paper bot, clearly labelled as a backtest in units, not a wallet. public/data/paper-bets-summary.json is the small
+// file it reads; the full ledger stays in .cache/. Deterministic (no "generated now" time), so an hourly run with no news
+// rewrites nothing.
+export const SUMMARY_RECENT = 20;
+const fmtUnits = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}u`;
+const fmtPrice = a => (a > 0 ? `+${a}` : `${a}`.replace("-", "−"));
+const fmtLine = v => (v > 0 ? `+${v}` : `${v}`.replace("-", "−"));
+
+/** Every bet in a ledger as a flat row with its game, newest information included (the same rows scripts/paper-bets.mjs reports from). */
+export function ledgerRows(ledger) {
+  return Object.values(ledger?.entries ?? {}).flatMap(e => (e.bets ?? []).map(b => ({
+    ...b, backfilled: Boolean(e.backfilled), day: e.day, date: e.date, home: e.home, away: e.away,
+    game: `${e.away} ${e.neutralSite ? "vs" : "at"} ${e.home}`, score: e.result ? `${e.result.awayScore}-${e.result.homeScore}` : null,
+  })));
+}
+
+/** "Prairie View A&M +33.5 at −108", "Ohio State to win at −400", "Over 153.5 at −112". */
+export function pickText(r) {
+  const who = r.pick ?? (r.market === "total" ? (r.side === "over" ? "Over" : "Under") : r.side === "home" ? r.home : r.away) ?? r.side;
+  const price = `${fmtPrice(r.price)}${r.priceAssumed ? " (assumed)" : ""}`;
+  if (r.market === "moneyline") return `${who} to win at ${price}`;
+  if (r.market === "spread") return `${who} ${r.line === 0 ? "pick'em" : fmtLine(r.line)} at ${price}`;
+  return `${who} ${r.line} at ${price}`;
+}
+const RESULT_WORD = { win: "won", loss: "lost", push: "push" };
+
+const pickStats = s => ({ bets: s.bets, wins: s.wins, losses: s.losses, pushes: s.pushes, units: s.units, roi: s.roi, roiCI: s.roiCI, winPct: s.winPct, breakEvenPct: s.breakEvenPct, sample: s.sample });
+
+/**
+ * The Record page's summary of the model-vs-sportsbook backtest: the live-captured record (the one that counts) with its
+ * ROI range and closing-line value per market, the backfilled games apart, cumulative units by Eastern day, and the last
+ * settled bets as plain sentences.
+ */
+export function siteSummary(ledger, { recent = SUMMARY_RECENT } = {}) {
+  const rows = ledgerRows(ledger);
+  const live = rows.filter(r => !r.backfilled), back = rows.filter(r => r.backfilled);
+  const ls = buildSummary(live), bs = summarize(back);
+  const settled = r => r.result === "win" || r.result === "loss" || r.result === "push";
+  // Units by Eastern day for the live record, cumulative.
+  const byDay = new Map();
+  for (const r of live.filter(settled)) byDay.set(r.day, (byDay.get(r.day) ?? 0) + r.profit);
+  let run = 0;
+  const curve = [...byDay.keys()].sort().map(d => [d, round((run += byDay.get(d)), 3)]);
+  const last = rows.filter(settled).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, recent).map(r => ({
+    day: r.day, game: r.game, score: r.score, market: r.market, pick: pickText(r), result: r.result, units: round(r.profit, 3),
+    backfilled: r.backfilled || undefined,
+    text: `${pickText(r)}: ${RESULT_WORD[r.result]}${r.result === "push" ? ", stake back" : `, ${fmtUnits(r.profit)}`}`,
+  }));
+  const s = ledger?.stats ?? {};
+  return {
+    v: 1,
+    what: "D1 Hoops' rating model against DraftKings lines (via ESPN), flat 1 unit a bet, line and pick frozen before tip-off.",
+    updatedAt: ledger?.updatedAt ?? null, since: ledger?.since ?? null, book: "DraftKings",
+    live: {
+      ...pickStats(ls.overall), open: ls.overall.open,
+      markets: Object.fromEntries(MARKETS.map(m => [m, { ...pickStats(ls.markets[m].slices[0]), clv: ls.markets[m].clv }])),
+    },
+    backfilled: pickStats(bs),
+    coverage: { games: s.entries ?? null, settled: s.settled ?? null, open: s.open ?? null, noLine: s.noLine ?? null },
+    curve, last,
+  };
 }

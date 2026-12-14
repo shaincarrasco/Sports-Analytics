@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   americanToDecimal, americanToImplied, buildSummary, closingLineValue, decimalToAmerican, devig, impliedToAmerican,
-  parseAmerican, parseEspnLine, selectBets, settleBet, summarize, wilson, TOTAL_SIGMA_MULT,
+  parseAmerican, parseEspnLine, pickText, selectBets, settleBet, siteSummary, summarize, wilson, TOTAL_SIGMA_MULT,
 } from "./paper-bets.mjs";
 import { normalCdf } from "./rating-model.mjs";
 
@@ -245,5 +245,49 @@ describe("one-sided prices", () => {
     expect(spread.side).toBe("home");
     expect(spread.price).toBe(-150);
     expect(spread.edge ?? null).toBeNull();
+  });
+});
+
+describe("siteSummary (the Record page's backtest file)", () => {
+  const bet = (market, side, extra) => ({ market, side, line: null, price: -110, priceAssumed: false, edge: 0.05, role: null, spreadBucket: null, ...extra });
+  const entry = (id, day, backfilled, bets, result = { homeScore: 70, awayScore: 60 }) => ({
+    gameId: id, day, date: `${day}T23:00:00.000Z`, home: "Ohio State", away: "Akron", neutralSite: false, backfilled, bets, status: result ? "settled" : "open", result,
+  });
+  const ledger = {
+    since: "2026-11-16", updatedAt: "2026-12-13T13:25:31.734Z",
+    stats: { entries: 3, settled: 2, open: 1, noLine: 4 },
+    entries: {
+      a: entry("a", "2026-11-20", false, [
+        bet("spread", "home", { line: -6.5, pick: "Ohio State", result: "win", profit: 0.9091, clv: 1 }),
+        bet("total", "over", { line: 140.5, pick: "Over", result: "loss", profit: -1, clv: -0.5 }),
+      ]),
+      b: entry("b", "2026-11-22", false, [bet("moneyline", "away", { price: 150, pick: "Akron", result: "loss", profit: -1, clv: 0.02 })]),
+      c: entry("c", "2026-11-23", true, [bet("spread", "away", { line: 6.5, pick: "Akron", result: "push", profit: 0 })]),
+      d: entry("d", "2026-11-24", false, [bet("spread", "home", { line: -3, pick: "Ohio State" })], null),
+    },
+  };
+  const s = siteSummary(ledger);
+  it("keeps the live record apart from backfilled games", () => {
+    expect(s.live).toMatchObject({ bets: 3, wins: 1, losses: 2, pushes: 0, open: 1, units: -1.091 });
+    expect(s.backfilled).toMatchObject({ bets: 1, pushes: 1, units: 0 });
+    expect(s.live.markets.spread).toMatchObject({ bets: 1, wins: 1, clv: { bets: 1, avg: 1, beatPct: 1 } });
+    expect(s.live.roiCI).toHaveLength(2);
+    expect(s.coverage).toEqual({ games: 3, settled: 2, open: 1, noLine: 4 });
+  });
+  it("draws cumulative live units by day and lists the newest settled bets in words", () => {
+    expect(s.curve).toEqual([["2026-11-20", -0.091], ["2026-11-22", -1.091]]);
+    expect(s.last.map(r => r.day)).toEqual(["2026-11-23", "2026-11-22", "2026-11-20", "2026-11-20"]);
+    expect(s.last[0]).toMatchObject({ backfilled: true, text: "Akron +6.5 at −110: push, stake back" });
+    expect(s.last[1].text).toBe("Akron to win at +150: lost, −1.00u");
+    expect(s.last.find(r => r.market === "spread" && !r.backfilled).text).toBe("Ohio State −6.5 at −110: won, +0.91u");
+    expect(siteSummary(ledger, { recent: 1 }).last).toHaveLength(1);
+  });
+  it("is deterministic and survives an empty ledger", () => {
+    expect(JSON.stringify(siteSummary(ledger))).toBe(JSON.stringify(s));
+    const empty = siteSummary({ entries: {} });
+    expect(empty.live.bets).toBe(0);
+    expect(empty.curve).toEqual([]);
+    expect(empty.last).toEqual([]);
+    expect(pickText({ market: "total", side: "under", line: 150, price: -110, priceAssumed: true })).toBe("Under 150 at −110 (assumed)");
   });
 });
