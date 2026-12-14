@@ -3,7 +3,7 @@
 // so a new page is added in one place.
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowLeftRight, BadgeDollarSign, Bot, Target, GitCompare, GraduationCap, TrendingUp, Receipt, BarChart3, BookOpen, CalendarDays, HeartPulse, History, Layers, LayoutGrid,
+  ArrowLeftRight, BadgeDollarSign, Bot, Coins, Target, GitCompare, GraduationCap, TrendingUp, Receipt, BarChart3, BookOpen, CalendarDays, HeartPulse, History, Layers, LayoutGrid,
   LineChart, ListChecks, Newspaper, PenTool, ScatterChart, ShieldAlert, Sparkles, Swords, Ticket, Trophy, Users, UsersRound,
 } from "lucide-react";
 
@@ -57,6 +57,7 @@ export const HUBS: Hub[] = [
     quickLabel: "Try",
     quick: [{ href: "/matchup/?a=duke&b=illinois&site=n", label: "Duke vs Illinois, neutral" }, { href: "/charts/build/", label: "A scatter of any two stats" }, { href: "/methodology/#dpr", label: "How DPR works" }],
     sections: [
+      { href: "/book/", label: "Sportsbook", desc: "Every game at Polymarket's live price: bet pretend money next to the bot", icon: Coins },
       { href: "/matchup/", label: "Matchup simulator", desc: "Any two teams, any site, with injuries", icon: Swords },
       { href: "/lineups/", label: "Lineup lab", desc: "Put any five players on the floor and grade the fit", icon: UsersRound },
       { href: "/charts/build/", label: "Make a chart", desc: "Build, share and download your own chart", icon: PenTool },

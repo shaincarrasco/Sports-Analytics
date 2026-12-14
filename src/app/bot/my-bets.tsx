@@ -34,7 +34,7 @@ export default function MyBets({ wallet, update, upcoming, onNow, history, sport
       <section aria-labelledby="mb-h">
         <h2 id="mb-h" className="sr-only">Your wallet</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Tile label="Your balance" value={money(all.cash)} note={`${signedMoney(all.pnl)} settled since ${when(wallet.startedAt, false)}, from ${money(wallet.start, 0)}`} big />
+          <Tile label="Your balance" value={money(all.cash + all.riding)} note={`${money(all.cash)} cash · ${signedMoney(all.pnl)} settled since ${when(wallet.startedAt, false)}, from ${money(wallet.start, 0)}`} big />
           <Tile label={sport ? "Profit, this sport" : "Profit"} value={signedMoney(s.pnl)} tone={tone(s.pnl)} note={s.staked ? `${pct(s.roi)} back on ${money(s.staked)} settled` : "Nothing settled yet"} />
           <Tile label="Record" value={`${s.won}–${s.lost}`} note={[s.sold && `${s.sold} cashed out`, s.settled - s.won - s.lost - s.sold > 0 && `${s.settled - s.won - s.lost - s.sold} called off`].filter(Boolean).join(", ") || "won–lost"} />
           <Tile label="Riding" value={money(s.riding)} note={`on ${s.open} open bet${s.open === 1 ? "" : "s"}`} />

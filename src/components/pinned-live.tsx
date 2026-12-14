@@ -96,6 +96,13 @@ export default function PinnedLive({ suppressed = false, onVisibleChange }: { su
   const show = mounted && !suppressed && !!cur && !!today && !onOwnSheet;
   useEffect(() => { onVisibleChange?.(show); }, [show, onVisibleChange]);
   useEffect(() => () => onVisibleChange?.(false), [onVisibleChange]);
+  // Other bars pinned above the tab bar (the Sportsbook's bet-slip bar) stack on top of this one: its height plus the
+  // gap, as --pinned-live-h on <html>, 0 when hidden.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.style.setProperty("--pinned-live-h", "60px"); else root.style.removeProperty("--pinned-live-h");
+    return () => { root.style.removeProperty("--pinned-live-h"); };
+  }, [show]);
 
   // Sit just above the tab bar, whatever its height (safe area included).
   const [tabH, setTabH] = useState<number | null>(null);

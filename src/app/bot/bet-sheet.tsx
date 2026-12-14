@@ -36,7 +36,7 @@ const parseUsd = (s: string) => { const v = Number(s.replace(/[$,\s]/g, "")); re
 
 export type SlipTarget = { game: Betable; side?: Side };
 
-export default function BetSheet({ target, cash, onPlace, onClose }: { target: SlipTarget | null; cash: number; onPlace: (b: MyBet) => void; onClose: (go?: "mine") => void }) {
+export default function BetSheet({ target, cash, onPlace, onClose }: { target: SlipTarget | null; cash: number; onPlace: (b: MyBet) => string | null; onClose: (go?: "mine") => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
@@ -46,7 +46,7 @@ export default function BetSheet({ target, cash, onPlace, onClose }: { target: S
   );
 }
 
-function Panel({ target, cash, onPlace, onClose }: { target: SlipTarget; cash: number; onPlace: (b: MyBet) => void; onClose: (go?: "mine") => void }) {
+function Panel({ target, cash, onPlace, onClose }: { target: SlipTarget; cash: number; onPlace: (b: MyBet) => string | null; onClose: (go?: "mine") => void }) {
   const reduce = useReducedMotion() ?? false;
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -118,7 +118,7 @@ function useTick(ms: number) {
   useEffect(() => { const id = setInterval(() => set(n => n + 1), ms); return () => clearInterval(id); }, [ms]);
 }
 
-function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; cash: number; started: boolean; onPlace: (b: MyBet) => void; onDone: (go?: "mine") => void }) {
+function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; cash: number; started: boolean; onPlace: (b: MyBet) => string | null; onDone: (go?: "mine") => void }) {
   const game = target.game;
   const [side, setSide] = useState<Side | null>(target.side ?? null);
   const [amount, setAmount] = useState("10");
@@ -171,7 +171,7 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
     : !side ? "Pick a side."
     : !askOk ? (ask == null ? `Nobody is selling ${team} right now.` : `${team} costs ${cents(ask)}: you can bet at 1¢ to 99¢.`)
     : !(usd >= MIN_STAKE) ? `Bet at least ${money(MIN_STAKE)}.`
-    : usd > cash ? `That's more than your ${money(cash)} balance.`
+    : usd > cash ? `That's more than your ${money(cash)} cash.`
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
   const forecasts = game.sources ? ([["pm", "Polymarket (bot's look)"], ["espn", "ESPN's model"], ["book", "DraftKings"], ["dhr", "DHR"], ["model", "Learning model"]] as const)
@@ -192,7 +192,9 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
   };
   const commit = (q: Quote, b: PmBook) => {
     const bet = makeBet({ ...game, homeIdx: game.homeIdx! }, side!, q, midOf(b), Date.now(), started || !!m?.g.live);
-    onPlace(bet); setPlaced(bet); setPhase("done");
+    const error = onPlace(bet);
+    if (error) { setNote(error); setPhase("edit"); return; }
+    setPlaced(bet); setPhase("done");
   };
 
   return (
@@ -238,7 +240,7 @@ function Slip({ target, cash, started, onPlace, onDone }: { target: SlipTarget; 
                 <>
                   <p className="text-[13px] text-mute tnum">{quote.shares.toFixed(2)} shares at {(quote.price * 100).toFixed(1)}¢ each, plus a {money(quote.fee)} Polymarket fee</p>
                   <p className="mt-1 text-[17px] font-semibold tnum">Pays {money(quote.pays)} if {team} wins <span className="text-[14px] text-win">({signedMoney(quote.profit)})</span></p>
-                  <p className="mt-1 text-[12.5px] text-mute tnum">Balance after: {money(cash - quote.cost)}{side && midOf(m.books[side]) != null ? ` · the market gives ${team} ${chance(midOf(m.books[side])!)}` : ""}</p>
+                  <p className="mt-1 text-[12.5px] text-mute tnum">Cash after: {money(cash - quote.cost)}{side && midOf(m.books[side]) != null ? ` · the market gives ${team} ${chance(midOf(m.books[side])!)}` : ""}</p>
                 </>
               ) : (
                 <p className="text-[13.5px] text-mute">{problem ?? "Pick a side and a stake."}</p>

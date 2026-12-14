@@ -32,7 +32,7 @@ function MatchRow({ m }: { m: TMatch }) {
         {done && !m.a.games.length && !m.b.games.length ? <span className="text-[12px] font-semibold text-mute">Walkover</span>
           : done || live ? <><span className="block">{m.a.games.join(" ") || "–"}</span><span className="block">{m.b.games.join(" ") || "–"}</span></>
           : <span className="text-[13px] font-semibold text-mute">{localTime(m.date)}</span>}
-        {live && <span className="block text-[11px] font-bold text-bad">LIVE</span>}
+        {live && <span className="block text-[11px] font-bold text-loss">LIVE</span>}
       </span>
     </li>
   );

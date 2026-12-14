@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { allIn } from "../../scripts/lib/edge.mjs";
 import { payoutOf } from "../../scripts/lib/polymarket.mjs";
-import { buyQuote, depthUsd, freshWallet, makeBet, profitPoints, readWallet, sellBet, sellQuote, settleBet, summarize, type Wallet } from "./paper-wallet";
+import { placeBet } from "@/app/bot/wallet";
+import { addBet, buyQuote, depthUsd, freshWallet, makeBet, profitPoints, readWallet, sellBet, sellQuote, settleBet, summarize, type Wallet } from "./paper-wallet";
 
 const T = Date.parse("2026-12-07T23:00:00Z");
 const game = { slug: "cbb-ind-iowa-2026-12-07", sport: "cbb", espnId: "401", home: "Iowa", away: "Indiana", start: "2026-12-07T23:00:00Z", homeIdx: 1 };
@@ -71,5 +72,35 @@ describe("the wallet", () => {
     const back = readWallet(JSON.parse(JSON.stringify({ v: 1, start: 1000, startedAt: T, bets: [good, { ...good, cost: -5 }, { ...good, side: "middle" }, "x"] })), T + 1);
     expect(back.bets).toEqual([good]);
     expect(back.startedAt).toBe(T);
+  });
+});
+
+describe("adding a bet", () => {
+  const big = buyQuote([[0.5, 10000]], 600, 0)!;
+  it("adds it when the cash covers it, once", () => {
+    const w = freshWallet(T), b = makeBet(game, "home", big, 0.5, T, false);
+    const r = addBet(w, b);
+    expect(r.error).toBeNull();
+    expect(r.wallet.bets).toEqual([b]);
+    expect(addBet(r.wallet, b)).toEqual({ wallet: r.wallet, error: null });
+  });
+  it("refuses it, with the reason, when another tab spent the cash first", () => {
+    // Two tabs each priced $600 against $1,000; the second to commit re-reads the wallet and is refused.
+    const first = addBet(freshWallet(T), makeBet(game, "home", big, 0.5, T, false)).wallet;
+    const second = makeBet(game, "away", big, 0.5, T + 1, false);
+    const r = addBet(first, second);
+    expect(r.wallet).toBe(first);
+    expect(r.error).toMatch(/^Not placed: you have \$400\.00 in cash, less than this bet's \$600\.00/);
+  });
+});
+
+describe("placeBet (the slips' commit)", () => {
+  it("says whether the bet went in, reading the wallet at commit", () => {
+    let stored = addBet(freshWallet(T), makeBet(game, "home", buyQuote([[0.5, 10000]], 900, 0)!, 0.5, T, false)).wallet;
+    const update = (f: (w: Wallet) => Wallet) => { stored = f(stored); };
+    expect(placeBet(update, makeBet(game, "away", buyQuote([[0.5, 1000]], 50, 0)!, 0.5, T, false))).toBeNull();
+    expect(stored.bets).toHaveLength(2);
+    expect(placeBet(update, makeBet(game, "away", buyQuote([[0.5, 1000]], 100, 0)!, 0.5, T, false))).toMatch(/^Not placed/);
+    expect(stored.bets).toHaveLength(2);
   });
 });

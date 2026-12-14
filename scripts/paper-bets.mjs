@@ -1,6 +1,6 @@
 // Paper-bet tracker: would the model's picks have made money against real sportsbook lines?
-// A private simulation (flat 1-unit bets, no real money). Nothing here is read by the site, and
-// past results never guarantee future ones.
+// A simulation (flat 1-unit bets, no real money). The site reads only the small summary (the Sportsbook's Record
+// page, labelled as a backtest), and past results never guarantee future ones.
 //
 // Every run (hourly in CI, idempotent):
 //   capture  a game with a posted line and no entry yet is frozen: the line and the model's
@@ -12,14 +12,17 @@
 //
 // Inputs:  public/data/games-season-2027.json, public/data/model-2027.json, public/data/team-directory.json,
 //          public/data/espn-tv-2027.json, .cache/espn-player-games-2027.json, ESPN scoreboard + summary feeds
-// Outputs: .cache/paper-bets-2027.json (ledger) and docs/paper-bets.md (report)
+// Outputs: .cache/paper-bets-2027.json (ledger), docs/paper-bets.md (report) and, since 2026-12-13, the small
+//          public/data/paper-bets-summary.json the Sportsbook's Record page reads (live ledger only). Not under
+//          public/data/app/: that folder is gitignored and wiped by the prebuild (scripts/build-app-data.mjs).
 // Flags:   --since=YYYY-MM-DD     first Eastern day to track (default START_DAY)
 //          --backfill=YYYY-MM-DD  rebuild the season from closing lines into a separate ledger and
 //                                 report (.cache/paper-bets-backfill-2027.json, docs/paper-bets-backfill.md)
 //          --dry-run              fetch and compute, write nothing
+//          --summary-only         rewrite the site summary from the committed ledger; no network, ledger untouched
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { isScorelessFinal } from "./lib/game-status.mjs";
-import { americanToImplied, buildSummary, closingLineValue, MARKETS, parseEspnLine, selectBets, settleBet } from "./lib/paper-bets.mjs";
+import { americanToImplied, buildSummary, closingLineValue, MARKETS, parseEspnLine, selectBets, settleBet, siteSummary } from "./lib/paper-bets.mjs";
 
 const API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball";
 const START_DAY = "2026-11-16"; // first Eastern day of live tracking
@@ -29,6 +32,7 @@ const TIMEOUT_MS = 25_000;
 const MAX_TRIES = 3; // looks for a line/event after the final before a game is written off
 const RECENT_BETS = 25;
 const LIVE = { ledger: ".cache/paper-bets-2027.json", report: "docs/paper-bets.md" };
+const SUMMARY = "public/data/paper-bets-summary.json";
 const BACKFILL = { ledger: ".cache/paper-bets-backfill-2027.json", report: "docs/paper-bets-backfill.md" };
 
 const arg = name => process.argv.find(a => a.startsWith(`--${name}=`))?.split("=")[1] ?? null;
@@ -65,7 +69,26 @@ async function pool(items, fn) {
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => { while (i < items.length) await fn(items[i++]); }));
 }
 
+/** Writes the site summary when its content changed. Returns whether it wrote. */
+async function writeSummary(ledger) {
+  const text = JSON.stringify(siteSummary(ledger)) + "\n";
+  let old = null;
+  try { old = await readFile(SUMMARY, "utf8"); } catch { /* first run */ }
+  if (old === text) return false;
+  await mkdir("public/data", { recursive: true });
+  await writeFile(`${SUMMARY}.tmp`, text);
+  await rename(`${SUMMARY}.tmp`, SUMMARY);
+  return true;
+}
+
 async function main() {
+  if (process.argv.includes("--summary-only")) {
+    const ledger = await readLedger(LIVE.ledger);
+    if (!ledger || ledger === CORRUPT) { console.warn(`[paper-bets] ${LIVE.ledger} is missing or unreadable; no summary written.`); return; }
+    if (DRY_RUN) { console.log(JSON.stringify(siteSummary(ledger)).slice(0, 400)); return; }
+    console.log(`[paper-bets] ${(await writeSummary(ledger)) ? "Wrote" : "Unchanged:"} ${SUMMARY}.`);
+    return;
+  }
   const backfillFrom = arg("backfill");
   const mode = backfillFrom ? "backfill" : "live";
   const paths = mode === "backfill" ? BACKFILL : LIVE;
@@ -272,6 +295,7 @@ async function main() {
     if (group.overall.bets) console.log(`[paper-bets]   ${name}: ` + MARKETS.map(m => { const a = group.markets[m].slices[0]; return `${m} ${a.wins}-${a.losses}-${a.pushes} ${units(a.units)}`; }).join(", "));
   }
   if (DRY_RUN) { console.log("[paper-bets] Dry run: nothing written."); return; }
+  if (mode === "live" && (await writeSummary(ledger))) console.log(`[paper-bets] Wrote ${SUMMARY}.`);
   if (!changed) { console.log("[paper-bets] No change; ledger and report left as they are."); return; }
   await mkdir("docs", { recursive: true });
   await mkdir(".cache", { recursive: true });

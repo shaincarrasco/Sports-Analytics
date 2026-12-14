@@ -57,7 +57,7 @@ export default function Today() {
                 <li key={m.id} className="py-2.5">
                   <div className="mb-1 flex justify-between text-[11.5px] font-semibold uppercase tracking-wide text-dim">
                     <span>{m.round}</span>
-                    <span className={m.state === "in" ? "text-bad" : ""}>{m.state === "pre" ? new Date(m.start).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : m.detail}</span>
+                    <span className={m.state === "in" ? "text-loss" : ""}>{m.state === "pre" ? new Date(m.start).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : m.detail}</span>
                   </div>
                   {m.sides.map((s, i) => { const id = ids.get(nameKey(s.name)); return <SideRow key={i} s={s} live={m.state === "in"} link={id ? `/player/?id=${id}` : null} />; })}
                 </li>

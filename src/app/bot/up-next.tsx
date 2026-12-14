@@ -11,7 +11,7 @@ import { cleanWhy } from "@/lib/bot-bets";
 import { Chips, SportTag, chance, clock, matchup, money, startWord, odds, stratColor, stratName, type Bet, type Plan } from "./shared";
 
 const STATUS: Record<Bet["status"], { word: string; cls: string }> = {
-  placed: { word: "Placed", cls: "bg-ink text-bg" },
+  placed: { word: "Placed", cls: "bg-ink text-night" },
   waiting: { word: "Waiting to fill", cls: "border border-ink" },
   planned: { word: "Planned", cls: "border border-line2" },
   maybe: { word: "If it comes up", cls: "border border-line text-mute" },

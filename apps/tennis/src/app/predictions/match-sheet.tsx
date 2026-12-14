@@ -11,6 +11,8 @@ import WinSplit, { P1, P2 } from "@/components/win-split";
 import MatchBrief from "@/components/match-brief";
 import { lastName, levelLabel, pctPair, pickOf, pickRight, probOf, stateOf, winnerOf, type Brief, type DMatch, type Side } from "@/lib/deuce";
 import PlayerName from "@/components/player-name";
+import { PaperBotPanel } from "@/components/paper-bot";
+import type { BotSnap } from "@/lib/paper-bot";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
@@ -57,9 +59,9 @@ function Head({ m }: { m: DMatch }) {
       <WinSplit p1={probOf(m, "p1")} p2={probOf(m, "p2")} labels={labels} p1Name={m.p1.name} p2Name={m.p2.name} quiet={m.low_data} thick />
       {st !== "pre" && (
         <p className="text-[14px] text-mute">
-          {st === "live" ? <><b className="text-bad">Live</b>{m.score ? <>, <span className="tnum text-ink">{m.score}</span></> : null}. The numbers are from before the match.</>
+          {st === "live" ? <><b className="text-loss">Live</b>{m.score ? <>, <span className="tnum text-ink">{m.score}</span></> : null}. The numbers are from before the match.</>
             : <>{w ? <><b className="text-ink">{m[w].name}</b> won</> : "Finished"}{m.score ? <> <span className="tnum text-ink">{m.score}</span></> : null}.{" "}
-              {right === true && <b className="text-good">The pick was right.</b>}{right === false && <b className="text-bad">The pick was wrong.</b>}{" "}
+              {right === true && <b className="text-win">The pick was right.</b>}{right === false && <b className="text-loss">The pick was wrong.</b>}{" "}
               The numbers are from before the match.</>}
         </p>
       )}
@@ -68,7 +70,7 @@ function Head({ m }: { m: DMatch }) {
   );
 }
 
-export default function MatchSheet({ m, onClose }: { m: DMatch; onClose: () => void }) {
+export default function MatchSheet({ m, onClose, bot = null }: { m: DMatch; onClose: () => void; bot?: BotSnap | null }) {
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -120,6 +122,7 @@ export default function MatchSheet({ m, onClose }: { m: DMatch; onClose: () => v
           <div className="flex flex-col gap-6">
             <Head m={m} />
             <SetScores m={m} />
+            <PaperBotPanel snap={bot} id={m.id} />
             <hr className="border-line" />
             <h3 className="h-section font-display -mb-2">Match Brief</h3>
             {!m.brief ? <p className="text-[14.5px] text-mute">No Match Brief for this match yet. Briefs are written for upcoming matches once both players are known.</p>

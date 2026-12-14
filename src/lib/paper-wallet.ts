@@ -70,6 +70,20 @@ export function makeBet(game: { slug: string; sport: string; espnId: string | nu
   };
 }
 
+/**
+ * Adds a bet only if the wallet's cash, read now, still covers it (another tab may have spent it since the slip was
+ * priced) and it isn't already there. Returns the new wallet, or the old one and why the bet wasn't taken.
+ */
+export function addBet(w: Wallet, bet: MyBet): { wallet: Wallet; error: string | null } {
+  if (w.bets.some(b => b.id === bet.id)) return { wallet: w, error: null };
+  const cash = summarize(w).cash;
+  if (cash < bet.cost - 1e-9) {
+    const left = `$${cash.toFixed(2)}`, need = `$${bet.cost.toFixed(2)}`;
+    return { wallet: w, error: `Not placed: you have ${left} in cash, less than this bet's ${need}. A bet from another tab may have used it.` };
+  }
+  return { wallet: { ...w, bets: [...w.bets, bet] }, error: null };
+}
+
 /** Settles an open bet from Polymarket's payout per outcome (payoutOf): $1 a share if your side won, 50¢ if the game was called off. */
 export function settleBet(b: MyBet, pay: [number, number], now: number): MyBet {
   if (b.status !== "open") return b;

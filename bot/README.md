@@ -88,6 +88,13 @@ won, fee, edge, phase, reason, rules version; newest first, up to 4,000), plus `
 Unforecast tennis matches stay out of `upcoming`, `onNow`, `games` and `calib`. About 0.7 MB on 2026-12-13's ledger, about
 2.4 MB (0.24 MB gzipped) once `history` reaches 4,000 bets. Each history row also has `placed`, the time the bet was made
 (ms; `t` is when it settled), so the site's what-if can apply a daily loss limit the way the bot does.
+For the site's Sportsbook (docs/sportsbook.md), every game in `upcoming`, `onNow`, `games` and `live` positions and waiting
+also has `label` ("Away at Home", tennis "Home vs Away"), `status` ("upcoming", "live" or "final") and
+`pm: {slug, tokens: [home, away], outcomes: [home, away]}`, Polymarket's CLOB token ids and outcome names put home first by
+`homeIdx` (`pmOf` in `bot/sports.mjs`; the bot stores them in Polymarket's order as `pmTokens`/`pmOutcomes` each pass, so
+games from before the update have `pm: null`). Tennis games add `deuceId` (kept once paired, so a match under way or finished
+still points at its Deuce brief), `tour`, `tournament` and Deuce's `level`. About 330 bytes a game (80 gzipped), roughly
+0.13 MB on a full day's 400 listed games.
 
 ## Staying up
 On the Mac the bot holds a no-sleep assertion while the Mac is on its charger (`caffeinate -s`, tied to the bot's process, no

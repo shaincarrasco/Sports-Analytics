@@ -10,7 +10,7 @@ import { predictorBoard, scoreboard } from "./engine.mjs";
 import { legText } from "../scripts/lib/legs.mjs";
 import { edgeOf, liveBets, whyFill, whyLine } from "./why.mjs";
 import { inPlay, plans, thinPath } from "./plan.mjs";
-import { SPORTS, gameName, sportOf } from "./sports.mjs";
+import { SPORTS, gameName, pmOf, sportOf } from "./sports.mjs";
 import { describe } from "./learner.mjs";
 import { STRATEGY_INFO, merge, version } from "./rules.mjs";
 
@@ -32,6 +32,9 @@ export function thin(curve, max = 400) {
 // plain names, the rules in force and their change log, tennis with its Deuce coverage, and Deuce in models/predictors/calib.
 // Unpaired tennis matches (Challenger and ITF, which Deuce can't see yet) stay out of upcoming, onNow, games and calib: they
 // are a hundred a day and nothing bets them.
+// For the Sportsbook (docs/sportsbook.md): every game in upcoming, onNow, games and live positions/waiting also carries
+// label, status ("upcoming" | "live" | "final") and pm (bot/sports.mjs pmOf: slug, CLOB tokens and outcome names, home
+// first; null when unknown), and tennis games the deuceId the bot paired them to.
 export const HISTORY_MAX = 4000;
 const visible = g => sportOf(g) !== "tennis" || g.fills.length > 0 || g.deuceId != null || g.forecast?.deuce != null;
 /** One settled bet, in the shape the site's All bets tab sorts and filters (docs/bot-v2.md). */
@@ -67,7 +70,7 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf, rules =
     models: Object.keys(state.models ?? {}).map(k => describe(k, state.models[k])).filter(Boolean),
     predictors: predictorBoard(state),
     curve: thin(state.equity), offline: (state.offline ?? []).slice(-60),
-    live: liveBets(state, { markOf, liveOf }),
+    live: liveBets(state, { markOf, liveOf, now }),
     // Since 2026-12-07 (Shain wanted charts of who's going to win, past games and why bets lost): the plan for every game
     // not started yet (bot/plan.mjs), a breakdown of recent finished games (forecasts, bets with reasons, the price path and
     // the final score), and two compact tables the page charts from: every settled bet and every graded forecast.
@@ -75,7 +78,8 @@ export function snapshot(state, { now, lastPass, equity, markOf, liveOf, rules =
     // Since 2026-12-07: games under way, so a visitor can bet their own paper money during them (src/app/bot/my-bets.tsx).
     onNow: inPlay(state, now).filter(p => p.sport !== "tennis" || visible(state.games[p.slug])),
     games: [...traded.slice(0, 120), ...settled.filter(g => !g.fills.length && g.forecast?.pm != null && visible(g)).slice(0, 60)].sort((a, b) => b.settledAt - a.settledAt).map(g => ({
-      slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
+      slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), label: gameName(g), status: "final", away: g.away, home: g.home, start: g.start, settledAt: g.settledAt, result: g.result, final: g.final ?? null,
+      homeIdx: g.homeIdx ?? null, pm: pmOf(g), ...(sportOf(g) === "tennis" ? { deuceId: g.deuceId ?? null, tour: g.tour ?? null, tournament: g.tournament ?? null, level: g.level ?? null } : {}),
       spent: r2(g.spent), pnl: r4(g.pnl), skip: g.fills.length ? null : g.skip ?? null, tip: r4(g.tipFair ?? null), lp: r4(g.learnerP ?? null),
       f: g.forecast ? { pm: r4(g.forecast.pm), espn: r4(g.forecast.espn ?? null), dhr: r4(g.forecast.dhr ?? null), book: r4(g.forecast.book ?? null), ...(sportOf(g) === "tennis" ? { deuce: r4(g.forecast.deuce ?? null) } : {}) } : null,
       fills: g.fills.map(f => ({ strat: f.strat, side: f.side, team: g[f.side], price: f.price, cost: r2(f.cost), pnl: r4(f.pnl), t: f.t, phase: f.phase ?? null, left: f.left ?? null, score: f.score ?? null, why: whyFill(g, f) })),

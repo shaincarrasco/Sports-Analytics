@@ -165,3 +165,39 @@ def test_backtest_coverage_note_follows_the_data():
     from engine.backtest import coverage_note
     assert "no Challenger or ITF matches yet" in coverage_note(pd.Series(["250", "500"]), 2)
     assert "plus 2 Challenger and 1 ITF matches" in coverage_note(pd.Series(["250", "Challenger", "Challenger", "ITF"]), 4)
+
+
+# ----------------------------------------------------------------------------- site summary (Sportsbook Record page)
+def test_summary_empty_without_odds_names_the_reason_and_model():
+    s = pb.build_summary(None, None, 0, {"generated_at": "2026-12-13T03:16:06Z", "overall": {"accuracy": 0.65046, "n": 19686}})
+    assert s["empty"] is True and "No historical closing odds" in s["reason"]
+    assert s["model"] == {"accuracy": 0.6505, "n": 19686} and s["generated_at"] == "2026-12-13T03:16:06Z"
+    s2 = pb.build_summary({"generated_at": "x", "betting": None, "bets": []}, 120, 3)
+    assert s2["empty"] is True and "hasn't been run" in s2["reason"] and s2["model"] is None
+
+
+def test_summary_traded_won_return_by_level_and_last():
+    bs = bets(30) + [{**bets(1)[0], "level": "Challenger", "date": "2025-04-01", "edge": 0.03, "odds": 3.0, "profit": 2.0, "won": True},
+                     {**bets(1)[0], "edge": 0.01}]                     # under the threshold: not traded
+    bt = {"generated_at": "2026-12-01T00:00:00Z", "overall": {"accuracy": 0.6, "n": 100},
+          "betting": {"edge_threshold": 0.02, "odds_source": "tennis-data (avg)", "matches_with_odds": 900, "voided_retirement_bets": 2,
+                      "baselines": {"market_favourite": {"traded": 900, "won": 600, "return_per_match": -0.03, "profit": -27.0}},
+                      "cumulative": [{"date": f"2025-{1 + i // 28:02d}-{1 + i % 28:02d}", "pnl": i * 0.1} for i in range(300)]},
+          "bets": bs}
+    s = pb.build_summary(bt, 900, 2)
+    assert s["empty"] is False and s["traded"] == 31 and s["won"] == 16 and s["lost"] == 15
+    assert s["profit"] == 2.0 and abs(s["return"] - 2 / 31) < 1e-4 and len(s["return_range"]) == 2
+    assert s["sample"] == "too few to read" and s["threshold"] == 0.02 and s["voided"] == 2
+    assert [r["level"] for r in s["by_level"]] == ["250", "Challenger"] and s["by_level"][1] == {"level": "Challenger", "traded": 1, "won": 1, "profit": 2.0, "return": 2.0}
+    assert s["market_favourite"] == {"traded": 900, "profit": -27.0, "return": -0.03}
+    assert len(s["curve"]) <= 121 and s["curve"][-1][0] == bt["betting"]["cumulative"][-1]["date"]
+    assert len(s["last"]) == pb.SUMMARY_RECENT and s["last"][0]["date"] == "2025-04-01"
+    assert s["last"][0]["text"] == "A to beat B at 3.00: won +2.00u"
+    assert pb.build_summary(bt, 900, 2) == s                            # deterministic
+
+
+def test_write_summary_only_when_changed(tmp_path):
+    p = tmp_path / "s.json"
+    s = pb.build_summary(None)
+    assert pb.write_summary(s, p) is True and pb.write_summary(s, p) is False
+    assert _json.loads(p.read_text())["empty"] is True and not list(tmp_path.glob("*.tmp"))

@@ -1,7 +1,12 @@
 """`python -m engine.paper_bets`: write docs/tennis-paper-bets.md from the betting backtest.
 
 Simulation only: flat 1 unit on the side with the best model edge against historical closing odds, out-of-sample
-predictions only. Not part of the site. With no odds in the database the report says so and explains how to import them.
+predictions only. With no odds in the database the report says so and explains how to import them.
+
+Since 2026-12-13 (docs/sportsbook.md) it also writes `apps/tennis/public/data/app/paper-bets-summary.json`, the small
+file the D1 Hoops Sportsbook's Record page shows under "Backtests (not wallets)": traded, won, return, profit, by level
+and the last settled bets, or `{"empty": true, "reason": ...}` while there are no odds. Baseline's own pages never read
+it. `--summary-only` writes just that file and works without a backtest or a database (it then explains what's missing).
 """
 from __future__ import annotations
 
@@ -16,6 +21,10 @@ from .db import ROOT
 
 OUT = ROOT.parent.parent.parent / "docs" / "tennis-paper-bets.md"
 BACKTEST = ROOT / "data" / "backtest.json"
+SUMMARY = ROOT.parent / "public" / "data" / "app" / "paper-bets-summary.json"
+SITE_MODEL = ROOT.parent / "public" / "data" / "app" / "model.json"
+ODDS_CACHE = ROOT / "data-cache" / "odds"
+SUMMARY_RECENT = 20
 Z = 1.96
 
 
@@ -148,21 +157,129 @@ def report(bt: dict, stamp: str, odds_rows: Optional[int] = None) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ----------------------------------------------------------------------------- site summary
+def _r(x: Optional[float], d: int = 4) -> Optional[float]:
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), d)
+
+
+def _roi_range(bets: list[dict]) -> Optional[list[float]]:
+    n = len(bets)
+    if n < 2:
+        return None
+    prof = [b["profit"] for b in bets]
+    m = sum(prof) / n
+    half = Z * math.sqrt(sum((x - m) ** 2 for x in prof) / (n - 1)) / math.sqrt(n)
+    return [_r(m - half), _r(m + half)]
+
+
+def _bet_text(x: dict) -> str:
+    pick, other = (x["p1"], x["p2"]) if x["pick"] == "p1" else (x["p2"], x["p1"])
+    res = f"won {units(x['profit'])}" if x["won"] else f"lost {units(x['profit'])}"
+    return f"{pick} to beat {other} at {x['odds']:.2f}: {res}"
+
+
+def _model_line(bt: Optional[dict], site_model: Optional[dict]) -> Optional[dict]:
+    ov = (bt or {}).get("overall") or (site_model or {}).get("overall") or {}
+    if ov.get("accuracy") is None:
+        return None
+    return {"accuracy": _r(ov["accuracy"]), "n": ov.get("n")}
+
+
+def _sample(n: int) -> Optional[str]:
+    return "too few to read" if n < 100 else "small sample" if n < 300 else None
+
+
+def build_summary(bt: Optional[dict], odds_rows: Optional[int] = None, odds_files: int = 0,
+                  site_model: Optional[dict] = None, recent: int = SUMMARY_RECENT) -> dict[str, Any]:
+    """The Record page's summary. Deterministic: its only time is the backtest's (or the site model's) own."""
+    stamp = (bt or {}).get("generated_at") or (site_model or {}).get("generated_at")
+    b, bets = (bt or {}).get("betting"), (bt or {}).get("bets") or []
+    base = {"v": 1, "generated_at": stamp, "model": _model_line(bt, site_model),
+            "what": "Deuce's out-of-sample chances against historical closing odds, flat 1 unit on the side the model "
+                    "likes best when it beats the price by the pre-set margin."}
+    if not b or not bets:
+        if odds_rows or odds_files:
+            reason = ("Historical odds are imported, but the betting backtest hasn't been run on them yet."
+                      if bt is None or b is None else "None of the imported odds match a tested match yet.")
+        else:
+            reason = "No historical closing odds have been imported yet, so there is nothing to bet against."
+        return {**base, "empty": True, "reason": reason, "odds_rows": odds_rows, "odds_files": odds_files}
+    thr = b.get("edge_threshold", 0.02)
+    main_bets = [x for x in bets if x["edge"] >= thr]
+    n = len(main_bets)
+    won = sum(1 for x in main_bets if x["won"])
+    profit = sum(x["profit"] for x in main_bets)
+    levels: dict[str, list[dict]] = {}
+    for x in main_bets:
+        levels.setdefault(x.get("level") or "Other", []).append(x)
+    by_level = sorted(({"level": k, "traded": len(v), "won": sum(1 for x in v if x["won"]),
+                        "profit": _r(sum(x["profit"] for x in v), 3), "return": _r(sum(x["profit"] for x in v) / len(v))}
+                       for k, v in levels.items()), key=lambda r: (-r["traded"], r["level"]))
+    cum = b.get("cumulative") or []
+    step = max(1, math.ceil(len(cum) / 120))                 # at most ~120 points, always ending on the last day
+    curve = [[c["date"], _r(c["pnl"], 3)] for c in cum[::step]]
+    if cum and curve[-1][0] != cum[-1]["date"]:
+        curve.append([cum[-1]["date"], _r(cum[-1]["pnl"], 3)])
+    mkt = ((b.get("baselines") or {}).get("market_favourite")) or None
+    last = [{"date": x["date"], "match": f"{x['p1']} vs {x['p2']}", "tournament": x.get("tournament"), "level": x.get("level"),
+             "pick": x["p1"] if x["pick"] == "p1" else x["p2"], "odds": _r(x["odds"], 3), "won": bool(x["won"]),
+             "units": _r(x["profit"], 3), "text": _bet_text(x)}
+            for x in sorted(main_bets, key=lambda r: r["date"], reverse=True)[:recent]]
+    return {**base, "empty": False, "odds_source": b.get("odds_source"), "threshold": thr,
+            "matches_with_odds": b.get("matches_with_odds"), "voided": b.get("voided_retirement_bets", 0),
+            "traded": n, "won": won, "lost": n - won, "profit": _r(profit, 3),
+            "return": _r(profit / n) if n else None, "return_range": _roi_range(main_bets), "sample": _sample(n),
+            "by_level": by_level,
+            "market_favourite": {"traded": mkt.get("traded"), "profit": _r(mkt.get("profit"), 3),
+                                 "return": _r(mkt.get("return_per_match"))} if mkt and mkt.get("traded") else None,
+            "curve": curve, "last": last}
+
+
+def write_summary(summary: dict, path: Path = SUMMARY) -> bool:
+    """Writes the summary when its content changed (so hourly runs with no news make no commit)."""
+    text = json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if path.exists() and path.read_text() == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+    return True
+
+
+def _read_json(p: Path) -> Optional[dict]:
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _odds_files() -> int:
+    return sum(1 for f in ODDS_CACHE.rglob("*") if f.is_file()) if ODDS_CACHE.exists() else 0
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Write docs/tennis-paper-bets.md")
+    ap = argparse.ArgumentParser(description="Write docs/tennis-paper-bets.md and the site summary")
     ap.add_argument("--backtest", default=str(BACKTEST))
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--summary", default=str(SUMMARY))
+    ap.add_argument("--summary-only", action="store_true", help="write only the site summary; no backtest or database needed")
     a = ap.parse_args()
     p = Path(a.backtest)
-    if not p.exists():
-        raise SystemExit(f"No backtest at {p}. Run `python -m engine.backtest` first.")
-    bt: dict[str, Any] = json.loads(p.read_text())
+    bt: Optional[dict[str, Any]] = _read_json(p) if p.exists() else None
     odds_rows = None
-    try:
-        from .db import connect
-        odds_rows = connect().execute("SELECT COUNT(*) FROM odds").fetchone()[0]
-    except Exception:  # noqa: BLE001
-        pass
+    if p.exists() or not a.summary_only:
+        try:
+            from .db import connect
+            odds_rows = connect().execute("SELECT COUNT(*) FROM odds").fetchone()[0]
+        except Exception:  # noqa: BLE001
+            pass
+    summary = build_summary(bt, odds_rows, _odds_files(), _read_json(SITE_MODEL))
+    print(f"{'wrote' if write_summary(summary, Path(a.summary)) else 'unchanged:'} {a.summary}")
+    if a.summary_only:
+        return
+    if bt is None:
+        raise SystemExit(f"No backtest at {p}. Run `python -m engine.backtest` first.")
     stamp = (bt.get("generated_at") or datetime.now(timezone.utc).isoformat())[:10]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
