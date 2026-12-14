@@ -117704,7 +117704,7 @@
    "away": "Missouri Baptist",
    "reason": "no-line",
    "espnEventId": "401926149",
-   "tries": 2
+   "tries": 3
   },
   "375861": {
    "day": "2026-12-13",
@@ -117712,7 +117712,7 @@
    "away": "Johnson C Smith",
    "reason": "no-line",
    "espnEventId": "401925824",
-   "tries": 2
+   "tries": 3
   },
   "375880": {
    "day": "2026-12-13",
@@ -117720,7 +117720,7 @@
    "away": "Mansfield",
    "reason": "no-line",
    "espnEventId": "401924847",
-   "tries": 2
+   "tries": 3
   },
   "375881": {
    "day": "2026-12-13",
@@ -117728,7 +117728,7 @@
    "away": "Penn State-Altoona",
    "reason": "no-line",
    "espnEventId": "401921171",
-   "tries": 2
+   "tries": 3
   },
   "377951": {
    "day": "2026-12-09",
@@ -118352,7 +118352,7 @@
    "away": "Kent State Tuscarawas",
    "reason": "no-line",
    "espnEventId": "401928846",
-   "tries": 2
+   "tries": 3
   },
   "378234": {
    "day": "2026-12-13",
@@ -118360,7 +118360,7 @@
    "away": "Frostburg State",
    "reason": "no-line",
    "espnEventId": "401928837",
-   "tries": 2
+   "tries": 3
   },
   "378236": {
    "day": "2026-12-13",
@@ -118368,7 +118368,7 @@
    "away": "Carolina University",
    "reason": "no-line",
    "espnEventId": "401929448",
-   "tries": 2
+   "tries": 3
   },
   "378237": {
    "day": "2026-12-13",
@@ -118376,7 +118376,7 @@
    "away": "Cleary University",
    "reason": "no-line",
    "espnEventId": "401928805",
-   "tries": 2
+   "tries": 3
   },
   "378675": {
    "day": "2026-12-09",
@@ -119970,5 +119970,5 @@
    }
   }
  },
- "updatedAt": "2026-12-14T02:39:39.413Z"
+ "updatedAt": "2026-12-14T03:05:10.319Z"
 }
