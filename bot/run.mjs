@@ -162,7 +162,10 @@ async function pass() {
     const g = espn
       ? watchGame(state, { slug: p.pm.slug, sport: p.sport, espnId: espn.id, start: espn.date, home: espn.home.short, away: espn.away.short, homeIdx: p.homeIdx, feeRate: p.pm.feeRate, accepting: p.pm.accepting })
       : watchGame(state, { slug: p.pm.slug, sport: "tennis", espnId: null, start, home: p.pm.players[p.homeIdx], away: p.pm.players[1 - p.homeIdx], homeIdx: p.homeIdx, feeRate: p.pm.feeRate, accepting: p.pm.accepting, tour: p.pm.tour, tournament: p.pm.tournament });
-    if (!espn) Object.assign(g, { deuceId: p.deuce?.id ?? null, lowData: p.deuce ? p.deuce.lowData : null, deuceStatus: p.deuce?.status ?? null, ...(p.deuce?.score ? { score: p.deuce.score } : {}) });
+    // The Sportsbook (docs/sportsbook.md) prices each game from these, in Polymarket's own order; publish.mjs puts them home first.
+    if (g.status === "watch") Object.assign(g, { pmTokens: p.pm.tokens, pmOutcomes: p.pm.teams });
+    // deuceId stays once paired: Deuce's match leaves the pairing when it starts, and the site's game page still needs its brief.
+    if (!espn) Object.assign(g, { deuceId: p.deuce?.id ?? g.deuceId ?? null, level: p.deuce?.level ?? g.level ?? null, lowData: p.deuce ? p.deuce.lowData : null, deuceStatus: p.deuce?.status ?? null, ...(p.deuce?.score ? { score: p.deuce.score } : {}) });
     if (g.status !== "watch" || ps === "post") continue;
     if (espn && /POSTPONED|CANCELED/.test(espn.name)) continue;
     // Past the listed start but not live yet: no trades. Tennis has no live strategies, so a started match just waits.
