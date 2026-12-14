@@ -18,6 +18,17 @@ export const summaryUrl = (sport, id) => (SPORTS[sport]?.espn && id != null ? `h
 /** "Duke at UConn", or for tennis "Player A vs Player B" (home slot first: Polymarket's own order). */
 export const gameName = g => (sportOf(g) === "tennis" ? `${g.home} vs ${g.away}` : `${g.away} at ${g.home}`);
 
+/**
+ * The game's Polymarket moneyline for the site's Sportsbook (docs/sportsbook.md): its slug, CLOB token ids and outcome names,
+ * reordered home first by homeIdx. run.mjs stores them in Polymarket's own order (g.pmTokens, g.pmOutcomes) as it watches a
+ * game; null for a game stored before 2026-12-13 or with no homeIdx.
+ */
+export function pmOf(g) {
+  const h = g?.homeIdx, t = g?.pmTokens, o = g?.pmOutcomes;
+  if ((h !== 0 && h !== 1) || t?.length !== 2 || o?.length !== 2) return null;
+  return { slug: g.slug, tokens: [String(t[h]), String(t[1 - h])], outcomes: [String(o[h]), String(o[1 - h])] };
+}
+
 /** ESPN's model's chance for the home side from a game summary, or null. */
 export function espnPredictor(summary) {
   const h = Number(summary?.predictor?.homeTeam?.gameProjection), a = Number(summary?.predictor?.awayTeam?.gameProjection);
