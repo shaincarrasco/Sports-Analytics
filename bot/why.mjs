@@ -3,7 +3,7 @@
 // Pure (no clock, no network); run.mjs passes in the best bid and the live score it already has.
 import { allIn } from "../scripts/lib/edge.mjs";
 import { legText, priceText } from "../scripts/lib/legs.mjs";
-import { gameName, sportOf } from "./sports.mjs";
+import { gameName, pmOf, sportOf } from "./sports.mjs";
 
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
 const r4 = v => (v == null ? null : Math.round(v * 1e4) / 1e4);
@@ -84,9 +84,12 @@ export function whyParlay(p) {
  * The live section of the public snapshot. markOf(g, side) gives the best bid now (or null), liveOf(g) the game's state
  * ({ state, period, clock, hs, as } or null).
  */
-export function liveBets(state, { markOf = () => null, liveOf = () => null } = {}) {
+// Since 2026-12-13 each game also has label, status ("upcoming" or "live" by its start, null without `now`), pm (Polymarket
+// slug, tokens and outcomes, home first) and, for tennis, deuceId, for the site's Sportsbook (docs/sportsbook.md).
+export function liveBets(state, { markOf = () => null, liveOf = () => null, now = null } = {}) {
   const open = Object.values(state.games).filter(g => g.status === "watch").sort((a, b) => a.start.localeCompare(b.start));
-  const game = g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), home: g.home, away: g.away, start: g.start, live: liveOf(g) });
+  const game = g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), label: gameName(g), status: now == null ? null : Date.parse(g.start) <= now ? "live" : "upcoming",
+    home: g.home, away: g.away, start: g.start, pm: pmOf(g), ...(sportOf(g) === "tennis" ? { deuceId: g.deuceId ?? null } : {}), live: liveOf(g) });
   const positions = open.filter(g => g.fills.length).map(g => {
     const fills = g.fills.map(f => {
       const mark = markOf(g, f.side);

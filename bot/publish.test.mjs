@@ -128,3 +128,70 @@ describe("bot.json v2 (docs/bot-v2.md)", () => {
     expect(snap.models.find(m => m.sport === "tennis").weights).toHaveProperty("deuce");
   });
 });
+
+// docs/sportsbook.md "Bot additions": every game the Sportsbook lists carries its Polymarket market home first, a label and a
+// status, and tennis the Deuce match id the bot paired it to.
+describe("Sportsbook fields", async () => {
+  const { pmOf } = await import("./sports.mjs");
+  const NOW = Date.parse("2026-12-13T20:00:00Z"), at = min => new Date(NOW + min * 60e3).toISOString();
+  // Polymarket lists Army first, ESPN has Duke at home: homeIdx 1.
+  const cbb = (s, slug, start, extra = {}) => Object.assign(watchGame(s, { slug, sport: "cbb", espnId: `e-${slug}`, start, home: "Duke", away: "Army", homeIdx: 1, feeRate: 0.05, accepting: true }),
+    { pmTokens: [`${slug}-army`, `${slug}-duke`], pmOutcomes: ["Army Black Knights", "Duke Blue Devils"] }, extra);
+  const ten = (s, slug, start, extra = {}) => Object.assign(watchGame(s, { slug, sport: "tennis", espnId: null, start, home: "Jannik Sinner", away: "Carlos Alcaraz", homeIdx: 0, feeRate: 0.05, accepting: true, tour: "ATP", tournament: "Finals" }),
+    { pmTokens: [`${slug}-sinner`, `${slug}-alcaraz`], pmOutcomes: ["Jannik Sinner", "Carlos Alcaraz"], deuceId: `d-${slug}`, level: "F", lowData: false }, extra);
+  const fill = (g, side, t) => { g.fills.push({ t, strat: "picks", side, price: 0.6, shares: 2 / 0.6, cost: 2, fee: 0.02 }); g.spent += 2; };
+  const s = newState(0);
+  cbb(s, "cbb-up", at(120));
+  cbb(s, "cbb-on", at(-30));
+  const heldC = cbb(s, "cbb-held", at(-10)); fill(heldC, "home", NOW - 3600e3);
+  cbb(s, "cbb-bid", at(60), { resting: { side: "away", price: 0.3, shares: 5, t: NOW } });
+  const doneC = cbb(s, "cbb-done", at(-600)); fill(doneC, "home", NOW - 11 * 3600e3); settle(s, doneC, [1, 0], NOW - 3600e3);
+  ten(s, "atp-up", at(90));
+  ten(s, "atp-on", at(-20));
+  const doneT = ten(s, "atp-done", at(-500)); fill(doneT, "away", NOW - 9 * 3600e3); settle(s, doneT, [0, 1], NOW - 2 * 3600e3);
+  watchGame(s, { slug: "cbb-old", sport: "cbb", espnId: "e-old", start: at(180), home: "Kansas", away: "Gonzaga", homeIdx: 0, feeRate: 0.05, accepting: true }); // stored before pm existed
+  const snap = snapshot(s, { now: NOW, lastPass: NOW, equity: 1000 });
+  const all = [...snap.upcoming, ...snap.onNow, ...snap.games, ...snap.live.positions, ...snap.live.waiting];
+  const find = (list, slug) => list.find(x => x.slug === slug);
+
+  it("orients pm by homeIdx: tokens and outcomes home first", () => {
+    expect(pmOf({ slug: "x", homeIdx: 1, pmTokens: ["a", "h"], pmOutcomes: ["Away", "Home"] })).toEqual({ slug: "x", tokens: ["h", "a"], outcomes: ["Home", "Away"] });
+    expect(pmOf({ slug: "x", homeIdx: 0, pmTokens: ["h", "a"], pmOutcomes: ["Home", "Away"] })).toEqual({ slug: "x", tokens: ["h", "a"], outcomes: ["Home", "Away"] });
+    expect(pmOf({ slug: "x", homeIdx: null, pmTokens: ["h", "a"], pmOutcomes: ["H", "A"] })).toBeNull();
+    expect(pmOf({ slug: "x", homeIdx: 0 })).toBeNull();
+    for (const x of all) {
+      const g = s.games[x.slug];
+      if (!g.pmTokens) { expect(x.pm).toBeNull(); continue; }
+      expect(x.pm.slug).toBe(x.slug);
+      expect(x.pm.tokens).toEqual([g.pmTokens[g.homeIdx], g.pmTokens[1 - g.homeIdx]]);
+      // The home outcome is the bot's home side: Duke's token for basketball, the home-slot player for tennis.
+      expect(x.pm.tokens[0]).toMatch(g.sport === "tennis" ? /-sinner$/ : /-duke$/);
+      expect(x.pm.outcomes[0]).toMatch(g.sport === "tennis" ? /^Jannik Sinner$/ : /^Duke/);
+    }
+  });
+
+  it("basketball: every list carries pm, label and status", () => {
+    const pm = slug => ({ slug, tokens: [`${slug}-duke`, `${slug}-army`], outcomes: ["Duke Blue Devils", "Army Black Knights"] });
+    expect(find(snap.upcoming, "cbb-up")).toMatchObject({ label: "Army at Duke", game: "Army at Duke", status: "upcoming", homeIdx: 1, pm: pm("cbb-up") });
+    expect(find(snap.onNow, "cbb-on")).toMatchObject({ label: "Army at Duke", status: "live", homeIdx: 1, pm: pm("cbb-on") });
+    expect(find(snap.games, "cbb-done")).toMatchObject({ label: "Army at Duke", status: "final", homeIdx: 1, pm: pm("cbb-done"), result: "home" });
+    expect(find(snap.live.positions, "cbb-held")).toMatchObject({ label: "Army at Duke", status: "live", pm: pm("cbb-held") });
+    expect(find(snap.live.waiting, "cbb-bid")).toMatchObject({ label: "Army at Duke", status: "upcoming", kind: "bid", pm: pm("cbb-bid") });
+    expect(find(snap.upcoming, "cbb-old").pm).toBeNull();
+    for (const x of all.filter(x => x.sport === "cbb")) expect(x).not.toHaveProperty("deuceId");
+  });
+
+  it("tennis: deuceId, tour, tournament and level beside pm", () => {
+    const pm = slug => ({ slug, tokens: [`${slug}-sinner`, `${slug}-alcaraz`], outcomes: ["Jannik Sinner", "Carlos Alcaraz"] });
+    const base = { label: "Jannik Sinner vs Carlos Alcaraz", tour: "ATP", tournament: "Finals", level: "F" };
+    expect(find(snap.upcoming, "atp-up")).toMatchObject({ ...base, status: "upcoming", deuceId: "d-atp-up", pm: pm("atp-up") });
+    expect(find(snap.onNow, "atp-on")).toMatchObject({ ...base, status: "live", deuceId: "d-atp-on", pm: pm("atp-on") });
+    expect(find(snap.games, "atp-done")).toMatchObject({ ...base, status: "final", deuceId: "d-atp-done", pm: pm("atp-done"), result: "away" });
+  });
+
+  it("live business has no status without a clock", async () => {
+    const { liveBets } = await import("./why.mjs");
+    expect(liveBets(s).positions[0].status).toBeNull();
+    expect(snap.v).toBe(2);
+  });
+});

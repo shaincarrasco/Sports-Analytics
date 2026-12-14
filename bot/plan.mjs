@@ -8,7 +8,7 @@ import { allIn } from "../scripts/lib/edge.mjs";
 import { DEUCE_SANITY, LIMITS } from "./engine.mjs";
 import { learnerBet, predict } from "./learner.mjs";
 import { DEFAULT_RULES, resolve } from "./rules.mjs";
-import { gameName, sportOf } from "./sports.mjs";
+import { gameName, pmOf, sportOf } from "./sports.mjs";
 
 const r2 = v => (v == null ? null : Math.round(v * 100) / 100);
 const r4 = v => (v == null ? null : Math.round(v * 1e4) / 1e4);
@@ -110,8 +110,8 @@ export function plan(state, g, now, rules = DEFAULT_RULES) {
 
   const committed = bets.filter(b => b.status !== "none" && b.status !== "missed" && b.status !== "maybe").reduce((s, b) => s + (b.usd ?? 0), 0);
   return {
-    slug: g.slug, sport, espnId: g.espnId ?? null, game: gameName(g), home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, lookAt: L?.t ?? null,
-    ...(tennis ? { tour: g.tour ?? null, tournament: g.tournament ?? null, lowData: g.lowData ?? null } : {}),
+    slug: g.slug, sport, espnId: g.espnId ?? null, game: gameName(g), label: gameName(g), status: "upcoming", home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, pm: pmOf(g), lookAt: L?.t ?? null,
+    ...(tennis ? { tour: g.tour ?? null, tournament: g.tournament ?? null, level: g.level ?? null, lowData: g.lowData ?? null, deuceId: g.deuceId ?? null } : {}),
     fair: r4(fair), ask, skip: g.skip ?? null,
     sources: { pm: r4(fair), espn: f.espn, dhr: f.dhr, book: f.book, ...(tennis ? { deuce: r4(f.deuce) } : {}), model },
     bets, committed: r2(committed), path: thinPath((g.path ?? []).filter(p => p[2] == null)),
@@ -128,11 +128,13 @@ export function plans(state, now, hours = 24, rules = DEFAULT_RULES) {
 
 /**
  * Watched games that have started but not settled, within `hours` of the start: the site's "On now" list, where a visitor
- * can place paper bets of their own during the game. homeIdx says which of Polymarket's two outcomes is the home side.
+ * can place paper bets of their own during the game. homeIdx says which of Polymarket's two outcomes is the home side;
+ * since 2026-12-13 pm carries the tokens and outcome names already home first (docs/sportsbook.md), and tennis its deuceId.
  */
 export function inPlay(state, now, hours = 5) {
   return Object.values(state.games)
     .filter(g => g.status === "watch" && Date.parse(g.start) <= now && now - Date.parse(g.start) < hours * 3600e3)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start) || a.slug.localeCompare(b.slug))
-    .map(g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, fair: r4(g.path?.at(-1)?.[1] ?? null) }));
+    .map(g => ({ slug: g.slug, sport: sportOf(g), espnId: g.espnId ?? null, game: gameName(g), label: gameName(g), status: "live", home: g.home, away: g.away, start: g.start, homeIdx: g.homeIdx ?? null, pm: pmOf(g),
+      ...(sportOf(g) === "tennis" ? { deuceId: g.deuceId ?? null, tour: g.tour ?? null, tournament: g.tournament ?? null, level: g.level ?? null } : {}), fair: r4(g.path?.at(-1)?.[1] ?? null) }));
 }
