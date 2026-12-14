@@ -67,7 +67,7 @@ export default function GameSlip({ game, market, side, onSide, cash, started, on
   if (market.state === "error") return shell(<div className="mt-3"><p className="text-[13px]">Couldn&apos;t reach Polymarket for the price.</p><button type="button" className="btn mt-2 min-h-[44px]" onClick={onRefresh}><RefreshCw size={14} aria-hidden />Try again</button></div>);
   if (market.event.closed || market.event.ended) return shell(<p className="mt-3 text-[13px] text-mute">Betting is closed: Polymarket isn&apos;t taking bets on this game any more.</p>);
   if (!market.event.accepting) return shell(<p className="mt-3 text-[13px] text-mute">Polymarket has paused this market. Try again in a minute.</p>);
-  if (game.homeIdx == null || !market.books) return shell(<p className="mt-3 text-[13px] text-mute">Can&apos;t tell which of Polymarket&apos;s outcomes is which team yet. Betting opens at the bot&apos;s next update.</p>);
+  if (game.homeIdx == null || !market.books) return shell(<p className="mt-3 text-[13px] text-mute">{game.homeIdx == null ? <>Polymarket&apos;s names for this game don&apos;t say for sure which side is {game.home}, so betting is off rather than risk the wrong team. It opens at the bot&apos;s next update.</> : "Getting Polymarket's order book…"}</p>);
 
   const usd = parseUsd(amount), wallet = cash ?? 0;
   const book = side ? bookFor(market, side, game.homeIdx) : null;

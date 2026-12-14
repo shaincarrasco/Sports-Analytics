@@ -69,6 +69,7 @@ function fromMarket(slug: string, m: Market): GameDetail | null {
 }
 const until = (t: number, now: number) => { const m = Math.round((t - now) / 60e3); return m <= 0 ? "starting" : m < 60 ? `in ${m} min` : m < 48 * 60 ? `in ${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `in ${Math.round(m / 1440)} days`; };
 const dayTime = (t: string) => new Date(t).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const homeIdxFromTokens = (outcomeTokens: string[], tokens: [string, string] | null) => { const i = tokens ? outcomeTokens.indexOf(tokens[0]) : -1; return i === 0 || i === 1 ? i : null; };
 const midOf = (b: { bid: number | null; ask: number | null } | null) => (b?.ask == null ? null : b.bid == null ? b.ask : (b.bid + b.ask) / 2);
 
 function Game({ slug }: { slug: string }) {
@@ -83,7 +84,9 @@ function Game({ slug }: { slug: string }) {
   const underWay = startGuess != null && Date.parse(startGuess) <= now && !settledKnown;
   const market = useMarket(slug, underWay);
   const d = snapDetail ?? (book ? fromMarket(slug, market) : null);
-  const homeIdx = d ? d.homeIdx ?? (market.state === "ready" ? homeIdxByName(market.event.teams, d.home, d.away) : null) : null;
+  // Which outcome is home: the bot's homeIdx, else its v2 tokens, else the names when they settle it safely. When none
+  // does, the slip refuses bets (a bet on the wrong side is worse than no bet).
+  const homeIdx = d ? d.homeIdx ?? (market.state === "ready" ? homeIdxFromTokens(market.event.tokens, d.tokens) ?? homeIdxByName(market.event.teams, d.home, d.away) : null) : null;
   const espn = useEspnScore(d?.sport ?? "cbb", d?.espnId ?? null, d?.start ?? new Date(0).toISOString(), !!d && !settledKnown);
   const pmEnded = market.state === "ready" && (market.event.ended || market.event.closed);
   const phase: Phase = d ? phaseOf(d, now, espn?.state ?? d.score?.state ?? null, pmEnded) : "upcoming";

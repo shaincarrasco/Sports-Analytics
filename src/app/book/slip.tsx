@@ -43,7 +43,7 @@ async function loadMarket(g: BookGame, signal: AbortSignal): Promise<Load> {
   if (ev.closed || ev.ended) return { state: "closed", why: "This game is over: Polymarket isn't taking bets on it any more." };
   if (!ev.accepting) return { state: "closed", why: "Polymarket has paused this market. Try again in a minute." };
   const homeIdx = homeIdxFor(g, ev);
-  if (homeIdx == null) return { state: "closed", why: "Couldn't tell which side is which on Polymarket yet. Betting opens at the bot's next update." };
+  if (homeIdx == null) return { state: "closed", why: `Polymarket's names for this game don't say for sure which side is ${g.home}, so betting is off rather than risk the wrong team. It opens at the bot's next update.` };
   return { state: "ready", m: { ev, homeIdx, books: await booksFor(ev, homeIdx, signal), at: Date.now() } };
 }
 

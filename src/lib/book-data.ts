@@ -10,6 +10,7 @@
 // pause after errors. Nothing is ever sent to Polymarket but slugs and token ids; no orders exist anywhere in this repo.
 import { CLOB, GAMMA, compactBook, compactEvent, type PmBook, type PmEvent } from "../../scripts/lib/polymarket.mjs";
 import { fetchMarket } from "@/app/bot/wallet";
+import { homeIdxByNames } from "./team-match";
 
 export type BookSide = "home" | "away";
 export type BotEntry = { status: "none" | "waiting" | "placed"; side: BookSide | null; usd: number | null; price: number | null; strat: string | null; why: string | null };
@@ -228,18 +229,11 @@ export async function resolveMany(slugs: string[], signal?: AbortSignal): Promis
 }
 /**
  * Resolved tokens in the game's [home, away] order, with homeIdx: the bot's homeIdx when it has one, else by name
- * (Polymarket says "Houston Cougars" where the bot says "Houston"). Null when neither settles it.
+ * (Polymarket says "Houston Cougars" where the bot says "Houston"; src/lib/team-match.ts). Null when neither settles it
+ * safely: then no price is shown and the slips refuse the bet rather than risk booking it on the other side.
  */
-/** Names compared the way scripts/lib/polymarket.mjs's norm does: lowercase letters and digits only, accents dropped. */
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 export function orderTokens(g: Pick<BookGame, "home" | "away" | "homeIdx">, r: Resolved): { tokens: [string, string]; homeIdx: number } | null {
-  let i = g.homeIdx;
-  if (i == null) {
-    const n = r.outcomes.map(norm), h = norm(g.home), a = norm(g.away);
-    const hit = (o: string, x: string) => !!x && (o === x || o.startsWith(x) || x.startsWith(o));
-    const hi = n.findIndex(o => hit(o, h)), ai = n.findIndex(o => hit(o, a));
-    i = hi >= 0 && hi !== ai ? hi : ai >= 0 ? 1 - ai : null;
-  }
+  const i = g.homeIdx === 0 || g.homeIdx === 1 ? g.homeIdx : homeIdxByNames(r.outcomes, g.home, g.away);
   return i === 0 || i === 1 ? { tokens: [r.tokens[i], r.tokens[1 - i]], homeIdx: i } : null;
 }
 

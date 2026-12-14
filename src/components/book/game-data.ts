@@ -5,6 +5,8 @@
 // bot.json comes in two shapes while the bot on Shain's machine catches up (docs/bot-v2.md): v1 has no tennis, no `pm`
 // tokens and no `strategies`; v2 adds them. Every function here reads both and treats a missing field as null.
 
+import { homeIdxByNames } from "@/lib/team-match";
+
 export type Side = "home" | "away";
 export type SourceKey = "pm" | "espn" | "dhr" | "book" | "model" | "deuce";
 export type Point = [number, number];
@@ -235,20 +237,11 @@ export const pathPoints = (path: GameDetail["path"]): Point[] => path.map(([t, p
 
 /** Lowercase, accents stripped, punctuation to spaces, tokens sorted: the bot's (and Deuce's) name rule. */
 export const nameKey = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean).sort().join(" ");
-const squash = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 /**
  * Which of Polymarket's two outcomes is the home side, by name (Polymarket says "Houston Cougars" where the bot says
- * "Houston"). Null when the names don't settle it.
+ * "Houston"). Null when the names don't settle it safely (src/lib/team-match.ts).
  */
-export function homeIdxByName(outcomes: string[], home: string, away: string): number | null {
-  if (outcomes.length !== 2) return null;
-  const n = outcomes.map(squash), h = squash(home), a = squash(away);
-  const hit = (o: string, x: string) => !!x && (o === x || o.startsWith(x) || x.startsWith(o));
-  const hi = n.findIndex(o => hit(o, h)), ai = n.findIndex(o => hit(o, a));
-  if (hi >= 0 && hi !== ai) return hi;
-  if (ai >= 0) return 1 - ai;
-  return null;
-}
+export const homeIdxByName = (outcomes: string[], home: string, away: string): number | null => homeIdxByNames(outcomes, home, away);
 
 export type DeuceMatch = {
   id: string; date: string; status: string; tour: string; level: string | null; tournament: string; surface: string | null; round: string | null;
