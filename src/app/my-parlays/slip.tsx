@@ -4,13 +4,17 @@
 import { useEffect, useRef, useState } from "react";
 import RollingNumber from "@sports/ui/rolling-number";
 import {
-  americanText, legStatus, legText, parlayStatus,
+  americanText, comboChance, legStatus, legText, parlayStatus,
   type Event as Game, type LeagueKey, type Leg, type LegStatus, type MyParlay, type ParlayStatus,
 } from "@/lib/my-parlays";
 import css from "./slip.module.css";
 
 export const eventKey = (league: LeagueKey, id: string) => `${league}:${id}`;
 export const money = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** "3.3%", "58%", and "under 0.1%" for the very long shots. */
+export const chanceText = (p: number) => (p > 0 && p < 0.001 ? "under 0.1%" : p < 0.1 ? `${(p * 100).toFixed(1)}%` : p > 0.99 && p < 1 ? "over 99%" : `${Math.round(p * 100)}%`);
+export const priceText = (p: number) => `${Math.round(p * 1000) / 10}%`;
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 export function when(t: string) {
@@ -74,7 +78,7 @@ const toAmerican = (d: number) => (d >= 2 ? Math.round((d - 1) * 100) : Math.rou
 
 export default function Slip({ p, g, children }: { p: MyParlay; g: Graded; children?: React.ReactNode }) {
   const { games, st, s } = g;
-  const state = slipState(st, s), look = STATE[state], n = p.legs.length;
+  const state = slipState(st, s), look = STATE[state], hit = p.hit ?? 0, n = p.legs.length + hit;
   const dropped = st.some(x => x.state === "push" || x.state === "void");
   const bookOdds = !dropped && p.american != null;
   const odds = bookOdds ? americanText(p.american!) : s.decimal != null && s.decimal > 1 ? americanText(toAmerican(s.decimal)) : null;
@@ -91,6 +95,8 @@ export default function Slip({ p, g, children }: { p: MyParlay; g: Graded; child
   const fromLegs = odds && !bookOdds && n > 1 && state !== "push" ? (dropped ? "Odds multiplied from the legs still counting" : "Odds multiplied from each leg's price") : null;
   const caption = n < 2 ? null : state === "won" && !dropped ? `All ${n} legs won` : s.note;
 
+  const open = state === "upcoming" || state === "waiting" || state === "alive" || state === "live" || state === "cashing";
+  const c = open && n > 1 ? comboChance(p.legs, st) : null;
   return (
     <article className={css.slip} data-testid="my-parlay" data-state={state}>
       <div className={`${css.top} px-4 pb-4 pt-4 sm:px-5 sm:pt-5`}>
@@ -111,10 +117,17 @@ export default function Slip({ p, g, children }: { p: MyParlay; g: Graded; child
         {fromLegs && <p className="mt-0.5 text-[12px] text-dim">{fromLegs}</p>}
         {n > 1 && (
           <div className={`${css.meter} mt-4`} role="img" aria-label={caption ?? undefined}>
+            {Array.from({ length: hit }, (_, i) => <span key={`h${i}`} className={css.win} />)}
             {st.map((x, i) => <span key={i} className={css[toneOf(x)]} />)}
           </div>
         )}
         {caption && <p className="mt-2 text-[12.5px] text-mute tnum" aria-hidden={n > 1}>{caption}</p>}
+        {c?.chance != null && (
+          <div className="mt-4 border-t border-line pt-3 text-[14px] leading-snug text-mute tnum" data-testid="slip-chance">
+            <p><b className="text-[17px] font-semibold text-ink">{chanceText(c.chance)}</b> chance every remaining leg hits{s.payout != null && <>, so it&apos;s worth about <b className="font-semibold text-ink">{money(s.payout * c.chance)}</b> right now</>}</p>
+            <p className="mt-1 text-[12.5px]">From the odds entered{s.live ? ", which don't follow the score. Update them for a live number." : c.linked ? ". Legs on the same game are priced together." : "."}</p>
+          </div>
+        )}
       </div>
       <div className={css.perf} aria-hidden />
       <div className={`${css.body} px-4 sm:px-5 ${children ? "" : "pb-1"}`}>
@@ -135,7 +148,7 @@ function LegRow({ l, e, x }: { l: Leg; e: Game | undefined; x: LegStatus }) {
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 pt-0.5 text-[15px] font-semibold leading-snug">
           {legText(l)}
-          {l.american != null && <span className="ml-2 whitespace-nowrap text-[13px] font-medium text-mute tnum">{americanText(l.american)}</span>}
+          {(l.price != null || l.american != null) && <span className="ml-2 whitespace-nowrap text-[13px] font-medium text-mute tnum">{l.price != null ? priceText(l.price) : americanText(l.american!)}</span>}
         </p>
         <span className={`${css.chip} inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full px-2 text-[12px] font-semibold ${chip.cls}`}>{chip.label}</span>
       </div>
