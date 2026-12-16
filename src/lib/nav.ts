@@ -63,7 +63,7 @@ export const HUBS: Hub[] = [
       { href: "/charts/build/", label: "Make a chart", desc: "Build, share and download your own chart", icon: PenTool },
       { href: "/picks/", label: "Game picks", desc: "A pick for every game and why: price, ratings, rest, last game, injuries", icon: Target },
       { href: "/parlays/", label: "Parlay advisor", desc: "Book prices checked against Polymarket, and parlays built from them", icon: Ticket },
-      { href: "/my-parlays/", label: "My parlays", desc: "Follow your own parlay's games live, leg by leg", icon: ListChecks },
+      { href: "/my-parlays/", label: "My parlays", desc: "Add a bet from a screenshot, see its chance and follow it live", icon: ListChecks },
       { href: "/bot/", label: "Paper bot", desc: "$1,000 of paper money on every game's Polymarket price", icon: Bot },
       { href: "/receipts/", label: "Receipts", desc: "The track record, game by game, graded after the buzzer", icon: Receipt },
       { href: "/methodology/", label: "The model", desc: "How the ratings and projections work", icon: BookOpen },

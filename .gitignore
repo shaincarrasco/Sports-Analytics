@@ -7,6 +7,7 @@ out
 .DS_Store
 coverage
 public/data/app/
+public/ocr/
 *.tsbuildinfo
 
 # Deuce (tennis engine) runtime data: database, model pickles, raw HTTP caches
