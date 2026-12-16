@@ -124493,7 +124493,7 @@
    "away": "Bluefield University",
    "reason": "no-line",
    "espnEventId": "401922057",
-   "tries": 2
+   "tries": 3
   },
   "375905": {
    "day": "2026-12-15",
@@ -124501,7 +124501,7 @@
    "away": "Lesley University",
    "reason": "no-line",
    "espnEventId": "401921290",
-   "tries": 2
+   "tries": 3
   },
   "375915": {
    "day": "2026-12-15",
@@ -124533,7 +124533,15 @@
    "away": "LeMoyne-Owen",
    "reason": "no-line",
    "espnEventId": "401925643",
-   "tries": 2
+   "tries": 3
+  },
+  "375947": {
+   "day": "2026-12-16",
+   "home": "Rice",
+   "away": "College Of Biblical Studies",
+   "reason": "no-line",
+   "espnEventId": "401921101",
+   "tries": 1
   },
   "377951": {
    "day": "2026-12-09",
@@ -125213,7 +125221,7 @@
    "away": "Our Lady Of The Lake",
    "reason": "no-line",
    "espnEventId": "401929622",
-   "tries": 2
+   "tries": 3
   },
   "378245": {
    "day": "2026-12-15",
@@ -125237,7 +125245,23 @@
    "away": "Westminster (MO)",
    "reason": "no-line",
    "espnEventId": "401929043",
-   "tries": 2
+   "tries": 3
+  },
+  "378251": {
+   "day": "2026-12-16",
+   "home": "Arkansas-Pine Bluff",
+   "away": "Ecclesia",
+   "reason": "no-line",
+   "espnEventId": "401928400",
+   "tries": 1
+  },
+  "378253": {
+   "day": "2026-12-16",
+   "home": "Jacksonville State",
+   "away": "Reinhardt",
+   "reason": "no-line",
+   "espnEventId": "401926786",
+   "tries": 1
   },
   "378675": {
    "day": "2026-12-09",
@@ -125299,7 +125323,7 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 1570,
-  "finals": 1498,
+  "finals": 1501,
   "entries": 1311,
   "liveCaptured": 1301,
   "backfilled": 10,
@@ -125307,10 +125331,10 @@
   "open": 53,
   "void": 0,
   "withClosing": 1251,
-  "noLine": 240,
+  "noLine": 243,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 27,
+  "awaitingLine": 24,
   "awaitingResult": 1
  },
  "summary": {
@@ -126831,5 +126855,5 @@
    }
   }
  },
- "updatedAt": "2026-12-16T12:22:34.859Z"
+ "updatedAt": "2026-12-16T20:26:13.137Z"
 }
