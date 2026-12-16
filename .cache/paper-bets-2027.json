@@ -124493,7 +124493,7 @@
    "away": "Bluefield University",
    "reason": "no-line",
    "espnEventId": "401922057",
-   "tries": 1
+   "tries": 2
   },
   "375905": {
    "day": "2026-12-15",
@@ -124501,7 +124501,7 @@
    "away": "Lesley University",
    "reason": "no-line",
    "espnEventId": "401921290",
-   "tries": 1
+   "tries": 2
   },
   "375915": {
    "day": "2026-12-15",
@@ -124509,7 +124509,7 @@
    "away": "Regis",
    "reason": "no-line",
    "espnEventId": "401919854",
-   "tries": 2
+   "tries": 3
   },
   "375919": {
    "day": "2026-12-15",
@@ -124517,7 +124517,7 @@
    "away": "Bryan (TN)",
    "reason": "no-line",
    "espnEventId": "401926119",
-   "tries": 2
+   "tries": 3
   },
   "375920": {
    "day": "2026-12-15",
@@ -124525,7 +124525,7 @@
    "away": "Texas College",
    "reason": "no-line",
    "espnEventId": "401926121",
-   "tries": 2
+   "tries": 3
   },
   "375921": {
    "day": "2026-12-15",
@@ -124533,7 +124533,7 @@
    "away": "LeMoyne-Owen",
    "reason": "no-line",
    "espnEventId": "401925643",
-   "tries": 1
+   "tries": 2
   },
   "377951": {
    "day": "2026-12-09",
@@ -125213,7 +125213,7 @@
    "away": "Our Lady Of The Lake",
    "reason": "no-line",
    "espnEventId": "401929622",
-   "tries": 1
+   "tries": 2
   },
   "378245": {
    "day": "2026-12-15",
@@ -125221,7 +125221,7 @@
    "away": "Allen University",
    "reason": "no-line",
    "espnEventId": "401928349",
-   "tries": 2
+   "tries": 3
   },
   "378246": {
    "day": "2026-12-15",
@@ -125229,7 +125229,7 @@
    "away": "LeTourneau",
    "reason": "no-line",
    "espnEventId": "401929361",
-   "tries": 2
+   "tries": 3
   },
   "378247": {
    "day": "2026-12-15",
@@ -125237,7 +125237,7 @@
    "away": "Westminster (MO)",
    "reason": "no-line",
    "espnEventId": "401929043",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -126831,5 +126831,5 @@
    }
   }
  },
- "updatedAt": "2026-12-16T05:12:28.021Z"
+ "updatedAt": "2026-12-16T12:22:34.859Z"
 }
