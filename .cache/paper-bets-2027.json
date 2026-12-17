@@ -126475,7 +126475,7 @@
    "away": "Toccoa Falls",
    "reason": "no-line",
    "espnEventId": "401926163",
-   "tries": 2
+   "tries": 3
   },
   "375928": {
    "day": "2026-12-16",
@@ -126483,7 +126483,7 @@
    "away": "Tennessee Wesleyan",
    "reason": "no-line",
    "espnEventId": "401926115",
-   "tries": 2
+   "tries": 3
   },
   "375947": {
    "day": "2026-12-16",
@@ -126499,7 +126499,7 @@
    "away": "Fisher College",
    "reason": "no-line",
    "espnEventId": "401923450",
-   "tries": 2
+   "tries": 3
   },
   "375953": {
    "day": "2026-12-16",
@@ -126507,7 +126507,7 @@
    "away": "Colorado Christian",
    "reason": "no-line",
    "espnEventId": "401926232",
-   "tries": 1
+   "tries": 2
   },
   "377951": {
    "day": "2026-12-09",
@@ -127227,7 +127227,7 @@
    "away": "Mid-Atlantic Christian",
    "reason": "no-line",
    "espnEventId": "401926828",
-   "tries": 2
+   "tries": 3
   },
   "378253": {
    "day": "2026-12-16",
@@ -127243,7 +127243,7 @@
    "away": "UT Permian Basin",
    "reason": "no-line",
    "espnEventId": "401930159",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -128837,5 +128837,5 @@
    }
   }
  },
- "updatedAt": "2026-12-17T09:53:38.681Z"
+ "updatedAt": "2026-12-17T17:19:50.893Z"
 }
