@@ -30493,7 +30493,19 @@
     "sigma": 11.28,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -10.5,
+    "total": 130.5,
+    "homeML": -532,
+    "awayML": 409,
+    "homeSpreadOdds": -113,
+    "awaySpreadOdds": -107,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "spread",
@@ -30506,7 +30518,10 @@
      "edge": 0.0278,
      "role": "underdog",
      "spreadBucket": "8–14.5",
-     "pick": "UL Monroe"
+     "pick": "UL Monroe",
+     "result": "win",
+     "profit": 0.8929,
+     "clv": -2
     },
     {
      "market": "total",
@@ -30519,11 +30534,18 @@
      "edge": 0.0672,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -5
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 56,
+    "awayScore": 58
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373163": {
    "gameId": "373163",
@@ -30556,7 +30578,19 @@
     "sigma": 11.23,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -8.5,
+    "total": 156.5,
+    "homeML": -364,
+    "awayML": 289,
+    "homeSpreadOdds": -108,
+    "awaySpreadOdds": -112,
+    "overOdds": -113,
+    "underOdds": -107
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -30569,7 +30603,10 @@
      "edge": 0.0487,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Arkansas State"
+     "pick": "Arkansas State",
+     "result": "win",
+     "profit": 0.3571,
+     "clv": 0.0471
     },
     {
      "market": "spread",
@@ -30582,7 +30619,10 @@
      "edge": 0.044,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Arkansas State"
+     "pick": "Arkansas State",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 2
     },
     {
      "market": "total",
@@ -30595,11 +30635,18 @@
      "edge": 0.0451,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 83,
+    "awayScore": 53
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373164": {
    "gameId": "373164",
@@ -30632,7 +30679,19 @@
     "sigma": 11.26,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -2.5,
+    "total": 138.5,
+    "homeML": -141,
+    "awayML": 117,
+    "homeSpreadOdds": -109,
+    "awaySpreadOdds": -111,
+    "overOdds": -111,
+    "underOdds": -109
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -30645,7 +30704,10 @@
      "edge": 0.0968,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Marshall"
+     "pick": "Marshall",
+     "result": "win",
+     "profit": 0.7299,
+     "clv": 0.0064
     },
     {
      "market": "spread",
@@ -30658,7 +30720,10 @@
      "edge": 0.0776,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Marshall"
+     "pick": "Marshall",
+     "result": "win",
+     "profit": 0.9615,
+     "clv": 0
     },
     {
      "market": "total",
@@ -30671,11 +30736,18 @@
      "edge": 0.0385,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9259,
+     "clv": -2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 88,
+    "awayScore": 75
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373165": {
    "gameId": "373165",
@@ -30708,7 +30780,19 @@
     "sigma": 11.24,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -7.5,
+    "total": 149.5,
+    "homeML": -342,
+    "awayML": 273,
+    "homeSpreadOdds": -113,
+    "awaySpreadOdds": -107,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -30721,7 +30805,10 @@
      "edge": 0.0506,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "James Madison"
+     "pick": "James Madison",
+     "result": "win",
+     "profit": 0.2227,
+     "clv": -0.044
     },
     {
      "market": "spread",
@@ -30734,7 +30821,10 @@
      "edge": 0.0548,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "James Madison"
+     "pick": "James Madison",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     },
     {
      "market": "total",
@@ -30747,11 +30837,18 @@
      "edge": 0.0513,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 71,
+    "awayScore": 66
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373166": {
    "gameId": "373166",
@@ -30784,7 +30881,19 @@
     "sigma": 11.32,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -1.5,
+    "total": 156.5,
+    "homeML": -137,
+    "awayML": 114,
+    "homeSpreadOdds": -119,
+    "awaySpreadOdds": -101,
+    "overOdds": -112,
+    "underOdds": -108
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -30797,7 +30906,10 @@
      "edge": 0.1134,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Georgia Southern"
+     "pick": "Georgia Southern",
+     "result": "loss",
+     "profit": -1,
+     "clv": -0.0144
     },
     {
      "market": "spread",
@@ -30810,7 +30922,10 @@
      "edge": 0.094,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Georgia Southern"
+     "pick": "Georgia Southern",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -30823,11 +30938,18 @@
      "edge": 0.1118,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 77,
+    "awayScore": 90
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373167": {
    "gameId": "373167",
@@ -30860,7 +30982,19 @@
     "sigma": 11.41,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -2.5,
+    "total": 165.5,
+    "homeML": -136,
+    "awayML": 113,
+    "homeSpreadOdds": -104,
+    "awaySpreadOdds": -116,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "spread",
@@ -30873,7 +31007,10 @@
      "edge": 0.1923,
      "role": "underdog",
      "spreadBucket": "0–3.5",
-     "pick": "Charleston Southern"
+     "pick": "Charleston Southern",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     },
     {
      "market": "total",
@@ -30886,11 +31023,18 @@
      "edge": 0.1251,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 91,
+    "awayScore": 86
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373168": {
    "gameId": "373168",
@@ -30923,7 +31067,19 @@
     "sigma": 11.18,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -17.5,
+    "total": 147.5,
+    "homeML": -2200,
+    "awayML": 1280,
+    "homeSpreadOdds": -113,
+    "awaySpreadOdds": -107,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "spread",
@@ -30936,7 +31092,10 @@
      "edge": 0.1115,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "St. Bonaventure"
+     "pick": "St. Bonaventure",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     },
     {
      "market": "total",
@@ -30949,11 +31108,18 @@
      "edge": 0.0977,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": 5
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 77,
+    "awayScore": 60
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373169": {
    "gameId": "373169",
@@ -30986,7 +31152,19 @@
     "sigma": 11.36,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": 1.5,
+    "total": 156.5,
+    "homeML": 106,
+    "awayML": -128,
+    "homeSpreadOdds": -109,
+    "awaySpreadOdds": -111,
+    "overOdds": -110,
+    "underOdds": -110
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -30999,7 +31177,10 @@
      "edge": 0.0202,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Miami (OH)"
+     "pick": "Miami (OH)",
+     "result": "win",
+     "profit": 0.7246,
+     "clv": -0.0174
     },
     {
      "market": "spread",
@@ -31012,7 +31193,10 @@
      "edge": 0.0003,
      "role": "underdog",
      "spreadBucket": "0–3.5",
-     "pick": "Bowling Green"
+     "pick": "Bowling Green",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     },
     {
      "market": "total",
@@ -31025,11 +31209,18 @@
      "edge": 0.0483,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 0
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 83,
+    "awayScore": 86
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373170": {
    "gameId": "373170",
@@ -31062,7 +31253,19 @@
     "sigma": 11.37,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": 5.5,
+    "total": 152.5,
+    "homeML": 177,
+    "awayML": -217,
+    "homeSpreadOdds": -116,
+    "awaySpreadOdds": -104,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31075,7 +31278,10 @@
      "edge": -0.0362,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Ohio"
+     "pick": "Ohio",
+     "result": "win",
+     "profit": 0.5618,
+     "clv": 0.0421
     },
     {
      "market": "spread",
@@ -31088,7 +31294,10 @@
      "edge": 0.0783,
      "role": "underdog",
      "spreadBucket": "4–7.5",
-     "pick": "Ball State"
+     "pick": "Ball State",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -31101,11 +31310,18 @@
      "edge": 0.0754,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 78,
+    "awayScore": 83
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373171": {
    "gameId": "373171",
@@ -31138,7 +31354,19 @@
     "sigma": 11.36,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": 4.5,
+    "total": 144.5,
+    "homeML": 155,
+    "awayML": -189,
+    "homeSpreadOdds": -115,
+    "awaySpreadOdds": -105,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31151,7 +31379,10 @@
      "edge": -0.0056,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Akron"
+     "pick": "Akron",
+     "result": "win",
+     "profit": 0.5747,
+     "clv": 0.0183
     },
     {
      "market": "spread",
@@ -31164,7 +31395,10 @@
      "edge": 0.0347,
      "role": "underdog",
      "spreadBucket": "0–3.5",
-     "pick": "Buffalo"
+     "pick": "Buffalo",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -31177,11 +31411,18 @@
      "edge": 0.1403,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9524,
+     "clv": 3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 73,
+    "awayScore": 85
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373172": {
    "gameId": "373172",
@@ -31214,7 +31455,19 @@
     "sigma": 11.3,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -33.5,
+    "total": 142.5,
+    "homeML": null,
+    "awayML": 6300,
+    "homeSpreadOdds": -113,
+    "awaySpreadOdds": -107,
+    "overOdds": -112,
+    "underOdds": -108
+   },
    "bets": [
     {
      "market": "spread",
@@ -31227,7 +31480,10 @@
      "edge": 0.0261,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Canisius"
+     "pick": "Canisius",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     },
     {
      "market": "total",
@@ -31240,11 +31496,18 @@
      "edge": 0.0939,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9174,
+     "clv": -1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 104,
+    "awayScore": 47
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373173": {
    "gameId": "373173",
@@ -31277,7 +31540,19 @@
     "sigma": 11.29,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -22.5,
+    "total": 155.5,
+    "homeML": -5800,
+    "awayML": 2300,
+    "homeSpreadOdds": -106,
+    "awaySpreadOdds": -114,
+    "overOdds": -107,
+    "underOdds": -114
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31290,7 +31565,10 @@
      "edge": 0.0206,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Florida State"
+     "pick": "Florida State",
+     "result": "win",
+     "profit": 0.0172,
+     "clv": 0
     },
     {
      "market": "spread",
@@ -31303,7 +31581,10 @@
      "edge": 0.0124,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Jacksonville"
+     "pick": "Jacksonville",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 1
     },
     {
      "market": "total",
@@ -31316,11 +31597,18 @@
      "edge": 0.0384,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 84,
+    "awayScore": 71
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373174": {
    "gameId": "373174",
@@ -31353,7 +31641,19 @@
     "sigma": 11.28,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -21.5,
+    "total": 161.5,
+    "homeML": -4000,
+    "awayML": 1900,
+    "homeSpreadOdds": -110,
+    "awaySpreadOdds": -110,
+    "overOdds": -105,
+    "underOdds": -115
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31366,7 +31666,10 @@
      "edge": 0.0066,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Georgetown"
+     "pick": "Georgetown",
+     "result": "win",
+     "profit": 0.0238,
+     "clv": -0.0015
     },
     {
      "market": "spread",
@@ -31379,7 +31682,10 @@
      "edge": 0.0623,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Sacred Heart"
+     "pick": "Sacred Heart",
+     "result": "win",
+     "profit": 0.9009,
+     "clv": 0
     },
     {
      "market": "total",
@@ -31392,11 +31698,18 @@
      "edge": 0.0793,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9346,
+     "clv": 0
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 97,
+    "awayScore": 79
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373175": {
    "gameId": "373175",
@@ -31505,7 +31818,19 @@
     "sigma": 11.26,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -31.5,
+    "total": 142.5,
+    "homeML": null,
+    "awayML": 7700,
+    "homeSpreadOdds": -114,
+    "awaySpreadOdds": -106,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "spread",
@@ -31518,7 +31843,10 @@
      "edge": 0.1684,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Morehead State"
+     "pick": "Morehead State",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     },
     {
      "market": "total",
@@ -31531,11 +31859,18 @@
      "edge": 0.0296,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 82,
+    "awayScore": 41
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373177": {
    "gameId": "373177",
@@ -31568,7 +31903,19 @@
     "sigma": 11.41,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -28.5,
+    "total": 163.5,
+    "homeML": -10000,
+    "awayML": 3900,
+    "homeSpreadOdds": -109,
+    "awaySpreadOdds": -111,
+    "overOdds": -107,
+    "underOdds": -114
+   },
    "bets": [
     {
      "market": "spread",
@@ -31581,7 +31928,10 @@
      "edge": 0.1091,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "West Georgia"
+     "pick": "West Georgia",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 3
     },
     {
      "market": "total",
@@ -31594,11 +31944,18 @@
      "edge": 0.0118,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 90,
+    "awayScore": 71
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373178": {
    "gameId": "373178",
@@ -31631,7 +31988,19 @@
     "sigma": 11.42,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": 7.5,
+    "total": 177.5,
+    "homeML": 279,
+    "awayML": -351,
+    "homeSpreadOdds": -109,
+    "awaySpreadOdds": -111,
+    "overOdds": -105,
+    "underOdds": -115
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31644,7 +32013,10 @@
      "edge": -0.1831,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Alabama"
+     "pick": "Alabama",
+     "result": "win",
+     "profit": 0.2959,
+     "clv": 0.0062
     },
     {
      "market": "spread",
@@ -31657,7 +32029,10 @@
      "edge": 0.1688,
      "role": "underdog",
      "spreadBucket": "4–7.5",
-     "pick": "South Florida"
+     "pick": "South Florida",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -31670,11 +32045,18 @@
      "edge": 0.0289,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 91,
+    "awayScore": 102
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373179": {
    "gameId": "373179",
@@ -31707,7 +32089,19 @@
     "sigma": 11.24,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -22.5,
+    "total": 151.5,
+    "homeML": -5500,
+    "awayML": 2300,
+    "homeSpreadOdds": -107,
+    "awaySpreadOdds": -113,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -31720,7 +32114,10 @@
      "edge": 0.0234,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Butler"
+     "pick": "Butler",
+     "result": "win",
+     "profit": 0.0147,
+     "clv": -0.0031
     },
     {
      "market": "spread",
@@ -31733,7 +32130,10 @@
      "edge": 0.0078,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Butler"
+     "pick": "Butler",
+     "result": "win",
+     "profit": 0.9174,
+     "clv": -2
     },
     {
      "market": "total",
@@ -31746,11 +32146,18 @@
      "edge": 0.1156,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "win",
+     "profit": 0.9174,
+     "clv": 4
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 88,
+    "awayScore": 48
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "373180": {
    "gameId": "373180",
@@ -102927,7 +103334,19 @@
     "sigma": 11.21,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -21.5,
+    "total": 135.5,
+    "homeML": -4900,
+    "awayML": 2100,
+    "homeSpreadOdds": -116,
+    "awaySpreadOdds": -104,
+    "overOdds": -108,
+    "underOdds": -112
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -102940,7 +103359,10 @@
      "edge": 0.013,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Rutgers"
+     "pick": "Rutgers",
+     "result": "win",
+     "profit": 0.0145,
+     "clv": -0.0081
     },
     {
      "market": "spread",
@@ -102953,7 +103375,10 @@
      "edge": 0.0289,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Saint Peter's"
+     "pick": "Saint Peter's",
+     "result": "win",
+     "profit": 0.8621,
+     "clv": 2
     },
     {
      "market": "total",
@@ -102966,11 +103391,18 @@
      "edge": 0.0273,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 85,
+    "awayScore": 67
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375929": {
    "gameId": "375929",
@@ -103142,7 +103574,19 @@
     "sigma": 11.37,
     "modelUpdatedAt": "2026-12-16T05:10:48.453Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -4.5,
+    "total": 137.5,
+    "homeML": -207,
+    "awayML": 170,
+    "homeSpreadOdds": -116,
+    "awaySpreadOdds": -104,
+    "overOdds": -112,
+    "underOdds": -108
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103155,7 +103599,10 @@
      "edge": 0.2485,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "West Florida"
+     "pick": "West Florida",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0.0181
     },
     {
      "market": "spread",
@@ -103168,7 +103615,10 @@
      "edge": 0.2891,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "West Florida"
+     "pick": "West Florida",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103181,11 +103631,18 @@
      "edge": 0.1288,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 57,
+    "awayScore": 58
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375932": {
    "gameId": "375932",
@@ -103218,7 +103675,19 @@
     "sigma": 11.25,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -17.5,
+    "total": 153.5,
+    "homeML": -1880,
+    "awayML": 1160,
+    "homeSpreadOdds": -116,
+    "awaySpreadOdds": -105,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103231,7 +103700,10 @@
      "edge": 0.0263,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Wright State"
+     "pick": "Wright State",
+     "result": "win",
+     "profit": 0.0476,
+     "clv": -0.0046
     },
     {
      "market": "spread",
@@ -103244,7 +103716,10 @@
      "edge": 0.0553,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Wright State"
+     "pick": "Wright State",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103257,11 +103732,18 @@
      "edge": 0.0415,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 6
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 94,
+    "awayScore": 79
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375933": {
    "gameId": "375933",
@@ -103294,7 +103776,19 @@
     "sigma": 11.22,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -29.5,
+    "total": 132.5,
+    "homeML": -10000,
+    "awayML": 3200,
+    "homeSpreadOdds": -103,
+    "awaySpreadOdds": -117,
+    "overOdds": -114,
+    "underOdds": -106
+   },
    "bets": [
     {
      "market": "spread",
@@ -103307,7 +103801,10 @@
      "edge": 0.091,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Northern Arizona"
+     "pick": "Northern Arizona",
+     "result": "win",
+     "profit": 0.8621,
+     "clv": -1
     },
     {
      "market": "total",
@@ -103320,11 +103817,18 @@
      "edge": 0.1711,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.8772,
+     "clv": -4
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 82,
+    "awayScore": 65
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375934": {
    "gameId": "375934",
@@ -103357,7 +103861,19 @@
     "sigma": 11.41,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -16.5,
+    "total": 170.5,
+    "homeML": -1680,
+    "awayML": 1060,
+    "homeSpreadOdds": -107,
+    "awaySpreadOdds": -113,
+    "overOdds": -113,
+    "underOdds": -107
+   },
    "bets": [
     {
      "market": "spread",
@@ -103370,7 +103886,10 @@
      "edge": 0.036,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Florida International"
+     "pick": "Florida International",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103383,11 +103902,18 @@
      "edge": -0.0019,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "win",
+     "profit": 0.8929,
+     "clv": -3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 76,
+    "awayScore": 85
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375935": {
    "gameId": "375935",
@@ -103420,7 +103946,19 @@
     "sigma": 11.33,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -47.5,
+    "total": 161.5,
+    "homeML": null,
+    "awayML": 10000,
+    "homeSpreadOdds": -115,
+    "awaySpreadOdds": -106,
+    "overOdds": -110,
+    "underOdds": -110
+   },
    "bets": [
     {
      "market": "spread",
@@ -103433,7 +103971,10 @@
      "edge": -0.003,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Miami"
+     "pick": "Miami",
+     "result": "win",
+     "profit": 0.885,
+     "clv": 2
     },
     {
      "market": "total",
@@ -103446,11 +103987,18 @@
      "edge": 0.1064,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 119,
+    "awayScore": 56
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375936": {
    "gameId": "375936",
@@ -103483,7 +104031,19 @@
     "sigma": 11.32,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -5.5,
+    "total": 156.5,
+    "homeML": -231,
+    "awayML": 189,
+    "homeSpreadOdds": -112,
+    "awaySpreadOdds": -108,
+    "overOdds": -113,
+    "underOdds": -107
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103496,7 +104056,10 @@
      "edge": 0.0732,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Elon"
+     "pick": "Elon",
+     "result": "win",
+     "profit": 0.4202,
+     "clv": -0.0058
     },
     {
      "market": "spread",
@@ -103509,7 +104072,10 @@
      "edge": 0.0859,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Elon"
+     "pick": "Elon",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103522,11 +104088,18 @@
      "edge": 0.0354,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 90,
+    "awayScore": 85
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375937": {
    "gameId": "375937",
@@ -103635,7 +104208,19 @@
     "sigma": 11.36,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -15.5,
+    "total": 162.5,
+    "homeML": -1340,
+    "awayML": 890,
+    "homeSpreadOdds": -104,
+    "awaySpreadOdds": -116,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103648,7 +104233,10 @@
      "edge": -0.014,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Western Kentucky"
+     "pick": "Western Kentucky",
+     "result": "win",
+     "profit": 0.082,
+     "clv": 0.0063
     },
     {
      "market": "spread",
@@ -103661,7 +104249,10 @@
      "edge": 0.0282,
      "role": "underdog",
      "spreadBucket": "8–14.5",
-     "pick": "Lipscomb"
+     "pick": "Lipscomb",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -103674,11 +104265,18 @@
      "edge": 0.0776,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 97,
+    "awayScore": 81
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375939": {
    "gameId": "375939",
@@ -103787,7 +104385,19 @@
     "sigma": 11.29,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -9.5,
+    "total": 147.5,
+    "homeML": -532,
+    "awayML": 409,
+    "homeSpreadOdds": -116,
+    "awaySpreadOdds": -105,
+    "overOdds": -108,
+    "underOdds": -112
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103800,7 +104410,10 @@
      "edge": -0.0221,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Temple"
+     "pick": "Temple",
+     "result": "win",
+     "profit": 0.2151,
+     "clv": 0.019
     },
     {
      "market": "spread",
@@ -103813,7 +104426,10 @@
      "edge": 0.0434,
      "role": "underdog",
      "spreadBucket": "8–14.5",
-     "pick": "Dartmouth"
+     "pick": "Dartmouth",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103826,11 +104442,18 @@
      "edge": 0.1744,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 81,
+    "awayScore": 66
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375941": {
    "gameId": "375941",
@@ -103863,7 +104486,19 @@
     "sigma": 11.25,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -27.5,
+    "total": 131.5,
+    "homeML": -10000,
+    "awayML": 4100,
+    "homeSpreadOdds": -105,
+    "awaySpreadOdds": -115,
+    "overOdds": -109,
+    "underOdds": -111
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -103876,7 +104511,10 @@
      "edge": -0.0001,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Saint Joseph's"
+     "pick": "Saint Joseph's",
+     "result": "win",
+     "profit": 0.01,
+     "clv": -0.0033
     },
     {
      "market": "spread",
@@ -103889,7 +104527,10 @@
      "edge": 0.1603,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Maryland Eastern Shore"
+     "pick": "Maryland Eastern Shore",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -103902,11 +104543,18 @@
      "edge": 0.0517,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "win",
+     "profit": 0.8929,
+     "clv": 3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 77,
+    "awayScore": 41
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375942": {
    "gameId": "375942",
@@ -103939,7 +104587,19 @@
     "sigma": 11.12,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -14.5,
+    "total": 134.5,
+    "homeML": -1400,
+    "awayML": 920,
+    "homeSpreadOdds": -117,
+    "awaySpreadOdds": -103,
+    "overOdds": -108,
+    "underOdds": -112
+   },
    "bets": [
     {
      "market": "spread",
@@ -103952,7 +104612,10 @@
      "edge": 0.0043,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Northwestern"
+     "pick": "Northwestern",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -103965,11 +104628,18 @@
      "edge": 0.0288,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9346,
+     "clv": 3
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 75,
+    "awayScore": 67
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375943": {
    "gameId": "375943",
@@ -104002,7 +104672,19 @@
     "sigma": 11.32,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -24.5,
+    "total": 160.5,
+    "homeML": -5400,
+    "awayML": 2200,
+    "homeSpreadOdds": -113,
+    "awaySpreadOdds": -107,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -104015,7 +104697,10 @@
      "edge": 0.0072,
      "role": "favorite",
      "spreadBucket": "15+",
-     "pick": "Oklahoma State"
+     "pick": "Oklahoma State",
+     "result": "win",
+     "profit": 0.0143,
+     "clv": -0.0062
     },
     {
      "market": "spread",
@@ -104028,7 +104713,10 @@
      "edge": 0.0994,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "Oral Roberts"
+     "pick": "Oral Roberts",
+     "result": "win",
+     "profit": 0.885,
+     "clv": 0
     },
     {
      "market": "total",
@@ -104041,11 +104729,18 @@
      "edge": 0.0197,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "win",
+     "profit": 0.9009,
+     "clv": -6
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 79,
+    "awayScore": 64
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375944": {
    "gameId": "375944",
@@ -104204,7 +104899,19 @@
     "sigma": 11.26,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -9.5,
+    "total": 149.5,
+    "homeML": -444,
+    "awayML": 347,
+    "homeSpreadOdds": -107,
+    "awaySpreadOdds": -113,
+    "overOdds": -111,
+    "underOdds": -109
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -104217,7 +104924,10 @@
      "edge": -0.0499,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Penn State"
+     "pick": "Penn State",
+     "result": "win",
+     "profit": 0.2907,
+     "clv": 0.041
     },
     {
      "market": "spread",
@@ -104230,7 +104940,10 @@
      "edge": 0.0696,
      "role": "underdog",
      "spreadBucket": "4–7.5",
-     "pick": "UT Martin"
+     "pick": "UT Martin",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     },
     {
      "market": "total",
@@ -104243,11 +104956,18 @@
      "edge": 0.0471,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.885,
+     "clv": 2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 85,
+    "awayScore": 67
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375948": {
    "gameId": "375948",
@@ -104280,7 +105000,19 @@
     "sigma": 11.21,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -11.5,
+    "total": 145.5,
+    "homeML": -640,
+    "awayML": 479,
+    "homeSpreadOdds": -111,
+    "awaySpreadOdds": -109,
+    "overOdds": -107,
+    "underOdds": -113
+   },
    "bets": [
     {
      "market": "spread",
@@ -104293,7 +105025,10 @@
      "edge": 0.2313,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Columbia"
+     "pick": "Columbia",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -104306,11 +105041,18 @@
      "edge": 0.0185,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 89,
+    "awayScore": 77
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375950": {
    "gameId": "375950",
@@ -104343,7 +105085,19 @@
     "sigma": 11.29,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -8.5,
+    "total": 164.5,
+    "homeML": -367,
+    "awayML": 292,
+    "homeSpreadOdds": -104,
+    "awaySpreadOdds": -116,
+    "overOdds": -110,
+    "underOdds": -110
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -104356,7 +105110,10 @@
      "edge": -0.0257,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Queens University"
+     "pick": "Queens University",
+     "result": "win",
+     "profit": 0.2427,
+     "clv": -0.0184
     },
     {
      "market": "spread",
@@ -104369,7 +105126,10 @@
      "edge": 0.0671,
      "role": "underdog",
      "spreadBucket": "8–14.5",
-     "pick": "UNC Asheville"
+     "pick": "UNC Asheville",
+     "result": "loss",
+     "profit": -1,
+     "clv": 1
     },
     {
      "market": "total",
@@ -104382,11 +105142,18 @@
      "edge": 0.2004,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": 2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 76,
+    "awayScore": 58
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375951": {
    "gameId": "375951",
@@ -104419,7 +105186,19 @@
     "sigma": 11.35,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -13.5,
+    "total": 144.5,
+    "homeML": -880,
+    "awayML": 630,
+    "homeSpreadOdds": -104,
+    "awaySpreadOdds": -116,
+    "overOdds": -114,
+    "underOdds": -106
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -104432,7 +105211,10 @@
      "edge": 0.0222,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Chattanooga"
+     "pick": "Chattanooga",
+     "result": "win",
+     "profit": 0.1064,
+     "clv": -0.0068
     },
     {
      "market": "spread",
@@ -104445,7 +105227,10 @@
      "edge": 0.0313,
      "role": "favorite",
      "spreadBucket": "8–14.5",
-     "pick": "Chattanooga"
+     "pick": "Chattanooga",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     },
     {
      "market": "total",
@@ -104458,11 +105243,18 @@
      "edge": 0.1326,
      "role": null,
      "spreadBucket": "8–14.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 74,
+    "awayScore": 63
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375952": {
    "gameId": "375952",
@@ -104495,7 +105287,19 @@
     "sigma": 11.19,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": 1.5,
+    "total": 137.5,
+    "homeML": 112,
+    "awayML": -135,
+    "homeSpreadOdds": -102,
+    "awaySpreadOdds": -119,
+    "overOdds": -106,
+    "underOdds": -114
+   },
    "bets": [
     {
      "market": "spread",
@@ -104508,7 +105312,10 @@
      "edge": 0.0843,
      "role": "underdog",
      "spreadBucket": "0–3.5",
-     "pick": "Southern Indiana"
+     "pick": "Southern Indiana",
+     "result": "win",
+     "profit": 0.9709,
+     "clv": 1
     },
     {
      "market": "total",
@@ -104521,11 +105328,18 @@
      "edge": 0.1234,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 0
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 74,
+    "awayScore": 67
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "375954": {
    "gameId": "375954",
@@ -117784,7 +118598,19 @@
     "sigma": 11.25,
     "modelUpdatedAt": "2026-12-15T08:53:15.956Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-17T03:16:12.834Z",
+    "book": "Draft Kings",
+    "spread": -5.5,
+    "total": 155.5,
+    "homeML": -247,
+    "awayML": 201,
+    "homeSpreadOdds": -111,
+    "awaySpreadOdds": -109,
+    "overOdds": -115,
+    "underOdds": -105
+   },
    "bets": [
     {
      "market": "moneyline",
@@ -117797,7 +118623,10 @@
      "edge": 0.144,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Toledo"
+     "pick": "Toledo",
+     "result": "win",
+     "profit": 0.3937,
+     "clv": -0.0053
     },
     {
      "market": "spread",
@@ -117810,7 +118639,10 @@
      "edge": 0.1525,
      "role": "favorite",
      "spreadBucket": "4–7.5",
-     "pick": "Toledo"
+     "pick": "Toledo",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     },
     {
      "market": "total",
@@ -117823,11 +118655,18 @@
      "edge": 0.0599,
      "role": null,
      "spreadBucket": "4–7.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "win",
+     "profit": 0.9434,
+     "clv": 2
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 84,
+    "awayScore": 83
+   },
+   "settledAt": "2026-12-17T03:16:12.834Z"
   },
   "378255": {
    "gameId": "378255",
@@ -125417,13 +126256,37 @@
    "espnEventId": "401925643",
    "tries": 3
   },
+  "375926": {
+   "day": "2026-12-16",
+   "home": "The Citadel",
+   "away": "Toccoa Falls",
+   "reason": "no-line",
+   "espnEventId": "401926163",
+   "tries": 1
+  },
+  "375928": {
+   "day": "2026-12-16",
+   "home": "Furman",
+   "away": "Tennessee Wesleyan",
+   "reason": "no-line",
+   "espnEventId": "401926115",
+   "tries": 1
+  },
   "375947": {
    "day": "2026-12-16",
    "home": "Rice",
    "away": "College Of Biblical Studies",
    "reason": "no-line",
    "espnEventId": "401921101",
-   "tries": 2
+   "tries": 3
+  },
+  "375949": {
+   "day": "2026-12-16",
+   "home": "UMass Lowell",
+   "away": "Fisher College",
+   "reason": "no-line",
+   "espnEventId": "401923450",
+   "tries": 1
   },
   "377951": {
    "day": "2026-12-09",
@@ -126135,7 +126998,15 @@
    "away": "Ecclesia",
    "reason": "no-line",
    "espnEventId": "401928400",
-   "tries": 2
+   "tries": 3
+  },
+  "378252": {
+   "day": "2026-12-16",
+   "home": "Hampton",
+   "away": "Mid-Atlantic Christian",
+   "reason": "no-line",
+   "espnEventId": "401926828",
+   "tries": 1
   },
   "378253": {
    "day": "2026-12-16",
@@ -126143,7 +127014,7 @@
    "away": "Reinhardt",
    "reason": "no-line",
    "espnEventId": "401926786",
-   "tries": 2
+   "tries": 3
   },
   "378675": {
    "day": "2026-12-09",
@@ -126205,42 +127076,42 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 1570,
-  "finals": 1501,
+  "finals": 1540,
   "entries": 1325,
   "liveCaptured": 1315,
   "backfilled": 10,
-  "settled": 1258,
-  "open": 67,
+  "settled": 1293,
+  "open": 32,
   "void": 0,
-  "withClosing": 1251,
-  "noLine": 243,
+  "withClosing": 1286,
+  "noLine": 247,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 9,
+  "awaitingLine": 4,
   "awaitingResult": 1
  },
  "summary": {
   "live": {
    "overall": {
-    "bets": 3276,
-    "wins": 1850,
-    "losses": 1426,
+    "bets": 3369,
+    "wins": 1900,
+    "losses": 1469,
     "pushes": 0,
-    "open": 169,
+    "open": 76,
     "void": 0,
-    "units": -15.85,
-    "roi": -0.0048,
+    "units": -27.105,
+    "roi": -0.008,
     "roiCI": [
-     -0.0357,
-     0.0261
+     -0.0385,
+     0.0224
     ],
-    "winPct": 0.5647,
+    "winPct": 0.564,
     "winPctCI": [
-     0.5477,
-     0.5816
+     0.5472,
+     0.5806
     ],
-    "breakEvenPct": 0.5689,
-    "avgEdge": 0.0721,
+    "breakEvenPct": 0.5696,
+    "avgEdge": 0.0719,
     "sample": null
    },
    "markets": {
@@ -126249,121 +127120,121 @@
       {
        "key": "all",
        "label": "All bets",
-       "bets": 798,
-       "wins": 548,
-       "losses": 250,
+       "bets": 821,
+       "wins": 569,
+       "losses": 252,
        "pushes": 0,
-       "open": 36,
+       "open": 13,
        "void": 0,
-       "units": -21.363,
-       "roi": -0.0268,
+       "units": -18.003,
+       "roi": -0.0219,
        "roiCI": [
-        -0.0768,
-        0.0233
+        -0.0708,
+        0.027
        ],
-       "winPct": 0.6867,
+       "winPct": 0.6931,
        "winPctCI": [
-        0.6537,
-        0.7179
+        0.6607,
+        0.7236
        ],
-       "breakEvenPct": 0.708,
-       "avgEdge": 0.0299,
+       "breakEvenPct": 0.7107,
+       "avgEdge": 0.0298,
        "sample": null
       },
       {
        "key": "edge2",
        "label": "Edge ≥ 2 pts",
-       "bets": 423,
-       "wins": 269,
-       "losses": 154,
+       "bets": 435,
+       "wins": 279,
+       "losses": 156,
        "pushes": 0,
-       "open": 18,
+       "open": 6,
        "void": 0,
-       "units": 0.683,
-       "roi": 0.0016,
+       "units": 1.717,
+       "roi": 0.0039,
        "roiCI": [
-        -0.0764,
-        0.0796
+        -0.0724,
+        0.0802
        ],
-       "winPct": 0.6359,
+       "winPct": 0.6414,
        "winPctCI": [
-        0.589,
-        0.6804
+        0.5953,
+        0.685
        ],
-       "breakEvenPct": 0.6403,
-       "avgEdge": 0.0865,
+       "breakEvenPct": 0.6438,
+       "avgEdge": 0.0861,
        "sample": null
       },
       {
        "key": "edge5",
        "label": "Edge ≥ 5 pts",
-       "bets": 282,
-       "wins": 160,
-       "losses": 122,
+       "bets": 288,
+       "wins": 164,
+       "losses": 124,
        "pushes": 0,
-       "open": 11,
+       "open": 5,
        "void": 0,
-       "units": -5.138,
-       "roi": -0.0182,
+       "units": -5.371,
+       "roi": -0.0186,
        "roiCI": [
-        -0.1234,
-        0.0869
+        -0.1223,
+        0.085
        ],
-       "winPct": 0.5674,
+       "winPct": 0.5694,
        "winPctCI": [
-        0.509,
-        0.6239
+        0.5117,
+        0.6253
        ],
-       "breakEvenPct": 0.5893,
-       "avgEdge": 0.1121,
+       "breakEvenPct": 0.5912,
+       "avgEdge": 0.1122,
        "sample": null
       },
       {
        "key": "edge10",
        "label": "Edge ≥ 10 pts",
-       "bets": 131,
-       "wins": 75,
-       "losses": 56,
+       "bets": 134,
+       "wins": 76,
+       "losses": 58,
        "pushes": 0,
-       "open": 5,
+       "open": 2,
        "void": 0,
-       "units": 5.67,
-       "roi": 0.0433,
+       "units": 4.064,
+       "roi": 0.0303,
        "roiCI": [
-        -0.1193,
-        0.2059
+        -0.1302,
+        0.1908
        ],
-       "winPct": 0.5725,
+       "winPct": 0.5672,
        "winPctCI": [
-        0.4869,
-        0.654
+        0.4826,
+        0.648
        ],
-       "breakEvenPct": 0.5583,
-       "avgEdge": 0.1551,
+       "breakEvenPct": 0.5605,
+       "avgEdge": 0.1554,
        "sample": null
       },
       {
        "key": "favorite",
        "label": "Picked the favorite",
-       "bets": 689,
-       "wins": 491,
-       "losses": 198,
+       "bets": 712,
+       "wins": 512,
+       "losses": 200,
        "pushes": 0,
-       "open": 35,
+       "open": 12,
        "void": 0,
-       "units": -35.142,
-       "roi": -0.051,
+       "units": -31.782,
+       "roi": -0.0446,
        "roiCI": [
-        -0.0989,
-        -0.0031
+        -0.0913,
+        0.0021
        ],
-       "winPct": 0.7126,
+       "winPct": 0.7191,
        "winPctCI": [
-        0.6777,
-        0.7452
+        0.685,
+        0.7509
        ],
-       "breakEvenPct": 0.7459,
-       "avgEdge": 0.0163,
+       "breakEvenPct": 0.7478,
+       "avgEdge": 0.0166,
        "sample": null
       },
       {
@@ -126393,104 +127264,104 @@
       {
        "key": "spread:0–3.5",
        "label": "Spread 0–3.5",
-       "bets": 312,
-       "wins": 163,
-       "losses": 149,
+       "bets": 316,
+       "wins": 166,
+       "losses": 150,
        "pushes": 0,
-       "open": 8,
+       "open": 4,
        "void": 0,
-       "units": -12.646,
-       "roi": -0.0405,
+       "units": -11.616,
+       "roi": -0.0368,
        "roiCI": [
-        -0.1442,
-        0.0631
+        -0.1395,
+        0.066
        ],
-       "winPct": 0.5224,
+       "winPct": 0.5253,
        "winPctCI": [
-        0.4671,
-        0.5773
+        0.4703,
+        0.5797
        ],
-       "breakEvenPct": 0.5526,
-       "avgEdge": 0.0673,
+       "breakEvenPct": 0.5532,
+       "avgEdge": 0.0672,
        "sample": null
       },
       {
        "key": "spread:4–7.5",
        "label": "Spread 4–7.5",
-       "bets": 220,
-       "wins": 149,
-       "losses": 71,
+       "bets": 227,
+       "wins": 155,
+       "losses": 72,
        "pushes": 0,
-       "open": 10,
+       "open": 3,
        "void": 0,
-       "units": -4.637,
-       "roi": -0.0211,
+       "units": -3.317,
+       "roi": -0.0146,
        "roiCI": [
-        -0.1139,
-        0.0718
+        -0.1054,
+        0.0762
        ],
-       "winPct": 0.6773,
+       "winPct": 0.6828,
        "winPctCI": [
-        0.6129,
-        0.7356
+        0.6197,
+        0.7399
        ],
-       "breakEvenPct": 0.696,
-       "avgEdge": 0.0197,
+       "breakEvenPct": 0.6966,
+       "avgEdge": 0.0201,
        "sample": null
       },
       {
        "key": "spread:8–14.5",
        "label": "Spread 8–14.5",
-       "bets": 152,
-       "wins": 124,
+       "bets": 157,
+       "wins": 129,
        "losses": 28,
        "pushes": 0,
-       "open": 8,
+       "open": 3,
        "void": 0,
-       "units": -5.703,
-       "roi": -0.0375,
+       "units": -4.834,
+       "roi": -0.0308,
        "roiCI": [
-        -0.1111,
-        0.0361
+        -0.1023,
+        0.0407
        ],
-       "winPct": 0.8158,
+       "winPct": 0.8217,
        "winPctCI": [
-        0.7466,
-        0.8694
+        0.7543,
+        0.8736
        ],
-       "breakEvenPct": 0.8498,
-       "avgEdge": -0.0035,
+       "breakEvenPct": 0.85,
+       "avgEdge": -0.0033,
        "sample": null
       },
       {
        "key": "spread:15+",
        "label": "Spread 15+",
-       "bets": 112,
-       "wins": 111,
+       "bets": 119,
+       "wins": 118,
        "losses": 1,
        "pushes": 0,
-       "open": 10,
+       "open": 3,
        "void": 0,
-       "units": 1.919,
-       "roi": 0.0171,
+       "units": 2.061,
+       "roi": 0.0173,
        "roiCI": [
-        -0.0012,
-        0.0354
+        0.0001,
+        0.0345
        ],
-       "winPct": 0.9911,
+       "winPct": 0.9916,
        "winPctCI": [
-        0.9512,
-        0.9984
+        0.9539,
+        0.9985
        ],
-       "breakEvenPct": 0.9744,
-       "avgEdge": -0.0088,
+       "breakEvenPct": 0.9747,
+       "avgEdge": -0.0075,
        "sample": null
       }
      ],
      "clv": {
-      "bets": 792,
+      "bets": 815,
       "avg": -0.002,
-      "beatPct": 0.4078
+      "beatPct": 0.4074
      }
     },
     "spread": {
@@ -126498,248 +127369,248 @@
       {
        "key": "all",
        "label": "All bets",
-       "bets": 1242,
-       "wins": 648,
-       "losses": 594,
+       "bets": 1277,
+       "wins": 661,
+       "losses": 616,
        "pushes": 0,
-       "open": 67,
+       "open": 32,
        "void": 0,
-       "units": -7.061,
-       "roi": -0.0057,
+       "units": -17.287,
+       "roi": -0.0135,
        "roiCI": [
-        -0.0587,
-        0.0473
+        -0.0658,
+        0.0387
        ],
-       "winPct": 0.5217,
+       "winPct": 0.5176,
        "winPctCI": [
-        0.4939,
-        0.5494
+        0.4902,
+        0.5449
        ],
-       "breakEvenPct": 0.5246,
-       "avgEdge": 0.0928,
+       "breakEvenPct": 0.5245,
+       "avgEdge": 0.0924,
        "sample": null
       },
       {
        "key": "edge2",
        "label": "Edge ≥ 2 pts",
-       "bets": 1077,
-       "wins": 569,
-       "losses": 508,
+       "bets": 1107,
+       "wins": 579,
+       "losses": 528,
        "pushes": 0,
-       "open": 58,
+       "open": 28,
        "void": 0,
-       "units": 8.742,
-       "roi": 0.0081,
+       "units": -2.195,
+       "roi": -0.002,
        "roiCI": [
-        -0.0488,
-        0.0651
+        -0.0582,
+        0.0542
        ],
-       "winPct": 0.5283,
+       "winPct": 0.523,
        "winPctCI": [
-        0.4985,
-        0.558
+        0.4936,
+        0.5523
        ],
-       "breakEvenPct": 0.5238,
-       "avgEdge": 0.1057,
+       "breakEvenPct": 0.5237,
+       "avgEdge": 0.1054,
        "sample": null
       },
       {
        "key": "edge5",
        "label": "Edge ≥ 5 pts",
-       "bets": 825,
-       "wins": 435,
-       "losses": 390,
+       "bets": 846,
+       "wins": 441,
+       "losses": 405,
        "pushes": 0,
-       "open": 40,
+       "open": 19,
        "void": 0,
-       "units": 5.89,
-       "roi": 0.0071,
+       "units": -3.62,
+       "roi": -0.0043,
        "roiCI": [
-        -0.058,
-        0.0723
+        -0.0686,
+        0.0601
        ],
-       "winPct": 0.5273,
+       "winPct": 0.5213,
        "winPctCI": [
-        0.4932,
-        0.5611
+        0.4876,
+        0.5548
        ],
        "breakEvenPct": 0.5234,
-       "avgEdge": 0.1275,
+       "avgEdge": 0.1273,
        "sample": null
       },
       {
        "key": "edge10",
        "label": "Edge ≥ 10 pts",
-       "bets": 480,
-       "wins": 251,
-       "losses": 229,
+       "bets": 489,
+       "wins": 252,
+       "losses": 237,
        "pushes": 0,
-       "open": 22,
+       "open": 13,
        "void": 0,
-       "units": -1.209,
-       "roi": -0.0025,
+       "units": -8.3,
+       "roi": -0.017,
        "roiCI": [
-        -0.0879,
-        0.0828
+        -0.1016,
+        0.0676
        ],
-       "winPct": 0.5229,
+       "winPct": 0.5153,
        "winPctCI": [
-        0.4782,
-        0.5672
+        0.4711,
+        0.5593
        ],
-       "breakEvenPct": 0.5239,
-       "avgEdge": 0.1668,
+       "breakEvenPct": 0.5238,
+       "avgEdge": 0.167,
        "sample": null
       },
       {
        "key": "favorite",
        "label": "Picked the favorite",
-       "bets": 482,
-       "wins": 231,
-       "losses": 251,
+       "bets": 496,
+       "wins": 235,
+       "losses": 261,
        "pushes": 0,
-       "open": 26,
+       "open": 12,
        "void": 0,
-       "units": -40.652,
-       "roi": -0.0843,
+       "units": -46.979,
+       "roi": -0.0947,
        "roiCI": [
-        -0.1697,
-        0.001
+        -0.1788,
+        -0.0106
        ],
-       "winPct": 0.4793,
+       "winPct": 0.4738,
        "winPctCI": [
-        0.435,
-        0.5238
+        0.4302,
+        0.5178
        ],
-       "breakEvenPct": 0.5236,
-       "avgEdge": 0.0733,
+       "breakEvenPct": 0.5235,
+       "avgEdge": 0.0737,
        "sample": null
       },
       {
        "key": "underdog",
        "label": "Picked the underdog",
-       "bets": 760,
-       "wins": 417,
-       "losses": 343,
+       "bets": 781,
+       "wins": 426,
+       "losses": 355,
        "pushes": 0,
-       "open": 41,
+       "open": 20,
        "void": 0,
-       "units": 33.591,
-       "roi": 0.0442,
+       "units": 29.692,
+       "roi": 0.038,
        "roiCI": [
-        -0.0232,
-        0.1116
+        -0.0285,
+        0.1045
        ],
-       "winPct": 0.5487,
+       "winPct": 0.5455,
        "winPctCI": [
-        0.5131,
-        0.5837
+        0.5104,
+        0.5801
        ],
        "breakEvenPct": 0.5252,
-       "avgEdge": 0.1051,
+       "avgEdge": 0.1043,
        "sample": null
       },
       {
        "key": "spread:0–3.5",
        "label": "Spread 0–3.5",
-       "bets": 384,
-       "wins": 203,
-       "losses": 181,
+       "bets": 390,
+       "wins": 205,
+       "losses": 185,
        "pushes": 0,
-       "open": 12,
+       "open": 6,
        "void": 0,
-       "units": 2.379,
-       "roi": 0.0062,
+       "units": 0.311,
+       "roi": 0.0008,
        "roiCI": [
-        -0.089,
-        0.1014
+        -0.0938,
+        0.0954
        ],
-       "winPct": 0.5286,
+       "winPct": 0.5256,
        "winPctCI": [
-        0.4787,
-        0.578
+        0.4761,
+        0.5747
        ],
-       "breakEvenPct": 0.5256,
-       "avgEdge": 0.0775,
+       "breakEvenPct": 0.5255,
+       "avgEdge": 0.0776,
        "sample": null
       },
       {
        "key": "spread:4–7.5",
        "label": "Spread 4–7.5",
-       "bets": 295,
-       "wins": 147,
-       "losses": 148,
+       "bets": 302,
+       "wins": 148,
+       "losses": 154,
        "pushes": 0,
-       "open": 13,
+       "open": 6,
        "void": 0,
-       "units": -14.537,
-       "roi": -0.0493,
+       "units": -19.628,
+       "roi": -0.065,
        "roiCI": [
-        -0.1584,
-        0.0598
+        -0.1728,
+        0.0428
        ],
-       "winPct": 0.4983,
+       "winPct": 0.4901,
        "winPctCI": [
-        0.4416,
-        0.555
+        0.4342,
+        0.5462
        ],
-       "breakEvenPct": 0.5242,
-       "avgEdge": 0.0846,
+       "breakEvenPct": 0.524,
+       "avgEdge": 0.0856,
        "sample": null
       },
       {
        "key": "spread:8–14.5",
        "label": "Spread 8–14.5",
-       "bets": 256,
-       "wins": 137,
-       "losses": 119,
+       "bets": 263,
+       "wins": 138,
+       "losses": 125,
        "pushes": 0,
-       "open": 15,
+       "open": 8,
        "void": 0,
-       "units": 4.994,
-       "roi": 0.0195,
+       "units": -0.113,
+       "roi": -0.0004,
        "roiCI": [
-        -0.0972,
-        0.1362
+        -0.1157,
+        0.1148
        ],
-       "winPct": 0.5352,
+       "winPct": 0.5247,
        "winPctCI": [
-        0.474,
-        0.5953
+        0.4644,
+        0.5843
        ],
-       "breakEvenPct": 0.524,
-       "avgEdge": 0.0698,
+       "breakEvenPct": 0.5241,
+       "avgEdge": 0.0697,
        "sample": null
       },
       {
        "key": "spread:15+",
        "label": "Spread 15+",
-       "bets": 307,
-       "wins": 161,
-       "losses": 146,
+       "bets": 322,
+       "wins": 170,
+       "losses": 152,
        "pushes": 0,
-       "open": 27,
+       "open": 12,
        "void": 0,
-       "units": 0.104,
-       "roi": 0.0003,
+       "units": 2.144,
+       "roi": 0.0067,
        "roiCI": [
-        -0.1064,
-        0.1071
+        -0.0975,
+        0.1108
        ],
-       "winPct": 0.5244,
+       "winPct": 0.528,
        "winPctCI": [
-        0.4686,
-        0.5796
+        0.4734,
+        0.5818
        ],
        "breakEvenPct": 0.5242,
-       "avgEdge": 0.1387,
+       "avgEdge": 0.1353,
        "sample": null
       }
      ],
      "clv": {
-      "bets": 1242,
-      "avg": 0.243,
-      "beatPct": 0.3824
+      "bets": 1277,
+      "avg": 0.231,
+      "beatPct": 0.3798
      }
     },
     "total": {
@@ -126747,142 +127618,142 @@
       {
        "key": "all",
        "label": "All bets",
-       "bets": 1236,
-       "wins": 654,
-       "losses": 582,
+       "bets": 1271,
+       "wins": 670,
+       "losses": 601,
        "pushes": 0,
-       "open": 66,
+       "open": 31,
        "void": 0,
-       "units": 12.574,
-       "roi": 0.0102,
+       "units": 8.185,
+       "roi": 0.0064,
        "roiCI": [
-        -0.043,
-        0.0633
+        -0.046,
+        0.0589
        ],
-       "winPct": 0.5291,
+       "winPct": 0.5271,
        "winPctCI": [
-        0.5013,
-        0.5568
+        0.4997,
+        0.5545
        ],
        "breakEvenPct": 0.5237,
-       "avgEdge": 0.0785,
+       "avgEdge": 0.0784,
        "sample": null
       },
       {
        "key": "edge2",
        "label": "Edge ≥ 2 pts",
-       "bets": 1061,
-       "wins": 560,
-       "losses": 501,
+       "bets": 1092,
+       "wins": 574,
+       "losses": 518,
        "pushes": 0,
-       "open": 60,
+       "open": 29,
        "void": 0,
-       "units": 8.987,
-       "roi": 0.0085,
+       "units": 4.804,
+       "roi": 0.0044,
        "roiCI": [
-        -0.049,
-        0.0659
+        -0.0522,
+        0.061
        ],
-       "winPct": 0.5278,
+       "winPct": 0.5256,
        "winPctCI": [
-        0.4977,
-        0.5577
+        0.496,
+        0.5551
        ],
        "breakEvenPct": 0.5232,
-       "avgEdge": 0.0897,
+       "avgEdge": 0.0895,
        "sample": null
       },
       {
        "key": "edge5",
        "label": "Edge ≥ 5 pts",
-       "bets": 771,
-       "wins": 403,
-       "losses": 368,
+       "bets": 791,
+       "wins": 411,
+       "losses": 380,
        "pushes": 0,
-       "open": 42,
+       "open": 22,
        "void": 0,
-       "units": -0.98,
-       "roi": -0.0013,
+       "units": -5.635,
+       "roi": -0.0071,
        "roiCI": [
-        -0.0687,
-        0.0662
+        -0.0737,
+        0.0595
        ],
-       "winPct": 0.5227,
+       "winPct": 0.5196,
        "winPctCI": [
-        0.4874,
-        0.5578
+        0.4848,
+        0.5542
        ],
-       "breakEvenPct": 0.5232,
+       "breakEvenPct": 0.5231,
        "avgEdge": 0.1105,
        "sample": null
       },
       {
        "key": "edge10",
        "label": "Edge ≥ 10 pts",
-       "bets": 376,
-       "wins": 196,
-       "losses": 180,
+       "bets": 387,
+       "wins": 200,
+       "losses": 187,
        "pushes": 0,
-       "open": 19,
+       "open": 8,
        "void": 0,
-       "units": -1.55,
-       "roi": -0.0041,
+       "units": -4.893,
+       "roi": -0.0126,
        "roiCI": [
-        -0.1007,
-        0.0925
+        -0.1079,
+        0.0826
        ],
-       "winPct": 0.5213,
+       "winPct": 0.5168,
        "winPctCI": [
-        0.4708,
-        0.5713
+        0.4671,
+        0.5662
        ],
-       "breakEvenPct": 0.5234,
-       "avgEdge": 0.1488,
+       "breakEvenPct": 0.5233,
+       "avgEdge": 0.1485,
        "sample": null
       },
       {
        "key": "over",
        "label": "Over",
-       "bets": 811,
-       "wins": 423,
-       "losses": 388,
+       "bets": 833,
+       "wins": 435,
+       "losses": 398,
        "pushes": 0,
-       "open": 44,
+       "open": 22,
        "void": 0,
-       "units": -3.526,
-       "roi": -0.0043,
+       "units": -2.519,
+       "roi": -0.003,
        "roiCI": [
-        -0.07,
-        0.0613
+        -0.0678,
+        0.0618
        ],
-       "winPct": 0.5216,
+       "winPct": 0.5222,
        "winPctCI": [
-        0.4872,
-        0.5558
+        0.4883,
+        0.556
        ],
-       "breakEvenPct": 0.5237,
-       "avgEdge": 0.0893,
+       "breakEvenPct": 0.5236,
+       "avgEdge": 0.0892,
        "sample": null
       },
       {
        "key": "under",
        "label": "Under",
-       "bets": 425,
-       "wins": 231,
-       "losses": 194,
+       "bets": 438,
+       "wins": 235,
+       "losses": 203,
        "pushes": 0,
-       "open": 22,
+       "open": 9,
        "void": 0,
-       "units": 16.1,
-       "roi": 0.0379,
+       "units": 10.704,
+       "roi": 0.0244,
        "roiCI": [
-        -0.0527,
-        0.1284
+        -0.0649,
+        0.1137
        ],
-       "winPct": 0.5435,
+       "winPct": 0.5365,
        "winPctCI": [
-        0.496,
-        0.5903
+        0.4897,
+        0.5827
        ],
        "breakEvenPct": 0.5237,
        "avgEdge": 0.0579,
@@ -126891,104 +127762,104 @@
       {
        "key": "spread:0–3.5",
        "label": "Spread 0–3.5",
-       "bets": 383,
-       "wins": 216,
-       "losses": 167,
+       "bets": 389,
+       "wins": 220,
+       "losses": 169,
        "pushes": 0,
-       "open": 12,
+       "open": 6,
        "void": 0,
-       "units": 29.18,
-       "roi": 0.0762,
+       "units": 30.877,
+       "roi": 0.0794,
        "roiCI": [
-        -0.0187,
-        0.1711
+        -0.0148,
+        0.1735
        ],
-       "winPct": 0.564,
+       "winPct": 0.5656,
        "winPctCI": [
-        0.5139,
-        0.6128
+        0.5159,
+        0.6139
        ],
-       "breakEvenPct": 0.5235,
-       "avgEdge": 0.0791,
+       "breakEvenPct": 0.5234,
+       "avgEdge": 0.0794,
        "sample": null
       },
       {
        "key": "spread:4–7.5",
        "label": "Spread 4–7.5",
-       "bets": 294,
-       "wins": 151,
-       "losses": 143,
+       "bets": 301,
+       "wins": 154,
+       "losses": 147,
        "pushes": 0,
-       "open": 13,
+       "open": 6,
        "void": 0,
-       "units": -5.577,
-       "roi": -0.019,
+       "units": -6.839,
+       "roi": -0.0227,
        "roiCI": [
-        -0.1283,
-        0.0904
+        -0.1308,
+        0.0853
        ],
-       "winPct": 0.5136,
+       "winPct": 0.5116,
        "winPctCI": [
-        0.4567,
-        0.5702
+        0.4554,
+        0.5676
        ],
        "breakEvenPct": 0.524,
-       "avgEdge": 0.0796,
+       "avgEdge": 0.0792,
        "sample": null
       },
       {
        "key": "spread:8–14.5",
        "label": "Spread 8–14.5",
-       "bets": 255,
+       "bets": 262,
        "wins": 129,
-       "losses": 126,
+       "losses": 133,
        "pushes": 0,
-       "open": 15,
+       "open": 8,
        "void": 0,
-       "units": -8.725,
-       "roi": -0.0342,
+       "units": -15.725,
+       "roi": -0.06,
        "roiCI": [
-        -0.1516,
-        0.0832
+        -0.1758,
+        0.0558
        ],
-       "winPct": 0.5059,
+       "winPct": 0.4924,
        "winPctCI": [
-        0.4449,
-        0.5667
+        0.4324,
+        0.5526
        ],
-       "breakEvenPct": 0.5237,
-       "avgEdge": 0.0796,
+       "breakEvenPct": 0.5236,
+       "avgEdge": 0.0802,
        "sample": null
       },
       {
        "key": "spread:15+",
        "label": "Spread 15+",
-       "bets": 300,
-       "wins": 156,
-       "losses": 144,
+       "bets": 315,
+       "wins": 165,
+       "losses": 150,
        "pushes": 0,
-       "open": 26,
+       "open": 11,
        "void": 0,
-       "units": -2.091,
-       "roi": -0.007,
+       "units": 0.086,
+       "roi": 0.0003,
        "roiCI": [
-        -0.1151,
-        0.1012
+        -0.1052,
+        0.1058
        ],
-       "winPct": 0.52,
+       "winPct": 0.5238,
        "winPctCI": [
-        0.4636,
-        0.5759
+        0.4687,
+        0.5783
        ],
-       "breakEvenPct": 0.5235,
-       "avgEdge": 0.0755,
+       "breakEvenPct": 0.5236,
+       "avgEdge": 0.0748,
        "sample": null
       }
      ],
      "clv": {
-      "bets": 1236,
-      "avg": 0.047,
-      "beatPct": 0.407
+      "bets": 1271,
+      "avg": 0.033,
+      "beatPct": 0.4052
      }
     }
    }
@@ -127737,5 +128608,5 @@
    }
   }
  },
- "updatedAt": "2026-12-16T23:03:30.893Z"
+ "updatedAt": "2026-12-17T03:16:12.834Z"
 }
