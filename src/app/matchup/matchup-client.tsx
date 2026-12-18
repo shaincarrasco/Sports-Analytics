@@ -18,6 +18,7 @@ import type { InjuryFile, Meta, Player, PlayerTable, ProfileKey, TeamSummary } f
 import TeamCombobox from "./team-combobox";
 import MarginChart from "./margin-chart";
 import MatchupBreakdown from "../games/breakdown/matchup-breakdown";
+import CommonOpponents from "@/components/common-opponents";
 
 type Site = "a" | "n" | "b";
 const Z80 = 1.2816;
@@ -93,6 +94,8 @@ export default function MatchupClient() {
         </div>
       </section>
       </div>
+
+      <CommonOpponents aSlug={a.slug} bSlug={b.slug} aColor={A_COLOR} bColor={B_COLOR} />
 
       <KeyPlayers a={a} b={b} table={players.data} status={players.status} error={players.error} retry={players.retry} />
 
