@@ -1,0 +1,15 @@
+export type LeagueKind = "games" | "outright";
+export type League = { id: string; name: string; series: number; group: string; kind: LeagueKind; espn: string | null; ordering: "home" | "away" };
+export const ESPN_PATHS: Record<string, string>;
+export const FEATURED: string[];
+export const GROUPS: string[];
+export const LEAGUES: League[];
+export const GAME_LEAGUES: League[];
+export function groupOf(id: string): string;
+export function leagueOf(id: string): League | null;
+export function leagueBySeries(series: number | string): League | null;
+export function leagueOfSlug(slug: string | null | undefined): League | null;
+export function grouped(leagues?: League[]): [string, League[]][];
+export function searchLeagues(q: string, leagues?: League[]): League[];
+export function espnScoreboardUrl(id: string, day: string): string | null;
+export function leagueShort(id: string): string;

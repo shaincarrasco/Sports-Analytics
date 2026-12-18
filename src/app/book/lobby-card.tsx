@@ -4,9 +4,10 @@
 // tournament. The names open the game page; a price opens the bet slip on that side.
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ChevronRight } from "lucide-react";
-import { MAX_PRICE, MIN_PRICE, type MyBet } from "@/lib/paper-wallet";
+import { MAX_PRICE, MIN_PRICE, sideName, type MyBet } from "@/lib/paper-wallet";
 import { americanText } from "@/lib/bot-bets";
-import { botHolding, gameHref, type BookGame, type BookSide, type Prices } from "@/lib/book-data";
+import { botHolding, gameHref, type BookGame, type PickSide, type Prices } from "@/lib/book-data";
+import { awayFirst } from "@/lib/book-leagues";
 import { SportTag, chance, clock, money, when } from "@/app/bot/shared";
 import type { Market } from "./lobby-prices";
 
@@ -14,7 +15,7 @@ export type CardProps = {
   g: BookGame; live: boolean; now: number; dated: boolean;
   prices: Prices | undefined; prev: Prices | undefined; market: Market | undefined;
   score: { home: number; away: number; text: string } | null;
-  mine: MyBet[]; picked: BookSide | null; onPick: (s: BookSide) => void;
+  mine: MyBet[]; picked: PickSide | null; onPick: (s: PickSide) => void;
   observe: (el: HTMLElement | null) => void;
 };
 
@@ -32,13 +33,18 @@ function startText(g: BookGame, live: boolean, now: number, dated: boolean) {
 export default function LobbyCard({ g, live, now, dated, prices, prev, market, score, mine, picked, onPick, observe }: CardProps) {
   const hold = botHolding(g);
   const tennis = g.sport === "tennis";
-  // "Away at Home" reads top to bottom; a tennis match has no home side and reads in the bot's order ("A vs B").
-  const sides: BookSide[] = tennis ? ["home", "away"] : ["away", "home"];
+  // "Away at Home" reads top to bottom in US leagues; elsewhere, and in tennis, the home side (or first player) comes first.
+  // A 3-way game (soccer) gets the draw between the two sides, the way books list 1 X 2.
+  const two: PickSide[] = awayFirst(g.sport) ? ["away", "home"] : ["home", "away"];
+  const sides: PickSide[] = g.drawToken ? [two[0], "draw", two[1]] : two;
+  const nameOf = (s: PickSide) => sideName(s, g);
   const myUsd = mine.reduce((s, b) => s + b.cost, 0);
   const mySides = [...new Set(mine.map(b => b.side))];
   const botText = hold.placed > 0 ? `Bot ${money(hold.placed)}${hold.sides.length === 1 ? ` on ${g[hold.sides[0]]}` : " both sides"}` : hold.waiting > 0 ? `Bot bid ${money(hold.waiting)} waiting` : null;
-  const fairOf = (s: BookSide) => (g.fair == null ? null : s === "home" ? g.fair : 1 - g.fair);
+  const fairOf = (s: PickSide) => (g.fair == null || s === "draw" ? null : s === "home" ? g.fair : 1 - g.fair);
   const st = startText(g, live, now, dated);
+  // The bot's column only where the bot has a number: games from leagues it doesn't watch have none.
+  const botCol = g.fair != null;
   const srcs = SOURCE_NAMES.filter(([k]) => g.sources[k] != null && k !== "pm");
   return (
     <article ref={observe} data-slug={g.slug} data-testid="book-card" className="deck flex min-w-0 flex-col p-0" aria-label={g.label}>
@@ -49,24 +55,25 @@ export default function LobbyCard({ g, live, now, dated, prices, prev, market, s
         {tennis && (g.tournament || g.level || g.tour) && <span className="truncate">{[g.tournament, g.level, g.tour].filter(Boolean).join(" · ")}</span>}
         <span className="ml-auto flex min-w-0 flex-wrap justify-end gap-1.5">
           {botText && <span className="max-w-full truncate rounded-full border border-line2 px-2 py-px text-[11px] font-semibold text-ink tnum" title="The paper bot's money on this game">{botText}</span>}
-          {mine.length > 0 && <span className="max-w-full truncate rounded-full bg-bulb/15 px-2 py-px text-[11px] font-semibold text-bulb-ink tnum" title="Your paper bets on this game">You {money(myUsd)}{mySides.length === 1 ? ` on ${g[mySides[0]]}` : ""}</span>}
+          {mine.length > 0 && <span className="max-w-full truncate rounded-full bg-bulb/15 px-2 py-px text-[11px] font-semibold text-bulb-ink tnum" title="Your paper bets on this game">You {money(myUsd)}{mySides.length === 1 ? ` on ${nameOf(mySides[0])}` : ""}</span>}
         </span>
       </header>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2.5 gap-y-1.5 px-3.5 pb-3 pt-2">
-        <span aria-hidden /><span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span><span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
+      <div className={`grid items-center gap-x-2.5 gap-y-1.5 px-3.5 pb-3 pt-2 ${botCol ? "grid-cols-[minmax(0,1fr)_auto_auto]" : "grid-cols-[minmax(0,1fr)_auto]"}`}>
+        <span aria-hidden />{botCol && <span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span>}<span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
         {sides.map((s, i) => {
-          const cur = prices?.[s].ask ?? null, fallback = g.ask?.[s] ?? null, p = cur ?? fallback, stale = cur == null && fallback != null;
-          const was = prev?.[s].ask ?? null, move = cur != null && was != null && cur !== was ? (cur > was ? "up" : "down") : null;
+          const cur = prices?.[s]?.ask ?? null, fallback = s === "draw" ? null : g.ask?.[s] ?? null, p = cur ?? fallback, stale = cur == null && fallback != null;
+          const was = prev?.[s]?.ask ?? null, move = cur != null && was != null && cur !== was ? (cur > was ? "up" : "down") : null;
           const fair = fairOf(s), off = market === null || p == null || p < MIN_PRICE || p > MAX_PRICE;
-          const sc = score ? (s === "home" ? score.home : score.away) : null;
+          const sc = score && s !== "draw" ? (s === "home" ? score.home : score.away) : null;
           return [
+            s === "draw" ? <span key={`${s}n`} className="py-1 text-[15px] font-semibold text-mute">Draw</span> : (
             <Link key={`${s}n`} href={gameHref(g.slug)} className="link flex min-w-0 items-center gap-2 py-1" tabIndex={i ? -1 : 0} aria-label={i ? undefined : `${g.label}: game page`}>
               <span className="truncate font-display text-[18px] font-bold leading-tight tracking-[0.01em]">{g[s]}</span>
-              {sc != null && <span className="dots ml-auto text-[17px]" aria-label={`${sc} points`}>{sc}</span>}
-            </Link>,
-            <span key={`${s}f`} className="w-10 text-right text-[12.5px] text-mute tnum" title="The bot's fair chance">{fair == null ? "—" : chance(fair)}</span>,
+              {sc != null && <span className="dots ml-auto text-[17px]" aria-label={`Score ${sc}`}>{sc}</span>}
+            </Link>),
+            botCol ? <span key={`${s}f`} className="w-10 text-right text-[12.5px] text-mute tnum" title="The bot's fair chance">{fair == null ? "—" : chance(fair)}</span> : null,
             <button key={`${s}b`} type="button" disabled={off} aria-pressed={picked === s} onClick={() => onPick(s)}
-              aria-label={off ? `${g[s]}: no price` : `Bet on ${g[s]} at ${Math.round(p! * 100)} cents, ${americanText(p!)}`}
+              aria-label={off ? `${nameOf(s)}: no price` : `Bet on ${s === "draw" ? "a draw" : g[s]} at ${Math.round(p! * 100)} cents, ${americanText(p!)}`}
               className={`flex h-12 w-[104px] items-center justify-between gap-1 rounded-[10px] border px-2.5 tnum transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${picked === s ? "border-bulb bg-bulb/15" : "border-line2 bg-deck2 hover:border-mute"}`}
               title={stale ? "The bot's last look; the live price is loading" : undefined}>
               {off ? <span className="w-full text-center text-[13px] text-mute">—</span> : (

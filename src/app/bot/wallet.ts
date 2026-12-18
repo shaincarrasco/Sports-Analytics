@@ -88,13 +88,13 @@ export async function fetchMarkets(slugs: string[], signal?: AbortSignal): Promi
  * Polymarket's payout for each game among these open bets that is due (started more than SETTLE_AFTER ago) and paid:
  * at most 25 games a look, read in batches of 20 through the pacer. A batch that fails is simply tried next time.
  */
-export async function duePayouts(bets: MyBet[], now: number, signal?: AbortSignal): Promise<Map<string, [number, number]>> {
-  const pays = new Map<string, [number, number]>();
+export async function duePayouts(bets: MyBet[], now: number, signal?: AbortSignal): Promise<Map<string, { pay: number[]; tokens: string[] }>> {
+  const pays = new Map<string, { pay: number[]; tokens: string[] }>();
   const slugs = [...new Set(bets.filter(b => b.status === "open" && now - Date.parse(b.start) > SETTLE_AFTER).map(b => b.slug))].slice(0, 25);
   for (let i = 0; i < slugs.length; i += 20) {
     try {
       const m = await fetchMarkets(slugs.slice(i, i + 20), signal);
-      for (const [slug, ev] of m) { const p = payoutOf(ev); if (p) pays.set(slug, p); }
+      for (const [slug, ev] of m) { const p = payoutOf(ev); if (p && ev) pays.set(slug, { pay: p, tokens: [...ev.tokens, ...(ev.draw ? [ev.draw.token] : [])] }); }
     } catch (e) { if ((e as Error)?.name === "AbortError") throw e; /* try again next time */ }
   }
   return pays;
@@ -126,7 +126,7 @@ export function useSettler(wallet: Wallet | null, update: (f: (w: Wallet) => Wal
         try {
           // The open bets due now, read fresh: a game may have come due since the last render.
           const pays = await duePayouts(readStored().bets, Date.now(), ctl.signal);
-          if (pays.size && !ctl.signal.aborted) update(w => ({ ...w, bets: w.bets.map(b => (b.status === "open" && pays.has(b.slug) ? settleBet(b, pays.get(b.slug)!, Date.now()) : b)) }));
+          if (pays.size && !ctl.signal.aborted) update(w => ({ ...w, bets: w.bets.map(b => (b.status === "open" && pays.has(b.slug) ? settleBet(b, pays.get(b.slug)!.pay, Date.now(), pays.get(b.slug)!.tokens) : b)) }));
         } catch { /* aborted: the page moved on */ } finally { settling = false; }
       }
       if (!ctl.signal.aborted) timer = setTimeout(tick, SETTLE_MS);

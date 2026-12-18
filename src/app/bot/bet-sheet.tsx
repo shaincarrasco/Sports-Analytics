@@ -9,7 +9,9 @@ import { Check, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { PmBook, PmEvent } from "../../../scripts/lib/polymarket.mjs";
-import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, outcomeIdx, type MyBet, type Quote, type Side } from "@/lib/paper-wallet";
+import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, outcomeIdx, type MyBet, type Quote } from "@/lib/paper-wallet";
+/** The bot page bets on the bot's two-sided games only (no draws). */
+type Side = "home" | "away";
 import { fetchBook, fetchMarket } from "./wallet";
 import { SportTag, cents, chance, clock, football, money, signedMoney, type Betable } from "./shared";
 

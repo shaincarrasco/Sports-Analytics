@@ -5,6 +5,9 @@ graphs and charts for every game at hand. Paper only, as everywhere: no wallet, 
 
 Build on the D1 Hoops site (root Next app, base path `/Sports-Analytics/d1-hoops`), which already hosts `/bot/`.
 
+Since 2026-12-18 the board covers every league Polymarket lists, not only the bot's games: see docs/BLOCKS.md, "Any-sport
+betting". Games from leagues the bot doesn't watch have prices and the slip but no bot column, plan or score.
+
 ## Routes
 
 - **`/book/` — the lobby.** Sport tabs (All, CBB, WCBB, CFB, NFL, Tennis when present). Sections: Live now, Starting soon

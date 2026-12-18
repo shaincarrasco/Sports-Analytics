@@ -7,10 +7,42 @@ export const CBB_SERIES = 10470;
 export const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 const parse = (s, f) => { try { return JSON.parse(s); } catch { return f; } };
 
+/**
+ * A soccer-style game's three "moneyline" markets (Polymarket lists "Will A win?", "Will it end in a draw?" and "Will B
+ * win?" as three Yes/No markets) → the two team markets in Polymarket's order and the draw. Null unless exactly that shape.
+ * Since 2026-12-18 (docs/BLOCKS.md, "Any-sport betting"). Each side's price and token are its market's "Yes".
+ */
+export function threeWay(e) {
+  const mls = (e.markets ?? []).filter(m => m.sportsMarketType === "moneyline");
+  if (mls.length !== 3) return null;
+  const legs = mls.map(m => {
+    const outs = parse(m.outcomes, []), toks = parse(m.clobTokenIds, []), px = parse(m.outcomePrices, []).map(Number);
+    if (outs.length !== 2 || toks.length !== 2 || !/^yes$/i.test(outs[0])) return null;
+    const title = String(m.groupItemTitle ?? "").trim();
+    const draw = /^draw\b/i.test(title) || /end in a draw/i.test(m.question ?? "");
+    return { name: draw ? "Draw" : title || String(m.question ?? "").replace(/^Will\s+|\s+win.*$/gi, ""), token: String(toks[0]), price: Number.isFinite(px[0]) ? px[0] : NaN, closed: !!m.closed, draw, m };
+  });
+  if (legs.some(l => !l || !l.name)) return null;
+  const draws = legs.filter(l => l.draw), teams = legs.filter(l => !l.draw);
+  return draws.length === 1 && teams.length === 2 ? { teams, draw: draws[0] } : null;
+}
+
 /** One Gamma event → the parts we use, or null when it is not a single game with a moneyline. */
 export function compactEvent(e) {
-  const ml = (e.markets ?? []).find(m => m.sportsMarketType === "moneyline");
-  if (!ml || !e.startTime) return null;
+  if (!e?.startTime) return null;
+  const ml = (e.markets ?? []).find(m => m.sportsMarketType === "moneyline" && parse(m.outcomes, []).length === 2 && !/^yes$/i.test(parse(m.outcomes, [])[0] ?? ""));
+  if (!ml) {
+    // A 3-way game (soccer and other sports with a draw): the two team "Yes" tokens stand in teams/tokens/prices, and the
+    // draw rides alongside. A team's Yes does not pay on a draw, so the two prices do NOT add up to 1: anything that
+    // treats the sides as complements (the paper bot's engine) must skip events with a draw (openGames does by default).
+    const t = threeWay(e);
+    if (!t) return null;
+    const m0 = t.teams[0].m;
+    return { slug: e.slug, start: e.startTime, live: e.live === true, ended: e.ended === true || !!e.finishedTimestamp, closed: t.teams.every(x => x.closed) && t.draw.closed,
+      teams: t.teams.map(x => x.name), tokens: t.teams.map(x => x.token), prices: t.teams.map(x => x.price),
+      draw: { token: t.draw.token, price: t.draw.price },
+      minShares: Number(m0.orderMinSize ?? 5), feeRate: m0.feesEnabled ? Number(m0.feeSchedule?.rate ?? 0.05) : 0, accepting: t.teams.every(x => x.m.acceptingOrders !== false), spreads: [], totals: [] };
+  }
   const teams = parse(ml.outcomes, []), tokens = parse(ml.clobTokenIds, []);
   if (teams.length !== 2 || tokens.length !== 2) return null;
   const spreads = [], totals = [];
@@ -27,7 +59,7 @@ export function compactEvent(e) {
       if (line != null && /^over$/i.test(outs[0])) totals.push({ line: Number(line), tokens: toks });
     }
   }
-  return { slug: e.slug, start: e.startTime, live: e.live === true, ended: e.ended === true || !!e.finishedTimestamp, closed: !!ml.closed, teams, tokens, prices: parse(ml.outcomePrices, []).map(Number), minShares: Number(ml.orderMinSize ?? 5), feeRate: ml.feesEnabled ? Number(ml.feeSchedule?.rate ?? 0.05) : 0, accepting: ml.acceptingOrders !== false, spreads, totals };
+  return { slug: e.slug, start: e.startTime, live: e.live === true, ended: e.ended === true || !!e.finishedTimestamp, closed: !!ml.closed, teams, tokens, prices: parse(ml.outcomePrices, []).map(Number), minShares: Number(ml.orderMinSize ?? 5), feeRate: ml.feesEnabled ? Number(ml.feeSchedule?.rate ?? 0.05) : 0, accepting: ml.acceptingOrders !== false, draw: null, spreads, totals };
 }
 
 /** Best bid/ask and dollars resting within 3 cents of each touch, from a CLOB book (levels arrive in any order). */
@@ -62,12 +94,15 @@ export async function getJson(url, { body = null, timeout = 20000, tries = 3 } =
   }
 }
 
-/** Open games that start before `until` (ms), soonest first. `series` picks the sport (men's college basketball by default). */
-export async function openGames(until, series = CBB_SERIES) {
+/**
+ * Open games that start before `until` (ms), soonest first. `series` picks the sport (men's college basketball by default).
+ * Games with a draw (3-way) are left out unless `draws` is set: the paper bot's engine prices two complementary sides.
+ */
+export async function openGames(until, series = CBB_SERIES, { draws = false } = {}) {
   const out = [];
   for (let offset = 0; offset < 600; offset += 50) {
     const page = await getJson(`${GAMMA}/events?series_id=${series}&closed=false&limit=50&offset=${offset}&order=startTime&ascending=true`);
-    for (const e of page) { const g = compactEvent(e); if (g && Date.parse(g.start) <= until) out.push(g); }
+    for (const e of page) { const g = compactEvent(e); if (g && (draws || !g.draw) && Date.parse(g.start) <= until) out.push(g); }
     if (page.length < 50 || Date.parse(page.at(-1).startTime) > until) break;
   }
   return out;
@@ -89,9 +124,20 @@ export async function settlement(slug) {
   return payoutOf(e && compactEvent(e));
 }
 
-/** The same from an event already in hand (compactEvent's result), so the site can settle a visitor's bets in the browser. */
+/**
+ * The same from an event already in hand (compactEvent's result), so the site can settle a visitor's bets in the browser.
+ * Two-way: [outcome 0, outcome 1]. Three-way: [team 0, team 1, draw], each its own Yes market paying 1, 0, or 0.5 when
+ * Polymarket voids it; null until all three are settled and exactly one side has won (or all are void).
+ */
 export function payoutOf(g) {
   if (!g?.closed || g.prices.length !== 2) return null;
+  const settled = p => (p > 0.99 || p < 0.01 || Math.abs(p - 0.5) < 0.005 ? Math.round(p * 2) / 2 : null);
+  if (g.draw) {
+    const pays = [...g.prices, g.draw.price].map(settled);
+    if (pays.some(p => p == null)) return null;
+    const wins = pays.filter(p => p === 1).length, voids = pays.filter(p => p === 0.5).length;
+    return (wins === 1 && voids === 0) || voids === 3 ? pays : null;
+  }
   const [a, b] = g.prices;
   if (Math.abs(a + b - 1) > 0.01) return null;
   return a > 0.99 || a < 0.01 || Math.abs(a - 0.5) < 0.005 ? [Math.round(a * 2) / 2, Math.round(b * 2) / 2] : null;

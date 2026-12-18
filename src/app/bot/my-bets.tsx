@@ -6,7 +6,9 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { type SportKey } from "../../../bot/sports.mjs";
-import { freshWallet, outcomeIdx, profitPoints, sellBet, sellQuote, summarize, type MyBet, type Sale, type Wallet } from "@/lib/paper-wallet";
+import { matchLabel } from "@/lib/book-leagues";
+import { leagueOf } from "../../../scripts/lib/leagues.mjs";
+import { betToken, freshWallet, profitPoints, sellBet, sellQuote, summarize, type MyBet, type Sale, type Wallet } from "@/lib/paper-wallet";
 import { ProfitLines } from "./charts";
 import { fetchBook, fetchMarket } from "./wallet";
 import { SportTag, cents, chance, clock, gameLine, money, pct, signedMoney, tone, useScores, when, type Betable, type HistoryRow, type OnNow, type Plan } from "./shared";
@@ -97,16 +99,16 @@ function OpenBets({ bets, update }: { bets: MyBet[]; update: Props["update"] }) 
     <ul className="grid items-start gap-3 lg:grid-cols-2">
       {bets.map(b => {
         const sc = b.espnId ? scores.get(`${b.sport}:${b.espnId}`) ?? null : null;
-        const ahead = sc && sc.state !== "pre" ? (b.side === "home" ? sc.hs - sc.as : sc.as - sc.hs) : null;
+        const ahead = sc && sc.state !== "pre" && b.side !== "draw" ? (b.side === "home" ? sc.hs - sc.as : sc.as - sc.hs) : null;
         return (
           <li key={b.id} className="deck p-4" data-testid="my-open-bet">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <b className="text-[15px]"><SportTag sport={b.sport as SportKey} />{b.team}</b>
               <span className="text-[12.5px] text-mute tnum">{money(b.cost)} at {cents(b.price)}{b.live ? " · during the game" : ""}</span>
             </div>
-            <p className="mt-1 text-[12.5px] text-mute tnum">{b.away} at {b.home} · {gameLine({ ...b, sport: b.sport as SportKey }, sc)}</p>
+            <p className="mt-1 text-[12.5px] text-mute tnum">{matchLabel(b.sport, b.home, b.away)} · {gameLine({ ...b, sport: b.sport as SportKey }, sc)}</p>
             {ahead != null && sc?.state === "in" && <p className={`mt-1 text-[12.5px] font-semibold ${ahead > 0 ? "text-win" : ahead < 0 ? "text-loss" : "text-mute"}`}>{ahead > 0 ? `${b.team} up ${ahead}` : ahead < 0 ? `${b.team} down ${-ahead}` : "Tied"}</p>}
-            <p className="mt-2 text-[13.5px] tnum">Pays <b>{money(b.shares)}</b> if {b.team} wins <span className="text-win">({signedMoney(b.shares - b.cost)})</span>{b.chance != null ? <span className="text-mute"> · the market gave {b.team} {chance(b.chance)} when you bet</span> : null}</p>
+            <p className="mt-2 text-[13.5px] tnum">Pays <b>{money(b.shares)}</b> if {b.side === "draw" ? "it's a draw" : `${b.team} wins`} <span className="text-win">({signedMoney(b.shares - b.cost)})</span>{b.chance != null ? <span className="text-mute"> · the market gave {b.team} {chance(b.chance)} when you bet</span> : null}</p>
             <CashOut bet={b} update={update} />
           </li>
         );
@@ -123,7 +125,9 @@ function CashOut({ bet, update }: { bet: MyBet; update: Props["update"] }) {
     try {
       const g = await fetchMarket(bet.slug);
       if (!g || g.closed || g.ended) { setSt({ k: "msg", text: "The market has closed: this bet pays out when Polymarket settles the game." }); return; }
-      const token = g.tokens[outcomeIdx(bet.side, bet.homeIdx)], sale = sellQuote((await fetchBook(token)).bids, bet.shares, g.feeRate);
+      const token = betToken(bet, g);
+      if (!token) { setSt({ k: "msg", text: "Polymarket no longer lists this pick's market, so there is no price to cash out at. It pays out when the game settles." }); return; }
+      const sale = sellQuote((await fetchBook(token)).bids, bet.shares, g.feeRate);
       setSt(sale ? { k: "offer", sale, fee: g.feeRate, token } : { k: "msg", text: "Not enough buyers in the book to take all your shares right now. Try again in a minute." });
     } catch { setSt({ k: "msg", text: "Couldn't reach Polymarket for a price. Try again." }); }
   };
@@ -222,7 +226,8 @@ function Settled({ bets }: { bets: MyBet[] }) {
       <ul className="divide-y divide-line rounded-[14px] border border-line">
         {bets.slice(0, n).map(b => {
           const p = (b.payout ?? 0) - b.cost;
-          const winner = b.status === "won" ? b.team : b.status === "lost" ? (b.side === "home" ? b.away : b.home) : null;
+          // A lost bet on a game that could end in a draw doesn't say who won (the draw may have), so no winner is named.
+          const winner = b.status === "won" ? b.team : b.status === "lost" && b.side !== "draw" && !b.token && leagueOf(b.sport)?.group !== "Soccer" ? (b.side === "home" ? b.away : b.home) : null;
           return (
             <li key={b.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3.5 py-3">
               <div className="min-w-0 flex-1 basis-56">

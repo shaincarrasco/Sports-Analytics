@@ -30,7 +30,7 @@ function when(g, f) {
   const sc = scoreText(g, f.score), lt = leftText(f.left);
   return sc || lt ? ` during the game${sc ? `, ${sc}` : ""}${lt ? `, ${lt}` : ""}` : " during the game";
 }
-const SPORT_WORDS = { cbb: "men's college basketball", cwbb: "women's college basketball", cfb: "college football", nfl: "NFL", tennis: "tennis" };
+const SPORT_WORDS = { cbb: "men's college basketball", cwbb: "women's college basketball", cfb: "college football", nfl: "NFL", tennis: "tennis", nba: "NBA", nhl: "NHL", wnba: "WNBA", mlb: "MLB", ncaahockey: "men's college hockey" };
 /** Edge in cents: the chance the bot's model gave minus the price plus the fee per share; null without a model chance. */
 export function edgeOf(f) {
   if (f.fair == null || !["live_blend", "learner", "deuce"].includes(f.strat)) return null;

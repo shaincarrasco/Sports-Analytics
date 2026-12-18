@@ -9,14 +9,15 @@ import { Check, ChevronUp, RefreshCw, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { PmBook, PmEvent } from "../../../scripts/lib/polymarket.mjs";
-import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, summarize, type MyBet, type Quote, type Wallet } from "@/lib/paper-wallet";
+import { MAX_PRICE, MIN_PRICE, MIN_STAKE, buyQuote, depthUsd, makeBet, sideName, summarize, type MyBet, type Quote, type Wallet } from "@/lib/paper-wallet";
 import { americanText } from "@/lib/bot-bets";
-import { gameHref, isUnderWay, livePricesMany, orderTokens, paced, type BookGame, type BookSide } from "@/lib/book-data";
+import { gameHref, isUnderWay, livePricesMany, orderTokens, paced, type BookGame, type PickSide } from "@/lib/book-data";
+import { awayFirst, matchLabel } from "@/lib/book-leagues";
 import { fetchMarket, placeBet } from "@/app/bot/wallet";
 import { SportTag, cents, chance, clock, money, signedMoney, startWord, tone, when } from "@/app/bot/shared";
 
-export type Pick = { game: BookGame; side: BookSide };
-type Market = { ev: PmEvent; homeIdx: number; books: Record<BookSide, PmBook | null>; at: number };
+export type Pick = { game: BookGame; side: PickSide };
+type Market = { ev: PmEvent; homeIdx: number; books: Record<PickSide, PmBook | null>; at: number };
 type Load = { state: "loading" } | { state: "ready"; m: Market } | { state: "closed" | "error"; why: string };
 
 const CHIPS = [5, 10, 25, 50, 100];
@@ -32,10 +33,10 @@ function homeIdxFor(g: BookGame, ev: PmEvent): number | null {
   if (g.homeIdx === 0 || g.homeIdx === 1) return g.homeIdx;
   return ev.tokens.length === 2 && ev.teams.length === 2 ? orderTokens(g, { tokens: [ev.tokens[0], ev.tokens[1]], outcomes: [ev.teams[0], ev.teams[1]] })?.homeIdx ?? null : null;
 }
-async function booksFor(ev: PmEvent, homeIdx: number, signal?: AbortSignal): Promise<Record<BookSide, PmBook | null>> {
-  const home = ev.tokens[homeIdx], away = ev.tokens[1 - homeIdx];
-  const m = await livePricesMany([home, away], signal);
-  return { home: m.get(home) ?? null, away: m.get(away) ?? null };
+async function booksFor(ev: PmEvent, homeIdx: number, signal?: AbortSignal): Promise<Record<PickSide, PmBook | null>> {
+  const home = ev.tokens[homeIdx], away = ev.tokens[1 - homeIdx], draw = ev.draw?.token ?? null;
+  const m = await livePricesMany(draw ? [home, away, draw] : [home, away], signal);
+  return { home: m.get(home) ?? null, away: m.get(away) ?? null, draw: draw ? m.get(draw) ?? null : null };
 }
 async function loadMarket(g: BookGame, signal: AbortSignal): Promise<Load> {
   const ev = await paced(() => fetchMarket(g.slug, signal), signal);
@@ -47,7 +48,7 @@ async function loadMarket(g: BookGame, signal: AbortSignal): Promise<Load> {
   return { state: "ready", m: { ev, homeIdx, books: await booksFor(ev, homeIdx, signal), at: Date.now() } };
 }
 
-type SlipProps = { pick: Pick | null; setSide: (s: BookSide) => void; onClear: () => void; wallet: Wallet | null; update: (f: (w: Wallet) => Wallet) => void };
+type SlipProps = { pick: Pick | null; setSide: (s: PickSide) => void; onClear: () => void; wallet: Wallet | null; update: (f: (w: Wallet) => Wallet) => void };
 
 /** The whole slip: the pick, or your open bets. Desktop renders it in a sticky aside; phones in the drawer. */
 export function SlipPanel({ pick, setSide, onClear, wallet, update, onClose }: SlipProps & { onClose?: () => void }) {
@@ -78,7 +79,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
   const [amount, setAmount] = useState("10");
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [phase, setPhase] = useState<"edit" | "placing" | "moved" | "done">("edit");
-  const [moved, setMoved] = useState<{ q: Quote; side: BookSide } | null>(null);
+  const [moved, setMoved] = useState<{ q: Quote; side: PickSide } | null>(null);
   const [placed, setPlaced] = useState<MyBet | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [, tickNow] = useState(0);
@@ -127,7 +128,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
     return (
       <div className="px-4 py-4" aria-live="polite">
         <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-full bg-win/15 text-win"><Check size={15} aria-hidden /></span>Bet placed</p>
-        <p className="mt-2 text-[14px] tnum">{money(placed.cost)} on {placed.team} at {cents(placed.price)}. Pays <b>{money(placed.shares)}</b> if {placed.team} wins.</p>
+        <p className="mt-2 text-[14px] tnum">{money(placed.cost)} on {placed.side === "draw" ? "a draw" : placed.team} at {cents(placed.price)}. Pays <b>{money(placed.shares)}</b> if {placed.side === "draw" ? "it's a draw" : `${placed.team} wins`}.</p>
         <p className="mt-1.5 text-[12.5px] text-mute">It settles when Polymarket pays out, usually within a few hours of the end. Cash left: {money(cash)}.</p>
         <div className="mt-4 flex gap-2">
           <button type="button" className="btn min-h-[44px] flex-1" onClick={onSeeOpen}>Open bets</button>
@@ -143,7 +144,8 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
   const ask = book?.ask ?? null, askOk = ask != null && ask >= MIN_PRICE && ask <= MAX_PRICE;
   const quote = book && askOk && usd >= MIN_STAKE && usd <= cash ? buyQuote(book.asks, usd, m!.ev.feeRate) : null;
   const max = book ? Math.min(cash, depthUsd(book.asks)) : cash;
-  const team = g[side];
+  const team = sideName(side, g);
+  const winsText = side === "draw" ? "it's a draw" : `${team} wins`;
   const problem = !m ? null
     : !wallet ? "Opening your wallet…"
     : !askOk ? (ask == null ? `Nobody is selling ${team} right now.` : `${team} costs ${cents(ask)}: you can bet at 1¢ to 99¢.`)
@@ -151,7 +153,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
     : usd > cash ? `That's more than your ${money(cash)} cash.`
     : !quote ? `Only about ${money(depthUsd(book!.asks))} of ${team} is for sale near this price. Bet less.`
     : null;
-  const fair = g.fair == null ? null : side === "home" ? g.fair : 1 - g.fair;
+  const fair = g.fair == null || side === "draw" ? null : side === "home" ? g.fair : 1 - g.fair;
 
   const place = async () => {
     if (!quote || !m) return;
@@ -169,9 +171,11 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
     } catch { if (sideRef.current === s) { setNote("Couldn't reach Polymarket to confirm the price. Try again."); setPhase("edit"); } }
   };
   /** Records the bet on side `s` at quote `q`, only if `s` is still the side shown and the wallet still has the cash. */
-  const commit = (s: BookSide, q: Quote, b: PmBook | null) => {
+  const commit = (s: PickSide, q: Quote, b: PmBook | null) => {
     if (!m || s !== sideRef.current) return;
-    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, s, q, midOf(b), Date.now(), started || m.ev.live);
+    const token = s === "draw" ? m.ev.draw?.token ?? null : m.ev.tokens[s === "home" ? m.homeIdx : 1 - m.homeIdx];
+    if (!token) { setNote("Polymarket's market for this pick is missing. Try again in a minute."); setPhase("edit"); return; }
+    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, s, q, midOf(b), Date.now(), started || m.ev.live, token);
     const error = placeBet(update, bet);
     if (error) { setNote(error); setMoved(null); setPhase("edit"); return; }
     setPlaced(bet); setPhase("done");
@@ -182,13 +186,13 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3">
         {head}
         <div className="px-4">
-          <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Who you're backing">
-            {(["away", "home"] as const).map(s => {
+          <div className={`mt-3 grid gap-2 ${g.drawToken ? "grid-cols-3" : "grid-cols-2"}`} role="group" aria-label="Who you're backing">
+            {((g.drawToken ? (awayFirst(g.sport) ? ["away", "draw", "home"] : ["home", "draw", "away"]) : awayFirst(g.sport) ? ["away", "home"] : ["home", "away"]) as PickSide[]).map(s => {
               const b = m?.books[s], a = b?.ask ?? null, on = side === s;
               return (
                 <button key={s} type="button" aria-pressed={on} onClick={() => { setSide(s); setPhase("edit"); setNote(null); }}
                   className={`min-h-[68px] rounded-[12px] border px-3 py-2 text-left transition-colors ${on ? "border-bulb bg-bulb/10" : "border-line2 hover:border-mute"}`}>
-                  <span className="block truncate text-[13px] font-semibold">{g[s]}</span>
+                  <span className="block truncate text-[13px] font-semibold">{sideName(s, g)}</span>
                   <span className="mt-0.5 flex items-baseline gap-1.5 tnum"><span className="text-[20px] font-semibold leading-none">{a == null ? "—" : cents(a)}</span>{a != null && <span className="text-[12px] text-mute">{americanText(a)}</span>}</span>
                 </button>
               );
@@ -220,7 +224,7 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
                     <dt className="text-mute">Shares</dt><dd className="text-right">{quote.shares.toFixed(2)} at {(quote.price * 100).toFixed(1)}¢</dd>
                     <dt className="text-mute">Polymarket fee</dt><dd className="text-right">{money(quote.fee)}</dd>
                     <dt className="text-mute">Stake</dt><dd className="text-right">{money(quote.cost)}</dd>
-                    <dt className="mt-1 text-[15px] font-semibold">Pays if {team} wins</dt><dd className="mt-1 text-right text-[17px] font-semibold">{money(quote.pays)} <span className="text-[13px] text-win">{signedMoney(quote.profit)}</span></dd>
+                    <dt className="mt-1 text-[15px] font-semibold">Pays if {winsText}</dt><dd className="mt-1 text-right text-[17px] font-semibold">{money(quote.pays)} <span className="text-[13px] text-win">{signedMoney(quote.profit)}</span></dd>
                   </dl>
                 ) : (
                   <p className="text-[13px] text-mute">{problem ?? "Pick a stake."}</p>
@@ -280,7 +284,7 @@ function OpenBets({ wallet }: { wallet: Wallet | null }) {
             <li key={b.id} className="py-2.5" data-testid="slip-open-bet">
               <Link href={gameHref(b.slug)} className="link block">
                 <span className="flex items-baseline justify-between gap-2"><b className="truncate text-[14px]"><SportTag sport={b.sport} />{b.team}</b><span className="shrink-0 text-[13px] tnum">{money(b.cost)} → <b>{money(b.shares)}</b></span></span>
-                <span className="mt-0.5 block truncate text-[12px] text-mute tnum">at {cents(b.price)} · {b.sport === "tennis" ? `${b.home} vs ${b.away}` : `${b.away} at ${b.home}`} · {Date.parse(b.start) > Date.now() ? clock(b.start) : "under way"}</span>
+                <span className="mt-0.5 block truncate text-[12px] text-mute tnum">at {cents(b.price)} · {matchLabel(b.sport, b.home, b.away)} · {Date.parse(b.start) > Date.now() ? clock(b.start) : "under way"}</span>
               </Link>
             </li>
           ))}
@@ -339,7 +343,7 @@ export function SlipDock(props: SlipProps & { drawer: boolean; setDrawer: (v: bo
           <span className={`grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-[13px] font-bold tnum ${pick ? "bg-bulb text-scoreboard" : "bg-deck2 text-mute"}`}>{pick ? 1 : open.length}</span>
           <span className="min-w-0 flex-1">
             <span className="block text-[14px] font-semibold leading-tight">{pick ? "Bet slip" : "Open bets"}</span>
-            <span className="block truncate text-[12px] text-mute tnum">{pick ? `${pick.game[pick.side]} · ${pick.game.label}` : wallet ? `${money(summarize(wallet).cash)} to bet · tap a price to start` : "Opening your wallet…"}</span>
+            <span className="block truncate text-[12px] text-mute tnum">{pick ? `${sideName(pick.side, pick.game)} · ${pick.game.label}` : wallet ? `${money(summarize(wallet).cash)} to bet · tap a price to start` : "Opening your wallet…"}</span>
           </span>
           <ChevronUp size={18} className="text-mute" aria-hidden />
         </button>
@@ -349,7 +353,7 @@ export function SlipDock(props: SlipProps & { drawer: boolean; setDrawer: (v: bo
   );
 }
 
-function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;

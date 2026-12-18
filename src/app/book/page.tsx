@@ -4,14 +4,14 @@ import Lobby from "./lobby";
 
 export const metadata: Metadata = {
   title: "Sportsbook",
-  description: "Every game the paper bot is watching, at Polymarket's live prices: bet $1,000 of pretend money next to the bot, see where it has money down, and follow both records.",
+  description: "Every league on Polymarket at live prices, from the NFL to the Premier League: bet $1,000 of pretend money next to the paper bot and follow both records.",
 };
 
 export default function BookPage() {
   return (
     <>
       <PageHeader title="Sportsbook">
-        Every game the paper bot is watching, at Polymarket&apos;s live prices. Bet $1,000 of pretend money next to the bot and see where it has money down. No real money and no real orders.
+        Every league on Polymarket at live prices, with the paper bot&apos;s money where it has some. $1,000 of pretend money, no real orders.
       </PageHeader>
       <Lobby />
     </>

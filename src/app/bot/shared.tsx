@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { compactScoreboard } from "../../../scripts/lib/polymarket.mjs";
 import { SPORTS, scoreboardUrls, type SportKey } from "../../../bot/sports.mjs";
 import { americanText } from "@/lib/bot-bets";
+import { leagueOf, leagueShort } from "../../../scripts/lib/leagues.mjs";
 
 export type Side = "home" | "away";
 export type Path = [number, number, number | null][];
@@ -51,8 +52,8 @@ export const stratName = (k: string) => names.get(k) ?? STRATS[k]?.label ?? k;
 export const stratDesc = (k: string) => descs.get(k) ?? STRATS[k]?.desc ?? "";
 export const stratColor = (k: string) => STRATS[k]?.color ?? "rgb(var(--ink-rgb))";
 const SHORT_FALLBACK: Record<string, string> = { tennis: "TEN" };
-export const sportShort = (k: string) => shorts.get(k) ?? SPORTS[k as SportKey]?.short ?? SHORT_FALLBACK[k] ?? k.toUpperCase();
-export const sportLabel = (k: string) => sportLabels.get(k) ?? SPORTS[k as SportKey]?.label ?? (k === "tennis" ? "Tennis" : k);
+export const sportShort = (k: string) => shorts.get(k) ?? SPORTS[k as SportKey]?.short ?? SHORT_FALLBACK[k] ?? leagueShort(k);
+export const sportLabel = (k: string) => sportLabels.get(k) ?? SPORTS[k as SportKey]?.label ?? (k === "tennis" ? "Tennis" : leagueOf(k)?.name ?? k);
 /** "96¢ (−2400)": the price and its American odds, rounded the way a book quotes them. */
 export const odds = (p: number) => `${cents(p)} (${americanText(p)})`;
 export { americanText };
@@ -71,7 +72,13 @@ export const football = (s?: string) => s === "nfl" || s === "cfb";
 /** "Alcorn St at FGCU"; a tennis match has no home court: "Emma Navarro vs Linda Noskova". */
 export const matchup = (g: { away: string; home: string; sport?: string | null; game?: string | null }) => g.game ?? (g.sport === "tennis" ? `${g.home} vs ${g.away}` : `${g.away} at ${g.home}`);
 /** What the start is called: kickoff, tip-off, or a tennis match's start. */
-export const startWord = (s?: string | null) => (football(s ?? undefined) ? "kickoff" : s === "tennis" ? "start" : "tip-off");
+/** The word for a game's start in its sport: tip-off, kickoff, puck drop, first pitch, or plain "start". */
+export const startWord = (s?: string | null) => {
+  if (football(s ?? undefined)) return "kickoff";
+  if (!s || s === "cbb" || s === "cwbb") return "tip-off";
+  const g = s === "tennis" ? "Tennis" : leagueOf(s)?.group;
+  return g === "Basketball" ? "tip-off" : g === "Soccer" || g === "Rugby" || g === "Aussie rules" ? "kickoff" : g === "Hockey" ? "puck drop" : g === "Baseball" ? "first pitch" : "start";
+};
 
 export function SportTag({ sport }: { sport?: string | null }) {
   if (!sport) return null;

@@ -67,6 +67,32 @@ const pack = withEntity(tennisPack, { href: r => `/player/?id=${r.id}` }); // sh
 
 Metric and filter keys are URL parameters, so never rename one after shipping.
 
+## Any-sport betting (since 2026-12-18)
+
+The betting side uses its own blocks, shared by the Sportsbook (`/book/`), the paper bot (`bot/`) and My parlays.
+
+- **Leagues** (`scripts/lib/leagues.mjs`): every league Polymarket lists (477 today, 458 with head-to-head games), each with its
+  sport group, Polymarket series id, the side Polymarket names first, and ESPN's site-API path where ESPN covers it
+  (`ESPN_PATHS`). Races, golf and other many-entrant events are `kind: "outright"` and stay off the board. The list is a
+  committed snapshot: `node scripts/refresh-leagues.mjs` refreshes it when Polymarket adds leagues. League codes are URL
+  values (`/book/?sport=epl`), so never rename one.
+- **Markets** (`scripts/lib/polymarket.mjs`): `compactEvent` reads two-way moneylines as before and 3-way games (soccer and
+  anything with a draw: three Yes/No markets) as the two teams' Yes tokens plus `draw`. The two team prices of a 3-way game do
+  not add up to 1, so `openGames` leaves them out unless `{ draws: true }`; the paper bot's engine only prices complements.
+  `payoutOf` returns `[team 0, team 1, draw]` for them.
+- **Board** (`src/lib/book-leagues.ts`): a league's games straight from Polymarket (through the page's pacer), named the
+  league's way ("Bulls at Hornets", "Aston Villa vs Leeds United"), merged with the bot's games by slug. The reader pins
+  leagues to the tab row (localStorage `book-leagues`); "All sports" opens the full, searchable list.
+- **Wallet** (`src/lib/paper-wallet.ts`): a bet's side can be `"draw"`; a team bet on a 3-way game loses on a draw.
+- **Paper bot**: trades the two-way leagues ESPN covers (`bot/sports.mjs`: CBB, WCBB, CFB, NFL, NBA, NHL, WNBA, MLB, men's
+  college hockey) plus tennis via Deuce. Adding one is one line there taking series and ESPN path from `leagueOf(id)`, plus its
+  key in `bot/rules.mjs`. Soccer stays watch-and-bet-yourself until the engine prices a draw.
+- **My parlays** (`src/lib/my-parlays.ts`): 25 ESPN leagues; old keys (`wcbb`, not `cwbb`) never change because share links
+  carry them.
+
+Not yet: live scores on games from leagues the bot doesn't watch (Polymarket's lists carry no score), a draw bet from the game
+page (the board's slip takes it), and forecasts outside the bot's leagues.
+
 ## Not shared yet
 
 - **Accounts and Pro billing.** These run through D1 Hoops' live service (`live/`). Making them a block means giving that service a site id.

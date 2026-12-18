@@ -110,7 +110,7 @@ describe("Polymarket calls", () => {
   });
   it("resolveTokens asks Gamma by slug once and caches the answer", async () => {
     stub([event("cbb-x-y-1", ["X", "Y"], ["tx", "ty"])]);
-    expect(await resolveTokens("cbb-x-y-1")).toEqual({ tokens: ["tx", "ty"], outcomes: ["X", "Y"] });
+    expect(await resolveTokens("cbb-x-y-1")).toEqual({ tokens: ["tx", "ty"], outcomes: ["X", "Y"], draw: null });
     expect(calls[0].url).toContain("gamma-api.polymarket.com/events?slug=cbb-x-y-1");
     resetPacer();
     await resolveTokens("cbb-x-y-1");
