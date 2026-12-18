@@ -2,12 +2,28 @@
 // own model (BPI for basketball, FPI for football) as a forecaster for the learner.
 // Tennis (since 2026-12-13) has no ESPN scoreboard: Polymarket's ATP and WTA series (tours) are paired with Deuce, the
 // site's tennis model, in bot/tennis.mjs, and settle on Polymarket's own result. espn is null and it has no scoreboard URLs.
+// Since 2026-12-18 the two-way leagues from the shared leagues block (scripts/lib/leagues.mjs) are watched too: NBA, NHL,
+// WNBA, MLB and men's college hockey. Their series and ESPN paths come from leagueOf(), never copied here. The five
+// original entries stay hardcoded: the running bot's stored state is keyed by them.
+import { leagueOf } from "../scripts/lib/leagues.mjs";
+
+const fromLeague = (id, label, short) => {
+  const l = leagueOf(id);
+  if (!l?.espn || l.series == null) throw new Error(`leagues block has no ESPN path or series for ${id}`);
+  return { label, short, series: l.series, espn: l.espn, queries: [""] };
+};
+
 export const SPORTS = {
   cbb: { label: "Men's college basketball", short: "CBB", series: 10470, espn: "basketball/mens-college-basketball", queries: ["groups=50&limit=400"] },
   cwbb: { label: "Women's college basketball", short: "WCBB", series: 10471, espn: "basketball/womens-college-basketball", queries: ["groups=50&limit=400"] },
   cfb: { label: "College football", short: "CFB", series: 12756, espn: "football/college-football", queries: ["groups=80&limit=300", "groups=81&limit=300"] },
   nfl: { label: "NFL", short: "NFL", series: 12185, espn: "football/nfl", queries: [""] },
   tennis: { label: "Tennis", short: "TEN", series: 10365, tours: { ATP: 10365, WTA: 10366 }, espn: null, queries: [] },
+  nba: fromLeague("nba", "NBA", "NBA"),
+  nhl: fromLeague("nhl", "NHL", "NHL"),
+  wnba: fromLeague("wnba", "WNBA", "WNBA"),
+  mlb: fromLeague("mlb", "MLB", "MLB"),
+  ncaahockey: fromLeague("ncaahockey", "Men's college hockey", "CHKY"),
 };
 /** A game's sport: stored on games watched since 2026-12-07; older ones were all men's college basketball. */
 export const sportOf = g => g.sport ?? (String(g.slug ?? "").split("-")[0] in SPORTS ? String(g.slug).split("-")[0] : "cbb");

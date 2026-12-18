@@ -7,14 +7,18 @@
 
 /** The most one bet may stake: the engine's limit per game (LIMITS.perGame), so a larger stake could never be placed. */
 export const PER_BET_MAX = 10;
-export const SPORT_KEYS = ["cbb", "cwbb", "cfb", "nfl", "tennis"];
-export const SPORT_NAMES = { cbb: "Men's college basketball", cwbb: "Women's college basketball", cfb: "College football", nfl: "NFL", tennis: "Tennis" };
+// Every sport the bot can trade (bot/sports.mjs). A sport added here defaults to on, and a config.json from before it existed
+// still loads: merge() lays the defaults under whatever the file says.
+export const SPORT_KEYS = ["cbb", "cwbb", "cfb", "nfl", "tennis", "nba", "nhl", "wnba", "mlb", "ncaahockey"];
+export const SPORT_NAMES = { cbb: "Men's college basketball", cwbb: "Women's college basketball", cfb: "College football", nfl: "NFL", tennis: "Tennis", nba: "NBA", nhl: "NHL", wnba: "WNBA", mlb: "MLB", ncaahockey: "Men's college hockey" };
+/** The sports the strategies that run in every sport trade (not live_blend, cbb only; not deuce, tennis only; not every_game). */
+const EVERY_SPORT = [...SPORT_KEYS];
 
 /** Plain names for every strategy, for the dashboard, the alerts and the site. */
 export const STRATEGY_INFO = {
-  maker_join: { label: "Waiting bids", plain: "Before the start, waits at the best bid on a side picked by coin flip, paying no fee; fills only if a seller comes down to it.", sports: ["cbb", "cwbb", "cfb", "nfl", "tennis"] },
-  picks: { label: "Market favourite", plain: "30 to 10 minutes before the start, backs the side Polymarket's price makes the favourite (the Picks page's pick).", sports: ["cbb", "cwbb", "cfb", "nfl", "tennis"] },
-  learner: { label: "Learning model", plain: "12 to 3 minutes before the start, backs its own chance when it beats the price plus fee; each sport's model learns from every finished game.", sports: ["cbb", "cwbb", "cfb", "nfl", "tennis"] },
+  maker_join: { label: "Waiting bids", plain: "Before the start, waits at the best bid on a side picked by coin flip, paying no fee; fills only if a seller comes down to it.", sports: EVERY_SPORT },
+  picks: { label: "Market favourite", plain: "30 to 10 minutes before the start, backs the side Polymarket's price makes the favourite (the Picks page's pick).", sports: EVERY_SPORT },
+  learner: { label: "Learning model", plain: "12 to 3 minutes before the start, backs its own chance when it beats the price plus fee; each sport's model learns from every finished game.", sports: EVERY_SPORT },
   live_blend: { label: "Live model", plain: "During men's college basketball games, backs a side when the live model (price, score, clock) beats the asking price on two looks in a row.", sports: ["cbb"] },
   deuce: { label: "Deuce tennis model", plain: "60 to 5 minutes before a tennis match, backs a player when Deuce, the site's tennis model, beats the price plus fee (not on matches where Deuce has few past results, or forecasts older than the limit below).", sports: ["tennis"] },
   every_game: { label: "Every game (retired)", plain: "Retired on 2026-12-07: a $1 control bet on games nothing else traded.", sports: ["cbb", "cwbb", "cfb", "nfl"] },
@@ -22,7 +26,7 @@ export const STRATEGY_INFO = {
 
 export const DEFAULT_RULES = Object.freeze({
   paused: false,
-  sports: { cbb: true, cwbb: true, cfb: true, nfl: true, tennis: true },
+  sports: { cbb: true, cwbb: true, cfb: true, nfl: true, tennis: true, nba: true, nhl: true, wnba: true, mlb: true, ncaahockey: true },
   dailyLossLimit: null,
   maxOpenUsd: null,
   strategies: {

@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Link2, Plus, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { etToday } from "@sports/ui/format";
 import {
-  LEAGUES, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legText, parseAmerican, parseLine, scoreboardUrl,
+  LEAGUES, SPORT_ORDER, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legText, parseAmerican, parseLine, scoreboardUrl, sportOf, unitOf,
   type Event as Game, type LeagueKey, type Leg, type Market, type MyParlay, type Pick,
 } from "@/lib/my-parlays";
 import Slip, { eventKey, grade, money, type Graded } from "./slip";
@@ -240,7 +240,10 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
         <label className={LABEL}>League
           <select className="field min-h-[44px] mt-1.5 w-full" value={league} onChange={e => { setLeague(e.target.value as LeagueKey); setGame(null); }}>
-            {(Object.keys(LEAGUES) as LeagueKey[]).map(k => <option key={k} value={k}>{LEAGUES[k].label}</option>)}
+            {SPORT_ORDER.map(g => {
+              const ks = (Object.keys(LEAGUES) as LeagueKey[]).filter(k => sportOf(k) === g);
+              return ks.length ? <optgroup key={g} label={g}>{ks.map(k => <option key={k} value={k}>{LEAGUES[k].label}</option>)}</optgroup> : null;
+            })}
           </select>
         </label>
         <label className={LABEL}>Day
@@ -350,7 +353,7 @@ function LegForm({ game, league, day, onAdd, onBack }: { game: Game; league: Lea
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {market !== "ml" && (
-          <label className={LABEL}>{isTotal ? "Total points" : `${pick === "home" ? game.home.short : game.away.short}'s spread`}
+          <label className={LABEL}>{isTotal ? `Total ${unitOf(league)}` :`${pick === "home" ? game.home.short : game.away.short}'s spread`}
             <input className="field min-h-[44px] mt-1.5 w-full" inputMode="decimal" value={line} onChange={e => setLine(e.target.value)} placeholder={isTotal ? "145.5" : "−4.5"} aria-invalid={!!line.trim() && lineV == null} />
           </label>
         )}

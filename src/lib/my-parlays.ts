@@ -3,15 +3,32 @@
 // link carries one parlay in the URL fragment (#p=...), which browsers never send to a server.
 // Pure functions only; the page keeps the storage and polling (src/app/my-parlays/).
 
-export type LeagueKey = "cbb" | "wcbb" | "nba" | "nfl" | "cfb";
-export const LEAGUES: Record<LeagueKey, { label: string; path: string; query: string }> = {
+import { ESPN_PATHS, leagueOf } from "../../scripts/lib/leagues.mjs";
+
+// The five original keys are frozen: saved parlays and share links store them. New keys come from the shared leagues block.
+// wcbb is the shared block's cwbb (same ESPN path), so it maps across by hand.
+const ADDED = ["wnba", "nhl", "ncaahockey", "mlb", "epl", "elc", "efa", "efl", "lal", "cdr", "sea", "bun", "fl1", "ere", "por", "mls", "mex", "ucl", "uel", "col"] as const;
+type Added = (typeof ADDED)[number];
+export type LeagueKey = "cbb" | "wcbb" | "nba" | "nfl" | "cfb" | Added;
+type Entry = { label: string; path: string; query: string };
+const OLD: Record<"cbb" | "wcbb" | "nba" | "nfl" | "cfb", Entry> = {
   cbb: { label: "Men's college basketball", path: "basketball/mens-college-basketball", query: "groups=50&limit=400" },
   wcbb: { label: "Women's college basketball", path: "basketball/womens-college-basketball", query: "groups=50&limit=400" },
   nba: { label: "NBA", path: "basketball/nba", query: "" },
   nfl: { label: "NFL", path: "football/nfl", query: "" },
   cfb: { label: "College football", path: "football/college-football", query: "groups=80&limit=300" },
 };
-const isLeague = (v: unknown): v is LeagueKey => typeof v === "string" && v in LEAGUES;
+const fromBlock = (id: Added): Entry => ({ label: leagueOf(id)?.name ?? id, path: ESPN_PATHS[id] ?? "", query: "" });
+export const LEAGUES: Record<LeagueKey, Entry> = { ...OLD, ...(Object.fromEntries(ADDED.map(id => [id, fromBlock(id)])) as Record<Added, Entry>) };
+/** The sport group a league is picked under: Basketball, Football, Hockey, Baseball or Soccer. */
+export const sportOf = (k: LeagueKey): string => leagueOf(k === "wcbb" ? "cwbb" : k)?.group ?? "Other";
+/** The picker's sport order; the five original leagues fall in Basketball and Football, so they stay first. */
+export const SPORT_ORDER = ["Basketball", "Football", "Hockey", "Baseball", "Soccer"];
+/** What a total counts: goals in soccer and hockey, runs in baseball, points otherwise. */
+export const unitOf = (k: LeagueKey) => ({ Soccer: "goals", Hockey: "goals", Baseball: "runs" } as Record<string, string>)[sportOf(k)] ?? "points";
+/** Soccer's draw is a real result, so a moneyline with no draw option loses on it. */
+export const hasDraws = (k: LeagueKey) => sportOf(k) === "Soccer";
+const isLeague = (v: unknown): v is LeagueKey => typeof v === "string" && Object.prototype.hasOwnProperty.call(LEAGUES, v);
 
 /** ESPN's scoreboard for one league on one day (YYYY-MM-DD, US Eastern, the way ESPN files games). */
 export const scoreboardUrl = (league: LeagueKey, day: string) =>
@@ -77,18 +94,20 @@ export function legStatus(l: Leg, ev: Event | undefined): LegStatus {
   if (ev.state === "pre") return { state: "pre", ahead: null, note: "Not started" };
   const hs = ev.home.score, as = ev.away.score, done = ev.done;
   if (l.market === "total") {
-    const line = l.line ?? 0, tot = hs + as, over = l.pick === "over";
-    if (tot > line) return { state: over ? "won" : "lost", ahead: over, note: `${tot} points, past ${line}${done ? "" : " already"}` };
-    if (done) return tot === line ? { state: "push", ahead: null, note: `${tot} points, right on the line` } : { state: over ? "lost" : "won", ahead: !over, note: `${tot} points, under ${line}` };
+    const line = l.line ?? 0, tot = hs + as, over = l.pick === "over", u = unitOf(l.league);
+    if (tot > line) return { state: over ? "won" : "lost", ahead: over, note: `${tot} ${u}, past ${line}${done ? "" : " already"}` };
+    if (done) return tot === line ? { state: "push", ahead: null, note: `${tot} ${u}, right on the line` } : { state: over ? "lost" : "won", ahead: !over, note: `${tot} ${u}, under ${line}` };
     return over
-      ? { state: "live", ahead: false, note: `${tot} points so far: needs ${Math.floor(line - tot) + 1} more` }
-      : { state: "live", ahead: true, note: `${tot} points so far: ${Math.ceil(line - tot) - 1} to spare` };
+      ? { state: "live", ahead: false, note: `${tot} ${u} so far: needs ${Math.floor(line - tot) + 1} more` }
+      : { state: "live", ahead: true, note: `${tot} ${u} so far: ${Math.ceil(line - tot) - 1} to spare` };
   }
   const team = l.pick === "home" ? l.home : l.away, m = l.pick === "home" ? hs - as : as - hs;
   const lead = done ? (m > 0 ? `${team} won by ${m}` : m < 0 ? `${team} lost by ${-m}` : "Tied") : m > 0 ? `${team} up ${m}` : m < 0 ? `${team} down ${-m}` : "Tied";
   const v = l.market === "ml" ? m : m + (l.line ?? 0);
   let note = lead;
   if (l.market === "spread") note += done ? (v > 0 ? `: covered by ${v}` : v < 0 ? `: missed by ${-v}` : ": right on the number") : v > 0 ? `: covering by ${v}` : v < 0 ? `: ${-v} short of covering` : ": right on the number";
+  // A soccer moneyline has no draw option: the pick only wins with more goals, so a draw loses it.
+  if (done && l.market === "ml" && v === 0 && hasDraws(l.league)) return { state: "lost", ahead: false, note: `${lead}: a draw loses a win-only pick` };
   if (done) return { state: v > 0 ? "won" : v < 0 ? "lost" : "push", ahead: v === 0 ? null : v > 0, note };
   return { state: "live", ahead: v === 0 ? null : v > 0, note };
 }

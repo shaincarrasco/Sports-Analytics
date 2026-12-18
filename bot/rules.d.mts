@@ -1,5 +1,5 @@
 // Types for bot/rules.mjs (the bot's rules; the site can import it to build or check a rules JSON).
-export type SportKey = "cbb" | "cwbb" | "cfb" | "nfl" | "tennis";
+export type SportKey = "cbb" | "cwbb" | "cfb" | "nfl" | "tennis" | "nba" | "nhl" | "wnba" | "mlb" | "ncaahockey";
 export type StrategyKey = "maker_join" | "picks" | "learner" | "live_blend" | "deuce" | "every_game";
 export type Rules = {
   paused: boolean;

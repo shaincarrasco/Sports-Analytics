@@ -11,6 +11,10 @@ describe("reading ESPN", () => {
     expect(scoreboardUrl("cbb", "2026-12-02")).toBe("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261202&groups=50&limit=400");
     expect(scoreboardUrl("nfl", "2026-12-06")).toBe("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261206");
   });
+  it("builds the scoreboard URL for the added leagues", () => {
+    expect(scoreboardUrl("nhl", "2026-12-18")).toBe("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261218");
+    expect(scoreboardUrl("epl", "2026-12-18")).toBe("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261218");
+  });
   it("keeps ESPN's home and away, the scores, the status line and called-off games", () => {
     const [a, b] = compactEvents({ events: [
       { id: 9, date: "2026-12-02T23:00Z", status: { type: { state: "in", completed: false, name: "STATUS_IN_PROGRESS", shortDetail: "8:41 - 2nd Half" } }, competitions: [{ competitors: [{ homeAway: "away", score: "33", team: { id: 2, displayName: "Florida Gators", shortDisplayName: "Florida" } }, { homeAway: "home", score: "41", team: { id: 1, displayName: "Duke Blue Devils", shortDisplayName: "Duke" } }] }] },
@@ -39,6 +43,17 @@ describe("one leg", () => {
   it("tracks a moneyline", () => {
     expect(legStatus(leg("ml", "away"), ev("in", 30, 30)).note).toBe("Tied");
     expect(legStatus(leg("ml", "away"), ev("post", 60, 64))).toEqual({ state: "won", ahead: true, note: "Florida won by 4" });
+  });
+  it("loses a soccer moneyline on a draw, and keeps a 2-way draw a push", () => {
+    const soccer = (l: Leg): Leg => ({ ...l, league: "epl" });
+    expect(legStatus(soccer(leg("ml", "away")), ev("post", 1, 1))).toMatchObject({ state: "lost", note: "Tied: a draw loses a win-only pick" });
+    expect(legStatus(soccer(leg("ml", "home")), ev("post", 1, 1)).state).toBe("lost");
+    expect(legStatus(soccer(leg("ml", "home")), ev("in", 1, 1)).state).toBe("live");
+    expect(legStatus(leg("ml", "home"), ev("post", 70, 70)).state).toBe("push");
+  });
+  it("names a soccer or hockey total in goals and a baseball total in runs", () => {
+    expect(legStatus({ ...leg("total", "over", 2.5), league: "epl" }, ev("in", 1, 1)).note).toBe("2 goals so far: needs 1 more");
+    expect(legStatus({ ...leg("total", "under", 5.5), league: "mlb" }, ev("post", 3, 2)).note).toBe("5 runs, under 5.5");
   });
   it("counts what a total needs and settles it as soon as the line is passed", () => {
     expect(legStatus(leg("total", "over", 145.5), ev("in", 60, 60)).note).toBe("120 points so far: needs 26 more");
@@ -83,9 +98,24 @@ describe("share links", () => {
     const back = decodeParlay(encodeParlay(p), 99);
     expect(back).toEqual({ ...p, id: "p2r", at: 99 });
   });
+  it("still opens links saved with the five original league keys", () => {
+    for (const league of ["cbb", "wcbb", "nba", "nfl", "cfb"]) {
+      const link = btoa(JSON.stringify({ n: "old", l: [[league, "2026-12-02", "401", "2026-12-02T23:00Z", "Duke", "Florida", "ml", "home", null, -110]] }));
+      expect(decodeParlay(link)?.legs[0].league).toBe(league);
+    }
+  });
+  it("opens a link with an added league, like epl", () => {
+    const link = btoa(JSON.stringify({ l: [["epl", "2026-12-18", "7", "2026-12-18T15:00Z", "Arsenal", "Chelsea", "ml", "away", null, 150]] }));
+    expect(decodeParlay(link)?.legs[0]).toMatchObject({ league: "epl", event: "7", pick: "away" });
+  });
+  it("rejects an unknown league key, including inherited names", () => {
+    for (const league of ["xyz", "constructor", "toString"]) {
+      expect(decodeParlay(btoa(JSON.stringify({ l: [[league, "2026-12-02", "1", "x", "a", "b", "ml", "home", null, null]] })))).toBeNull();
+    }
+  });
   it("refuses anything malformed", () => {
     expect(decodeParlay("not-base64!")).toBeNull();
-    expect(decodeParlay(btoa(JSON.stringify({ l: [["nhl", "2026-12-02", "1", "x", "a", "b", "ml", "home", null, null]] })))).toBeNull();
+    expect(decodeParlay(btoa(JSON.stringify({ l: [["nope", "2026-12-02", "1", "x", "a", "b", "ml", "home", null, null]] })))).toBeNull();
     expect(decodeParlay(btoa(JSON.stringify({ l: [["cbb", "2026-12-02", "1", "x", "a", "b", "total", "home", 140, null]] })))).toBeNull();
     expect(decodeParlay(btoa(JSON.stringify({ l: [] })))).toBeNull();
   });
