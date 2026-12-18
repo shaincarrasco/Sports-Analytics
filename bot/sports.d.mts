@@ -1,4 +1,4 @@
-export type SportKey = "cbb" | "cwbb" | "cfb" | "nfl" | "tennis";
+export type SportKey = "cbb" | "cwbb" | "cfb" | "nfl" | "tennis" | "nba" | "nhl" | "wnba" | "mlb" | "ncaahockey";
 /** espn is null for tennis (no ESPN scoreboard; paired with Deuce instead), and then queries is empty. */
 export const SPORTS: Record<SportKey, { label: string; short: string; series: number; espn: string | null; queries: string[]; tours?: Record<string, number> }>;
 export function sportOf(g: { sport?: string; slug?: string }): SportKey;
