@@ -120,6 +120,15 @@ export default function Lobby() {
   const priced = useMemo(() => SECTIONS.flatMap(s => sections[s.key]), [sections]);
   const counts = useMemo(() => { const b = board(onBoard, now); const c = new Map<string, number>(); for (const s of SECTIONS) for (const g of b[s.key]) { const k = leagueKeyOf(g); c.set(k, (c.get(k) ?? 0) + 1); } return c; }, [onBoard, now]);
 
+  // Keep the chosen league's chip in view on the tab row (a shared ?sport=epl link opens scrolled to it). Scrolls the row
+  // only, never the page (focus-tabs.tsx once scrolled phones 139 px down with scrollIntoView).
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = strip.current, chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !chip) return;
+    const l = chip.offsetLeft - row.offsetLeft, r = l + chip.offsetWidth;
+    if (l < row.scrollLeft || r > row.scrollLeft + row.clientWidth) row.scrollLeft = Math.max(0, l - 16);
+  }, [sport, tabs, !!book || !!error]); // eslint-disable-line react-hooks/exhaustive-deps
   const { seen, observe } = useOnScreen();
   const live = useLivePrices(priced, seen);
   const scores = useScores(sections.live.filter(g => g.espnId).map(g => ({ start: g.start, sport: g.sport as SportKey })));
@@ -153,7 +162,7 @@ export default function Lobby() {
         {stale && book && <p className="mb-4 rounded-[10px] border border-line px-3 py-2 text-[12.5px] text-mute">The bot last checked in {ago(book.at)}: its computer may be off, so its plans and badges may be out of date. Prices still come live from Polymarket.</p>}
 
         <div className="sticky top-14 z-20 -mx-4 mb-4 border-b border-line bg-night/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-b-[12px] lg:px-0">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto" role="group" aria-label="League">
+          <div ref={strip} className="no-scrollbar flex gap-2 overflow-x-auto" role="group" aria-label="League">
             {["all", ...tabs].map(s => {
               const n = s === "all" ? [...counts.values()].reduce((a, b) => a + b, 0) : s === "tennis" ? (counts.get("atp") ?? 0) + (counts.get("wta") ?? 0) : counts.get(s);
               const known = s === "all" || leagues.has(s) || (n ?? 0) > 0;
@@ -280,7 +289,6 @@ function PriceLine({ at, error, v, sport }: { at: number | null; error: boolean;
   return (
     <p className="mb-5 flex flex-wrap gap-x-3 text-[12px] text-dim" aria-live="polite">
       <span>{error ? "Polymarket isn't answering: showing the last prices, trying again shortly." : at ? `Live prices from Polymarket, updated ${Math.max(0, Math.round((now - at) / 1000))} s ago.` : "Getting live prices from Polymarket…"} Games under way refresh every 20 s, the rest every minute.</span>
-      {v < 2 && (sport === "all" || sport === "tennis") && <span>Tennis joins the board when the bot is updated.</span>}
     </p>
   );
 }

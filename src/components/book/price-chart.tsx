@@ -19,12 +19,15 @@ export function sample(points: Point[], n: number): Point[] {
   return Array.from({ length: n }, (_, i) => points[Math.round((i * (points.length - 1)) / (n - 1))]);
 }
 
-export default function PriceChart({ points, home, away, start, markers = [], source, result, initialSide = "home", order = ["away", "home"] }: {
+export default function PriceChart({ points, home, away, start, markers = [], source, result, initialSide = "home", order = ["away", "home"], homeOnly = false }: {
   points: Point[]; home: string; away: string; start: string; markers?: Marker[]; source: string; result?: Side | "void" | null; initialSide?: Side;
   /** The order the two sides are named in: away first for team sports, Polymarket's order (home slot first) for tennis. */
   order?: [Side, Side];
+  /** A 3-way game (soccer): only the home side's price, since the other side is not 1 minus it when a draw is possible. */
+  homeOnly?: boolean;
 }) {
-  const [side, setSide] = useState<Side>(initialSide);
+  const [chosen, setSide] = useState<Side>(initialSide);
+  const side: Side = homeOnly ? "home" : chosen;
   const [zoom, setZoom] = useState<"all" | "start">("all");
   const [hover, setHover] = useState<number | null>(null);
   const [mark, setMark] = useState<number | null>(null);
@@ -32,7 +35,7 @@ export default function PriceChart({ points, home, away, start, markers = [], so
   const all = useMemo(() => points.map(([t, p]) => [t, side === "home" ? p : 1 - p] as Point), [points, side]);
   const canZoom = all.length > 1 && all[0][0] < tip - 6 * 3600e3;
   const pts = zoom === "start" && canZoom ? all.filter(p => p[0] >= tip - 3 * 3600e3) : all;
-  const mks = markers.map(m => ({ ...m, p: m.side === side ? m.price : 1 - m.price })).filter(m => !pts.length || m.t >= pts[0][0] - 3600e3);
+  const mks = markers.filter(m => !homeOnly || m.side === "home").map(m => ({ ...m, p: m.side === side ? m.price : 1 - m.price })).filter(m => !pts.length || m.t >= pts[0][0] - 3600e3);
 
   if (pts.length < 2) {
     return <p className="text-[13px] text-mute">No price history yet: Polymarket&apos;s chart for this game fills in once its market trades.</p>;
@@ -61,7 +64,7 @@ export default function PriceChart({ points, home, away, start, markers = [], so
     <figure className="m-0 text-[12px]">
       <div className="mb-3 flex flex-wrap items-center gap-2 [&>.seg]:max-w-full [&>.seg]:shrink-0">
         <div className="seg" role="group" aria-label="Whose chance the line follows">
-          {order.map(s => <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className="max-w-[13rem] truncate !flex-auto">{s === "home" ? home : away}</button>)}
+          {(homeOnly ? (["home"] as Side[]) : order).map(s => <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className="max-w-[13rem] truncate !flex-auto">{s === "home" ? home : away}</button>)}
         </div>
         {canZoom && (
           <div className="seg" role="group" aria-label="Time range">

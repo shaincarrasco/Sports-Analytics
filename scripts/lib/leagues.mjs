@@ -107,7 +107,7 @@ export const espnScoreboardUrl = (id, day) => {
 };
 
 /** Short tab labels where the code alone would be unclear ("sea" is Serie A, not Seattle). */
-const SHORTS = { cbb: "CBB", cwbb: "WCBB", cfb: "CFB", ncaahockey: "College hockey", ncaab: "March Madness", lal: "LaLiga", sea: "Serie A", bun: "Bundesliga", fl1: "Ligue 1", ucl: "Champions League", uel: "Europa League", col: "Conference League", elc: "Championship", efa: "FA Cup", efl: "EFL Cup", cdr: "Copa del Rey", ere: "Eredivisie", por: "Primeira Liga", mex: "Liga MX", cs2: "CS2", lol: "LoL", val: "Valorant", dota2: "Dota 2" };
+const SHORTS = { atp: "ATP", wta: "WTA", ucl: "UCL", uel: "UEL", col: "UECL", cbb: "CBB", cwbb: "WCBB", cfb: "CFB", ncaahockey: "College hockey", ncaab: "March Madness", lal: "LaLiga", sea: "Serie A", bun: "Bundesliga", fl1: "Ligue 1",  elc: "Championship", efa: "FA Cup", efl: "EFL Cup", cdr: "Copa del Rey", ere: "Eredivisie", por: "Primeira Liga", mex: "Liga MX", cs2: "CS2", lol: "LoL", val: "Valorant", dota2: "Dota 2" };
 /** A league's short label for chips and tags: a set short name, the name when it is short, else the code in capitals. */
 export function leagueShort(id) {
   if (SHORTS[id]) return SHORTS[id];

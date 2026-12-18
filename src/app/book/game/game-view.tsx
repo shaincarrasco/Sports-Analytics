@@ -133,7 +133,8 @@ function Game({ slug }: { slug: string }) {
 
   // Price over time: Polymarket's history, the live midpoint on the end; else the bot's own looks.
   const homeBook = bookFor(market, "home", homeIdx), awayBook = bookFor(market, "away", homeIdx);
-  const liveMid = midOf(homeBook) ?? (midOf(awayBook) == null ? null : 1 - midOf(awayBook)!);
+  const threeWay = market.state === "ready" && !!market.event.draw;
+  const liveMid = midOf(homeBook) ?? (threeWay || midOf(awayBook) == null ? null : 1 - midOf(awayBook)!);
   let points: Point[] = history.points && history.points.length >= 2 ? history.points : [];
   const fromHistory = points.length >= 2;
   if (!fromHistory) points = pathPoints(d.path);
@@ -184,7 +185,7 @@ function Game({ slug }: { slug: string }) {
           <p className="mb-3 max-w-2xl text-[12.5px] text-mute">A price is the market&apos;s chance: 70¢ means traders think the side wins 70 times in 100.</p>
           <div className="deck p-4 sm:p-5">
             {points.length >= 2 || !(history.points == null && token && !history.failed)
-              ? <PriceChart points={points} home={d.home} away={d.away} start={d.start} markers={markers} source={chartSource} result={settled ? result : null} initialSide={mine.find(b => b.side !== "draw")?.side as "home" | "away" | undefined ?? d.fills.find(f => f.side)?.side ?? "home"} order={(awayFirst(d.sport) ? ["away", "home"] : ["home", "away"])} />
+              ? <PriceChart points={points} home={d.home} away={d.away} start={d.start} markers={markers} source={chartSource} result={settled ? result : null} initialSide={mine.find(b => b.side !== "draw")?.side as "home" | "away" | undefined ?? d.fills.find(f => f.side)?.side ?? "home"} order={(awayFirst(d.sport) ? ["away", "home"] : ["home", "away"])} homeOnly={market.state === "ready" && !!market.event.draw} />
               : <p className="text-[13px] text-mute">Loading Polymarket&apos;s price history…</p>}
           </div>
         </section>

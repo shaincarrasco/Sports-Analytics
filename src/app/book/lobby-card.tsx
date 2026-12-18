@@ -43,6 +43,8 @@ export default function LobbyCard({ g, live, now, dated, prices, prev, market, s
   const botText = hold.placed > 0 ? `Bot ${money(hold.placed)}${hold.sides.length === 1 ? ` on ${g[hold.sides[0]]}` : " both sides"}` : hold.waiting > 0 ? `Bot bid ${money(hold.waiting)} waiting` : null;
   const fairOf = (s: PickSide) => (g.fair == null || s === "draw" ? null : s === "home" ? g.fair : 1 - g.fair);
   const st = startText(g, live, now, dated);
+  // The bot's column only where the bot has a number: games from leagues it doesn't watch have none.
+  const botCol = g.fair != null;
   const srcs = SOURCE_NAMES.filter(([k]) => g.sources[k] != null && k !== "pm");
   return (
     <article ref={observe} data-slug={g.slug} data-testid="book-card" className="deck flex min-w-0 flex-col p-0" aria-label={g.label}>
@@ -56,8 +58,8 @@ export default function LobbyCard({ g, live, now, dated, prices, prev, market, s
           {mine.length > 0 && <span className="max-w-full truncate rounded-full bg-bulb/15 px-2 py-px text-[11px] font-semibold text-bulb-ink tnum" title="Your paper bets on this game">You {money(myUsd)}{mySides.length === 1 ? ` on ${nameOf(mySides[0])}` : ""}</span>}
         </span>
       </header>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2.5 gap-y-1.5 px-3.5 pb-3 pt-2">
-        <span aria-hidden /><span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span><span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
+      <div className={`grid items-center gap-x-2.5 gap-y-1.5 px-3.5 pb-3 pt-2 ${botCol ? "grid-cols-[minmax(0,1fr)_auto_auto]" : "grid-cols-[minmax(0,1fr)_auto]"}`}>
+        <span aria-hidden />{botCol && <span className="text-right text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>Bot</span>}<span className="text-center text-[10.5px] font-semibold uppercase tracking-wide text-dim" aria-hidden>{live ? "Live price" : "Price"}</span>
         {sides.map((s, i) => {
           const cur = prices?.[s]?.ask ?? null, fallback = s === "draw" ? null : g.ask?.[s] ?? null, p = cur ?? fallback, stale = cur == null && fallback != null;
           const was = prev?.[s]?.ask ?? null, move = cur != null && was != null && cur !== was ? (cur > was ? "up" : "down") : null;
@@ -69,7 +71,7 @@ export default function LobbyCard({ g, live, now, dated, prices, prev, market, s
               <span className="truncate font-display text-[18px] font-bold leading-tight tracking-[0.01em]">{g[s]}</span>
               {sc != null && <span className="dots ml-auto text-[17px]" aria-label={`Score ${sc}`}>{sc}</span>}
             </Link>),
-            <span key={`${s}f`} className="w-10 text-right text-[12.5px] text-mute tnum" title="The bot's fair chance">{fair == null ? "—" : chance(fair)}</span>,
+            botCol ? <span key={`${s}f`} className="w-10 text-right text-[12.5px] text-mute tnum" title="The bot's fair chance">{fair == null ? "—" : chance(fair)}</span> : null,
             <button key={`${s}b`} type="button" disabled={off} aria-pressed={picked === s} onClick={() => onPick(s)}
               aria-label={off ? `${nameOf(s)}: no price` : `Bet on ${s === "draw" ? "a draw" : g[s]} at ${Math.round(p! * 100)} cents, ${americanText(p!)}`}
               className={`flex h-12 w-[104px] items-center justify-between gap-1 rounded-[10px] border px-2.5 tnum transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${picked === s ? "border-bulb bg-bulb/15" : "border-line2 bg-deck2 hover:border-mute"}`}
