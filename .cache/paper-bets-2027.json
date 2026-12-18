@@ -129177,7 +129177,7 @@
    "away": "Seattle Pacific",
    "reason": "no-line",
    "espnEventId": "401920724",
-   "tries": 1
+   "tries": 2
   },
   "375962": {
    "day": "2026-12-17",
@@ -129185,7 +129185,7 @@
    "away": "Judson University",
    "reason": "no-line",
    "espnEventId": "401921179",
-   "tries": 2
+   "tries": 3
   },
   "375965": {
    "day": "2026-12-17",
@@ -129193,7 +129193,7 @@
    "away": "Champion Christian",
    "reason": "no-line",
    "espnEventId": "401917944",
-   "tries": 1
+   "tries": 2
   },
   "377951": {
    "day": "2026-12-09",
@@ -129937,7 +129937,7 @@
    "away": "University of The Southwest",
    "reason": "no-line",
    "espnEventId": "401928792",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -131531,5 +131531,5 @@
    }
   }
  },
- "updatedAt": "2026-12-18T06:34:21.859Z"
+ "updatedAt": "2026-12-18T13:44:08.682Z"
 }
