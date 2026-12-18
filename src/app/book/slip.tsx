@@ -173,7 +173,9 @@ function Slip({ pick, setSide, onClear, wallet, update, onSeeOpen }: SlipProps &
   /** Records the bet on side `s` at quote `q`, only if `s` is still the side shown and the wallet still has the cash. */
   const commit = (s: PickSide, q: Quote, b: PmBook | null) => {
     if (!m || s !== sideRef.current) return;
-    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, s, q, midOf(b), Date.now(), started || m.ev.live);
+    const token = s === "draw" ? m.ev.draw?.token ?? null : m.ev.tokens[s === "home" ? m.homeIdx : 1 - m.homeIdx];
+    if (!token) { setNote("Polymarket's market for this pick is missing. Try again in a minute."); setPhase("edit"); return; }
+    const bet = makeBet({ slug: g.slug, sport: g.sport, espnId: g.espnId, home: g.home, away: g.away, start: g.start, homeIdx: m.homeIdx }, s, q, midOf(b), Date.now(), started || m.ev.live, token);
     const error = placeBet(update, bet);
     if (error) { setNote(error); setMoved(null); setPhase("edit"); return; }
     setPlaced(bet); setPhase("done");

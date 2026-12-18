@@ -45,8 +45,12 @@ export function useLivePrices(games: BookGame[], seen: React.RefObject<Set<strin
       try {
         const now = Date.now(), list = gamesRef.current, on = seen.current ?? new Set<string>();
         // 1. Tokens for games that have none yet: the ones on screen first.
-        const own = list.filter(g => g.tokens && !markets.current.has(g.slug));
-        for (const g of own) markets.current.set(g.slug, { tokens: g.tokens!, homeIdx: g.homeIdx, draw: g.drawToken });
+        // A game's own tokens win, and replace what was cached when they change: a league's Polymarket list may arrive
+        // before bot.json, whose homeIdx can flip the order (mergeGames). A stale order would show one side's price on
+        // the other side's button.
+        const own = list.filter(g => { if (!g.tokens) return false; const m = markets.current.get(g.slug); return !m || m.tokens[0] !== g.tokens[0] || m.tokens[1] !== g.tokens[1] || (m.draw ?? null) !== g.drawToken && g.drawToken != null; });
+        for (const g of own) { markets.current.set(g.slug, { tokens: g.tokens!, homeIdx: g.homeIdx, draw: g.drawToken }); fetchedAt.current.delete(g.slug); }
+        if (own.length) setState(s => { const prices = new Map(s.prices); for (const g of own) prices.delete(g.slug); return { ...s, prices, markets: new Map(markets.current) }; });
         const need = list.filter(g => !markets.current.has(g.slug)).sort((a, b) => Number(on.has(b.slug)) - Number(on.has(a.slug))).slice(0, 40);
         if (need.length) {
           const found = await resolveMany(need.map(g => g.slug), ctl.signal);

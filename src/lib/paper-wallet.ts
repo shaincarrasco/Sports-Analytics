@@ -19,6 +19,8 @@ export type MyBet = {
   /** Which of Polymarket's two team outcomes is the home side (a draw bet keeps the game's, for showing it). */
   homeIdx: number;
   side: Side; team: string;
+  /** The CLOB token bought (a 3-way game's team or draw "Yes"), since 2026-12-18: settling and cashing out match it rather than trust the market order. Absent on older bets. */
+  token?: string;
   /** Average price per share, the fee paid on top, the shares bought and the whole stake (price plus fee). */
   price: number; fee: number; shares: number; cost: number;
   at: number; live: boolean;
@@ -63,14 +65,23 @@ export function sellQuote(bids: PmLevel[] | null | undefined, shares: number, fe
 }
 
 /** A bet from a quote. */
-export function makeBet(game: { slug: string; sport: string; espnId: string | null; home: string; away: string; start: string; homeIdx: number }, side: Side, q: Quote, chance: number | null, now: number, live: boolean): MyBet {
+export function makeBet(game: { slug: string; sport: string; espnId: string | null; home: string; away: string; start: string; homeIdx: number }, side: Side, q: Quote, chance: number | null, now: number, live: boolean, token?: string | null): MyBet {
   return {
     id: `b${now.toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`,
     slug: game.slug, sport: game.sport, espnId: game.espnId, home: game.home, away: game.away, start: game.start, homeIdx: game.homeIdx,
     side, team: sideName(side, game),
     price: q.price, fee: q.fee, shares: q.shares, cost: q.cost, at: now, live, chance: chance == null ? null : r4(chance),
-    status: "open", payout: null, settledAt: null,
+    status: "open", payout: null, settledAt: null, ...(token ? { token } : {}),
   };
+}
+/**
+ * The token a bet holds on a game as Polymarket lists it now (teams' tokens in its order, then the draw's): the one it
+ * bought when stored, else by side. Null when a stored token is no longer in the game: never guess another outcome.
+ */
+export function betToken(b: Pick<MyBet, "side" | "homeIdx" | "token">, ev: { tokens: string[]; draw?: { token: string } | null }): string | null {
+  const all = [...ev.tokens, ...(ev.draw ? [ev.draw.token] : [])];
+  if (b.token) return all.includes(b.token) ? b.token : null;
+  return all[outcomeIdx(b.side, b.homeIdx)] ?? null;
 }
 
 /**
@@ -91,9 +102,12 @@ export function addBet(w: Wallet, bet: MyBet): { wallet: Wallet; error: string |
  * Settles an open bet from Polymarket's payout per outcome (payoutOf: [team 0, team 1] or, with a draw, [team 0, team 1,
  * draw]): $1 a share if your side won, 50¢ if the game was called off. A team bet on a 3-way game loses on a draw.
  */
-export function settleBet(b: MyBet, pay: readonly number[], now: number): MyBet {
+export function settleBet(b: MyBet, pay: readonly number[], now: number, tokens?: readonly string[]): MyBet {
   if (b.status !== "open") return b;
-  const per = pay[outcomeIdx(b.side, b.homeIdx)];
+  // With the game's tokens (payoutOf's order), a bet that stored its token is paid by that token's place, so a change in
+  // the order Polymarket lists a 3-way game's markets can't pay the wrong outcome; a token not found stays open.
+  const i = b.token && tokens ? tokens.indexOf(b.token) : outcomeIdx(b.side, b.homeIdx);
+  const per = i >= 0 ? pay[i] : undefined;
   if (per == null) return b; // a draw bet and a two-way payout: not this game's shape, leave it open
   return { ...b, status: per === 1 ? "won" : per === 0 ? "lost" : "void", payout: r2(b.shares * per), settledAt: now };
 }
@@ -135,7 +149,7 @@ function readBet(x: unknown): MyBet | null {
   return {
     id: b.id, slug: b.slug, sport: b.sport, espnId: isStr(b.espnId, 20) ? b.espnId : null, home: b.home, away: b.away, start: b.start, homeIdx: b.homeIdx,
     side: b.side, team: b.team, price: b.price as number, fee: b.fee as number, shares: b.shares as number, cost: b.cost as number, at: b.at as number,
-    live: b.live === true, chance: isNum(b.chance) ? b.chance : null, status: b.status as BetStatus,
+    live: b.live === true, chance: isNum(b.chance) ? b.chance : null, status: b.status as BetStatus, ...(isStr(b.token, 100) && /^\d+$/.test(b.token) ? { token: b.token } : {}),
     payout: b.status === "open" ? null : (b.payout as number), settledAt: b.status === "open" ? null : (b.settledAt as number),
   };
 }

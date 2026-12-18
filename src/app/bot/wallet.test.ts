@@ -43,7 +43,8 @@ describe("the settler's Polymarket reads", () => {
     expect(calls[0]).toContain("slug=cbb-won&slug=cbb-void&slug=cbb-open");
     expect(calls[0]).not.toContain("cbb-later");
     expect(calls[0]).not.toContain("cbb-done");
-    expect([...pays]).toEqual([["cbb-won", [1, 0]], ["cbb-void", [0.5, 0.5]]]);
+    expect([...pays].map(([s, v]) => [s, v.pay])).toEqual([["cbb-won", [1, 0]], ["cbb-void", [0.5, 0.5]]]);
+    expect(pays.get("cbb-won")?.tokens).toHaveLength(2);
   });
 
   it("duePayouts looks at 25 games at most, and a failed batch just pays nothing", async () => {

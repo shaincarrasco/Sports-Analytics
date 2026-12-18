@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allIn } from "../../scripts/lib/edge.mjs";
 import { payoutOf } from "../../scripts/lib/polymarket.mjs";
 import { placeBet } from "@/app/bot/wallet";
-import { addBet, buyQuote, depthUsd, freshWallet, makeBet, profitPoints, readWallet, sellBet, sellQuote, settleBet, summarize, type Wallet } from "./paper-wallet";
+import { addBet, betToken, buyQuote, depthUsd, freshWallet, makeBet, profitPoints, readWallet, sellBet, sellQuote, settleBet, summarize, type Wallet } from "./paper-wallet";
 
 const T = Date.parse("2026-12-07T23:00:00Z");
 const game = { slug: "cbb-ind-iowa-2026-12-07", sport: "cbb", espnId: "401", home: "Iowa", away: "Indiana", start: "2026-12-07T23:00:00Z", homeIdx: 1 };
@@ -123,5 +123,29 @@ describe("draw bets (3-way games, since 2026-12-18)", () => {
     const b = makeBet(game, "draw", q, 0.27, 1, false);
     expect(settleBet(b, [1, 0], 2).status).toBe("open");
     expect(readWallet({ v: 1, start: 1000, startedAt: 1, bets: [b] }, 5).bets[0].side).toBe("draw");
+  });
+});
+
+describe("bets that store their token (since 2026-12-18)", () => {
+  const game = { slug: "epl-ast-lee-2026-12-19", sport: "epl", espnId: null, home: "Aston Villa", away: "Leeds United", start: "2026-12-19T12:30:00Z", homeIdx: 0 };
+  const q = { price: 0.42, shares: 20, fee: 0, cost: 8.4, pays: 20, profit: 11.6 };
+  it("settles by the token's place, whatever order the markets come back in", () => {
+    const b = makeBet(game, "home", q, 0.42, 1, false, "111");
+    expect(settleBet(b, [0, 1, 0], 2, ["222", "111", "333"]).status).toBe("won");
+    expect(settleBet(b, [1, 0, 0], 2, ["222", "111", "333"]).status).toBe("lost");
+    expect(settleBet(b, [1, 0, 0], 2, ["222", "444", "333"]).status).toBe("open");
+  });
+  it("finds the token to cash out, and refuses to guess", () => {
+    const ev = { tokens: ["111", "222"], draw: { token: "333" } };
+    expect(betToken(makeBet(game, "draw", q, 0.3, 1, false, "333"), ev)).toBe("333");
+    expect(betToken(makeBet(game, "draw", q, 0.3, 1, false), ev)).toBe("333");
+    expect(betToken(makeBet(game, "away", q, 0.3, 1, false), ev)).toBe("222");
+    expect(betToken(makeBet(game, "home", q, 0.3, 1, false, "999"), ev)).toBeNull();
+    expect(betToken(makeBet(game, "draw", q, 0.3, 1, false), { tokens: ["111", "222"] })).toBeNull();
+  });
+  it("keeps the token through storage and drops a malformed one", () => {
+    const b = makeBet(game, "home", q, 0.42, 1, false, "111");
+    expect(readWallet({ v: 1, start: 1000, startedAt: 1, bets: [b] }, 5).bets[0].token).toBe("111");
+    expect(readWallet({ v: 1, start: 1000, startedAt: 1, bets: [{ ...b, token: "<x>" }] }, 5).bets[0].token).toBeUndefined();
   });
 });

@@ -102,7 +102,7 @@ export default function RecordView() {
               const other = b.side === "home" ? b.away : b.home;
               return (
                 <WinRow key={b.id} href={gameHref(b.slug)} profit={profitOf(b)}
-                  head={<><SportTag sport={b.sport} /><b>{b.team}</b> <span className="text-mute">to beat {other}</span> <span className="tnum">at {cents(b.price)} <span className="text-mute">({americanText(b.price)})</span></span></>}
+                  head={<><SportTag sport={b.sport} />{b.side === "draw" ? <><b>Draw</b> <span className="text-mute">in {b.home} vs {b.away}</span></> : <><b>{b.team}</b> <span className="text-mute">to beat {other}</span></>} <span className="tnum">at {cents(b.price)} <span className="text-mute">({americanText(b.price)})</span></span></>}
                   sub={`${money(b.cost)} → ${b.status === "sold" ? "cashed out" : "won"} ${money(b.payout ?? 0)} · ${when(b.settledAt!, false)}`} />
               );
             })}

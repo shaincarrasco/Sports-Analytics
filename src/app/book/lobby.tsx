@@ -82,7 +82,7 @@ export default function Lobby() {
   // works ("?sport=epl"); the bot's own codes (cbb, nfl, tennis) keep working as before.
   useEffect(() => {
     const s = new URLSearchParams(window.location.search).get("sport");
-    if (s && (s === "tennis" || leagueOf(s))) setSport(s);
+    if (s && (s === "tennis" || leagueOf(s)?.kind === "games")) setSport(s);
     let raw: string | null = null;
     try { raw = localStorage.getItem(PIN_KEY); } catch { /* storage blocked: defaults */ }
     setPins(readPins(raw));
