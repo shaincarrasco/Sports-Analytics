@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as engine from "./engine.mjs";
-import { DEFAULT_RULES, FIELDS, PER_BET_MAX, diff, gate, merge, resolve, riding, settledToday, validate, version } from "./rules.mjs";
+import { DEFAULT_RULES, FIELDS, PER_BET_MAX, STRATEGY_INFO, SPORT_KEYS, diff, gate, merge, resolve, riding, settledToday, validate, version } from "./rules.mjs";
 import { T0, replay } from "./fixtures/replay.mjs";
 
 const golden = readFileSync(new URL("./fixtures/golden-v1.json", import.meta.url), "utf8");
@@ -26,6 +26,33 @@ describe("no rules means today's behaviour", () => {
     expect(R.live_blend).toEqual({ minEdge: 0.05, usd: engine.LIMITS.taker.live_blend, maxTimes: engine.LIMITS.maxFills.live_blend });
     expect(R.maker).toEqual({ usd: null, maxPerGame: engine.LIMITS.maxFills.maker_join });
     expect(R.learner).toEqual({ minEdge: 0.03, unprovenUsd: 1, kelly: 0.25, maxUsd: 5 });
+  });
+});
+
+describe("new sports default on, and an old rules file still loads", () => {
+  // A config.json written before the NBA, NHL, WNBA, MLB and men's college hockey were added (2026-12-18).
+  const oldRules = { paused: false, sports: { cbb: true, cwbb: true, cfb: true, nfl: true, tennis: false }, strategies: { picks: { usd: 3 }, learner: { minEdge: 0.05 } } };
+  const NEW = ["nba", "nhl", "wnba", "mlb", "ncaahockey"];
+  it("loads an old rules object without the new sports, and the new sports default on", () => {
+    expect(validate(oldRules)).toEqual({ ok: true, errors: [] });
+    const m = merge(oldRules);
+    for (const k of NEW) expect(m.sports[k]).toBe(true);
+    expect(m.sports).toMatchObject({ cbb: true, tennis: false });
+    expect(m.strategies.picks).toEqual({ on: true, usd: 3, minPrice: null, maxPrice: null });
+    expect(resolve(oldRules).sports).toMatchObject({ nba: true, mlb: true, tennis: false });
+  });
+  it("can switch one of the new sports off, and that is checked like the others", () => {
+    expect(validate({ sports: { nhl: false } }).ok).toBe(true);
+    expect(validate({ sports: { nhl: "no" } }).ok).toBe(false);
+    expect(validate({ sports: { golf: true } }).ok).toBe(false);
+    expect(diff(oldRules, { ...oldRules, sports: { ...oldRules.sports, nba: false } })).toEqual(["NBA: on → off"]);
+  });
+  it("trades the new sports in the strategies that run in every sport, but not the basketball-only or tennis-only ones", () => {
+    expect(SPORT_KEYS).toEqual(expect.arrayContaining(NEW));
+    for (const strat of ["maker_join", "picks", "learner"]) expect(STRATEGY_INFO[strat].sports).toEqual(expect.arrayContaining(NEW));
+    expect(STRATEGY_INFO.live_blend.sports).toEqual(["cbb"]);
+    expect(STRATEGY_INFO.deuce.sports).toEqual(["tennis"]);
+    expect(STRATEGY_INFO.every_game.sports.some(k => NEW.includes(k))).toBe(false);
   });
 });
 

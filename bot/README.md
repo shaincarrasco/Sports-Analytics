@@ -23,8 +23,9 @@ Two earlier strategies were dropped before any fill: `live_swing` (lost money in
 when the fit saw 5,584 games). `every_game` was retired on 2026-12-07 after losing $19.84 on 179 games, mostly on longshots; `picks`
 now trades every game.
 
-**Sports** (`bot/sports.mjs`): men's and women's college basketball, college football and the NFL, each paired with ESPN's
-scoreboard. The live strategies and the shouts stay in men's college basketball, where their models were fitted. Tennis waits
+**Sports** (`bot/sports.mjs`): men's and women's college basketball, college football, the NFL, and since 2026-12-18 the NBA, NHL,
+WNBA, MLB and men's college hockey (series and ESPN paths from `scripts/lib/leagues.mjs`), each paired with ESPN's scoreboard.
+The new sports are on by default in the rules and trade with the waiting-bid, market-favourite and learning-model strategies. The live strategies and the shouts stay in men's college basketball, where their models were fitted. Tennis waits
 for a score feed: most of Polymarket's tennis markets are Challenger and ITF matches that ESPN doesn't cover.
 
 **Learning models** (`bot/learner.mjs`): one logistic regression per sport on Polymarket's price and on how far ESPN's model
