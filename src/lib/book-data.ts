@@ -14,12 +14,16 @@ import { homeIdxByNames } from "./team-match";
 import { paced } from "./pm-pace";
 
 export type BookSide = "home" | "away";
+/** What a slip can back: a side, or the draw on a 3-way game (soccer and others with a draw), since 2026-12-18. */
+export type PickSide = BookSide | "draw";
 export type BotEntry = { status: "none" | "waiting" | "placed"; side: BookSide | null; usd: number | null; price: number | null; strat: string | null; why: string | null };
 export type BookGame = {
   slug: string; sport: string; label: string;          // label: "Alcorn St at FGCU" | "Player A vs Player B"
   home: string; away: string; start: string; status: "upcoming" | "live" | "final";
   espnId: string | null; deuceId: string | null; tournament: string | null; level: string | null;
   tokens: [string, string] | null;                       // [home, away] CLOB token ids, null until resolved
+  /** A 3-way game's draw token ("Yes" on "Will it end in a draw?"); null for a two-way game. */
+  drawToken: string | null;
   fair: number | null;                                   // bot's fair chance for home
   sources: Partial<Record<"pm" | "espn" | "dhr" | "book" | "model" | "deuce", number>>;
   bot: BotEntry[];
@@ -38,7 +42,7 @@ export type BookGame = {
 };
 export type Book = { games: BookGame[]; bot: unknown; v: 1 | 2; at: number };
 export type Quote = { bid: number | null; ask: number | null };
-export type Prices = { home: Quote; away: Quote; at: number };
+export type Prices = { home: Quote; away: Quote; draw?: Quote; at: number };
 
 // NEXT_PUBLIC_BOT_URL lets a local build preview a snapshot the bot hasn't published yet (the /bot/ page reads the same).
 export const BOT_URL = process.env.NEXT_PUBLIC_BOT_URL || "https://raw.githubusercontent.com/shaincarrasco/Sports-Analytics/bot-data/bot.json";
@@ -78,7 +82,7 @@ function base(g: Raw, status: BookGame["status"]): BookGame | null {
   return {
     slug, sport, label: labelOf(g, sport, home, away), home, away, start, status,
     espnId: str(g.espnId), deuceId: g.deuceId == null ? null : String(g.deuceId), tournament: str(g.tournament), level: str(g.level),
-    tokens: tokensOf(g), fair: num(g.fair), sources: sourcesOf(g.sources ?? g.f), bot: [], final: null, result: null,
+    tokens: tokensOf(g), drawToken: null, fair: num(g.fair), sources: sourcesOf(g.sources ?? g.f), bot: [], final: null, result: null,
     homeIdx, ask: ask && (ask.home != null || ask.away != null) ? ask : null, score: null, tour: sport === "tennis" ? tourOf(g, slug) : null,
     settledAt: null, pnl: null,
   };
@@ -174,9 +178,9 @@ export { paced, resetPacer } from "./pm-pace";
 
 // ---------- tokens ----------
 
-export type Resolved = { tokens: [string, string]; outcomes: [string, string] };
+export type Resolved = { tokens: [string, string]; outcomes: [string, string]; draw?: string | null };
 const resolvedOf = (e: PmEvent | null): Resolved | null =>
-  e && e.tokens.length === 2 && e.teams.length === 2 ? { tokens: [e.tokens[0], e.tokens[1]], outcomes: [e.teams[0], e.teams[1]] } : null;
+  e && e.tokens.length === 2 && e.teams.length === 2 ? { tokens: [e.tokens[0], e.tokens[1]], outcomes: [e.teams[0], e.teams[1]], draw: e.draw?.token ?? null } : null;
 const tokenCache = new Map<string, Resolved | null>();
 
 /** A game's moneyline token ids and outcome names from Gamma, in Polymarket's order (see orderTokens for home/away). */
@@ -228,9 +232,9 @@ export async function livePrices(tokens: [string, string], signal?: AbortSignal)
   const m = await livePricesMany(tokens, signal);
   return { home: quoteOf(m.get(tokens[0])), away: quoteOf(m.get(tokens[1])), at: Date.now() };
 }
-/** The same from a batch already fetched. */
-export const pricesFrom = (m: Map<string, PmBook>, tokens: [string, string], at = Date.now()): Prices | null =>
-  m.has(tokens[0]) || m.has(tokens[1]) ? { home: quoteOf(m.get(tokens[0])), away: quoteOf(m.get(tokens[1])), at } : null;
+/** The same from a batch already fetched; with a draw token, the draw's quote too. */
+export const pricesFrom = (m: Map<string, PmBook>, tokens: [string, string], at = Date.now(), draw: string | null = null): Prices | null =>
+  m.has(tokens[0]) || m.has(tokens[1]) ? { home: quoteOf(m.get(tokens[0])), away: quoteOf(m.get(tokens[1])), ...(draw ? { draw: quoteOf(m.get(draw)) } : {}), at } : null;
 
 // ---------- small helpers every Sportsbook page shares ----------
 

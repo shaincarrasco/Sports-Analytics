@@ -11,11 +11,12 @@ export const MIN_STAKE = 1;
 /** The cheapest and dearest prices you can buy at, the range a real game's market trades in before it is decided. */
 export const MIN_PRICE = 0.01, MAX_PRICE = 0.99;
 
-export type Side = "home" | "away";
+/** "draw" only on a 3-way game (soccer and others with a draw: scripts/lib/polymarket.mjs), since 2026-12-18. */
+export type Side = "home" | "away" | "draw";
 export type BetStatus = "open" | "won" | "lost" | "void" | "sold";
 export type MyBet = {
   id: string; slug: string; sport: string; espnId: string | null; home: string; away: string; start: string;
-  /** Which of Polymarket's two outcomes is the home side. */
+  /** Which of Polymarket's two team outcomes is the home side (a draw bet keeps the game's, for showing it). */
   homeIdx: number;
   side: Side; team: string;
   /** Average price per share, the fee paid on top, the shares bought and the whole stake (price plus fee). */
@@ -32,8 +33,10 @@ export type Wallet = { v: 1; start: number; startedAt: number; bets: MyBet[] };
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
 export const freshWallet = (now: number): Wallet => ({ v: 1, start: START, startedAt: now, bets: [] });
-/** Polymarket's outcome index for one side. */
-export const outcomeIdx = (side: Side, homeIdx: number) => (side === "home" ? homeIdx : 1 - homeIdx);
+/** Polymarket's outcome index for one side: a team's place in the game's two outcomes, and 2 for a 3-way game's draw (payoutOf's order). */
+export const outcomeIdx = (side: Side, homeIdx: number) => (side === "draw" ? 2 : side === "home" ? homeIdx : 1 - homeIdx);
+/** What a bet is on, in words: the team, or "Draw". */
+export const sideName = (side: Side, g: { home: string; away: string }) => (side === "draw" ? "Draw" : g[side]);
 
 export type Quote = { price: number; shares: number; fee: number; cost: number; pays: number; profit: number };
 /**
@@ -64,7 +67,7 @@ export function makeBet(game: { slug: string; sport: string; espnId: string | nu
   return {
     id: `b${now.toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`,
     slug: game.slug, sport: game.sport, espnId: game.espnId, home: game.home, away: game.away, start: game.start, homeIdx: game.homeIdx,
-    side, team: side === "home" ? game.home : game.away,
+    side, team: sideName(side, game),
     price: q.price, fee: q.fee, shares: q.shares, cost: q.cost, at: now, live, chance: chance == null ? null : r4(chance),
     status: "open", payout: null, settledAt: null,
   };
@@ -84,10 +87,14 @@ export function addBet(w: Wallet, bet: MyBet): { wallet: Wallet; error: string |
   return { wallet: { ...w, bets: [...w.bets, bet] }, error: null };
 }
 
-/** Settles an open bet from Polymarket's payout per outcome (payoutOf): $1 a share if your side won, 50¢ if the game was called off. */
-export function settleBet(b: MyBet, pay: [number, number], now: number): MyBet {
+/**
+ * Settles an open bet from Polymarket's payout per outcome (payoutOf: [team 0, team 1] or, with a draw, [team 0, team 1,
+ * draw]): $1 a share if your side won, 50¢ if the game was called off. A team bet on a 3-way game loses on a draw.
+ */
+export function settleBet(b: MyBet, pay: readonly number[], now: number): MyBet {
   if (b.status !== "open") return b;
   const per = pay[outcomeIdx(b.side, b.homeIdx)];
+  if (per == null) return b; // a draw bet and a two-way payout: not this game's shape, leave it open
   return { ...b, status: per === 1 ? "won" : per === 0 ? "lost" : "void", payout: r2(b.shares * per), settledAt: now };
 }
 export function sellBet(b: MyBet, s: Sale, now: number): MyBet {
@@ -119,8 +126,8 @@ const STATUSES: BetStatus[] = ["open", "won", "lost", "void", "sold"];
 function readBet(x: unknown): MyBet | null {
   const b = x as Record<string, unknown> | null;
   if (!b || typeof b !== "object") return null;
-  if (!isStr(b.id, 40) || !isStr(b.slug) || !isStr(b.sport, 12) || !isStr(b.home) || !isStr(b.away) || !isStr(b.start, 40) || !isStr(b.team)) return null;
-  if (b.side !== "home" && b.side !== "away") return null;
+  if (!isStr(b.id, 40) || !isStr(b.slug) || !isStr(b.sport, 24) || !isStr(b.home) || !isStr(b.away) || !isStr(b.start, 40) || !isStr(b.team)) return null;
+  if (b.side !== "home" && b.side !== "away" && b.side !== "draw") return null;
   if (b.homeIdx !== 0 && b.homeIdx !== 1) return null;
   if (![b.price, b.fee, b.shares, b.cost, b.at].every(isNum) || (b.cost as number) <= 0 || (b.shares as number) <= 0) return null;
   if (!STATUSES.includes(b.status as BetStatus)) return null;

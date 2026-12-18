@@ -88,8 +88,8 @@ export async function fetchMarkets(slugs: string[], signal?: AbortSignal): Promi
  * Polymarket's payout for each game among these open bets that is due (started more than SETTLE_AFTER ago) and paid:
  * at most 25 games a look, read in batches of 20 through the pacer. A batch that fails is simply tried next time.
  */
-export async function duePayouts(bets: MyBet[], now: number, signal?: AbortSignal): Promise<Map<string, [number, number]>> {
-  const pays = new Map<string, [number, number]>();
+export async function duePayouts(bets: MyBet[], now: number, signal?: AbortSignal): Promise<Map<string, number[]>> {
+  const pays = new Map<string, number[]>();
   const slugs = [...new Set(bets.filter(b => b.status === "open" && now - Date.parse(b.start) > SETTLE_AFTER).map(b => b.slug))].slice(0, 25);
   for (let i = 0; i < slugs.length; i += 20) {
     try {

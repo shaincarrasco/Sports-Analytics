@@ -105,3 +105,13 @@ export const espnScoreboardUrl = (id, day) => {
   const p = leagueOf(id)?.espn;
   return p ? `https://site.api.espn.com/apis/site/v2/sports/${p}/scoreboard?dates=${String(day).replaceAll("-", "")}` : null;
 };
+
+/** Short tab labels where the code alone would be unclear ("sea" is Serie A, not Seattle). */
+const SHORTS = { cbb: "CBB", cwbb: "WCBB", cfb: "CFB", ncaahockey: "College hockey", ncaab: "March Madness", lal: "LaLiga", sea: "Serie A", bun: "Bundesliga", fl1: "Ligue 1", ucl: "Champions League", uel: "Europa League", col: "Conference League", elc: "Championship", efa: "FA Cup", efl: "EFL Cup", cdr: "Copa del Rey", ere: "Eredivisie", por: "Primeira Liga", mex: "Liga MX", cs2: "CS2", lol: "LoL", val: "Valorant", dota2: "Dota 2" };
+/** A league's short label for chips and tags: a set short name, the name when it is short, else the code in capitals. */
+export function leagueShort(id) {
+  if (SHORTS[id]) return SHORTS[id];
+  const l = byId.get(id);
+  if (!l) return String(id).toUpperCase();
+  return l.name.length <= 12 ? l.name : l.id.toUpperCase();
+}

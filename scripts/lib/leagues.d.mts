@@ -12,3 +12,4 @@ export function leagueOfSlug(slug: string | null | undefined): League | null;
 export function grouped(leagues?: League[]): [string, League[]][];
 export function searchLeagues(q: string, leagues?: League[]): League[];
 export function espnScoreboardUrl(id: string, day: string): string | null;
+export function leagueShort(id: string): string;

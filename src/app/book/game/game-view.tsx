@@ -25,6 +25,8 @@ import BotPlan from "@/components/book/bot-plan";
 import DeuceBrief from "@/components/book/deuce-brief";
 import Forecasters from "@/components/book/forecasters";
 import GameSlip, { bookFor } from "@/components/book/game-slip";
+import { awayFirst, matchLabel, shortTeam } from "@/lib/book-leagues";
+import { leagueOfSlug } from "../../../../scripts/lib/leagues.mjs";
 import PriceChart, { type Marker } from "@/components/book/price-chart";
 import { etDay, findDeuce, gameDetail, homeIdxByName, pathPoints, phaseOf, sourceRows, strategyRows, type GameDetail, type Phase, type Point, type Side, type StrategyInfo } from "@/components/book/game-data";
 import { DEUCE_ROOT, useDeuce, useEspnScore, useMarket, usePoll, usePriceHistory, type Market } from "@/components/book/use-game-feeds";
@@ -57,13 +59,16 @@ function useNow(ms: number) {
   return now;
 }
 
-const SLUG_SPORT: Record<string, string> = { cbb: "cbb", cwbb: "cwbb", cfb: "cfb", nfl: "nfl", atp: "tennis", wta: "tennis" };
-/** A game the bot's snapshot doesn't have, from Polymarket's event alone (tennis lists the home slot first, other sports the away side). */
+/**
+ * A game the bot's snapshot doesn't have, from Polymarket's event alone: any league Polymarket lists (scripts/lib/leagues.mjs),
+ * named the league's way (US leagues list the away side first; tennis and most others the home side). The bot's tennis
+ * keeps its "tennis" sport so Deuce's brief still shows.
+ */
 function fromMarket(slug: string, m: Market): GameDetail | null {
   if (m.state !== "ready" || m.event.teams.length !== 2) return null;
-  const sport = SLUG_SPORT[slug.split("-")[0]] ?? "cbb", homeIdx = sport === "tennis" ? 0 : 1;
+  const l = leagueOfSlug(slug), sport = !l ? "cbb" : l.id === "atp" || l.id === "wta" ? "tennis" : l.id, homeIdx = awayFirst(sport) ? 1 : 0;
   return {
-    slug, sport, home: m.event.teams[homeIdx], away: m.event.teams[1 - homeIdx], start: m.event.start, espnId: null, deuceId: null, homeIdx, tokens: null,
+    slug, sport, home: shortTeam(m.event.teams[homeIdx]), away: shortTeam(m.event.teams[1 - homeIdx]), start: m.event.start, espnId: null, deuceId: null, homeIdx, tokens: null,
     path: [], plan: [], skip: null, fair: null, ask: null, sources: {}, fills: [], score: null, final: null, result: null, settledAt: null, pnl: null, settled: null, where: [],
   };
 }
@@ -103,7 +108,7 @@ function Game({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (!d) return;
-    const label = d.sport === "tennis" ? `${d.home} vs ${d.away}` : `${d.away} at ${d.home}`;
+    const label = matchLabel(d.sport, d.home, d.away);
     document.title = `${label} · Sportsbook · D1 Hoops`;
   }, [d]);
 
@@ -122,7 +127,7 @@ function Game({ slug }: { slug: string }) {
 
   // The result: the bot's when it has been paid, else Polymarket's payout once the market closes.
   const pay = market.state === "ready" ? payoutOf(market.event) : null;
-  const result: Side | "void" | null = d.result ?? (pay && homeIdx != null ? (pay[0] === 0.5 ? "void" : pay[homeIdx] === 1 ? "home" : "away") : null);
+  const result: Side | "void" | null = d.result ?? (pay && homeIdx != null ? (pay[0] === 0.5 ? "void" : pay[homeIdx] === 1 ? "home" : pay[1 - homeIdx] === 1 ? "away" : null) : null);
   const winner = result === "home" || result === "away" ? result : null;
   const settled = phase === "final" || (phase === "over" && result != null);
 
@@ -136,7 +141,7 @@ function Game({ slug }: { slug: string }) {
   const mine = (wallet?.bets ?? []).filter(b => b.slug === slug);
   const markers: Marker[] = [
     ...d.fills.filter(f => f.t != null && f.side).map(f => ({ t: f.t!, side: f.side!, price: f.price, color: stratColor(f.strat), label: `Bot, ${stratName(f.strat)}: ${money(f.cost)} on ${f.team} at ${cents(f.price)}` })),
-    ...mine.map(b => ({ t: b.at, side: b.side, price: b.price, color: "rgb(var(--bulb-rgb))", ring: true, label: `You: ${money(b.cost)} on ${b.team} at ${cents(b.price)}` })),
+    ...mine.flatMap(b => (b.side === "draw" ? [] : [{ t: b.at, side: b.side, price: b.price, color: "rgb(var(--bulb-rgb))", ring: true, label: `You: ${money(b.cost)} on ${b.team} at ${cents(b.price)}` }])),
   ];
   const chartSource = fromHistory
     ? `From Polymarket's price history${market.state === "ready" && !pmEnded ? ", with the order book's live midpoint at the end" : ""}. Dots mark bets: the bot's in its strategy colour, yours ringed.`
@@ -145,7 +150,7 @@ function Game({ slug }: { slug: string }) {
 
   const rows = strategyRows(d, strategies);
   const srcRows = sourceRows(d.sources);
-  const label = d.sport === "tennis" ? `${d.home} vs ${d.away}` : `${d.away} at ${d.home}`;
+  const label = matchLabel(d.sport, d.home, d.away);
   const tournament = bookGame?.tournament ?? deuce?.m.tournament ?? null;
   const level = bookGame?.level ?? deuce?.m.level ?? null;
   const pickSide = (s: Side) => {
@@ -179,7 +184,7 @@ function Game({ slug }: { slug: string }) {
           <p className="mb-3 max-w-2xl text-[12.5px] text-mute">A price is the market&apos;s chance: 70¢ means traders think the side wins 70 times in 100.</p>
           <div className="deck p-4 sm:p-5">
             {points.length >= 2 || !(history.points == null && token && !history.failed)
-              ? <PriceChart points={points} home={d.home} away={d.away} start={d.start} markers={markers} source={chartSource} result={settled ? result : null} initialSide={mine[0]?.side ?? d.fills.find(f => f.side)?.side ?? "home"} order={d.sport === "tennis" ? ["home", "away"] : ["away", "home"]} />
+              ? <PriceChart points={points} home={d.home} away={d.away} start={d.start} markers={markers} source={chartSource} result={settled ? result : null} initialSide={mine.find(b => b.side !== "draw")?.side as "home" | "away" | undefined ?? d.fills.find(f => f.side)?.side ?? "home"} order={(awayFirst(d.sport) ? ["away", "home"] : ["home", "away"])} />
               : <p className="text-[13px] text-mute">Loading Polymarket&apos;s price history…</p>}
           </div>
         </section>
@@ -188,7 +193,10 @@ function Game({ slug }: { slug: string }) {
           <div id="slip" className="scroll-mt-20">
             {settled
               ? <section className="deck p-4" aria-labelledby="g-closed"><h2 id="g-closed" className="h-section">Bet slip</h2><p className="mt-2 text-[13px] text-mute">This game is over. Betting is closed.</p></section>
-              : <GameSlip id="g-slip" game={{ slug: d.slug, sport: d.sport, espnId: d.espnId, home: d.home, away: d.away, start: d.start, homeIdx }} market={market} side={side} onSide={setSide} cash={cash} started={started} onPlace={place} onRefresh={market.refresh} order={d.sport === "tennis" ? ["home", "away"] : ["away", "home"]} />}
+              : <GameSlip id="g-slip" game={{ slug: d.slug, sport: d.sport, espnId: d.espnId, home: d.home, away: d.away, start: d.start, homeIdx }} market={market} side={side} onSide={setSide} cash={cash} started={started} onPlace={place} onRefresh={market.refresh} order={(awayFirst(d.sport) ? ["away", "home"] : ["home", "away"])} />}
+            {market.state === "ready" && market.event.draw && !settled && (
+              <p className="mt-3 px-1 text-[12.5px] text-mute" data-testid="draw-note">This game can end in a draw{market.event.draw.price > 0 && market.event.draw.price < 1 ? <> (the draw last traded at {cents(market.event.draw.price)})</> : null}. A side only pays if it wins. To back the draw, tap its price on the <Link href={`/book/?sport=${encodeURIComponent(d.sport)}`} className="link font-semibold underline">Sportsbook board</Link>.</p>
+            )}
           </div>
           <YourBets bets={mine} closed={settled} />
         </aside>
@@ -230,7 +238,7 @@ function Header({ d, label, phase, now, espn, winner, result, tournament, level,
   const sc = espn && espn.state !== "pre" ? { home: espn.home, away: espn.away, state: espn.state } : d.final ? { ...d.final, state: "post" as const } : d.score && d.score.state !== "pre" ? d.score : null;
   const status = phase === "final" ? "Final" : phase === "over" ? "Over, waiting for Polymarket to pay out" : phase === "live" ? "Live" : `${until(Date.parse(d.start), now)}`;
   const sub = [sportLabel(d.sport), tournament, level && level !== tournament ? level : null].filter(Boolean).join(" · ");
-  const sideOrder: Side[] = d.sport === "tennis" ? ["home", "away"] : ["away", "home"];
+  const sideOrder: Side[] = (awayFirst(d.sport) ? ["away", "home"] : ["home", "away"]);
   return (
     <header className="deck p-4 sm:p-6" aria-labelledby="g-title">
       <p className="text-[12.5px] text-mute"><SportTag sport={d.sport} />{sub}</p>
@@ -264,7 +272,7 @@ function Header({ d, label, phase, now, espn, winner, result, tournament, level,
 function Prices({ d, market, homeIdx, phase, winner, result, side, onPick, fair }: {
   d: GameDetail; market: Market; homeIdx: number | null; phase: Phase; winner: Side | null; result: Side | "void" | null; side: Side | null; onPick: (s: Side) => void; fair: number | null;
 }) {
-  const order: Side[] = d.sport === "tennis" ? ["home", "away"] : ["away", "home"];
+  const order: Side[] = (awayFirst(d.sport) ? ["away", "home"] : ["home", "away"]);
   const closed = phase === "final" || (market.state === "ready" && (market.event.closed || market.event.ended));
   return (
     <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-1 lg:grid-rows-2" role="group" aria-label="Prices">

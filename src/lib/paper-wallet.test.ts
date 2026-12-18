@@ -104,3 +104,24 @@ describe("placeBet (the slips' commit)", () => {
     expect(stored.bets).toHaveLength(2);
   });
 });
+
+describe("draw bets (3-way games, since 2026-12-18)", () => {
+  const game = { slug: "epl-ast-lee-2026-12-19", sport: "epl", espnId: null, home: "Aston Villa", away: "Leeds United", start: "2026-12-19T12:30:00Z", homeIdx: 0 };
+  const q = { price: 0.27, shares: 37, fee: 0, cost: 10, pays: 37, profit: 27 };
+  it("names the pick and settles it on the draw market", () => {
+    const b = makeBet(game, "draw", q, 0.27, 1, false);
+    expect(b.team).toBe("Draw");
+    expect(settleBet(b, [0, 0, 1], 2)).toMatchObject({ status: "won", payout: 37 });
+    expect(settleBet(b, [1, 0, 0], 2)).toMatchObject({ status: "lost", payout: 0 });
+    expect(settleBet(b, [0.5, 0.5, 0.5], 2)).toMatchObject({ status: "void", payout: 18.5 });
+  });
+  it("loses a team bet on a draw", () => {
+    expect(settleBet(makeBet(game, "home", q, 0.42, 1, false), [0, 0, 1], 2).status).toBe("lost");
+    expect(settleBet(makeBet(game, "away", q, 0.31, 1, false), [0, 1, 0], 2).status).toBe("won");
+  });
+  it("leaves a draw bet open on a two-way payout, and reads it back from storage", () => {
+    const b = makeBet(game, "draw", q, 0.27, 1, false);
+    expect(settleBet(b, [1, 0], 2).status).toBe("open");
+    expect(readWallet({ v: 1, start: 1000, startedAt: 1, bets: [b] }, 5).bets[0].side).toBe("draw");
+  });
+});
