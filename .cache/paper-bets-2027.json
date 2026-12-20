@@ -140169,7 +140169,7 @@
    "away": "Montreat",
    "reason": "no-line",
    "espnEventId": "401921146",
-   "tries": 1
+   "tries": 2
   },
   "376047": {
    "day": "2026-12-19",
@@ -140177,7 +140177,7 @@
    "away": "La Sierra",
    "reason": "no-line",
    "espnEventId": "401920302",
-   "tries": 1
+   "tries": 2
   },
   "377951": {
    "day": "2026-12-09",
@@ -142555,5 +142555,5 @@
    }
   }
  },
- "updatedAt": "2026-12-20T08:06:04.188Z"
+ "updatedAt": "2026-12-20T14:31:54.654Z"
 }
