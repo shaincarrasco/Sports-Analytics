@@ -120698,7 +120698,19 @@
     "sigma": 11.34,
     "modelUpdatedAt": "2026-12-20T16:17:30.410Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-21T20:25:41.871Z",
+    "book": "DraftKings",
+    "spread": -2.5,
+    "total": 144.5,
+    "homeML": -149,
+    "awayML": 123,
+    "homeSpreadOdds": -111,
+    "awaySpreadOdds": -108,
+    "overOdds": -110,
+    "underOdds": -110
+   },
    "bets": [
     {
      "market": "spread",
@@ -120711,7 +120723,10 @@
      "edge": 0.0465,
      "role": "favorite",
      "spreadBucket": "0–3.5",
-     "pick": "Incarnate Word"
+     "pick": "Incarnate Word",
+     "result": "win",
+     "profit": 0.9709,
+     "clv": 0
     },
     {
      "market": "total",
@@ -120724,11 +120739,18 @@
      "edge": 0.1624,
      "role": null,
      "spreadBucket": "0–3.5",
-     "pick": "Over"
+     "pick": "Over",
+     "result": "loss",
+     "profit": -1,
+     "clv": 0
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 68,
+    "awayScore": 62
+   },
+   "settledAt": "2026-12-21T20:25:41.871Z"
   },
   "376076": {
    "gameId": "376076",
@@ -121202,7 +121224,19 @@
     "sigma": 11.22,
     "modelUpdatedAt": "2026-12-20T16:17:30.410Z"
    },
-   "closing": null,
+   "closing": {
+    "source": "closing-summary",
+    "capturedAt": "2026-12-21T20:25:41.871Z",
+    "book": "DraftKings",
+    "spread": -41.5,
+    "total": 150.5,
+    "homeML": null,
+    "awayML": null,
+    "homeSpreadOdds": -105,
+    "awaySpreadOdds": -115,
+    "overOdds": -111,
+    "underOdds": -109
+   },
    "bets": [
     {
      "market": "spread",
@@ -121215,7 +121249,10 @@
      "edge": 0.1864,
      "role": "underdog",
      "spreadBucket": "15+",
-     "pick": "South Carolina Upstate"
+     "pick": "South Carolina Upstate",
+     "result": "win",
+     "profit": 0.9091,
+     "clv": 0
     },
     {
      "market": "total",
@@ -121228,11 +121265,18 @@
      "edge": 0.0775,
      "role": null,
      "spreadBucket": "15+",
-     "pick": "Under"
+     "pick": "Under",
+     "result": "loss",
+     "profit": -1,
+     "clv": -1
     }
    ],
-   "status": "open",
-   "result": null
+   "status": "settled",
+   "result": {
+    "homeScore": 97,
+    "awayScore": 69
+   },
+   "settledAt": "2026-12-21T20:25:41.871Z"
   },
   "376085": {
    "gameId": "376085",
@@ -142751,6 +142795,14 @@
    "espnEventId": "401911386",
    "tries": 3
   },
+  "373235": {
+   "day": "2026-12-21",
+   "home": "Massachusetts",
+   "away": "Massachusetts-Boston",
+   "reason": "no-line",
+   "espnEventId": "401911060",
+   "tries": 1
+  },
   "375029": {
    "day": "2026-11-16",
    "home": "Southeast Missouri State",
@@ -143975,6 +144027,30 @@
    "espnEventId": "401926014",
    "tries": 3
   },
+  "376072": {
+   "day": "2026-12-21",
+   "home": "UNC Greensboro",
+   "away": "Carolina University",
+   "reason": "no-line",
+   "espnEventId": "401926185",
+   "tries": 1
+  },
+  "376087": {
+   "day": "2026-12-21",
+   "home": "Morehead State",
+   "away": "Kentucky Christian",
+   "reason": "no-line",
+   "espnEventId": "401920970",
+   "tries": 1
+  },
+  "376099": {
+   "day": "2026-12-21",
+   "home": "Winthrop",
+   "away": "Toccoa Falls",
+   "reason": "no-line",
+   "espnEventId": "401925715",
+   "tries": 1
+  },
   "377951": {
    "day": "2026-12-09",
    "home": "Grambling",
@@ -144759,6 +144835,22 @@
    "espnEventId": "401926738",
    "tries": 3
   },
+  "378270": {
+   "day": "2026-12-21",
+   "home": "Troy",
+   "away": "William Carey",
+   "reason": "no-line",
+   "espnEventId": "401929439",
+   "tries": 1
+  },
+  "378275": {
+   "day": "2026-12-21",
+   "home": "UT Arlington",
+   "away": "Arlington Baptist",
+   "reason": "no-line",
+   "espnEventId": "401929363",
+   "tries": 1
+  },
   "378675": {
    "day": "2026-12-09",
    "home": "Charleston",
@@ -144819,41 +144911,41 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 1890,
-  "finals": 1736,
+  "finals": 1744,
   "entries": 1519,
   "liveCaptured": 1509,
   "backfilled": 10,
-  "settled": 1464,
-  "open": 55,
+  "settled": 1466,
+  "open": 53,
   "void": 0,
-  "withClosing": 1457,
-  "noLine": 272,
+  "withClosing": 1459,
+  "noLine": 278,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 104,
+  "awaitingLine": 95,
   "awaitingResult": 2
  },
  "summary": {
   "live": {
    "overall": {
-    "bets": 3806,
-    "wins": 2118,
-    "losses": 1688,
+    "bets": 3810,
+    "wins": 2120,
+    "losses": 1690,
     "pushes": 0,
-    "open": 125,
+    "open": 121,
     "void": 0,
-    "units": -78.671,
+    "units": -78.791,
     "roi": -0.0207,
     "roiCI": [
      -0.0493,
      0.008
     ],
-    "winPct": 0.5565,
+    "winPct": 0.5564,
     "winPctCI": [
-     0.5407,
-     0.5722
+     0.5406,
+     0.5721
     ],
-    "breakEvenPct": 0.5688,
+    "breakEvenPct": 0.5687,
     "avgEdge": 0.0715,
     "sample": null
    },
@@ -145112,46 +145204,46 @@
       {
        "key": "all",
        "label": "All bets",
-       "bets": 1448,
-       "wins": 736,
+       "bets": 1450,
+       "wins": 738,
        "losses": 712,
        "pushes": 0,
-       "open": 55,
+       "open": 53,
        "void": 0,
-       "units": -44.876,
-       "roi": -0.031,
+       "units": -42.996,
+       "roi": -0.0297,
        "roiCI": [
-        -0.0801,
-        0.0181
+        -0.0787,
+        0.0194
        ],
-       "winPct": 0.5083,
+       "winPct": 0.509,
        "winPctCI": [
-        0.4825,
-        0.534
+        0.4832,
+        0.5346
        ],
        "breakEvenPct": 0.5245,
-       "avgEdge": 0.0903,
+       "avgEdge": 0.0904,
        "sample": null
       },
       {
        "key": "edge2",
        "label": "Edge ≥ 2 pts",
-       "bets": 1251,
-       "wins": 643,
+       "bets": 1253,
+       "wins": 645,
        "losses": 608,
        "pushes": 0,
-       "open": 47,
+       "open": 45,
        "void": 0,
-       "units": -23.807,
-       "roi": -0.019,
+       "units": -21.927,
+       "roi": -0.0175,
        "roiCI": [
-        -0.0719,
-        0.0339
+        -0.0704,
+        0.0354
        ],
-       "winPct": 0.514,
+       "winPct": 0.5148,
        "winPctCI": [
-        0.4863,
-        0.5416
+        0.4871,
+        0.5424
        ],
        "breakEvenPct": 0.5237,
        "avgEdge": 0.1033,
@@ -145160,22 +145252,22 @@
       {
        "key": "edge5",
        "label": "Edge ≥ 5 pts",
-       "bets": 943,
-       "wins": 485,
+       "bets": 944,
+       "wins": 486,
        "losses": 458,
        "pushes": 0,
-       "open": 36,
+       "open": 35,
        "void": 0,
-       "units": -16.299,
-       "roi": -0.0173,
+       "units": -15.39,
+       "roi": -0.0163,
        "roiCI": [
-        -0.0783,
-        0.0437
+        -0.0773,
+        0.0447
        ],
-       "winPct": 0.5143,
+       "winPct": 0.5148,
        "winPctCI": [
-        0.4824,
-        0.5461
+        0.483,
+        0.5466
        ],
        "breakEvenPct": 0.5233,
        "avgEdge": 0.1258,
@@ -145184,46 +145276,46 @@
       {
        "key": "edge10",
        "label": "Edge ≥ 10 pts",
-       "bets": 541,
-       "wins": 278,
+       "bets": 542,
+       "wins": 279,
        "losses": 263,
        "pushes": 0,
-       "open": 20,
+       "open": 19,
        "void": 0,
-       "units": -10.437,
-       "roi": -0.0193,
+       "units": -9.527,
+       "roi": -0.0176,
        "roiCI": [
-        -0.0998,
-        0.0612
+        -0.098,
+        0.0628
        ],
-       "winPct": 0.5139,
+       "winPct": 0.5148,
        "winPctCI": [
-        0.4718,
-        0.5557
+        0.4727,
+        0.5566
        ],
        "breakEvenPct": 0.5237,
-       "avgEdge": 0.165,
+       "avgEdge": 0.1651,
        "sample": null
       },
       {
        "key": "favorite",
        "label": "Picked the favorite",
-       "bets": 563,
-       "wins": 261,
+       "bets": 564,
+       "wins": 262,
        "losses": 302,
        "pushes": 0,
-       "open": 19,
+       "open": 18,
        "void": 0,
-       "units": -64.155,
-       "roi": -0.114,
+       "units": -63.184,
+       "roi": -0.112,
        "roiCI": [
-        -0.1928,
-        -0.0351
+        -0.1908,
+        -0.0332
        ],
-       "winPct": 0.4636,
+       "winPct": 0.4645,
        "winPctCI": [
-        0.4228,
-        0.5049
+        0.4238,
+        0.5058
        ],
        "breakEvenPct": 0.5235,
        "avgEdge": 0.0723,
@@ -145232,49 +145324,49 @@
       {
        "key": "underdog",
        "label": "Picked the underdog",
-       "bets": 885,
-       "wins": 475,
+       "bets": 886,
+       "wins": 476,
        "losses": 410,
        "pushes": 0,
-       "open": 36,
+       "open": 35,
        "void": 0,
-       "units": 19.279,
-       "roi": 0.0218,
+       "units": 20.188,
+       "roi": 0.0228,
        "roiCI": [
-        -0.0408,
-        0.0844
+        -0.0398,
+        0.0854
        ],
-       "winPct": 0.5367,
+       "winPct": 0.5372,
        "winPctCI": [
-        0.5038,
-        0.5693
+        0.5043,
+        0.5698
        ],
        "breakEvenPct": 0.5251,
-       "avgEdge": 0.1017,
+       "avgEdge": 0.1018,
        "sample": null
       },
       {
        "key": "spread:0–3.5",
        "label": "Spread 0–3.5",
-       "bets": 432,
-       "wins": 224,
+       "bets": 433,
+       "wins": 225,
        "losses": 208,
        "pushes": 0,
-       "open": 14,
+       "open": 13,
        "void": 0,
-       "units": -5.526,
-       "roi": -0.0128,
+       "units": -4.555,
+       "roi": -0.0105,
        "roiCI": [
-        -0.1027,
-        0.0771
+        -0.1003,
+        0.0793
        ],
-       "winPct": 0.5185,
+       "winPct": 0.5196,
        "winPctCI": [
-        0.4714,
-        0.5653
+        0.4726,
+        0.5663
        ],
-       "breakEvenPct": 0.5256,
-       "avgEdge": 0.0784,
+       "breakEvenPct": 0.5255,
+       "avgEdge": 0.0783,
        "sample": null
       },
       {
@@ -145328,32 +145420,32 @@
       {
        "key": "spread:15+",
        "label": "Spread 15+",
-       "bets": 361,
-       "wins": 190,
+       "bets": 362,
+       "wins": 191,
        "losses": 171,
        "pushes": 0,
-       "open": 18,
+       "open": 17,
        "void": 0,
-       "units": 1.516,
-       "roi": 0.0042,
+       "units": 2.425,
+       "roi": 0.0067,
        "roiCI": [
-        -0.0942,
-        0.1026
+        -0.0916,
+        0.105
        ],
-       "winPct": 0.5263,
+       "winPct": 0.5276,
        "winPctCI": [
-        0.4748,
-        0.5773
+        0.4762,
+        0.5785
        ],
        "breakEvenPct": 0.524,
-       "avgEdge": 0.1298,
+       "avgEdge": 0.13,
        "sample": null
       }
      ],
      "clv": {
-      "bets": 1448,
-      "avg": 0.202,
-      "beatPct": 0.3702
+      "bets": 1450,
+      "avg": 0.201,
+      "beatPct": 0.3697
      }
     },
     "total": {
@@ -145361,22 +145453,22 @@
       {
        "key": "all",
        "label": "All bets",
-       "bets": 1438,
+       "bets": 1440,
        "wins": 752,
-       "losses": 686,
+       "losses": 688,
        "pushes": 0,
-       "open": 55,
+       "open": 53,
        "void": 0,
-       "units": -2.373,
-       "roi": -0.0017,
+       "units": -4.373,
+       "roi": -0.003,
        "roiCI": [
-        -0.051,
-        0.0477
+        -0.0523,
+        0.0462
        ],
-       "winPct": 0.5229,
+       "winPct": 0.5222,
        "winPctCI": [
-        0.4971,
-        0.5487
+        0.4964,
+        0.5479
        ],
        "breakEvenPct": 0.5237,
        "avgEdge": 0.0784,
@@ -145385,22 +145477,22 @@
       {
        "key": "edge2",
        "label": "Edge ≥ 2 pts",
-       "bets": 1235,
+       "bets": 1237,
        "wins": 644,
-       "losses": 591,
+       "losses": 593,
        "pushes": 0,
-       "open": 48,
+       "open": 46,
        "void": 0,
-       "units": -4.64,
-       "roi": -0.0038,
+       "units": -6.64,
+       "roi": -0.0054,
        "roiCI": [
-        -0.057,
-        0.0495
+        -0.0586,
+        0.0479
        ],
-       "winPct": 0.5215,
+       "winPct": 0.5206,
        "winPctCI": [
-        0.4936,
-        0.5492
+        0.4928,
+        0.5483
        ],
        "breakEvenPct": 0.5232,
        "avgEdge": 0.0896,
@@ -145409,94 +145501,94 @@
       {
        "key": "edge5",
        "label": "Edge ≥ 5 pts",
-       "bets": 897,
+       "bets": 899,
        "wins": 468,
-       "losses": 429,
+       "losses": 431,
        "pushes": 0,
-       "open": 36,
+       "open": 34,
        "void": 0,
-       "units": -2.929,
-       "roi": -0.0033,
+       "units": -4.929,
+       "roi": -0.0055,
        "roiCI": [
-        -0.0658,
-        0.0592
+        -0.0679,
+        0.057
        ],
-       "winPct": 0.5217,
+       "winPct": 0.5206,
        "winPctCI": [
-        0.489,
-        0.5543
+        0.4879,
+        0.5531
        ],
        "breakEvenPct": 0.5232,
-       "avgEdge": 0.1103,
+       "avgEdge": 0.1104,
        "sample": null
       },
       {
        "key": "edge10",
        "label": "Edge ≥ 10 pts",
-       "bets": 440,
+       "bets": 441,
        "wins": 228,
-       "losses": 212,
+       "losses": 213,
        "pushes": 0,
-       "open": 17,
+       "open": 16,
        "void": 0,
-       "units": -4.497,
-       "roi": -0.0102,
+       "units": -5.497,
+       "roi": -0.0125,
        "roiCI": [
-        -0.0995,
-        0.0791
+        -0.1017,
+        0.0767
        ],
-       "winPct": 0.5182,
+       "winPct": 0.517,
        "winPctCI": [
-        0.4715,
-        0.5645
+        0.4704,
+        0.5633
        ],
        "breakEvenPct": 0.5234,
-       "avgEdge": 0.1485,
+       "avgEdge": 0.1486,
        "sample": null
       },
       {
        "key": "over",
        "label": "Over",
-       "bets": 946,
+       "bets": 947,
        "wins": 492,
-       "losses": 454,
+       "losses": 455,
        "pushes": 0,
-       "open": 42,
+       "open": 41,
        "void": 0,
-       "units": -6.957,
-       "roi": -0.0074,
+       "units": -7.957,
+       "roi": -0.0084,
        "roiCI": [
-        -0.0682,
-        0.0535
+        -0.0692,
+        0.0524
        ],
-       "winPct": 0.5201,
+       "winPct": 0.5195,
        "winPctCI": [
-        0.4882,
-        0.5518
+        0.4877,
+        0.5512
        ],
        "breakEvenPct": 0.5237,
-       "avgEdge": 0.0896,
+       "avgEdge": 0.0897,
        "sample": null
       },
       {
        "key": "under",
        "label": "Under",
-       "bets": 492,
+       "bets": 493,
        "wins": 260,
-       "losses": 232,
+       "losses": 233,
        "pushes": 0,
-       "open": 13,
+       "open": 12,
        "void": 0,
-       "units": 4.584,
-       "roi": 0.0093,
+       "units": 3.584,
+       "roi": 0.0073,
        "roiCI": [
-        -0.075,
-        0.0937
+        -0.077,
+        0.0915
        ],
-       "winPct": 0.5285,
+       "winPct": 0.5274,
        "winPctCI": [
-        0.4843,
-        0.5722
+        0.4833,
+        0.5711
        ],
        "breakEvenPct": 0.5235,
        "avgEdge": 0.0569,
@@ -145505,25 +145597,25 @@
       {
        "key": "spread:0–3.5",
        "label": "Spread 0–3.5",
-       "bets": 430,
+       "bets": 431,
        "wins": 240,
-       "losses": 190,
+       "losses": 191,
        "pushes": 0,
-       "open": 14,
+       "open": 13,
        "void": 0,
-       "units": 28.155,
-       "roi": 0.0655,
+       "units": 27.155,
+       "roi": 0.063,
        "roiCI": [
-        -0.0243,
-        0.1552
+        -0.0266,
+        0.1527
        ],
-       "winPct": 0.5581,
+       "winPct": 0.5568,
        "winPctCI": [
-        0.5109,
-        0.6044
+        0.5096,
+        0.603
        ],
-       "breakEvenPct": 0.5235,
-       "avgEdge": 0.0797,
+       "breakEvenPct": 0.5234,
+       "avgEdge": 0.0799,
        "sample": null
       },
       {
@@ -145577,22 +145669,22 @@
       {
        "key": "spread:15+",
        "label": "Spread 15+",
-       "bets": 352,
+       "bets": 353,
        "wins": 182,
-       "losses": 170,
+       "losses": 171,
        "pushes": 0,
-       "open": 18,
+       "open": 17,
        "void": 0,
-       "units": -4.344,
-       "roi": -0.0123,
+       "units": -5.344,
+       "roi": -0.0151,
        "roiCI": [
-        -0.1122,
-        0.0875
+        -0.1149,
+        0.0846
        ],
-       "winPct": 0.517,
+       "winPct": 0.5156,
        "winPctCI": [
-        0.4649,
-        0.5688
+        0.4636,
+        0.5673
        ],
        "breakEvenPct": 0.5234,
        "avgEdge": 0.074,
@@ -145600,9 +145692,9 @@
       }
      ],
      "clv": {
-      "bets": 1438,
-      "avg": 0.055,
-      "beatPct": 0.4082
+      "bets": 1440,
+      "avg": 0.054,
+      "beatPct": 0.4076
      }
     }
    }
@@ -146351,5 +146443,5 @@
    }
   }
  },
- "updatedAt": "2026-12-21T15:10:41.918Z"
+ "updatedAt": "2026-12-21T20:25:41.871Z"
 }
