@@ -143949,7 +143949,7 @@
    "away": "Regis (CO)",
    "reason": "no-line",
    "espnEventId": "401925891",
-   "tries": 2
+   "tries": 3
   },
   "376054": {
    "day": "2026-12-20",
@@ -143957,7 +143957,7 @@
    "away": "Bethany (WV)",
    "reason": "no-line",
    "espnEventId": "401920756",
-   "tries": 2
+   "tries": 3
   },
   "376059": {
    "day": "2026-12-20",
@@ -143973,7 +143973,7 @@
    "away": "Tennessee Southern",
    "reason": "no-line",
    "espnEventId": "401926014",
-   "tries": 2
+   "tries": 3
   },
   "377951": {
    "day": "2026-12-09",
@@ -146351,5 +146351,5 @@
    }
   }
  },
- "updatedAt": "2026-12-21T05:34:55.273Z"
+ "updatedAt": "2026-12-21T15:10:41.918Z"
 }
