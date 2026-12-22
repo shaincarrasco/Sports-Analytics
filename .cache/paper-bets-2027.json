@@ -150267,7 +150267,7 @@
    "away": "Grace Christian",
    "reason": "no-line",
    "espnEventId": "401920950",
-   "tries": 2
+   "tries": 3
   },
   "376099": {
    "day": "2026-12-21",
@@ -150283,7 +150283,7 @@
    "away": "Great Falls",
    "reason": "no-line",
    "espnEventId": "401922036",
-   "tries": 2
+   "tries": 3
   },
   "376110": {
    "day": "2026-12-21",
@@ -150291,7 +150291,7 @@
    "away": "Justice College",
    "reason": "no-line",
    "espnEventId": "401920438",
-   "tries": 2
+   "tries": 3
   },
   "377951": {
    "day": "2026-12-09",
@@ -151091,7 +151091,7 @@
    "away": "East-West University",
    "reason": "no-line",
    "espnEventId": "401929051",
-   "tries": 2
+   "tries": 3
   },
   "378275": {
    "day": "2026-12-21",
@@ -151107,7 +151107,7 @@
    "away": "Wright State - Lake",
    "reason": "no-line",
    "espnEventId": "401929291",
-   "tries": 2
+   "tries": 3
   },
   "378675": {
    "day": "2026-12-09",
@@ -151179,7 +151179,7 @@
    "away": "Nelson American Indian",
    "reason": "no-line",
    "espnEventId": "401942284",
-   "tries": 2
+   "tries": 3
   }
  },
  "since": "2026-11-16",
@@ -151196,7 +151196,7 @@
   "noLine": 287,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 22,
+  "awaitingLine": 17,
   "awaitingResult": 3
  },
  "summary": {
@@ -152717,5 +152717,5 @@
    }
   }
  },
- "updatedAt": "2026-12-22T11:32:48.823Z"
+ "updatedAt": "2026-12-22T18:11:30.963Z"
 }
