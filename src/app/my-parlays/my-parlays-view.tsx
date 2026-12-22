@@ -4,13 +4,14 @@
 // your games is on or about to start, every 5 minutes otherwise, and not at all while the tab is hidden.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Link2, Plus, RefreshCw, Search, Trash2, X } from "lucide-react";
+import { Check, ImageUp, Link2, Percent, Plus, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { etToday } from "@sports/ui/format";
 import {
-  LEAGUES, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legText, parseAmerican, parseLine, scoreboardUrl,
+  LEAGUES, americanText, compactEvents, decimalOf, decodeParlay, encodeParlay, legText, parseLine, parseOdds, scoreboardUrl,
   type Event as Game, type LeagueKey, type Leg, type Market, type MyParlay, type Pick,
 } from "@/lib/my-parlays";
-import Slip, { eventKey, grade, money, type Graded } from "./slip";
+import ShotImport from "./shot-import";
+import Slip, { eventKey, grade, money, priceText, type Graded } from "./slip";
 import css from "./slip.module.css";
 
 const KEY = "d1h-my-parlays";
@@ -80,7 +81,7 @@ const QUIET = `${GHOST} text-mute hover:bg-deck2 hover:text-ink`;
 export default function MyParlaysView() {
   const [list, update, ready] = useStored();
   const [shared, setShared] = useState<MyParlay | null>(null);
-  const [building, setBuilding] = useState(false);
+  const [adding, setAdding] = useState<"shot" | "hand" | null>(null);
   useEffect(() => {
     const m = window.location.hash.match(/^#p=([A-Za-z0-9_-]+)$/);
     if (m) setShared(decodeParlay(m[1]));
@@ -128,14 +129,14 @@ export default function MyParlaysView() {
                   exit={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
                   transition={reduce ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <SavedSlip p={p} g={g} remove={() => update(l => l.filter(x => x.id !== p.id))} />
+                  <SavedSlip p={p} g={g} change={q => update(l => l.map(x => (x.id === q.id ? q : x)))} remove={() => update(l => l.filter(x => x.id !== p.id))} />
                 </motion.li>
               ))}
             </AnimatePresence>
           </ul>
         ) : (
           <p className="max-w-[560px] rounded-[var(--radius-lg)] border border-dashed border-line2 p-5 text-[14px] leading-relaxed text-mute">
-            No parlays yet. Add one below: pick each game from ESPN&apos;s schedule, then your side, the line and the odds from your slip.
+            No parlays yet. Add one below from a Polymarket screenshot, or enter each leg and its odds yourself.
           </p>
         )}
       </section>
@@ -143,14 +144,21 @@ export default function MyParlaysView() {
       {ready && (
         <section aria-labelledby="add-h" className="max-w-3xl space-y-3">
           <h2 id="add-h" className="h-section">Add a parlay</h2>
-          {building || !list.length ? <Builder onSave={p => { save(p); setBuilding(false); }} onCancel={list.length ? () => setBuilding(false) : undefined} />
-            : <button type="button" className="btn h-11" onClick={() => setBuilding(true)}><Plus size={16} aria-hidden />Add a parlay</button>}
+          {adding === "shot" ? <ShotImport onSave={p => { save(p); setAdding(null); }} onCancel={() => setAdding(null)} />
+            : adding === "hand" ? <Builder onSave={p => { save(p); setAdding(null); }} onCancel={() => setAdding(null)} />
+            : (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="btn btn-primary h-11" onClick={() => setAdding("shot")}><ImageUp size={16} aria-hidden />From a screenshot</button>
+                <button type="button" className="btn h-11" onClick={() => setAdding("hand")}><Plus size={16} aria-hidden />Enter it yourself</button>
+              </div>
+            )}
         </section>
       )}
 
       <footer className="max-w-3xl space-y-2 border-t border-line pt-6 text-[13px] leading-relaxed text-mute">
-        <p>Your parlays are saved in this browser only. &ldquo;Copy link&rdquo; puts a parlay in the link itself so you can open it on your phone; it isn&apos;t stored anywhere else. Clearing your browser data deletes them.</p>
+        <p>Your parlays are saved in this browser only. &ldquo;Copy link&rdquo; puts a parlay in the link itself so you can open it on your phone; it isn&apos;t stored anywhere else. Screenshots are read on your device and never uploaded. Clearing your browser data deletes them.</p>
         <p>A pushed or called-off leg drops out and the rest pay at their own odds, the usual sportsbook rule; your book&apos;s rules decide. An over or under shows as won or lost as soon as the total passes the line. Scores update every 30 seconds while one of your games is on.</p>
+        <p>The chance multiplies each remaining leg&apos;s odds as you entered them, and prices legs on the same game together. &ldquo;Worth&rdquo; is that chance times the payout, before any fee. It doesn&apos;t follow the score: tap &ldquo;Update odds&rdquo; to enter new ones.</p>
         <p>For information, not advice. 21 and over. If betting stops being fun, call or text 1-800-GAMBLER.</p>
       </footer>
     </div>
@@ -173,7 +181,42 @@ function Riding({ graded }: { graded: { p: MyParlay; g: Graded }[] }) {
   );
 }
 
-function SavedSlip({ p, g, remove }: { p: MyParlay; g: Graded; remove: () => void }) {
+/** New odds for the legs still open, in any form the slip shows: 61%, 61¢ or −110. */
+function OddsForm({ p, g, onSave, onCancel }: { p: MyParlay; g: Graded; onSave: (q: MyParlay) => void; onCancel: () => void }) {
+  const [v, setV] = useState(() => p.legs.map(l => (l.price != null ? priceText(l.price) : l.american != null ? americanText(l.american) : "")));
+  const open = p.legs.map((_, i) => ["pre", "live", "unknown"].includes(g.st[i].state));
+  const read = v.map(x => (x.trim() ? parseOdds(x) : null)), ok = v.every((x, i) => !open[i] || !x.trim() || read[i]);
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ok) return;
+    onSave({ ...p, legs: p.legs.map((l, i) => {
+      if (!open[i]) return l;
+      const q = { ...l }, o = read[i];
+      delete q.price;
+      // The American odds the bet was placed at stay for repricing; a newer market price only moves the chance.
+      if (o?.price != null) q.price = o.price; else if (!o) q.american = null; else q.american = o.american;
+      return q;
+    }) });
+  };
+  return (
+    <form className="w-full space-y-2 px-2 py-2" onSubmit={submit}>
+      {p.legs.map((l, i) => open[i] && (
+        <label key={i} className="flex items-center justify-between gap-3 text-[14px] font-medium">
+          <span className="min-w-0">{legText(l)}</span>
+          <input className="field min-h-[44px] w-[5.5rem] shrink-0 text-center tnum" value={v[i]} placeholder="61%" aria-invalid={!!v[i].trim() && !read[i]} onChange={e => setV(x => x.map((y, j) => (j === i ? e.target.value : y)))} />
+        </label>
+      ))}
+      {!ok && <p className="text-[12.5px] text-mute">Odds look like 61%, 61¢ or −110.</p>}
+      <div className="flex gap-2 pt-1">
+        <button type="submit" className="btn btn-primary h-11 px-5" disabled={!ok}>Save odds</button>
+        <button type="button" className={QUIET} onClick={onCancel}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+function SavedSlip({ p, g, change, remove }: { p: MyParlay; g: Graded; change: (q: MyParlay) => void; remove: () => void }) {
+  const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -187,9 +230,11 @@ function SavedSlip({ p, g, remove }: { p: MyParlay; g: Graded; remove: () => voi
     if (confirm) return remove();
     setConfirm(true); clearTimeout(reset.current); reset.current = setTimeout(() => setConfirm(false), 4000);
   };
-  const ok = copied === "Link copied";
+  const ok = copied === "Link copied", open = g.s.state === "live" || g.s.state === "pending";
+  if (editing && open) return <Slip p={p} g={g}><OddsForm p={p} g={g} onCancel={() => setEditing(false)} onSave={q => { change(q); setEditing(false); }} /></Slip>;
   return (
     <Slip p={p} g={g}>
+      {open && <button type="button" className={QUIET} onClick={() => setEditing(true)}><Percent size={16} aria-hidden />Update odds</button>}
       <button type="button" className={ok ? `${GHOST} text-ink` : QUIET} onClick={copy}>
         {ok ? <Check size={16} aria-hidden /> : <Link2 size={16} aria-hidden />}{ok ? "Link copied" : "Copy link"}
       </button>
@@ -229,7 +274,7 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
   const needle = q.trim().toLowerCase();
   const shown = (games ?? []).filter(g => !needle || `${g.home.name} ${g.away.name} ${g.home.short} ${g.away.short}`.toLowerCase().includes(needle));
   const stakeV = stake.trim() ? Number(stake.replace(/^\$/, "")) : null, stakeOk = stakeV == null || (Number.isFinite(stakeV) && stakeV > 0 && stakeV < 1e6);
-  const totalV = total.trim() ? parseAmerican(total) : null, totalOk = !total.trim() || totalV != null;
+  const totalV = total.trim() ? parseOdds(total)?.american ?? null : null, totalOk = !total.trim() || totalV != null;
   const legDec = draft.length && draft.every(l => l.american != null) ? draft.reduce((d, l) => d * decimalOf(l.american!), 1) : null;
   const dec = totalV != null ? decimalOf(totalV) : legDec;
 
@@ -284,7 +329,7 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
               {draft.map((l, i) => (
                 <li key={i} className="flex items-center gap-2 py-1 pl-3.5 pr-1">
                   <div className="min-w-0 flex-1 py-1.5">
-                    <p className="text-[14.5px] font-semibold leading-snug">{legText(l)}{l.american != null && <span className="ml-2 text-[13px] font-medium text-mute tnum">{americanText(l.american)}</span>}</p>
+                    <p className="text-[14.5px] font-semibold leading-snug">{legText(l)}{l.american != null && <span className="ml-2 text-[13px] font-medium text-mute tnum">{l.price != null ? priceText(l.price) : americanText(l.american)}</span>}</p>
                     <p className="text-[12.5px] text-mute">{l.away} at {l.home}</p>
                   </div>
                   <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-mute transition-colors hover:bg-deck2 hover:text-ink" aria-label={`Remove ${legText(l)}`} onClick={() => setDraft(d => d.filter((_, j) => j !== i))}><X size={16} aria-hidden /></button>
@@ -300,11 +345,11 @@ function Builder({ onSave, onCancel }: { onSave: (p: MyParlay) => void; onCancel
                 <input className="field min-h-[44px] w-full pl-7" inputMode="decimal" value={stake} onChange={e => setStake(e.target.value)} placeholder="10" aria-invalid={!stakeOk} />
               </span>
             </label>
-            <label className={LABEL}>Book&apos;s total odds (optional)<input className="field min-h-[44px] mt-1.5 w-full" value={total} onChange={e => setTotal(e.target.value)} placeholder="+595" aria-invalid={!totalOk} /></label>
+            <label className={LABEL}>Book&apos;s total odds (optional)<input className="field min-h-[44px] mt-1.5 w-full" value={total} onChange={e => setTotal(e.target.value)} placeholder="+595 or 6.95x" aria-invalid={!totalOk} /></label>
           </div>
           <div className="tnum" aria-live="polite">
             {!stakeOk ? <p className="text-[13px] text-mute">The stake should be a dollar amount.</p>
-              : !totalOk ? <p className="text-[13px] text-mute">Odds look like +595 or −120.</p>
+              : !totalOk ? <p className="text-[13px] text-mute">Odds look like 77.22x, +595 or −120.</p>
               : dec != null ? (
                 <p className="flex flex-wrap items-baseline gap-x-2.5">
                   <span className="text-[13px] text-mute">Pays</span>
@@ -330,11 +375,12 @@ function LegForm({ game, league, day, onAdd, onBack }: { game: Game; league: Lea
   const [line, setLine] = useState("");
   const [odds, setOdds] = useState("");
   const isTotal = market === "total";
-  const lineV = parseLine(line), oddsV = odds.trim() ? parseAmerican(odds) : null;
-  const lineOk = market === "ml" || lineV != null, oddsOk = !odds.trim() || oddsV != null;
+  const lined = market === "spread" || isTotal;
+  const lineV = parseLine(line), oddsV = odds.trim() ? parseOdds(odds) : null;
+  const lineOk = !lined || lineV != null, oddsOk = !odds.trim() || oddsV != null;
   const pickOk = isTotal ? pick === "over" || pick === "under" : pick === "home" || pick === "away";
   const choose = (m: Market) => { setMarket(m); setPick(m === "total" ? "over" : "home"); };
-  const add = () => onAdd({ league, day, event: game.id, start: game.start, home: game.home.short, away: game.away.short, market, pick, line: market === "ml" ? null : lineV, american: oddsV });
+  const add = () => onAdd({ league, day, event: game.id, start: game.start, home: game.home.short, away: game.away.short, market, pick, line: lined ? lineV : null, american: oddsV?.american ?? null, ...(oddsV?.price != null ? { price: oddsV.price } : {}) });
   const sides: [Pick, string][] = isTotal ? [["over", "Over"], ["under", "Under"]] : [["away", game.away.short], ["home", game.home.short]];
   return (
     <div className="space-y-4">
@@ -343,22 +389,22 @@ function LegForm({ game, league, day, onAdd, onBack }: { game: Game; league: Lea
         <button type="button" className="link inline-flex h-11 items-center text-[13px] text-mute underline underline-offset-2" onClick={onBack}>Pick another game</button>
       </div>
       <div role="group" aria-label="Bet type" className="seg bg-deck2/60">
-        {([["ml", "Moneyline"], ["spread", "Spread"], ["total", "Total"]] as [Market, string][]).map(([m, label]) => <button key={m} type="button" className="min-h-[44px]" aria-pressed={market === m} onClick={() => choose(m)}>{label}</button>)}
+        {([["ml", LEAGUES[league].soccer ? "To win" : "Moneyline"], ...(league === "efl" || league === "ucl" ? [["advance", "Advance"]] : []), ["spread", "Spread"], ["total", "Total"]] as [Market, string][]).map(([m, label]) => <button key={m} type="button" className="min-h-[44px]" aria-pressed={market === m} onClick={() => choose(m)}>{label}</button>)}
       </div>
       <div role="group" aria-label={isTotal ? "Over or under" : "Team"} className="seg bg-deck2/60">
         {sides.map(([s, label]) => <button key={s} type="button" className="min-h-[44px] min-w-0 truncate" aria-pressed={pick === s} onClick={() => setPick(s)}>{label}</button>)}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {market !== "ml" && (
-          <label className={LABEL}>{isTotal ? "Total points" : `${pick === "home" ? game.home.short : game.away.short}'s spread`}
+        {lined && (
+          <label className={LABEL}>{isTotal ? (LEAGUES[league].soccer ? "Total goals" : "Total points") : `${pick === "home" ? game.home.short : game.away.short}'s spread`}
             <input className="field min-h-[44px] mt-1.5 w-full" inputMode="decimal" value={line} onChange={e => setLine(e.target.value)} placeholder={isTotal ? "145.5" : "−4.5"} aria-invalid={!!line.trim() && lineV == null} />
           </label>
         )}
         <label className={LABEL}>Odds (optional)
-          <input className="field min-h-[44px] mt-1.5 w-full" value={odds} onChange={e => setOdds(e.target.value)} placeholder="−110" aria-invalid={!oddsOk} />
+          <input className="field min-h-[44px] mt-1.5 w-full" value={odds} onChange={e => setOdds(e.target.value)} placeholder="61% or −110" aria-invalid={!oddsOk} />
         </label>
       </div>
-      {!oddsOk && <p className="text-[12.5px] text-mute">Odds look like −110 or +150.</p>}
+      {!oddsOk && <p className="text-[12.5px] text-mute">Odds look like 61%, 61¢, −110 or +150.</p>}
       {line.trim() && lineV == null && <p className="text-[12.5px] text-mute">A line is a whole or half point, like −4.5 or 145.5.</p>}
       <button type="button" className="btn btn-primary h-11 px-5" disabled={!lineOk || !oddsOk || !pickOk} onClick={add}><Plus size={16} aria-hidden />Add leg</button>
     </div>
