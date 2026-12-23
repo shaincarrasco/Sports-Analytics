@@ -152674,7 +152674,7 @@
    "away": "East-West University",
    "reason": "no-line",
    "espnEventId": "401926072",
-   "tries": 2
+   "tries": 3
   },
   "376155": {
    "day": "2026-12-22",
@@ -152682,7 +152682,7 @@
    "away": "Northwest University",
    "reason": "no-line",
    "espnEventId": "401925885",
-   "tries": 2
+   "tries": 3
   },
   "377905": {
    "day": "2026-12-22",
@@ -152690,7 +152690,7 @@
    "away": "Grace University",
    "reason": "no-line",
    "espnEventId": "401920295",
-   "tries": 2
+   "tries": 3
   },
   "377951": {
    "day": "2026-12-09",
@@ -153530,7 +153530,7 @@
    "away": "Crowley's Ridge",
    "reason": "no-line",
    "espnEventId": "401929446",
-   "tries": 1
+   "tries": 2
   },
   "378283": {
    "day": "2026-12-22",
@@ -153554,7 +153554,7 @@
    "away": "Central Baptist College",
    "reason": "no-line",
    "espnEventId": "401929402",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -155164,5 +155164,5 @@
    }
   }
  },
- "updatedAt": "2026-12-23T08:53:13.735Z"
+ "updatedAt": "2026-12-23T18:08:34.088Z"
 }
