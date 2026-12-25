@@ -3,7 +3,7 @@
   "season": 2027,
   "seasonLabel": "2026–27",
   "seasonType": "regular",
-  "fetchedAt": "2026-12-24T17:53:46.495Z",
+  "fetchedAt": "2026-12-25T17:54:40.420Z",
   "count": 365,
   "status": "available",
   "sources": [
@@ -447005,6 +447005,6 @@
       "homeEdgeWeight": 1000,
       "nonD1Weight": 0.5
     },
-    "updatedAt": "2026-12-24T17:53:46.495Z"
+    "updatedAt": "2026-12-25T17:54:40.420Z"
   }
 }

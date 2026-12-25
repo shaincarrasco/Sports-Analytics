@@ -2,7 +2,7 @@
   "provider": "College Basketball Data",
   "season": 2027,
   "seasonLabel": "2026–27",
-  "fetchedAt": "2026-12-24T17:53:46.489Z",
+  "fetchedAt": "2026-12-25T17:54:40.412Z",
   "count": 1501,
   "status": "available",
   "note": "Team box scores are grouped from the provider game-team endpoint. Only fields actually supplied by the provider are included.",
