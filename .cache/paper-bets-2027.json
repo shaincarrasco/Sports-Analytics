@@ -153852,7 +153852,7 @@
  },
  "since": "2026-11-16",
  "stats": {
-  "gamesInWindow": 1900,
+  "gamesInWindow": 1904,
   "finals": 1896,
   "entries": 1605,
   "liveCaptured": 1595,
@@ -153864,7 +153864,7 @@
   "noLine": 300,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 0,
+  "awaitingLine": 4,
   "awaitingResult": 4
  },
  "summary": {
@@ -155385,5 +155385,5 @@
    }
   }
  },
- "updatedAt": "2026-12-24T17:55:11.264Z"
+ "updatedAt": "2026-12-26T09:54:05.884Z"
 }
