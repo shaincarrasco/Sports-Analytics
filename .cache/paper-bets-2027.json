@@ -152278,6 +152278,14 @@
    "espnEventId": "401911061",
    "tries": 3
   },
+  "373272": {
+   "day": "2026-12-27",
+   "home": "Saint Louis",
+   "away": "Missouri Baptist",
+   "reason": "no-line",
+   "espnEventId": "401911260",
+   "tries": 1
+  },
   "375029": {
    "day": "2026-11-16",
    "home": "Southeast Missouri State",
@@ -153598,6 +153606,22 @@
    "espnEventId": "401920863",
    "tries": 3
   },
+  "376172": {
+   "day": "2026-12-27",
+   "home": "Duquesne",
+   "away": "Cleary University",
+   "reason": "no-line",
+   "espnEventId": "401925784",
+   "tries": 1
+  },
+  "376173": {
+   "day": "2026-12-27",
+   "home": "George Mason",
+   "away": "McDaniel",
+   "reason": "no-line",
+   "espnEventId": "401920083",
+   "tries": 1
+  },
   "377905": {
    "day": "2026-12-22",
    "home": "Cal State Fullerton",
@@ -154470,6 +154494,14 @@
    "espnEventId": "401929402",
    "tries": 3
   },
+  "378288": {
+   "day": "2026-12-27",
+   "home": "Sam Houston",
+   "away": "Our Lady Of The Lake",
+   "reason": "no-line",
+   "espnEventId": "401928799",
+   "tries": 1
+  },
   "378675": {
    "day": "2026-12-09",
    "home": "Charleston",
@@ -154546,7 +154578,7 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 1940,
-  "finals": 1896,
+  "finals": 1900,
   "entries": 1616,
   "liveCaptured": 1606,
   "backfilled": 10,
@@ -154554,10 +154586,10 @@
   "open": 20,
   "void": 0,
   "withClosing": 1589,
-  "noLine": 300,
+  "noLine": 304,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 26,
+  "awaitingLine": 25,
   "awaitingResult": 4
  },
  "summary": {
@@ -156078,5 +156110,5 @@
    }
   }
  },
- "updatedAt": "2026-12-27T20:40:46.711Z"
+ "updatedAt": "2026-12-28T01:04:43.823Z"
 }
