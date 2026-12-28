@@ -152575,7 +152575,7 @@
    "away": "Missouri Baptist",
    "reason": "no-line",
    "espnEventId": "401911260",
-   "tries": 2
+   "tries": 3
   },
   "375029": {
    "day": "2026-11-16",
@@ -153903,7 +153903,7 @@
    "away": "Cleary University",
    "reason": "no-line",
    "espnEventId": "401925784",
-   "tries": 2
+   "tries": 3
   },
   "376173": {
    "day": "2026-12-27",
@@ -153911,7 +153911,15 @@
    "away": "McDaniel",
    "reason": "no-line",
    "espnEventId": "401920083",
-   "tries": 2
+   "tries": 3
+  },
+  "376218": {
+   "day": "2026-12-28",
+   "home": "Fairleigh Dickinson",
+   "away": "Manhattanville",
+   "reason": "no-line",
+   "espnEventId": "401919767",
+   "tries": 1
   },
   "377905": {
    "day": "2026-12-22",
@@ -154791,7 +154799,15 @@
    "away": "Our Lady Of The Lake",
    "reason": "no-line",
    "espnEventId": "401928799",
-   "tries": 2
+   "tries": 3
+  },
+  "378293": {
+   "day": "2026-12-28",
+   "home": "Drexel",
+   "away": "Philadelphia Biblical University",
+   "reason": "no-line",
+   "espnEventId": "401926823",
+   "tries": 1
   },
   "378675": {
    "day": "2026-12-09",
@@ -154869,7 +154885,7 @@
  "since": "2026-11-16",
  "stats": {
   "gamesInWindow": 2018,
-  "finals": 1900,
+  "finals": 1902,
   "entries": 1620,
   "liveCaptured": 1610,
   "backfilled": 10,
@@ -154877,10 +154893,10 @@
   "open": 24,
   "void": 0,
   "withClosing": 1589,
-  "noLine": 304,
+  "noLine": 306,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 99,
+  "awaitingLine": 95,
   "awaitingResult": 4
  },
  "summary": {
@@ -156401,5 +156417,5 @@
    }
   }
  },
- "updatedAt": "2026-12-28T08:05:16.604Z"
+ "updatedAt": "2026-12-28T19:00:22.839Z"
 }
