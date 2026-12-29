@@ -156181,7 +156181,7 @@
    "away": "Pacific Union",
    "reason": "no-line",
    "espnEventId": "401911530",
-   "tries": 1
+   "tries": 2
   },
   "373276": {
    "day": "2026-12-28",
@@ -157557,7 +157557,7 @@
    "away": "Tennessee Southern",
    "reason": "no-line",
    "espnEventId": "401917959",
-   "tries": 1
+   "tries": 2
   },
   "376183": {
    "day": "2026-12-28",
@@ -157565,7 +157565,7 @@
    "away": "Morris College",
    "reason": "no-line",
    "espnEventId": "401925716",
-   "tries": 2
+   "tries": 3
   },
   "376184": {
    "day": "2026-12-28",
@@ -157573,7 +157573,7 @@
    "away": "Lynchburg",
    "reason": "no-line",
    "espnEventId": "401922053",
-   "tries": 2
+   "tries": 3
   },
   "376185": {
    "day": "2026-12-28",
@@ -157581,7 +157581,7 @@
    "away": "Evergreen State",
    "reason": "no-line",
    "espnEventId": "401917590",
-   "tries": 2
+   "tries": 3
   },
   "376187": {
    "day": "2026-12-28",
@@ -157589,7 +157589,7 @@
    "away": "Pfeiffer",
    "reason": "no-line",
    "espnEventId": "401920421",
-   "tries": 2
+   "tries": 3
   },
   "376189": {
    "day": "2026-12-28",
@@ -157597,7 +157597,7 @@
    "away": "Brescia",
    "reason": "no-line",
    "espnEventId": "401923398",
-   "tries": 1
+   "tries": 2
   },
   "376190": {
    "day": "2026-12-28",
@@ -157605,7 +157605,7 @@
    "away": "Northwest Indian",
    "reason": "no-line",
    "espnEventId": "401922027",
-   "tries": 1
+   "tries": 2
   },
   "376218": {
    "day": "2026-12-28",
@@ -158501,7 +158501,7 @@
    "away": "Bethel (TN)",
    "reason": "no-line",
    "espnEventId": "401928803",
-   "tries": 2
+   "tries": 3
   },
   "378290": {
    "day": "2026-12-28",
@@ -158509,7 +158509,7 @@
    "away": "College Of Biblical Studies",
    "reason": "no-line",
    "espnEventId": "401928393",
-   "tries": 2
+   "tries": 3
   },
   "378291": {
    "day": "2026-12-28",
@@ -158525,7 +158525,7 @@
    "away": "Johns Hopkins University",
    "reason": "no-line",
    "espnEventId": "401926861",
-   "tries": 2
+   "tries": 3
   },
   "378293": {
    "day": "2026-12-28",
@@ -158541,7 +158541,7 @@
    "away": "Southern-New Orleans",
    "reason": "no-line",
    "espnEventId": "401928363",
-   "tries": 2
+   "tries": 3
   },
   "378295": {
    "day": "2026-12-28",
@@ -158549,7 +158549,7 @@
    "away": "Columbia College (SC)",
    "reason": "no-line",
    "espnEventId": "401926866",
-   "tries": 2
+   "tries": 3
   },
   "378296": {
    "day": "2026-12-28",
@@ -158557,7 +158557,7 @@
    "away": "Mobile",
    "reason": "no-line",
    "espnEventId": "401930569",
-   "tries": 2
+   "tries": 3
   },
   "378297": {
    "day": "2026-12-28",
@@ -158565,7 +158565,7 @@
    "away": "Notre Dame (Md)",
    "reason": "no-line",
    "espnEventId": "401929454",
-   "tries": 2
+   "tries": 3
   },
   "378298": {
    "day": "2026-12-28",
@@ -158573,7 +158573,7 @@
    "away": "Columbia International",
    "reason": "no-line",
    "espnEventId": "401928350",
-   "tries": 2
+   "tries": 3
   },
   "378299": {
    "day": "2026-12-28",
@@ -158581,7 +158581,7 @@
    "away": "Benedictine (AZ)",
    "reason": "no-line",
    "espnEventId": "401927870",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -158670,8 +158670,8 @@
   "noLine": 328,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 73,
-  "awaitingResult": 5
+  "awaitingLine": 72,
+  "awaitingResult": 4
  },
  "summary": {
   "live": {
@@ -160191,5 +160191,5 @@
    }
   }
  },
- "updatedAt": "2026-12-29T10:55:23.091Z"
+ "updatedAt": "2026-12-29T19:02:42.855Z"
 }
