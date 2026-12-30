@@ -152918,7 +152918,7 @@
    ],
    "status": "settled",
    "result": {
-    "homeScore": 76,
+    "homeScore": 78,
     "awayScore": 59
    },
    "settledAt": "2026-12-30T02:42:24.706Z"
@@ -160522,7 +160522,7 @@
    "away": "Lincoln University (CA)",
    "reason": "no-line",
    "espnEventId": "401911479",
-   "tries": 2
+   "tries": 3
   },
   "373287": {
    "day": "2026-12-29",
@@ -160530,7 +160530,7 @@
    "away": "Michigan-Dearborn",
    "reason": "no-line",
    "espnEventId": "401911068",
-   "tries": 2
+   "tries": 3
   },
   "373289": {
    "day": "2026-12-29",
@@ -160538,7 +160538,7 @@
    "away": "East-West University",
    "reason": "no-line",
    "espnEventId": "401911066",
-   "tries": 2
+   "tries": 3
   },
   "373290": {
    "day": "2026-12-29",
@@ -160546,7 +160546,7 @@
    "away": "Aquinas",
    "reason": "no-line",
    "espnEventId": "401911065",
-   "tries": 2
+   "tries": 3
   },
   "373301": {
    "day": "2026-12-29",
@@ -160554,7 +160554,7 @@
    "away": "Marywood",
    "reason": "no-line",
    "espnEventId": "401911285",
-   "tries": 2
+   "tries": 3
   },
   "373302": {
    "day": "2026-12-29",
@@ -160562,7 +160562,7 @@
    "away": "Justice College",
    "reason": "no-line",
    "espnEventId": "401911355",
-   "tries": 1
+   "tries": 2
   },
   "375029": {
    "day": "2026-11-16",
@@ -161986,7 +161986,7 @@
    "away": "Elms College",
    "reason": "no-line",
    "espnEventId": "401925753",
-   "tries": 2
+   "tries": 3
   },
   "376196": {
    "day": "2026-12-29",
@@ -161994,7 +161994,7 @@
    "away": "College Of Biblical Studies",
    "reason": "no-line",
    "espnEventId": "401925070",
-   "tries": 2
+   "tries": 3
   },
   "376198": {
    "day": "2026-12-29",
@@ -162002,7 +162002,7 @@
    "away": "Westminster (UT)",
    "reason": "no-line",
    "espnEventId": "401924916",
-   "tries": 2
+   "tries": 3
   },
   "376212": {
    "day": "2026-12-29",
@@ -162026,7 +162026,7 @@
    "away": "Dominican (CA)",
    "reason": "no-line",
    "espnEventId": "401917593",
-   "tries": 1
+   "tries": 2
   },
   "376228": {
    "day": "2026-12-29",
@@ -162058,7 +162058,7 @@
    "away": "Western New England",
    "reason": "no-line",
    "espnEventId": "401920700",
-   "tries": 2
+   "tries": 3
   },
   "376236": {
    "day": "2026-12-29",
@@ -162066,7 +162066,7 @@
    "away": "Suny Esf",
    "reason": "no-line",
    "espnEventId": "401919792",
-   "tries": 2
+   "tries": 3
   },
   "377905": {
    "day": "2026-12-22",
@@ -163042,7 +163042,7 @@
    "away": "New Mexico Highlands",
    "reason": "no-line",
    "espnEventId": "401929618",
-   "tries": 1
+   "tries": 2
   },
   "378301": {
    "day": "2026-12-29",
@@ -163050,7 +163050,7 @@
    "away": "Texas A&M-San Antonio",
    "reason": "no-line",
    "espnEventId": "401929416",
-   "tries": 2
+   "tries": 3
   },
   "378302": {
    "day": "2026-12-29",
@@ -163066,7 +163066,7 @@
    "away": "Union (KY)",
    "reason": "no-line",
    "espnEventId": "401928844",
-   "tries": 2
+   "tries": 3
   },
   "378304": {
    "day": "2026-12-29",
@@ -163074,7 +163074,7 @@
    "away": "Molloy",
    "reason": "no-line",
    "espnEventId": "401926831",
-   "tries": 2
+   "tries": 3
   },
   "378675": {
    "day": "2026-12-09",
@@ -163154,7 +163154,7 @@
    "away": "Northern New Mexico",
    "reason": "no-line",
    "espnEventId": "401944365",
-   "tries": 1
+   "tries": 2
   }
  },
  "since": "2026-11-16",
@@ -164692,5 +164692,5 @@
    }
   }
  },
- "updatedAt": "2026-12-30T10:42:20.412Z"
+ "updatedAt": "2026-12-30T18:41:55.801Z"
 }
