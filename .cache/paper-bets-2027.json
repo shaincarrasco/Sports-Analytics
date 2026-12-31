@@ -166090,7 +166090,7 @@
    "away": "Lincoln (MO)",
    "reason": "no-line",
    "espnEventId": "401921017",
-   "tries": 1
+   "tries": 2
   },
   "376261": {
    "day": "2026-12-30",
@@ -166098,7 +166098,7 @@
    "away": "Talladega",
    "reason": "no-line",
    "espnEventId": "401925667",
-   "tries": 2
+   "tries": 3
   },
   "376262": {
    "day": "2026-12-30",
@@ -166106,7 +166106,7 @@
    "away": "Covenant",
    "reason": "no-line",
    "espnEventId": "401926160",
-   "tries": 2
+   "tries": 3
   },
   "376263": {
    "day": "2026-12-30",
@@ -166114,7 +166114,7 @@
    "away": "William Carey",
    "reason": "no-line",
    "espnEventId": "401925644",
-   "tries": 1
+   "tries": 2
   },
   "377905": {
    "day": "2026-12-22",
@@ -167130,7 +167130,7 @@
    "away": "Western Oregon",
    "reason": "no-line",
    "espnEventId": "401929195",
-   "tries": 1
+   "tries": 2
   },
   "378319": {
    "day": "2026-12-30",
@@ -167146,7 +167146,7 @@
    "away": "Thomas (GA)",
    "reason": "no-line",
    "espnEventId": "401929422",
-   "tries": 2
+   "tries": 3
   },
   "378321": {
    "day": "2026-12-30",
@@ -167154,7 +167154,7 @@
    "away": "Minnesota Morris",
    "reason": "no-line",
    "espnEventId": "401929414",
-   "tries": 1
+   "tries": 2
   },
   "378675": {
    "day": "2026-12-09",
@@ -167251,7 +167251,7 @@
   "noLine": 358,
   "unmatched": 0,
   "noPrediction": 0,
-  "awaitingLine": 19,
+  "awaitingLine": 16,
   "awaitingResult": 4
  },
  "summary": {
@@ -168772,5 +168772,5 @@
    }
   }
  },
- "updatedAt": "2026-12-31T10:49:00.388Z"
+ "updatedAt": "2026-12-31T18:58:26.185Z"
 }
